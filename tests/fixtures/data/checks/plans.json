@@ -1,0 +1,15 @@
+{
+  "era": "plans",
+  "verdicts": [
+    {
+      "lot": "plan-512-33-0001",
+      "reading": 0,
+      "name": null,
+      "line": "pass",
+      "checker": "fixture-checker",
+      "date": "2026-12-07",
+      "note": "Fixture verdict: the traced line follows the plan's line for lot 1."
+    }
+  ],
+  "areas_done": []
+}

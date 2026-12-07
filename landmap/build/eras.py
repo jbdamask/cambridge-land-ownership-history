@@ -20,7 +20,10 @@ An atlas era, for each edition (spec "Eras", "How a name gets onto the map" step
   passed turns the fog piece it lies on "not yet transcribed".
 - Ground a placed sheet's footprint (data/sheets/<era>/*.json) covers outside every transcribed area is
   "not yet transcribed", naming the covering sheets; never fog.
-- Ground inside the city outline that no placed sheet covers is fog, with a note naming the edition.
+- Ground inside the city outline that no placed sheet covers is fog, with a note naming the edition. In a
+  partial era (an edition with `partial: true`, docs/DATA.md "Partial eras") all of it shares one note,
+  `gap-<era>-outside-map`, "no map of this year covers this ground", logged as one area row in the gap
+  log, never one row per piece of ground.
 - Owner records belong to the era: id `<era>:<name exactly as spelled>`. No record spans two eras; links
   between eras come only from data/links/ (written to build/links.json by the deeds module).
 
@@ -63,6 +66,12 @@ WGS84_GRID = 1e-7  # degrees, about 1 cm: the precision ground is written at
 NO_NAME_ON_LOT = "The sheet covers the lot and writes no name on it."
 NO_LOT_ON_GROUND = "The sheet covers this ground and draws no lot or name on it."
 NO_SHEET = "No placed sheet of this edition covers this ground."
+OUTSIDE_MAP_TEXT = "No owner found: no map of this year covers this ground."  # docs/DATA.md "Partial eras"
+
+
+def outside_map_id(era: str) -> str:
+    """The note id, and gap id, of a partial era's fog outside its map (docs/DATA.md "Partial eras")."""
+    return f"gap-{era}-outside-map"
 
 _to_wgs = Transformer.from_crs(MAP_CRS, 4326, always_xy=True)
 
@@ -313,8 +322,20 @@ class _AtlasEra:
             self.features.append({"type": "Feature", "geometry": mapping(_to_wgs84(piece)), "properties": self._props(
                 kind="ground", shade="not_yet_transcribed", sheets=over(piece), area=self._area_of(piece))})
 
-        fog = [(p, "in") for p in _pieces(fog_in)] + [(p, "out") for p in _pieces(fog_out)]
+        fog = [(p, "in") for p in _pieces(fog_in)]
+        outside = []  # a partial era's fog outside its map: one note and one area gap row, no ground ids
+        if self.ed.get("partial"):
+            outside = _pieces(fog_out)
+        else:
+            fog += [(p, "out") for p in _pieces(fog_out)]
         ids = ground_ids(self.era, [p for p, _ in fog], self.gap_rows)
+        if outside:
+            nid = self._note(outside_map_id(self.era), OUTSIDE_MAP_TEXT, "no_sheet_covers",
+                             [S.edition_searched(self.ed, NO_SHEET)])
+            for piece in outside:
+                self.features.append({"type": "Feature", "geometry": mapping(_to_wgs84(piece)),
+                                      "properties": self._props(kind="ground", shade="fog", note=nid,
+                                                                area=self._area_of(piece))})
         for (piece, where), nid in zip(fog, ids):
             if where == "in":
                 sheets = over(piece)
