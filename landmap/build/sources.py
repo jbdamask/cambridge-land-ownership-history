@@ -73,6 +73,7 @@ def atlas_source(era: str, lot: dict, row: dict, sheet: dict, scale: float | Non
         "sheet_scale": scale,
         "outline_px": lot.get("polygon_px"),
         "point_px": lot.get("point_px"),
+        "held_with": lot.get("held_with"),
         "key": key_source(key, key_row) if key else None,
     }
 

@@ -1,0 +1,153 @@
+{
+  "sheet": "1916-p04",
+  "era": "1916",
+  "image": {
+    "width": 8417,
+    "height": 5461,
+    "sha256": "f6c98f88bc7a7db4728cc631040598e89a8bb7e786f62e7d40d25b25227c5bbe"
+  },
+  "control_points": [
+    {
+      "px": 2980,
+      "py": 545,
+      "x": 231899.043,
+      "y": 901142.499,
+      "intersection": "Putnam Ave & Pleasant St",
+      "residual_m": 2.94
+    },
+    {
+      "px": 3413,
+      "py": 545,
+      "x": 231942.093,
+      "y": 901108.651,
+      "intersection": "Putnam Ave & Whitney Ave",
+      "residual_m": 0.99
+    },
+    {
+      "px": 4336,
+      "py": 568,
+      "x": 232039.084,
+      "y": 901030.269,
+      "intersection": "Putnam Ave & Magazine St",
+      "residual_m": 2.03
+    },
+    {
+      "px": 6758,
+      "py": 582,
+      "x": 232292.147,
+      "y": 900837.577,
+      "intersection": "Putnam Ave & Brookline St",
+      "residual_m": 1.562
+    },
+    {
+      "px": 7783,
+      "py": 585,
+      "x": 232399.035,
+      "y": 900755.628,
+      "intersection": "Putnam Ave & Sidney St",
+      "residual_m": 2.182
+    },
+    {
+      "px": 2980,
+      "py": 1344,
+      "x": 231834.02,
+      "y": 901062.236,
+      "intersection": "Pleasant St & Chestnut St",
+      "residual_m": 1.25
+    },
+    {
+      "px": 4336,
+      "py": 1360,
+      "x": 231973.765,
+      "y": 900949.311,
+      "intersection": "Magazine St & Chestnut St",
+      "residual_m": 2.282
+    },
+    {
+      "px": 6745,
+      "py": 1363,
+      "x": 232228.313,
+      "y": 900756.024,
+      "intersection": "Brookline St & Chestnut St",
+      "residual_m": 1.949
+    },
+    {
+      "px": 5500,
+      "py": 2170,
+      "x": 232034.533,
+      "y": 900773.541,
+      "intersection": "Henry St & Pearl St",
+      "residual_m": 1.664
+    },
+    {
+      "px": 6731,
+      "py": 2170,
+      "x": 232164.774,
+      "y": 900674.079,
+      "intersection": "Henry St & Brookline St",
+      "residual_m": 2.475
+    },
+    {
+      "px": 7760,
+      "py": 2125,
+      "x": 232277.502,
+      "y": 900599.555,
+      "intersection": "Sidney St & Henry St",
+      "residual_m": 0.967
+    },
+    {
+      "px": 4292,
+      "py": 3075,
+      "x": 231836.495,
+      "y": 900779.482,
+      "intersection": "Granite St & Magazine St",
+      "residual_m": 0.356
+    },
+    {
+      "px": 5495,
+      "py": 3075,
+      "x": 231963.868,
+      "y": 900683.086,
+      "intersection": "Granite St & Pearl St",
+      "residual_m": 0.402
+    },
+    {
+      "px": 762,
+      "py": 845,
+      "x": 231635.982,
+      "y": 901289.172,
+      "intersection": "River St & Memorial Dr",
+      "residual_m": 2.581
+    },
+    {
+      "px": 4281,
+      "py": 3760,
+      "x": 231782.853,
+      "y": 900713.569,
+      "intersection": "Magazine St & Memorial Dr",
+      "residual_m": 2.783
+    }
+  ],
+  "neatline_px": [
+    [
+      709,
+      391
+    ],
+    [
+      7738,
+      394
+    ],
+    [
+      7735,
+      5099
+    ],
+    [
+      705,
+      5129
+    ],
+    [
+      709,
+      391
+    ]
+  ]
+}

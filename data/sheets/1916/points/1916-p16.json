@@ -1,0 +1,177 @@
+{
+  "sheet": "1916-p16",
+  "era": "1916",
+  "image": {
+    "width": 8538,
+    "height": 5453,
+    "sha256": "b5f6b0b606a895486b66e91e5b25ef1df8a5875453c11f0883b2f33a3253468a"
+  },
+  "control_points": [
+    {
+      "px": 2266,
+      "py": 4924,
+      "x": 231772.066,
+      "y": 901350.532,
+      "intersection": "River St & Blackstone St",
+      "residual_m": 0.876
+    },
+    {
+      "px": 2813,
+      "py": 4924,
+      "x": 231834.614,
+      "y": 901378.442,
+      "intersection": "River St & Putnam Ave",
+      "residual_m": 2.246
+    },
+    {
+      "px": 4853,
+      "py": 4919,
+      "x": 232083.322,
+      "y": 901493.047,
+      "intersection": "River St & Howard St",
+      "residual_m": 2.574
+    },
+    {
+      "px": 5435,
+      "py": 4919,
+      "x": 232151.217,
+      "y": 901524.619,
+      "intersection": "River St & Jay St",
+      "residual_m": 0.26
+    },
+    {
+      "px": 6044,
+      "py": 4919,
+      "x": 232221.385,
+      "y": 901556.885,
+      "intersection": "River St & Kinnaird St",
+      "residual_m": 4.027
+    },
+    {
+      "px": 2791,
+      "py": 2874,
+      "x": 231728.617,
+      "y": 901616.464,
+      "intersection": "Western Ave & Blackstone St",
+      "residual_m": 2.378
+    },
+    {
+      "px": 3355,
+      "py": 3067,
+      "x": 231804.924,
+      "y": 901625.666,
+      "intersection": "Western Ave & Putnam Ave",
+      "residual_m": 0.619
+    },
+    {
+      "px": 5206,
+      "py": 3705,
+      "x": 232061.749,
+      "y": 901656.25,
+      "intersection": "Western Ave & Howard St",
+      "residual_m": 0.806
+    },
+    {
+      "px": 5718,
+      "py": 3876,
+      "x": 232134.59,
+      "y": 901665.254,
+      "intersection": "Western Ave & Jay St",
+      "residual_m": 2.134
+    },
+    {
+      "px": 6254,
+      "py": 4057,
+      "x": 232207.233,
+      "y": 901673.864,
+      "intersection": "Western Ave & Kinnaird St",
+      "residual_m": 0.314
+    },
+    {
+      "px": 2988,
+      "py": 2235,
+      "x": 231712.883,
+      "y": 901701.973,
+      "intersection": "Hingham St & Banks St",
+      "residual_m": 2.313
+    },
+    {
+      "px": 3278,
+      "py": 1796,
+      "x": 231725.846,
+      "y": 901765.213,
+      "intersection": "Akron St & Banks St",
+      "residual_m": 2.295
+    },
+    {
+      "px": 3345,
+      "py": 2438,
+      "x": 231766.424,
+      "y": 901698.608,
+      "intersection": "Hingham St & Elmer St",
+      "residual_m": 2.716
+    },
+    {
+      "px": 4716,
+      "py": 652,
+      "x": 231833.13,
+      "y": 901985.124,
+      "intersection": "Putnam Ave & Flagg St",
+      "residual_m": 3.369
+    },
+    {
+      "px": 4262,
+      "py": 1627,
+      "x": 231831.447,
+      "y": 901837.759,
+      "intersection": "Putnam Ave & Magee St",
+      "residual_m": 5.87
+    },
+    {
+      "px": 6514,
+      "py": 1971,
+      "x": 232125.583,
+      "y": 901935.441,
+      "intersection": "Franklin St & Hancock St",
+      "residual_m": 1.361
+    },
+    {
+      "px": 6108,
+      "py": 2215,
+      "x": 232090.052,
+      "y": 901884.472,
+      "intersection": "Kinnaird St & Hancock St",
+      "residual_m": 1.06
+    },
+    {
+      "px": 6767,
+      "py": 4237,
+      "x": 232279.876,
+      "y": 901682.673,
+      "intersection": "Western Ave & Soden St",
+      "residual_m": 1.524
+    }
+  ],
+  "neatline_px": [
+    [
+      822,
+      412
+    ],
+    [
+      7814,
+      401
+    ],
+    [
+      7826,
+      5115
+    ],
+    [
+      846,
+      5126
+    ],
+    [
+      822,
+      412
+    ]
+  ]
+}

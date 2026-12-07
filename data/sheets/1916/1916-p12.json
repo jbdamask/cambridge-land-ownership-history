@@ -1,0 +1,178 @@
+{
+  "sheet": "1916-p12",
+  "era": "1916",
+  "image": {
+    "width": 8501,
+    "height": 5425,
+    "sha256": "1f43ab5c7f2f3d13452ecda1ec939465f43c1cc008e862431d1755d07f9cb312"
+  },
+  "control_points": [
+    {
+      "px": 751,
+      "py": 2735,
+      "x": 233714.829,
+      "y": 902514.806,
+      "intersection": "Harding St & Cambridge St",
+      "residual_m": 0.885
+    },
+    {
+      "px": 3160,
+      "py": 2733,
+      "x": 234026.78,
+      "y": 902462.054,
+      "intersection": "Ninth St & Cambridge St",
+      "residual_m": 0.887
+    },
+    {
+      "px": 3645,
+      "py": 3350,
+      "x": 234075.374,
+      "y": 902373.973,
+      "intersection": "Eighth St & Otis St",
+      "residual_m": 1.847
+    },
+    {
+      "px": 4467,
+      "py": 2722,
+      "x": 234198.392,
+      "y": 902433.452,
+      "intersection": "Sixth St & Cambridge St",
+      "residual_m": 1.146
+    },
+    {
+      "px": 4463,
+      "py": 4522,
+      "x": 234159.697,
+      "y": 902204.44,
+      "intersection": "Sixth St & Spring St",
+      "residual_m": 3.094
+    },
+    {
+      "px": 4463,
+      "py": 5120,
+      "x": 234146.829,
+      "y": 902129.124,
+      "intersection": "Sixth St & Hurley St",
+      "residual_m": 3.176
+    },
+    {
+      "px": 5511,
+      "py": 1533,
+      "x": 234360.308,
+      "y": 902560.432,
+      "intersection": "Winter St & Fifth St",
+      "residual_m": 1.6
+    },
+    {
+      "px": 5511,
+      "py": 2126,
+      "x": 234347.738,
+      "y": 902488.282,
+      "intersection": "Fifth St & Gore St",
+      "residual_m": 1.523
+    },
+    {
+      "px": 7599,
+      "py": 2125,
+      "x": 234618.812,
+      "y": 902442.361,
+      "intersection": "Third St & Gore St",
+      "residual_m": 1.679
+    },
+    {
+      "px": 7614,
+      "py": 4519,
+      "x": 234567.645,
+      "y": 902136.448,
+      "intersection": "Spring St & Third St",
+      "residual_m": 0.547
+    },
+    {
+      "px": 7581,
+      "py": 5123,
+      "x": 234547.458,
+      "y": 902062.418,
+      "intersection": "Hurley St & Third St",
+      "residual_m": 2.648
+    },
+    {
+      "px": 897,
+      "py": 4811,
+      "x": 233685.04,
+      "y": 902251.449,
+      "intersection": "Berkshire St & Hardwick St",
+      "residual_m": 3.059
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.1301371086089962,
+      -0.022260361600049912,
+      233677.26768147657,
+      -0.022188951411593,
+      -0.1267193183960168,
+      902878.5756551765
+    ],
+    "to_pixel": [
+      7.460578240976104,
+      -1.3101545891589723,
+      -560456.701831277,
+      -1.306443909526173,
+      -7.661488570227421,
+      7222680.412366362
+    ]
+  },
+  "residual_m": 2.048,
+  "neatline_px": [
+    [
+      756,
+      362
+    ],
+    [
+      7762,
+      362
+    ],
+    [
+      7775,
+      5052
+    ],
+    [
+      772,
+      5087
+    ],
+    [
+      756,
+      362
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.0899978,
+          42.3751174
+        ],
+        [
+          -71.0912844,
+          42.3697283
+        ],
+        [
+          -71.0802196,
+          42.3683295
+        ],
+        [
+          -71.078937,
+          42.3736779
+        ],
+        [
+          -71.0899978,
+          42.3751174
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-cwd",
+  "placed_at": "2026-12-07"
+}
