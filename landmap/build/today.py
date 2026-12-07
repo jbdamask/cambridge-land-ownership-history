@@ -1,0 +1,336 @@
+"""Build the today era from the newest city data year: every parcel with its owner, the condominium shade
+with every unit owner, or fog with a note; and the city outline.
+
+Reads (docs/DATA.md "City data"): the parcels and the property database of the newest fiscal year that has
+both in data/manifest/city.jsonl, the city boundary, data/city/condo-classes.json and data/areas/areas.geojson.
+Parcels join to property rows by map-lot ID (parcels `ML`, rows `GISID`). A parcel is a condominium when one
+of its rows has a PropertyClass listed in condo-classes.json; the owner field never decides it, and a
+condominium building's own row (whose owner field holds the city's placeholder text) is never shown.
+
+Writes (docs/DATA.md "Built files"): city.geojson, eras/today/lots.geojson, owners.json, sources.json,
+notes.json. Each owner keeps only its name and co-owner as the city spells them, with the dataset, fiscal
+year and fetch date as its source: no mailing address, value, sale price or deed (spec DECIDED on living
+owners).
+
+A non-condominium parcel whose rows name more than one owner lists them all in the lot's `owners`; `owner`
+and `source` are the first (rows without a unit first, then file order).
+
+CLI:
+  .venv/bin/python -m landmap.build.today [--report] [--data DIR] [--store DIR] [--out DIR]
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+import shapely
+from pyproj import Transformer
+from shapely.geometry import shape
+
+from landmap import paths
+
+ERA = "today"
+MANIFEST = "manifest/city.jsonl"
+CONDO_CLASSES = "city/condo-classes.json"
+AREAS = "areas/areas.geojson"
+PROPERTY = re.compile(r"^city-property-fy(\d{4})$")
+PARCELS = re.compile(r"^city-parcels-fy(\d{4})$")
+BOUNDARY = "city-boundary"
+WGS84_NAMES = {"EPSG:4326", "urn:ogc:def:crs:OGC:1.3:CRS84", "urn:ogc:def:crs:EPSG::4326", "OGC:CRS84"}
+MAP_CRS = 26986  # Massachusetts State Plane Mainland meters (docs/DATA.md "Coordinates")
+
+
+# ---- reading ---------------------------------------------------------------
+def _read_jsonl(p: Path) -> list[dict]:
+    return [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def _newest(rows: list[dict], dataset: str, suffix: str) -> dict:
+    hits = [r for r in rows if r.get("dataset") == dataset and r.get("store_path", "").lower().endswith(suffix)]
+    if not hits:
+        raise SystemExit(f"no manifest row for {dataset} ending {suffix}")
+    return max(hits, key=lambda r: r.get("fetched_at", ""))
+
+
+def _fiscal_year(rows: list[dict]) -> int:
+    """The newest fiscal year with both a property database CSV and a parcels GeoJSON saved."""
+    def years(pattern: re.Pattern, suffix: str) -> set[int]:
+        return {int(m.group(1)) for r in rows
+                if (m := pattern.match(r.get("dataset", ""))) and r.get("store_path", "").lower().endswith(suffix)}
+    both = years(PROPERTY, ".csv") & years(PARCELS, ".geojson")
+    if not both:
+        raise SystemExit("no fiscal year has both a property database CSV and a parcels GeoJSON in the manifest")
+    return max(both)
+
+
+def _read_geojson_wgs84(p: Path) -> dict:
+    """A GeoJSON FeatureCollection in WGS84 [lon, lat]: a copy that declares another system is converted."""
+    fc = json.loads(p.read_text(encoding="utf-8"))
+    crs = ((fc.get("crs") or {}).get("properties") or {}).get("name")
+    if crs and crs not in WGS84_NAMES:
+        t = Transformer.from_crs(crs, 4326, always_xy=True)
+        for f in fc.get("features", []):
+            if f.get("geometry"):
+                g = shapely.transform(shape(f["geometry"]), lambda c: np.column_stack(t.transform(c[:, 0], c[:, 1])))
+                f["geometry"] = shapely.geometry.mapping(g)
+        fc.pop("crs", None)
+    return fc
+
+
+def _to_map(geoms: list) -> list:
+    t = Transformer.from_crs(4326, MAP_CRS, always_xy=True)
+    return [shapely.transform(g, lambda c: np.column_stack(t.transform(c[:, 0], c[:, 1]))) for g in geoms]
+
+
+def _read_property(p: Path) -> dict[str, list[dict]]:
+    """Rows grouped by GISID, in file order. Header names are read as the saved copy spells them."""
+    by_lot: dict[str, list[dict]] = {}
+    with open(p, encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            by_lot.setdefault(row["GISID"], []).append(row)
+    return by_lot
+
+
+def _blank(v: str | None) -> str | None:
+    return v if v and v.strip() else None
+
+
+# ---- building --------------------------------------------------------------
+class _Era:
+    def __init__(self, prop: dict, year: int):
+        self.prop = prop  # the property database's manifest row
+        self.year = year
+        self.owners: dict[str, dict] = {}
+        self.sources: dict[str, dict] = {}
+        self.notes: dict[str, dict] = {}
+        self._co: dict[str, set] = {}
+
+    def _source(self, sid: str, row: dict | None, unit: str | None, name: str | None, co: str | None) -> dict:
+        fy = (row or {}).get("YearOfAssessment", "")
+        src = {
+            "id": sid,
+            "kind": "city",
+            "era": ERA,
+            "dataset": self.prop["dataset"],
+            "title": self.prop["title"],
+            "url": self.prop["url"],
+            "store_path": self.prop["store_path"],
+            "fetched_at": self.prop["fetched_at"],
+            "fiscal_year": int(fy) if fy.isdigit() else self.year,
+            "pid": (row or {}).get("PID"),
+            "map_lot": (row or {}).get("MapLot"),
+            "unit": unit,
+            "name": name,
+            "co_owner": co,
+        }
+        self.sources[sid] = src
+        return src
+
+    def _unique(self, sid: str, row: dict) -> str:
+        return sid if sid not in self.sources else f"{sid}:{row['PID']}"
+
+    def _owner(self, name: str, co: str | None, sid: str, lot: str, unit: str | None) -> str:
+        oid = f"{ERA}:{name}"
+        rec = self.owners.setdefault(oid, {"id": oid, "era": ERA, "name": name, "co_owner": None,
+                                           "lots": [], "units": [], "sources": [], "color_index": None})
+        self._co.setdefault(oid, set()).add(co)
+        if unit is None:
+            if lot not in rec["lots"]:
+                rec["lots"].append(lot)
+        else:
+            rec["units"].append([lot, unit])
+        rec["sources"].append(sid)
+        return oid
+
+    def _note(self, lot: str, text: str) -> str:
+        nid = f"{ERA}:{lot}"
+        self.notes[nid] = {"id": nid, "era": ERA, "text": text, "searched": [{
+            "dataset": self.prop["dataset"], "sheet": None, "query": None,
+            "title": self.prop["title"], "url": self.prop["url"], "store_path": self.prop["store_path"]}]}
+        return nid
+
+    def lot(self, lot: str, rows: list[dict], condo_classes: set[str]) -> dict:
+        """The lot's properties (without area), recording its owners, sources and notes."""
+        base = {"kind": "lot", "lot": lot, "shade": None, "owner": None, "owners": [], "color_index": None,
+                "source": None, "note": None, "sheets": [], "area": None, "address": None}
+        label = f"the city's {self.prop['title']}"
+
+        if any(r["PropertyClass"] in condo_classes for r in rows):
+            bldg = next(r for r in rows if r["PropertyClass"] in condo_classes)
+            sid = f"{ERA}:{lot}"
+            src = self._source(sid, bldg, None, None, None)
+            units = []
+            for r in rows:
+                unit = _blank(r["Unit"])
+                name = _blank(r["Owner_Name"])
+                if unit is None or r["PropertyClass"] in condo_classes or name is None:
+                    continue
+                co = _blank(r["Owner_CoOwnerName"])
+                usid = self._unique(f"{sid}:{unit}", r)
+                self._source(usid, r, unit, name, co)
+                self._owner(name, co, usid, lot, unit)
+                units.append({"unit": unit, "name": name, "co_owner": co, "source": usid})
+            src["units"] = units
+            base.update(shade="condo", source=sid, address=_blank(bldg["Address"]))
+            if not units:
+                base["note"] = self._note(lot, f"No unit owners found: {label} marks map-lot ID {lot} as a "
+                                               f"condominium building but has no unit row for it.")
+            return base
+
+        named = [r for r in rows if _blank(r["Owner_Name"])]
+        if not named:
+            why = "has no row for" if not rows else "names no owner on any row for"
+            base.update(shade="fog", note=self._note(lot, f"No owner found: {label} {why} map-lot ID {lot}."))
+            return base
+
+        named.sort(key=lambda r: 1 if _blank(r["Unit"]) else 0)  # stable: rows without a unit first
+        seen: dict[tuple, str] = {}
+        for r in named:
+            name, co, unit = r["Owner_Name"], _blank(r["Owner_CoOwnerName"]), _blank(r["Unit"])
+            if (name, co) in seen:
+                continue
+            sid = f"{ERA}:{lot}" if not seen else self._unique(f"{ERA}:{lot}:{unit or r['PID']}", r)
+            self._source(sid, r, unit, name, co)
+            seen[(name, co)] = self._owner(name, co, sid, lot, None)
+            if base["owner"] is None:
+                base.update(owner=seen[(name, co)], source=sid)
+        base["owners"] = list(dict.fromkeys(seen.values()))
+        first = next((r for r in rows if not _blank(r["Unit"])), rows[0])
+        base.update(shade="owner", address=_blank(first["Address"]))
+        return base
+
+    def finish(self) -> None:
+        for oid, rec in self.owners.items():
+            cos = self._co[oid]
+            rec["co_owner"] = next(iter(cos)) if len(cos) == 1 else None
+
+
+def _areas(data_dir: Path) -> list[tuple[str, object]]:
+    p = data_dir / AREAS
+    if not p.is_file():
+        return []
+    fc = _read_geojson_wgs84(p)
+    feats = fc.get("features", [])
+    geoms = _to_map([shape(f["geometry"]) for f in feats])
+    for g in geoms:
+        shapely.prepare(g)
+    return [(f["properties"]["id"], g) for f, g in zip(feats, geoms)]
+
+
+def _write_json(p: Path, obj) -> None:
+    """Built files are written compact (docs/DATA.md "Built files"): the browser downloads them, nobody diffs them."""
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(obj, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def build(data_dir: Path, store_dir: Path, out_dir: Path) -> None:
+    data_dir, store_dir, out_dir = Path(data_dir), Path(store_dir), Path(out_dir)
+    rows = _read_jsonl(data_dir / MANIFEST)
+    year = _fiscal_year(rows)
+    prop = _newest(rows, f"city-property-fy{year}", ".csv")
+    parcels_row = _newest(rows, f"city-parcels-fy{year}", ".geojson")
+    boundary_row = _newest(rows, BOUNDARY, ".geojson")
+    condo_classes = set(json.loads((data_dir / CONDO_CLASSES).read_text(encoding="utf-8"))["building_classes"])
+
+    by_lot = _read_property(store_dir / prop["store_path"])
+    parcels = _read_geojson_wgs84(store_dir / parcels_row["store_path"])
+    feats = [f for f in parcels.get("features", []) if f.get("geometry")]
+    areas = _areas(data_dir)
+    points = []
+    if areas and feats:
+        points = [g.representative_point() for g in _to_map([shape(f["geometry"]) for f in feats])]
+
+    era = _Era(prop, year)
+    done: dict[str, dict] = {}
+    out_feats = []
+    for i, f in enumerate(feats):
+        lot = str(f["properties"].get("ML") or "")
+        if lot not in done:
+            done[lot] = era.lot(lot, by_lot.get(lot, []), condo_classes)
+        props = dict(done[lot])
+        if areas:
+            props["area"] = next((aid for aid, g in areas if g.contains(points[i])), None)
+        out_feats.append({"type": "Feature", "properties": props, "geometry": f["geometry"]})
+    era.finish()
+
+    boundary = _read_geojson_wgs84(store_dir / boundary_row["store_path"])
+    outline = [f for f in boundary.get("features", []) if f.get("geometry")]
+    if len(outline) != 1:
+        geom = shapely.geometry.mapping(shapely.union_all([shape(f["geometry"]) for f in outline]))
+    else:
+        geom = outline[0]["geometry"]
+    _write_json(out_dir / "city.geojson", {"type": "FeatureCollection", "features": [
+        {"type": "Feature", "properties": {"dataset": boundary_row["dataset"]}, "geometry": geom}]})
+
+    d = out_dir / "eras" / ERA
+    _write_json(d / "lots.geojson", {"type": "FeatureCollection", "features": out_feats})
+    _write_json(d / "owners.json", era.owners)
+    _write_json(d / "sources.json", era.sources)
+    _write_json(d / "notes.json", era.notes)
+
+
+# ---- report ----------------------------------------------------------------
+def report(data_dir: Path, out_dir: Path) -> dict:
+    """Counts read back from the built files."""
+    d = Path(out_dir) / "eras" / ERA
+    lots = json.loads((d / "lots.geojson").read_text(encoding="utf-8"))["features"]
+    sources = json.loads((d / "sources.json").read_text(encoding="utf-8"))
+    owners = json.loads((d / "owners.json").read_text(encoding="utf-8"))
+    shades = [f["properties"]["shade"] for f in lots]
+    condo_lots = {f["properties"]["lot"] for f in lots if f["properties"]["shade"] == "condo"}
+    areas = []
+    p = Path(data_dir) / AREAS
+    if p.is_file():
+        for f in json.loads(p.read_text(encoding="utf-8"))["features"]:
+            aid = f["properties"]["id"]
+            areas.append({"id": aid, "label": f["properties"].get("label"),
+                          "parcels": sum(1 for x in lots if x["properties"]["area"] == aid)})
+    any_src = next(iter(sources.values()), {})
+    return {
+        "dataset": any_src.get("dataset"),
+        "fiscal_year": any_src.get("fiscal_year"),
+        "parcels": len(lots),
+        "owners": shades.count("owner"),
+        "condominiums": shades.count("condo"),
+        "fog": shades.count("fog"),
+        "units": sum(len(sources[f"{ERA}:{lot}"].get("units", [])) for lot in condo_lots),
+        "owner_records": len(owners),
+        "parcels_with_several_owners": sum(1 for f in lots if len(f["properties"]["owners"]) > 1),
+        "condominiums_with_no_unit_rows": sum(1 for f in lots if f["properties"]["shade"] == "condo"
+                                              and f["properties"]["note"]),
+        "areas": areas,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m landmap.build.today", description=__doc__.split("\n")[0])
+    ap.add_argument("--report", action="store_true", help="print the counts after building")
+    ap.add_argument("--data", type=Path, default=paths.DATA_DIR)
+    ap.add_argument("--store", type=Path, default=None)
+    ap.add_argument("--out", type=Path, default=paths.BUILD_DIR)
+    args = ap.parse_args(argv)
+    store = args.store or paths.source_store()
+    build(args.data, store, args.out)
+    if args.report:
+        r = report(args.data, args.out)
+        print(f"today era: {r['dataset']}, fiscal year {r['fiscal_year']}")
+        print(f"parcels: {r['parcels']}")
+        print(f"owners: {r['owners']} (owner records: {r['owner_records']}; "
+              f"parcels listing more than one owner: {r['parcels_with_several_owners']})")
+        print(f"condominiums: {r['condominiums']} (with no unit rows: {r['condominiums_with_no_unit_rows']})")
+        print(f"units: {r['units']}")
+        print(f"fog: {r['fog']}")
+        total = r["owners"] + r["condominiums"] + r["fog"]
+        print(f"owners + condominiums + fog = {total} ({'equals' if total == r['parcels'] else 'DIFFERS FROM'} parcels)")
+        for a in r["areas"]:
+            print(f"area {a['id']} ({a['label']}): {a['parcels']} parcels")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -22,7 +22,7 @@ Curious people who want to know who owned the land in Cambridge, MA, and how it 
 - Spend money (paid APIs, paid record services, cloud bills) without John's yes.
 
 ## Spend
-No pay-per-use spend (paid APIs, cloud bills, paid record services) without John's yes; the cap is $0
+No pay-per-use spend (paid APIs, cloud bills, paid record services) without John's yes; the cap is $0, except the S3 source store in John's AWS sandbox (profile sandbox): up to $10 a month, each cost logged on its bead (John, 2026-12-07)
 
 ## Reports
 - **Updates** (an agent landed, a test broke, a check-in found nothing to do): a Slack DM to @john (Slack user U095K63Q1PW). A few lines each, leading with what changed.

@@ -1,6 +1,6 @@
 # Spec 1: Strategy-game-style map of Cambridge land ownership, 1850 to today
 
-GitHub issue: #1. Spec writer: e-cambridge-land-ownership-history-970, 2026-12-07. Revised once for the red team (issue #1 comment 7482405808) by e-cambridge-land-ownership-history-rqw, 2026-12-07, with the lead's DECIDED 1 to 7. Amended for John's comment of 2026-12-07 (issue #1 comment 7482961482) by e-cambridge-land-ownership-history-i6r, 2026-12-07: eras from 1930 to today ("Eras", "Owners after 1930: the chain of title"), slice 1 and acceptance items 4, 6 and 23 to 28, checks 3 and 5, and the DECIDED lines on John's comment, the eras after 1930 and lot lines.
+GitHub issue: #1. Spec writer: e-cambridge-land-ownership-history-970, 2026-12-07. Revised once for the red team (issue #1 comment 7482405808) by e-cambridge-land-ownership-history-rqw, 2026-12-07, with the lead's DECIDED 1 to 7. Amended for John's comment of 2026-12-07 (issue #1 comment 7482961482) by e-cambridge-land-ownership-history-i6r, 2026-12-07: eras from 1930 to today ("Eras", "Owners after 1930: the chain of title"), slice 1 and acceptance items 4, 6 and 23 to 28, checks 3 and 5, and the DECIDED lines on John's comment, the eras after 1930 and lot lines. Amended for John's words in the lead session of 2026-12-07 by e-cambridge-land-ownership-history-xt0, 2026-12-07: "The gap log", slice 1, acceptance item 29, check 5 and the DECIDED lines on the gap log.
 
 ## John's words
 Title: "Strategy-game-style map of Cambridge land ownership, 1850 to today, from real public records"
@@ -23,6 +23,10 @@ Title: "Strategy-game-style map of Cambridge land ownership, 1850 to today, from
 John, commenting on the brief on 2026-12-07 (https://github.com/jbdamask/cambridge-land-ownership-history/issues/1#issuecomment-7482961482):
 
 > "1854 to 1930"??? What?! I need this to go to present day!
+
+John, in the lead session of 2026-12-07, as the lead quoted him in bead cambridge-land-ownership-history-xt0:
+
+> If no records exist, I want to make sure that that goes into a log so we can stick some additional research agents on it in the future if we want.
 
 ## What will be built
 
@@ -106,6 +110,49 @@ Outside the transcribed areas, the deed eras show "not yet transcribed", never f
 3. **Reading.** The agent reads the owner's name written on each traced lot and saves the name as spelled, the polygon, and the crop of the image the name was read from.
 4. **Checking.** A different agent checks every name against its crop and every traced lot line against the polygon drawn over the placed sheet. Only checked names and lines are shown. A traced lot with no name on the sheet stays under fog, with a note naming the sheet.
 
+### The gap log
+Every place the map shows fog, in every era, and every gap bigger than a lot, has one row in one committed file, `data/gaps/gaps.jsonl` (see infinite-source/DEFINITIONS.jsonl "Gap"). A research agent works from that file alone: it needs no map, no build and no source store. The map itself does not change.
+
+**A row** is one GeoJSON Feature per line, in WGS84 like every committed geometry (docs/DATA.md "Rules for every file"). Its geometry is the lot, ground or area the gap covers, or null for a gap in a source or a span of years. Its properties:
+
+| Field | Meaning |
+|---|---|
+| `id` | A lot or ground gap takes its fog note id (`<era>:<lot id>` or `<era>:ground-<serial>`, docs/DATA.md "Ids"). A wider gap takes `gap-` and lower-case words chosen by the agent that writes it |
+| `scope` | `lot`; `ground` (fog where no lot is drawn); `area` (ground no source covers, such as a neighborhood); `era` (years no source covers citywide); or `source` (part of a source that is missing: a sheet missing from a catalog, an index that stops at a year, a record not confirmed online) |
+| `era` | Era id, or null for a gap across eras |
+| `years` | `[first, last]`, the years the gap covers |
+| `lot` | Past lot id for a lot gap, else null |
+| `today_lots`, `addresses` | Today's lot ids the geometry overlaps, and their addresses from the newest city data, so a gap can be found by today's address |
+| `neighborhoods` | Today's city neighborhoods the geometry overlaps, by the names the city's neighborhood dataset gives (below); empty when the geometry is null |
+| `reason` | A code listed in `data/gaps/reasons.json`, which gives each code one sentence: such as `no_name_on_sheet`, `no_sheet_covers`, `chain_stops`, `no_city_row`, `sheet_missing`, `index_stops`, `no_citywide_list`, `not_confirmed_online` |
+| `searched` | Each source searched: `dataset`, `sheet` (or null), deed `book` and `page` (or null), `title`, `url`, and `result`, one sentence on what the search found, such as "The sheet covers the lot and writes no name on it" or "Name search for the grantor as grantee, 1951 to 2026: no deed found" |
+| `might_exist` | Each place a record might still be found: `where`, `what`, `url` (null when none is known) and `checked` (the date someone last looked, or null) |
+| `history` | Events in order, appended and never edited, each `{"date", "status", "by", "how", "sources"}`. `status` is `open` or `closed`; the row's status is its last event's. On a close, `how` is `owner_shown` (a saved source now names an owner there), `sheet_placed` (a placed atlas sheet now covers the ground, which becomes "not yet transcribed"), `lot_retraced` (the lot no longer exists in that era) or `source_found` (a wider gap filled); `sources` lists the source ids or manifest URLs that filled it, or for `lot_retraced` the lots and gap ids that replace it |
+
+`might_exist` starts from `data/gaps/where.json`, which lists for each reason the places a record might still be, with links, taken from the sources table above (the registry's paper indexes, the Middlesex Probate and Family Court's files after 1924, the Cambridge Historical Commission, the Assessing Department by public records request). An agent who learns of another place adds it to the row. Places and reasons are data, never code (check 1).
+
+**Ground ids stay put.** The build names each piece of fog ground after the open ground row of the same era that covers at least half the piece's area, and gives a new serial only to a piece no open row covers that much, so a ground gap keeps its id from one build to the next.
+
+**Kept in step with the fog.**
+- `.venv/bin/python -m landmap.gaps sync` reads the built eras and the log. It opens a row for each fog lot or fog ground that has no open row, filled from its fog note, `where.json` and the neighborhood dataset, and it closes each open lot or ground row that is no longer fog, with the source now shown there. Every bead that changes what an era shows runs it and commits the log with its change.
+- `make build` ends with `.venv/bin/python -m landmap.gaps check`, which fails the build when a fog lot or fog ground has no open row with its note id; when an open lot or ground row has no fog under its id in its era; when a row's searched sources (dataset, sheet, book and page, URL) differ from its fog note's; when a closed row names no source that filled it (or, for `lot_retraced`, nothing that replaces it); or when a row lacks a field. A fast test runs the same check on the fixture, which holds a fog lot, a fog ground, a closed row and a lot that shows an owner.
+- A fast test reads the history of `data/gaps/gaps.jsonl` in git and fails if a gap id in any earlier commit is missing now, or if any row's `history` is not its earlier `history` with events added at the end. So a row is closed, never deleted, and what it said stays readable.
+
+**Wider gaps** are written by the agent that finds them, with `.venv/bin/python -m landmap.gaps add <row file>` (it checks every field and that the id is new), and closed with `.venv/bin/python -m landmap.gaps close <id> --how source_found --source <source id or URL>`. A harvest bead adds a `sheet_missing` row for each plate an edition's plate numbers or index show and no catalog serves. A chain of title bead adds an `index_stops` row the first time an index's limit stops a walk. Slice 1 starts the log with these seven open rows, each from the sources table and its "Checked and not used" list:
+1. `gap-name-search-before-1951`: the registry's name search found nothing recorded before 1951 (earliest hit 1951-07-25, Book 7775). Might exist: the 1896 to 1973 grantor index; the registry's paper indexes.
+2. `gap-grantor-index-1896-1973`: listed as online, but where it is served is not confirmed; the registry's search instructions page refused automated fetches.
+3. `gap-probate-after-1924`: Middlesex probate records on FamilySearch end in 1924, so a title passed by a will after 1924 cannot be followed online. Might exist: the Middlesex Probate and Family Court's files.
+4. `gap-citywide-owners-1931-2013`: no public record found lists every Cambridge owner between the 1930 atlas and the FY2015 property database; the deed eras fill it one lot at a time. Might exist: the FY2010 "Parcel Owners and Values" report on MuckRock; Harvard's 2008 Cambridge parcels (restricted); the Assessing Department, by public records request.
+5. `gap-city-fy2014-no-map-lot`: the FY2014 property database lists owners on 1 January 2013 but has no map-lot ID, so its rows are not joined to lots.
+6. `gap-atlas-after-1930`: no Cambridge atlas naming owners was found after the 1930 Bromley (Digital Commonwealth, 199 items under that title, 2026-12-07).
+7. `gap-newspaper-transfers`: the Historic Cambridge Newspaper Collection may print real estate transfers; its years are not confirmed, as the site refused automated fetches.
+
+**Neighborhoods** are today's, from the city's neighborhood boundaries, dataset `city-neighborhoods` (`Boundary/CDD_Neighborhoods/BOUNDARY_CDDNeighborhoods.geojson` in github.com/cambridgegis/cambridgegis_data, listed there on 2026-12-07), harvested once like the other city datasets. A gap in any era is filed under today's neighborhood names, so one name means the same ground in every era; the list's heading says "today's neighborhoods".
+
+**Listing the open gaps.** `.venv/bin/python -m landmap.gaps list` reads only `data/gaps/gaps.jsonl`. It prints the open gaps grouped by era in year order, then "Across eras" for rows with no era; within each era, by today's neighborhood in alphabetical order, then "No neighborhood". Each group's heading gives its count; each gap is one line: its id, its reason's sentence, and today's address or else the first place a record might still be. `--era <era id>` and `--neighborhood <name>` narrow the list, `--closed` lists closed rows with the source that filled each, and `--json` prints the rows for an agent.
+
+**Not in the log.** Ground shown "not yet transcribed" is not a gap: a saved record names its owners and a later loop reads it. The log names today's lots and addresses, never today's owners or anything else about them beyond what the map shows.
+
 ### Slice 1: what John tests today
 - The whole city outline and every lot in the newest city parcel dataset, with today's owner from the city's property database; condominium parcels as in "Condominiums" above.
 - Every atlas sheet of every harvested edition, and the 1854 Walling map, harvested once and placed on the map.
@@ -114,9 +161,10 @@ Outside the transcribed areas, the deed eras show "not yet transcribed", never f
 - The 2014 and 2020 eras for the whole city, from the FY2015 and FY2021 property databases and parcels, condominiums as in "Condominiums".
 - The rest of the ground shows "not yet transcribed" in the atlas eras where a placed sheet covers it, including the rest of the first area's atlas plate, and in every deed era.
 - Search, owner card, source panel, era stepper, Animated history, fog with notes, its own art, and the eight rules in "What the user does".
+- The gap log, as in "The gap log": a row for every fog lot and fog ground in every era, the seven wider gaps, the build's check and the list command.
 
 ### Later loops (same issue, same acceptance)
-Past owners grow plate by plate: first the rest of the first area's plate, then the plates next to it, each loop transcribing one plate's ground in every atlas era and reading the chain of title of each of today's lots on it. Then condominium unit deeds for the deed eras after each master deed. Then the registry of deeds for lots still under fog, for the 1854 era and for links between atlas eras. Then other years of city data, and the FY2010 owner report if it can be harvested and its lots drawn from a source. Each loop ends with the product test run again.
+Past owners grow plate by plate: first the rest of the first area's plate, then the plates next to it, each loop transcribing one plate's ground in every atlas era and reading the chain of title of each of today's lots on it. Then condominium unit deeds for the deed eras after each master deed. Then the registry of deeds for lots still under fog, for the 1854 era and for links between atlas eras. Then other years of city data, and the FY2010 owner report if it can be harvested and its lots drawn from a source. Each loop ends with the product test run again. Each loop's beads run `landmap.gaps sync`, so gaps it fills are closed with their sources and gaps it finds are opened. Putting research agents on the open gaps is John's later choice ("if we want"); this issue keeps the log.
 
 ## What the user does
 Experience designer: e-cambridge-land-ownership-history-0a5, 2026-12-07. Rules 1, 7 and 8 revised for the red team.
@@ -191,7 +239,7 @@ Screen and tools match: search box and search; click and owners_at; source click
 A museum's provenance browser: who owned each painting, decade by decade, each owner linked to the auction catalog page. Typing a title and pressing Enter opens one painting's card by decade with catalog crops inline; the source panel follows the decade; the history plays. It broke once: a title shared by a series of 40 paintings returned 40 rows that all began with the same title. That is why rule 1 starts each row under an owner's spelling with its era and today's address, not the name repeated. Dealer names spelled two ways stayed on separate rows; decades with no record read like fog notes and needed no change.
 
 ## Acceptance
-Slice 1 (today) is met when items 1 to 21 and 23 to 28 hold, with the first area as the only transcribed area. The issue closes when they hold with every placed sheet's ground transcribed and every lot's chain of title read, and item 22 holds too.
+Slice 1 (today) is met when items 1 to 21 and 23 to 29 hold, with the first area as the only transcribed area. The issue closes when they hold with every placed sheet's ground transcribed and every lot's chain of title read, and item 22 holds too.
 
 1. One command, given in the README, opens the map in a desktop browser on John's machine, showing the whole Cambridge city outline.
 2. In the today era, every lot in the newest city parcel dataset shows an owner whose source names the city dataset, its fiscal year and fetch date, or shows the condominium shade (item 3), or shows fog with a note.
@@ -221,17 +269,18 @@ Slice 1 (today) is met when items 1 to 21 and 23 to 28 hold, with the first area
 26. In the 2014 and 2020 eras, every lot in that year's parcel dataset shows the owner from that year's property database, with the dataset, its fiscal year and fetch date, or the condominium shade with its unit owners (item 3), or fog with a note; the lot lines are that year's parcels.
 27. Every deed era lot names the source of its line (the 2014 era's parcel, a traced 1930 atlas lot, or a traced recorded plan) and the deeds that make it the same premises; a fast test fails if one has neither. Ground no such source draws shows "not yet transcribed", naming the deed.
 28. A fast test fails if the built data for any deed era holds a field beyond grantor, grantee, recording date, book and page, the cited book and page and the name crops (no price, no mortgage).
+29. The gap log `data/gaps/gaps.jsonl` holds an open row for every fog lot and fog ground in every era, each with the sources searched and what each found, today's lots and neighborhoods, and the places a record might still be, plus the seven wider gaps listed in "The gap log". `make build` and a fast test fail when a fog lot or fog ground has no open row, or an open lot or ground row has no fog. A fast test fails when a gap id from an earlier commit is gone or a row's history was changed rather than added to. Every closed row names the source that filled it. `.venv/bin/python -m landmap.gaps list`, run with no build and no source store, prints the open gaps grouped by era and then by today's neighborhood.
 
 ## Checks every feature passes
 1. **Nothing about one particular case in the code.** Editions, plates, areas, neighborhoods, georeferencing points, owners and addresses live in data files; condominiums are found by the city's property class field, not by its placeholder text. A fast test fails if any owner name, address or neighborhood name from the data, or the condominium placeholder text, appears in the code directories.
 2. **It works on a case it was not built on.** Before the epic closes, and at the end of slice 1, a product reviewer picks a lot at random from the transcribed area, excluding every lot named in a bead note, test or fixture, and shows the owner card, every era and Animated history working on it, with screenshots. The reviewer also opens one condominium parcel picked at random. John's own unseen place in the product test is a further such case.
 3. **No worse than today.** Reading names off scans, reading deeds and tracing lot lines are the parts that judge. Slice 1 has no earlier version; it saves every checked name crop, deed crop and traced lot with its checked answer as stored cases. From the second plate on, any change to how names are read or lots traced runs old and new on those stored cases, and a blind checker reads the differences without knowing which side is which.
 4. **Every owner has a source.** A fast test builds every era and fails if any owner shown, unit owners included, lacks a source with a manifest entry naming an atlas sheet and plate, deed book and page, or city dataset and date. On the committed fixture store it also checks that each saved copy exists and matches its sha256. When the real source store at the path in `config/paths.json` is present, the test checks it the same way and prints that it did; when it is absent, the test prints that it checked the fixture only.
-5. **Fog is explained.** A fast test fails if any lot under fog in any era lacks a note listing the sources searched for it; in a deed era the note lists each deed opened and each index searched.
+5. **Fog is explained.** A fast test fails if any lot under fog in any era lacks a note listing the sources searched for it; in a deed era the note lists each deed opened and each index searched. The gap log holds an open row for each such lot, with the same sources and what each found (acceptance item 29).
 6. **It still plays.** A browser test (headless Chromium) runs search, clicking a lot, stepping through every era and Animated history at city zoom and at lot zoom, from 1854 to today. John's test runs in his own desktop browser.
 
 ## How it serves the product test
-The product test has John search five places, step through every era, play Animated history and open the source behind each owner shown. Today he can do all five actions anywhere in the city for the 2014, 2020 and today eras, condominiums included, and in every era from 1854 to today for the first area of 50 to 100 lots, where the owner card also lists every deed since 1930. A place he picks outside that area shows its owners in 2014, 2020 and today and "not yet transcribed" in the atlas and deed eras, which is why Decide 1 asked where his places are (answered: around Harvard Square and Brattle Street). Every owner opens its saved source, so a mismatch is visible to him at once. The "not yet transcribed" shade keeps fog to ground no source covers, which is one of the results that changes the plan.
+The product test has John search five places, step through every era, play Animated history and open the source behind each owner shown. Today he can do all five actions anywhere in the city for the 2014, 2020 and today eras, condominiums included, and in every era from 1854 to today for the first area of 50 to 100 lots, where the owner card also lists every deed since 1930. A place he picks outside that area shows its owners in 2014, 2020 and today and "not yet transcribed" in the atlas and deed eras, which is why Decide 1 asked where his places are (answered: around Harvard Square and Brattle Street). Every owner opens its saved source, so a mismatch is visible to him at once. The "not yet transcribed" shade keeps fog to ground no source covers, which is one of the results that changes the plan. The gap log changes nothing John sees in the test; it keeps, for every fog he meets, what was searched and where a record might still be, in one list a later research loop can start from.
 
 ## DECIDED
 - DECIDED: The first slice covers today's owners citywide, every atlas sheet harvested once and placed, and every era for one first area of about 50 to 100 of today's lots in the first neighborhood; the rest of the placed sheets' ground shows "not yet transcribed"; later loops grow past owners plate by plate. (lead's DECIDED 2; goal: "John tests it today"; "Past owners filled in one neighborhood at a time")
@@ -256,6 +305,11 @@ The product test has John search five places, step through every era, play Anima
 - DECIDED: Ground in a deed era whose deeds nobody has read yet shows "not yet transcribed", not fog, because the registry holds a record for it. (goal: "Fog of war only where no record exists")
 - DECIDED: The registry of deeds for the eras before 1930 comes after the atlases, for lots still under fog, for the 1854 era and for links between atlas eras. (goal: "Data: everything we can get"; order of work is the lead's)
 - DECIDED: The product's name and art are the team's own; the name does not use "Civilization" or "Civ". (goal: "Nothing copied from Civilization")
+- DECIDED: Every place the map shows fog, and every gap bigger than a lot, has a row in one committed gap log, `data/gaps/gaps.jsonl`, that a research agent can work from without the map: what was searched, what each search found, and where a record might still be. The build fails when the log and the fog disagree; a row is closed, never deleted, with the source that filled it; one command lists the open gaps by era and neighborhood. (John, lead session of 2026-12-07, word for word: "If no records exist, I want to make sure that that goes into a log so we can stick some additional research agents on it in the future if we want.")
+- DECIDED: Ground shown "not yet transcribed" is not a gap, because a saved record names its owners and a later loop reads it. (goal: "Fog of war only where no record exists")
+- DECIDED: Gaps are filed under today's city neighborhoods, from the city's own neighborhood dataset, in every era, so one name means the same ground in every era. (goal: "Past owners filled in one neighborhood at a time")
+- DECIDED: The gap log names today's lots and addresses, never today's owners or anything about them beyond what the map shows. (PROJECT.md "Never" on living owners)
+- DECIDED: Sending research agents to the open gaps is not part of this issue. (John: "in the future if we want")
 
 ## Open for John (Decide in the issue brief)
 1. Where the first area of 50 to 100 lots goes. Recommended: around Harvard Square and Brattle Street, unless the five places John will search are elsewhere, in which case the neighborhood holding most of them.
