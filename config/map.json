@@ -1,7 +1,8 @@
 {
   "palette_size": 24,
+  "distinct_colors": 8,
   "hex_radius_m": 50,
   "rule8_min_share": 0.1,
   "adjacent_within_m": 0.5,
-  "note": "Map settings the build reads (docs/DATA.md \"Configuration\"). palette_size: owner colors, color_index 0 to palette_size - 1, matching --owner-0 to --owner-23 in web/theme.css. hex_radius_m: a hex tile's center-to-corner distance in EPSG:26986 meters. rule8_min_share: the least fraction of today's lot's area an older lot's overlap must cover to be listed (spec rule 8). adjacent_within_m: two territories closer than this are neighbors and get different colors where the palette allows."
+  "note": "Map settings the build reads (docs/DATA.md \"Configuration\"). palette_size: owner colors, color_index 0 to palette_size - 1, matching --owner-0 to --owner-23 in web/theme.css. distinct_colors: the linked owners holding the most ground each take a color of their own, 0 to distinct_colors - 1 in order of ground, which other owners avoid where they can. hex_radius_m: a hex tile's center-to-corner distance in EPSG:26986 meters. rule8_min_share: the least fraction of today's lot's area an older lot's overlap must cover to be listed (spec rule 8). adjacent_within_m: two territories closer than this are neighbors and get different colors where the palette allows."
 }

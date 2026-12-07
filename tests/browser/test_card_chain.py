@@ -324,6 +324,34 @@ def test_the_2014_and_2020_rows_name_the_city_dataset_fiscal_year_and_date(app, 
     assert page.errors == []
 
 
+def test_a_same_deed_link_shows_on_both_years_rows_and_opens_the_other_year_s_row(app, built):
+    """Acceptance 33: the owner card shows each link's source, the two city rows and the book and page."""
+    page = app
+    label = {e["era"]: e["label"] for e in _eras(built)}
+    srcs = _files(built, "today")["sources"]
+    cases = []
+    for f in _features(built, "today"):
+        p = f["properties"]
+        s = srcs.get(p["source"]) if p["kind"] == "lot" and p["shade"] == "owner" else None
+        if s and s.get("links"):
+            pt = _point_on(built, p["lot"])
+            if pt:
+                cases.append((p["lot"], pt, s["links"][0]))
+    assert cases, "the fixture links a today owner to the era before by the same deed"
+    lot, pt, link = RNG.choice(sorted(cases, key=lambda c: c[0]))
+    _open_at(page, pt)
+    want = (f"Same owner and same deed in the city's lists for {label[link['era']]} and {label['today']}: "
+            f"book and page {link['book_page']}")
+    rows = {r["era"]: r for r in _rows(page)}
+    assert want in rows["today"]["entries"][0]["text"], (SEED, lot, rows["today"])
+    assert any(want in e["text"] for e in rows[link["era"]]["entries"]), (SEED, lot, rows[link["era"]])
+    page.locator(f"#owner-card .card-row[data-era='today'] .card-same-deed-open").first.click()
+    page.wait_for_function("(era) => document.getElementById('source-panel').dataset.era === era", arg=link["era"])
+    panel = _panel(page)
+    assert panel["source"] == link["source"] and want in panel["text"], (SEED, panel)
+    assert page.errors == []
+
+
 def test_deeds_a_search_found_and_not_yet_checked_show_under_the_chain_never_in_it(app, built):
     """docs/DATA.md "chains.json": until the chain's check passes its links, the deed a search found and every
     older one wait under `pending`. The fixture's chains are all checked, so the test serves chains.json with

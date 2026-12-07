@@ -1,4 +1,6 @@
 {
+  "no_deed": ["", "/", "NULL", "None"],
+  "no_deed_note": "As data/city/eras.json.",
   "eras": [
     {
       "era": "2014",
@@ -23,6 +25,7 @@
         "property_class": "Building Type",
         "owner": "Owner Name",
         "co_owner": "Owner's Name2",
+        "book_page": null,
         "no_value": []
       },
       "condo_building_classes": [],
@@ -101,6 +104,7 @@
         "property_class": "PropertyClass",
         "owner": "Owner_Name",
         "co_owner": "Owner_CoOwnerName",
+        "book_page": "Book/Page",
         "no_value": [
           "None"
         ]

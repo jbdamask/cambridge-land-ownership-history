@@ -116,6 +116,15 @@ export function eraOf(id) {
   return app.eras.find((e) => e.era === id) || {era: id, label: id, kind: "", title: ""};
 }
 
+// One same-deed link of a city source record (s.links, docs/DATA.md "links"): the two eras' lists name the
+// same owner on the same row (PID) by the same deed. The older era comes first.
+export function sameDeedText(era, link) {
+  const order = (id) => app.eras.findIndex((e) => e.era === id);
+  const [a, b] = order(era) < order(link.era) ? [era, link.era] : [link.era, era];
+  return `Same owner and same deed in the city's lists for ${eraOf(a).label} and ${eraOf(b).label}: `
+    + `book and page ${link.book_page}`;
+}
+
 function storeUrl(storePath) {
   return storePath ? `${app.store}${String(storePath).split("/").map(encodeURIComponent).join("/")}` : null;
 }
@@ -288,6 +297,9 @@ function citySource(box, s, it, sources) {
   const unit = it.unit && s.units ? s.units.find((u) => u.unit === it.unit) : null;
   cityRow(dl, s, lot, unit);
   box.append(dl);
+  for (const link of (!s.units && s.links) || []) {
+    box.append(el("p", "source-same-deed", `${sameDeedText(s.era, link)} (PID ${link.pid}).`));
+  }
   if (unit) {
     const us = sources[unit.source];
     if (us && us.name_from) {
