@@ -537,7 +537,17 @@ Slice 1 starts the log with the seven wider rows the spec lists under "The gap l
 ### Configuration
 
 - `config/paths.json`: `source_store`, as above.
-- `config/map.json`: map settings the build reads (owner palette size, hex tile size, the rule 8 overlap fraction); its bead names its fields here through a discovered-from bead.
+- `config/map.json`: map settings the build reads through `landmap.build.geo.config()`. Its keys:
+
+| Key | Value on 2026-12-07 | Meaning | Read by |
+|---|---|---|---|
+| `palette_size` | `24` | How many owner colors there are: `color_index` runs from 0 to `palette_size` minus 1 (0 to 23), matching `--owner-0` to `--owner-23` in `web/theme.css` | `colors` |
+| `hex_radius_m` | `50` | A hex tile's center-to-corner distance, in EPSG:26986 meters | `hex` |
+| `rule8_min_share` | `0.1` | The least fraction of today's lot's area an older lot's overlap must cover to be listed under rule 8 | `overlap` |
+| `adjacent_within_m` | `0.5` | Two owners' territories within this distance of each other, in meters, are neighbors and get different colors wherever the palette allows | `colors` |
+| `note` | text | What each key means, for a person reading the file; the build does not read it | nothing |
+
+The hex grid is pointy-top, in axial coordinates `q`, `r` laid in EPSG:26986 from that system's origin: with R the `hex_radius_m`, tile `q,r` is centered at x = R·√3·(q + r/2), y = 1.5·R·r. A tile is in the grid when it overlaps the city outline with area.
 
 ## Built files, under `build/` (git-ignored)
 
@@ -611,7 +621,7 @@ A deed source holds exactly the keys listed above and nothing else; the acceptan
 
 **`links.json`**: `{"links": [{"id", "owners": [owner record ids], "source": {"kind", "dataset", "deed", "book", "page", "url"}, "note"}]}`: the committed links from `data/links/` and every link a counted deed in force across several deed eras makes, whose `id` is `deed:<deed id>`.
 
-**`hex/grid.geojson`**: a FeatureCollection of WGS84 hexagons, properties `hex` (`"<q>,<r>"`, axial coordinates in EPSG:26986). **`eras/<era>/hex.json`**: `{"<hex>": {"shade", "owner" (or null), "color_index" (or null), "share"}}`, where `share` is the fraction of the tile's area the winner covers.
+**`hex/grid.geojson`**: a FeatureCollection of WGS84 hexagons, properties `hex` (`"<q>,<r>"`, axial coordinates in EPSG:26986). **`eras/<era>/hex.json`**: `{"<hex>": {"shade", "owner" (or null), "color_index" (or null), "share"}}`, where `share` is the fraction of the tile's area the winner covers, written to 4 significant digits so a tile only slightly covered keeps a share above 0. The winner is the owner, or the shade (`condo`, `fog`, `not_yet_transcribed`), covering most of the tile among the era's `lot` and `ground` features, an owner's area being the sum of the lots whose `owner` it is; on a tie, the one whose shade, then owner record id, sorts first. A tile nothing in the era covers (streets, water) is left out of that era's `hex.json` and drawn empty. The grid's geometry is under "Configuration" above.
 
 **`search.json`**:
 
@@ -627,7 +637,11 @@ A deed source holds exactly the keys listed above and nothing else; the acceptan
 
 `same_name_not_confirmed` is true when the spelling appears in more than one era; the screen then shows the label "same name, not confirmed the same person".
 
-**`overlap.json`**: `{"<today's lot id>": {"<past era>": [{"lot", "owner" (or null), "share", "sheet"}]}}`, listing only past lots whose overlap covers at least the rule 8 fraction of today's lot's area and, shrunk inward by that sheet's `residual_m`, still has area. `share` is the overlap's fraction of today's lot. A lot drawn from city parcels (the 2014 and 2020 eras, and a deed era's `city` line) has no placement error and `sheet` null; a deed era's `atlas` or `plan` line takes its sheet's `residual_m`.
+- **`addresses`** come from the newest city data: every `Address` of the newest property database's rows, condominium units included, joined to today's lot by `GISID`; and, when `city-address-points` is saved, every `Full_Addr` of the address points, joined by `ml`. An address whose lot has no parcel on the map is left out. `center` is the address point, or else a point inside the lot. Addresses are listed once per lot, ignoring case and runs of spaces, in alphabetical order.
+- **`streets`** are those addresses' streets: an address point's `StName`, or else the address with its leading house number (its first word, when that word holds a digit) taken off. Spellings that differ only in case or spacing are one street, written in its most frequent spelling. `bbox` bounds the street's lots.
+- **`owners`** has one entry per spelling, exactly as each source spells it, and one row per owner record. A today's row's `today_addresses` are its lots' addresses and its units' own addresses; a past era's are the addresses of the today's lots that list its lots in `overlap.json`, and for a name point, the addresses of the today's lots it lies in.
+
+**`overlap.json`**: `{"<today's lot id>": {"<past era>": [{"lot", "owner" (or null), "share", "sheet"}]}}`, listing only past lots whose overlap covers at least the rule 8 fraction of today's lot's area and, shrunk inward by that sheet's `residual_m`, still has area. `share` is the overlap's fraction of today's lot, rounded to 4 decimal places. Each list runs in order of `share`, largest first (on a tie, by lot id). An era with nothing listed for a today's lot has no key under that lot, and a today's lot with nothing listed in any era has no entry. All of one lot id's polygons are taken together, for today's lot and the older lot alike. A lot drawn from city parcels (the 2014 and 2020 eras, and a deed era's `city` line) has no placement error and `sheet` null; a deed era's `atlas` or `plan` line takes its sheet's `residual_m`.
 
 ## Build interface
 
