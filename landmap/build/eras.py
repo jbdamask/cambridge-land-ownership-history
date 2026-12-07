@@ -87,8 +87,20 @@ def _to_map(g):
 
 
 def _to_wgs84(g):
-    g = shapely.transform(g, lambda c: np.column_stack(_to_wgs.transform(c[:, 0], c[:, 1])))
-    return shapely.set_precision(g, WGS84_GRID)
+    """g in WGS84, on the WGS84_GRID.
+
+    A piece valid in the map CRS can cross itself once projected: a seam of almost no width, a spike out
+    and back along one traced line, folds over and GEOS cannot snap it to the grid. Such a piece is mended
+    and the parts narrower than SLIVER_M, the folded seam, are left out, as _pieces leaves seams out."""
+    w = shapely.transform(g, lambda c: np.column_stack(_to_wgs.transform(c[:, 0], c[:, 1])))
+    try:
+        return shapely.set_precision(w, WGS84_GRID)
+    except shapely.errors.GEOSException:
+        pass
+    w = shapely.set_precision(shapely.make_valid(w, method="structure", keep_collapsed=False), WGS84_GRID)
+    parts = [p for p in shapely.get_parts(w) if p.geom_type == "Polygon"]
+    kept = [p for p in parts if not _to_map(p).buffer(-SLIVER_M).is_empty] or [max(parts, key=lambda p: p.area)]
+    return kept[0] if len(kept) == 1 else shapely.MultiPolygon(kept)
 
 
 def _pieces(g) -> list:
