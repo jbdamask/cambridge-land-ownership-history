@@ -290,9 +290,9 @@ One file per placed sheet, written by the georeferencing tool.
 |---|---|---|
 | `sheet`, `era` | string | Ids |
 | `image` | object | `width`, `height` in pixels and `sha256` of the saved copy placed |
-| `control_points` | list | Each `{"px": x, "py": y, "x": easting, "y": northing, "intersection": "<street> & <street>", "residual_m": n}`; `x`, `y` in EPSG:26986 meters |
+| `control_points` | list | Each `{"px": x, "py": y, "x": easting, "y": northing, "intersection": "<street> & <street>", "residual_m": n}`, or a point taken from a placed sheet (below); `x`, `y` in EPSG:26986 meters |
 | `transform` | object | `kind` (`affine` or `poly2`), `to_map` and `to_pixel` coefficients (below) |
-| `residual_m` | number | Root mean square of the control points' residuals, in meters: the sheet's placement error |
+| `residual_m` | number | Root mean square of the control points' `residual_m`, in meters: the sheet's placement error |
 | `neatline_px` | list | The map's border on the sheet, a closed ring of `[x, y]` pixels |
 | `footprint` | GeoJSON Polygon | The neatline mapped to WGS84 |
 | `placed_by`, `placed_at` | string | Agent name and date |
@@ -301,9 +301,21 @@ Coefficients: for `affine`, 6 numbers `[a, b, c, d, e, f]` with `X = a·px + b·
 
 The transform kind is chosen by leave-one-out error, the root mean square of each control point's miss when the fit is made from the other points. An affine is always fitted. A `poly2` is tried when there are at least 6 points and kept only when its leave-one-out error is lower than the affine's. Comparing in-sample residuals instead would always pick `poly2`, which fits 6 points exactly and would report a placement error of 0 m. `fit --kind affine|poly2` forces a kind. See the docstring of `landmap/georef/fit.py`.
 
+**Points taken from a placed sheet.** A sheet that shows too few of today's street intersections (the 1841 Map of Fresh Pond draws the pond, the turnpike and a few houses) takes control points from features it shares with a sheet already placed: a building, a shore's tip, a road meeting a railroad (lead's decision on bead y93). `add-sheet-point <sheet> <px> <py> --from <placed sheet> <fpx> <fpy> --feature '<what>'` adds one; its `x`, `y` are the placed sheet's placement at `fpx`, `fpy`. Such a point has, instead of `intersection`:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `feature` | string | What both sheets draw at the point |
+| `from_sheet` | string | The placed sheet its map coordinates came from |
+| `from_px`, `from_py` | number | The feature's pixel on that sheet |
+| `from_residual_m` | number | That sheet's placement error (its `residual_m`) |
+| `miss_m` | number | After a fit: how far the fit misses the point, in meters |
+
+Its `residual_m` is `miss_m` plus `from_residual_m`: the placed sheet's own error is added, never hidden, so a sheet placed this way is never shown as surer than the sheet it leaned on. A street point's `residual_m` is its miss alone. `fit` takes each such point's `x`, `y` and `from_residual_m` again from the placed sheet's current placement, so placing that sheet again carries through. `fit --max-error M` writes no placement when the placement error is over `M` meters, only the points' errors into the points file; the sheet then stays unplaced, and a partial era with no placed sheet stays fog ("Partial eras").
+
 #### Points file: `data/sheets/<era>/points/<sheet id>.json`
 
-The georeferencing tool keeps a sheet's control points and neatline here while they are picked, before the fit, and after it. `add-point`, `drop-point` and `neatline` edit it; `fit` reads it, writes the placement above, and writes the fitted residuals back into it.
+The georeferencing tool keeps a sheet's control points and neatline here while they are picked, before the fit, and after it. `add-point`, `add-sheet-point`, `drop-point` and `neatline` edit it; `fit` reads it, writes the placement above, and writes the fitted residuals back into it.
 
 | Field | Type | Meaning |
 |---|---|---|
