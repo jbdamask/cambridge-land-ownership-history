@@ -1,0 +1,22 @@
+{
+  "name": "cambridge-land-ownership-history",
+  "slug": "cambridge-land-ownership-history",
+  "owner": "John",
+  "lead": "lead",
+  "user": "Curious people who want to know who owned the land in Cambridge, MA, and how it was carved up from about 1850 to today. It is an explorable, searchable map in the style of a 4X strategy game, built only from real public land-ownership records, with an animated history of how the land was divided over time.",
+  "fast_tests": "auto",
+  "spend": "No pay-per-use spend (paid APIs, cloud bills, paid record services) without John's yes; the cap is $0",
+  "updates": "a Slack DM to @john (Slack user U095K63Q1PW)",
+  "human_tasks": "the Notion database 'Human Task Board \u2014 cambridge-land-ownership-history' at https://app.notion.com/p/42fc341c8476817b8f2bd6d60939541c (data source collection://42fc341c-8476-81d0-88f9-000beb079936; properties Task, Status To do/Done, Link to the bead or issue, Details)",
+  "main_branch": "main",
+  "remote": "origin",
+  "flow_since": "2026-12-07",
+  "shared_tree_may_edit": [
+    "infinite-source/",
+    "docs/",
+    ".beads/",
+    "*.md"
+  ],
+  "protected_folders": [],
+  "labels": true
+}
