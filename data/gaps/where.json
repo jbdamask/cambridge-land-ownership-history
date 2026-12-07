@@ -1,0 +1,56 @@
+{
+  "where": {
+    "chain_stops": [
+      {"where": "Middlesex South Registry of Deeds, grantor index 1896 to 1973", "what": "The seller's name in the grantor index, which gives the deed the seller took title by", "url": "https://massrods.com/middlesexsouth/search-records-instructions/"},
+      {"where": "Middlesex South Registry of Deeds, paper indexes at the registry", "what": "The grantor and grantee indexes for the years before the chain stops", "url": "https://massrods.com/middlesexsouth"},
+      {"where": "Middlesex South Registry of Deeds, registered land (Land Court)", "what": "A certificate of title, if the parcel was registered with the Land Court", "url": "https://www.masslandrecords.com/MiddlesexSouth/"},
+      {"where": "Middlesex Probate and Family Court", "what": "The file of an estate that passed the title by will or inheritance after 1924", "url": null},
+      {"where": "FamilySearch, Middlesex probate records", "what": "The file of an estate that passed the title by will or inheritance up to 1924", "url": "https://www.familysearch.org/search/catalog/263304"},
+      {"where": "Historic Cambridge Newspaper Collection", "what": "A printed real estate transfer, which can only point to a deed; the deed is the source", "url": "https://cambridge.dlconsulting.com"}
+    ],
+    "index_stops": [
+      {"where": "Middlesex South Registry of Deeds, paper indexes at the registry", "what": "The index entries for the years the online index does not reach", "url": "https://massrods.com/middlesexsouth"},
+      {"where": "Middlesex South Registry of Deeds, grantor index 1896 to 1973", "what": "The grantor's entries for 1896 to 1973", "url": "https://massrods.com/middlesexsouth/search-records-instructions/"},
+      {"where": "Middlesex Probate and Family Court", "what": "Probate files after 1924, which FamilySearch does not serve", "url": null}
+    ],
+    "no_city_row": [
+      {"where": "City of Cambridge Assessing Department, by public records request", "what": "The year's assessment row for the lot", "url": null},
+      {"where": "Middlesex South Registry of Deeds, recorded land", "what": "The lot's deeds, found by the book and page a later year's city row gives", "url": "https://www.masslandrecords.com/MiddlesexSouth/"}
+    ],
+    "no_citywide_list": [
+      {"where": "MuckRock, FY2010 \"Parcel Owners and Values\" report", "what": "Every Cambridge owner on 1 January 2009, released by the Assessing Department in 2010; whether the file can be downloaded is not confirmed", "url": "https://www.muckrock.com/foi/cambridge-5/assessor-data-for-cambridge-in-2009-17/"},
+      {"where": "City of Cambridge Assessing Department, by public records request", "what": "Past assessment lists of owners", "url": null},
+      {"where": "Harvard Geospatial Library, 2008 Cambridge parcels", "what": "Lot lines for 2008, restricted to Harvard users", "url": "https://hgl.harvard.edu/catalog/harvard-cambridge09-parcels"},
+      {"where": "Middlesex South Registry of Deeds, recorded land", "what": "Each lot's chain of title, read one lot at a time", "url": "https://www.masslandrecords.com/MiddlesexSouth/"}
+    ],
+    "no_name_on_city_row": [
+      {"where": "City of Cambridge Assessing Department, by public records request", "what": "The year's owner of record for the lot", "url": null},
+      {"where": "Middlesex South Registry of Deeds, recorded land", "what": "The lot's deeds, found by the book and page a later year's city row gives", "url": "https://www.masslandrecords.com/MiddlesexSouth/"}
+    ],
+    "no_name_on_sheet": [
+      {"where": "Digital Commonwealth, Atlas of the City of Cambridge", "what": "The same ground on an earlier or later edition's sheet, which may name the owner", "url": "https://www.digitalcommonwealth.org/search?q=%22atlas+of+the+city+of+cambridge%22"},
+      {"where": "Middlesex South Registry of Deeds, recorded land", "what": "A deed for the lot recorded near the atlas year, opened by a book and page another deed cites", "url": "https://www.masslandrecords.com/MiddlesexSouth/"},
+      {"where": "Middlesex South Registry of Deeds, paper indexes at the registry", "what": "The grantor and grantee indexes for the years around the atlas", "url": "https://massrods.com/middlesexsouth"},
+      {"where": "Cambridge Historical Commission, municipal ledgers and books", "what": "City ledgers of 1855 to 1941; whether any lists owners before 1930 is not confirmed", "url": "https://www.cambridgema.gov/-/media/Files/historicalcommission/pdf/findingaids/fa_Municipal_Ledgers_and_Books_new_link.pdf"}
+    ],
+    "no_sheet_covers": [
+      {"where": "Digital Commonwealth, Atlas of the City of Cambridge", "what": "A sheet of the era's edition that covers the ground and is not yet harvested or placed", "url": "https://www.digitalcommonwealth.org/search?q=%22atlas+of+the+city+of+cambridge%22"},
+      {"where": "Leventhal Map and Education Center", "what": "Another copy of the edition, or a plate the catalog does not serve", "url": "https://collections.leventhalmap.org"},
+      {"where": "Middlesex South Registry of Deeds, paper indexes at the registry", "what": "The grantor and grantee indexes for the years around the atlas", "url": "https://massrods.com/middlesexsouth"},
+      {"where": "Cambridge Historical Commission, municipal ledgers and books", "what": "City ledgers of 1855 to 1941; whether any lists owners before 1930 is not confirmed", "url": "https://www.cambridgema.gov/-/media/Files/historicalcommission/pdf/findingaids/fa_Municipal_Ledgers_and_Books_new_link.pdf"}
+    ],
+    "no_unit_row": [
+      {"where": "City of Cambridge Assessing Department, by public records request", "what": "The year's assessment rows for the condominium's units", "url": null},
+      {"where": "Middlesex South Registry of Deeds, recorded land", "what": "The condominium's master deed and the deeds of its units", "url": "https://www.masslandrecords.com/MiddlesexSouth/"}
+    ],
+    "not_confirmed_online": [
+      {"where": "Middlesex South Registry of Deeds, online search", "what": "The source itself, if the registry's site serves it", "url": "https://www.masslandrecords.com/MiddlesexSouth/"},
+      {"where": "Middlesex South Registry of Deeds, paper indexes at the registry", "what": "The same records on paper, read in person", "url": "https://massrods.com/middlesexsouth"}
+    ],
+    "sheet_missing": [
+      {"where": "Digital Commonwealth, Atlas of the City of Cambridge", "what": "The plate under another title or item in the catalog", "url": "https://www.digitalcommonwealth.org/search?q=%22atlas+of+the+city+of+cambridge%22"},
+      {"where": "Leventhal Map and Education Center", "what": "The plate in the center's own copy of the edition", "url": "https://collections.leventhalmap.org"},
+      {"where": "Cambridge Historical Commission", "what": "A copy of the edition, if the commission holds one; not confirmed", "url": null}
+    ]
+  }
+}

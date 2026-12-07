@@ -1,0 +1,18 @@
+{
+  "as_of": [
+    {
+      "fiscal_year": 2027,
+      "as_of": "2026-01-01",
+      "url": "https://www.cambridgema.gov/Departments/Finance/publications/2026/fy27understandingyourtaxesnewsletter",
+      "sha256": "18b3663bbc3387e8b49e553252e86622dbdd3b7dd5d5d1e6f97ee2c807040f3b",
+      "store_path": "city/city-property-fy2027/fy27understandingyourtaxesnewsletter.pdf",
+      "pages": [2, 3, 5],
+      "quotes": [
+        "FY27 assessed values are established as of January 1, 2026",
+        "Person who owned the property as of January 1, 2026.",
+        "The assessment date is January 1, 2026."
+      ]
+    }
+  ],
+  "note": "The assessment date of each fiscal year's city data, as a saved city source states it. The today era takes the as_of whose fiscal_year is the newest city data year; with no entry for that year its as_of stays null. Neither portal page for the FY2027 property database (4xjz-zvc9, eey2-rv59) nor the city's property database search page states the date; the City of Cambridge FY27 Understanding Your Taxes newsletter (linked from www.cambridgema.gov/assess) does, on PDF pages 2, 3 and 5. Saved 2026-12-07."
+}
