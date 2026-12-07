@@ -1,0 +1,53 @@
+{
+  "era": "1873",
+  "verdicts": [
+    {
+      "lot": "1873-p01-0001",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "fixture-checker",
+      "date": "2026-12-07",
+      "note": "Fixture verdict."
+    },
+    {
+      "lot": "1873-p01-0002",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "fixture-checker",
+      "date": "2026-12-07",
+      "note": "Fixture verdict."
+    },
+    {
+      "lot": "1873-p01-0003",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "fixture-checker",
+      "date": "2026-12-07",
+      "note": "Fixture verdict."
+    },
+    {
+      "lot": "1873-p01-0004",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "fixture-checker",
+      "date": "2026-12-07",
+      "note": "Fixture verdict."
+    },
+    {
+      "lot": "1873-p01-0005",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "fixture-checker",
+      "date": "2026-12-07",
+      "note": "Fixture verdict."
+    }
+  ],
+  "areas_done": [
+    "fixture-area"
+  ]
+}

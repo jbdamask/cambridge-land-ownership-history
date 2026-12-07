@@ -1,0 +1,277 @@
+"""The era list and the atlas eras (spec acceptance 4, 6 and 12), built from the fixture over the today
+fixture's ground (tests/fixtures/make_eras_fixture.py writes it).
+
+Every case-specific value (edition years, area ids, sheet ids, names) is read from fixture data files.
+"""
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+import shapely
+from PIL import Image
+from shapely.geometry import Point, shape
+
+from landmap.build import eras, sources, today
+
+FIX = Path(__file__).parent / "fixtures"
+DATA = FIX / "data"
+STORE = FIX / "store"
+
+
+def _load(p: Path):
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def _build(data: Path, out: Path) -> dict:
+    today.build(data, STORE, out)
+    eras.build(data, STORE, out)
+    era_list = _load(out / "eras.json")["eras"]
+    built = {"dir": out, "eras": era_list}
+    for e in era_list:
+        d = out / "eras" / e["era"]
+        if d.is_dir():
+            built[e["era"]] = {name: _load(d / f"{name}.json") for name in ("owners", "sources", "notes")}
+            built[e["era"]]["lots"] = _load(d / "lots.geojson")["features"]
+    return built
+
+
+@pytest.fixture(scope="module")
+def built(tmp_path_factory):
+    return _build(DATA, tmp_path_factory.mktemp("build"))
+
+
+def _copy_data(tmp_path: Path) -> Path:
+    d = tmp_path / "data"
+    shutil.copytree(DATA, d)
+    return d
+
+
+def _editions():
+    return _load(DATA / "atlas" / "editions.json")["editions"]
+
+
+def _checks(era):
+    return _load(DATA / "checks" / f"{era}.json")
+
+
+def _trans(era):
+    return _load(DATA / "transcription" / era / "lots.geojson")["features"]
+
+
+def _areas():
+    return {f["properties"]["id"]: shape(f["geometry"]) for f in _load(DATA / "areas" / "areas.geojson")["features"]}
+
+
+def _footprints(era):
+    return {p.stem: shape(_load(p)["footprint"]) for p in sorted((DATA / "sheets" / era).glob("*.json"))}
+
+
+def _done_era():
+    return next(ed["era"] for ed in _editions() if _checks(ed["era"])["areas_done"])
+
+
+def _undone_era():
+    return next(ed["era"] for ed in _editions() if not _checks(ed["era"])["areas_done"])
+
+
+def _at(features, pt):
+    return [f["properties"] for f in features if shape(f["geometry"]).contains(pt)]
+
+
+# ---- acceptance 4: the era list -----------------------------------------------------------------
+def test_era_list_is_every_edition_then_today_in_year_order(built):
+    listed = built["eras"]
+    assert [e["year"] for e in listed] == sorted(e["year"] for e in listed)
+    atlas = [e for e in listed if e["kind"] == "atlas"]
+    assert [(e["era"], e["dataset"], e["title"]) for e in atlas] == \
+        sorted(((ed["era"], ed["dataset"], ed["title"]) for ed in _editions()), key=lambda t: t[0])
+    assert len(atlas) >= 2
+    last = listed[-1]
+    assert last["era"] == today.ERA and last["kind"] == "city" and last["fiscal_year"] == last["year"]
+    for e in listed:
+        assert e["kind"] in ("atlas", "deed", "city") and e["title"] and e["dataset"] and e["label"]
+
+
+def test_era_list_takes_deed_and_city_eras_from_data(tmp_path):
+    d = _copy_data(tmp_path)
+    (d / "deeds").mkdir()
+    (d / "deeds" / "eras.json").write_text(json.dumps({"eras": [
+        {"era": "1950", "year": 1950, "as_of": "1950-01-01"}, {"era": "1940", "year": 1940, "as_of": "1940-01-01"}],
+        "note": "Test registry, read lot by lot"}), encoding="utf-8")
+    (d / "city" / "eras.json").write_text(json.dumps({"eras": [
+        {"era": "2014", "year": 2014, "fiscal_year": 2015, "as_of": "2014-01-01",
+         "property": {"dataset": "city-property-fy2015"}, "parcels": {"dataset": "city-parcels-fy2015"}}]}),
+        encoding="utf-8")
+    listed = eras.era_list(d)
+    atlas = sorted(ed["era"] for ed in _editions())
+    assert [e["era"] for e in listed] == atlas + ["1940", "1950", "2014", today.ERA]
+    assert [e["kind"] for e in listed] == ["atlas"] * len(atlas) + ["deed", "deed", "city", "city"]
+    deed = listed[len(atlas)]
+    assert deed["as_of"] == "1940-01-01" and deed["dataset"] == eras.DEED_DATASET
+    assert deed["title"] == "Test registry, read lot by lot"
+    assert listed[-2]["fiscal_year"] == 2015 and listed[-2]["as_of"] == "2014-01-01"
+
+
+# ---- acceptance 6: owners, fog and "not yet transcribed" in an atlas era ------------------------
+def test_each_lot_in_a_transcribed_area_shows_its_checked_owner_or_fog(built):
+    era = _done_era()
+    areas = _areas()
+    done = shapely.union_all([areas[a] for a in _checks(era)["areas_done"]])
+    want = {f["properties"]["lot"]: f["properties"] for f in _trans(era)
+            if done.contains(shape(f["geometry"]).representative_point())}
+    assert len(want) >= 4
+    got = {f["properties"]["lot"]: f["properties"] for f in built[era]["lots"] if f["properties"]["kind"] == "lot"}
+    assert set(got) == set(want)
+    b = built[era]
+    shades = set()
+    for lot, t in want.items():
+        p = got[lot]
+        shades.add(p["shade"])
+        if t["name"] is None:
+            assert p["shade"] == "fog" and p["owner"] is None and p["source"] is None
+            note = b["notes"][p["note"]]
+            assert p["note"] == f"{era}:{lot}"
+            assert [s["sheet"] for s in note["searched"]] == [t["sheet"]] and note["text"] and note["reason"]
+        else:
+            assert p["shade"] == "owner" and p["owner"] == f"{era}:{t['name']}" and p["owners"] == [p["owner"]]
+            assert b["owners"][p["owner"]]["name"] == t["name"]
+            src = b["sources"][p["source"]]
+            assert src["kind"] == "atlas" and src["sheet"] == t["sheet"] and src["plate"]
+            assert src["crop"] == t["crop"] and (DATA.parent / src["crop"]).is_file()
+            assert src["outline_px"] == t["polygon_px"]
+            assert (built["dir"] / src["sheet_image"]).is_file() and 0 < src["sheet_scale"] <= 1
+    assert shades == {"owner", "fog"}, "the fixture holds a named lot and a lot with no name"
+
+
+def test_ground_is_fog_or_not_yet_transcribed_by_where_the_sheets_and_areas_are(built):
+    for ed in _editions():
+        era = ed["era"]
+        feats = built[era]["lots"]
+        foot = shapely.union_all(list(_footprints(era).values()))
+        done = shapely.union_all([_areas()[a] for a in _checks(era)["areas_done"]] or [shapely.Polygon()])
+        for f in feats:
+            p, g = f["properties"], shape(f["geometry"])
+            inner = g.buffer(-1e-6)  # degrees: ignore shared edges
+            if p["shade"] == "not_yet_transcribed":
+                assert p["kind"] == "ground" and p["sheets"] and p["note"] is None
+                assert set(p["sheets"]) <= set(_footprints(era))
+                assert inner.difference(foot).area == 0 or inner.difference(foot).area < 1e-12
+            if p["kind"] == "ground" and p["shade"] == "fog":
+                note = built[era]["notes"][p["note"]]
+                assert note["searched"] and note["text"]
+                if note["reason"] == "no_sheet_covers":
+                    assert inner.intersection(foot).area < 1e-12
+                    assert [s["dataset"] for s in note["searched"]] == [ed["dataset"]]
+                else:
+                    assert inner.difference(done.intersection(foot)).area < 1e-12
+                    assert {s["sheet"] for s in note["searched"]} <= set(_footprints(era))
+        shades = {(f["properties"]["kind"], f["properties"]["shade"]) for f in feats}
+        assert ("ground", "not_yet_transcribed") in shades and ("ground", "fog") in shades
+
+
+def test_points_on_the_ground_show_the_right_shade(built):
+    era = _done_era()
+    feats = built[era]["lots"]
+    area = shapely.union_all([_areas()[a] for a in _checks(era)["areas_done"]])
+    foot = shapely.union_all(list(_footprints(era).values()))
+    city = shape(_load(built["dir"] / "city.geojson")["features"][0]["geometry"])
+    lots = shapely.union_all([shape(f["geometry"]) for f in _trans(era)])
+    # a point under the sheet, outside the area; a point in the city that no sheet covers; a point in the
+    # area that no lot covers
+    beyond = foot.difference(area.buffer(1e-4)).representative_point()
+    uncovered = city.difference(foot.buffer(1e-4)).representative_point()
+    bare = area.difference(lots.buffer(1e-5)).representative_point()
+    assert [p["shade"] for p in _at(feats, beyond)] == ["not_yet_transcribed"]
+    assert [p["shade"] for p in _at(feats, uncovered)] == ["fog"]
+    assert [p["shade"] for p in _at(feats, bare)] == ["fog"]
+    assert built[era]["notes"][_at(feats, bare)[0]["note"]]["reason"] == "no_name_on_sheet"
+
+
+def test_a_checked_lot_outside_every_done_area_is_not_shown(built):
+    era = _undone_era()
+    trans = _trans(era)
+    assert trans and all(f["properties"]["kind"] == "lot" for f in trans)
+    feats = built[era]["lots"]
+    assert not [f for f in feats if f["properties"]["kind"] == "lot"]
+    assert built[era]["owners"] == {} and built[era]["sources"] == {}
+    for f in trans:
+        hits = _at(feats, shape(f["geometry"]).representative_point())
+        assert [h["shade"] for h in hits] == ["not_yet_transcribed"]
+        assert hits[0]["sheets"] == [f["properties"]["sheet"]]
+
+
+def test_areas_say_which_eras_they_are_done_in(built):
+    fc = _load(built["dir"] / "areas.geojson")
+    done = {f["properties"]["id"]: f["properties"]["done_in"] for f in fc["features"]}
+    for aid in done:
+        assert done[aid] == [ed["era"] for ed in _editions() if aid in _checks(ed["era"])["areas_done"]]
+    assert any(done.values())
+
+
+# ---- acceptance 12: owners belong to one era ----------------------------------------------------
+def test_no_owner_record_spans_two_eras(built):
+    seen = {}
+    for e in built["eras"]:
+        if e["era"] not in built:
+            continue
+        for oid, rec in built[e["era"]]["owners"].items():
+            assert oid == f"{e['era']}:{rec['name']}" and rec["era"] == e["era"]
+            assert oid not in seen, (oid, seen.get(oid))
+            seen[oid] = e["era"]
+            for sid in rec["sources"]:
+                assert built[e["era"]]["sources"][sid]["era"] == e["era"]
+    links = built["dir"] / "links.json"
+    if links.is_file():
+        for link in _load(links)["links"]:
+            assert link["source"]["url"] and len({o.split(":", 1)[0] for o in link["owners"]}) >= 2
+
+
+def test_one_spelling_in_two_eras_gives_two_owner_records(tmp_path):
+    d = _copy_data(tmp_path)
+    undone = _undone_era()
+    cp = d / "checks" / f"{undone}.json"
+    checks = _load(cp)
+    checks["areas_done"] = sorted(_areas())
+    cp.write_text(json.dumps(checks), encoding="utf-8")
+    built = _build(d, tmp_path / "build")
+    names = {e: {r["name"]: oid for oid, r in built[e]["owners"].items()} for e in (undone, _done_era())}
+    shared = set(names[undone]) & set(names[_done_era()])
+    assert shared, "the fixture holds one spelling in both editions"
+    for name in shared:
+        a, b = names[undone][name], names[_done_era()][name]
+        assert a != b and a == f"{undone}:{name}" and b == f"{_done_era()}:{name}"
+        assert not set(built[undone]["owners"][a]["sources"]) & set(built[_done_era()]["owners"][b]["sources"])
+
+
+# ---- fog ground ids and sheet web copies --------------------------------------------------------
+def test_fog_ground_keeps_the_id_of_its_open_gap_row(tmp_path, built):
+    era = _done_era()
+    feats = built[era]["lots"]
+    ground = [f for f in feats if f["properties"]["kind"] == "ground" and f["properties"]["shade"] == "fog"]
+    assert len(ground) >= 2
+    kept, other = ground[0], ground[1]
+    d = _copy_data(tmp_path)
+    (d / "gaps").mkdir()
+    row = {"type": "Feature", "geometry": kept["geometry"], "properties": {
+        "id": f"{era}:ground-0007", "scope": "ground", "era": era,
+        "history": [{"date": "2026-12-07", "status": "open", "by": "test", "how": None, "sources": []}]}}
+    (d / "gaps" / "gaps.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
+    again = _build(d, tmp_path / "build")
+    ids = {}
+    for f in again[era]["lots"]:
+        if f["properties"]["kind"] == "ground" and f["properties"]["shade"] == "fog":
+            ids[f["properties"]["note"]] = shape(f["geometry"])
+    assert ids[f"{era}:ground-0007"].equals_exact(shape(kept["geometry"]), 1e-9)
+    assert f"{era}:ground-0008" in ids and shape(other["geometry"]).equals_exact(ids[f"{era}:ground-0008"], 1e-9)
+
+
+def test_sheet_web_copy_is_downscaled_with_its_scale(tmp_path, monkeypatch):
+    rows = sources.manifest_rows(DATA)
+    row = next(r for r in rows if r.get("sheet"))
+    monkeypatch.setattr(sources, "WEB_MAX_SIDE", 300)
+    scale = sources.sheet_web_copy(STORE, row, tmp_path)
+    with Image.open(STORE / row["store_path"]) as full, Image.open(tmp_path / "sheets" / f"{row['sheet']}.jpg") as web:
+        assert web.format == "JPEG" and max(web.size) == 300
+        assert abs(scale - web.size[0] / full.size[0]) < 1e-9 and scale < 1
+    assert Image.MAX_IMAGE_PIXELS > 89_478_485, "the image size limit is raised for large sheets"
