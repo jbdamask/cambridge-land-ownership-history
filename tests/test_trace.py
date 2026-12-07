@@ -1,0 +1,243 @@
+"""The tracing tool on tests/fixtures/trace/: a synthetic sheet with drawn lot lines, buildings,
+lettering, a broken line and noise, placed through a known transform (see make_fixture.py there)."""
+import json
+import shutil
+from pathlib import Path
+
+import numpy as np
+import pytest
+from PIL import Image
+from shapely.geometry import Polygon, shape
+
+from landmap.georef import fit as F
+from landmap.trace.__main__ import main
+
+FIX = Path(__file__).parent / "fixtures" / "trace"
+KNOWN = json.loads((FIX / "known.json").read_text())
+SCAN = FIX / "store" / "atlas-1901" / "atlas-1901-test" / "1901-p01.png"
+ERA, SHEET, AREA = "1901", "1901-p01", KNOWN["area"]
+
+
+@pytest.fixture
+def tree(tmp_path, monkeypatch):
+    """A writable copy of the fixture's data, the fixture store, and run(actor, *args)."""
+    data = tmp_path / "data"
+    shutil.copytree(FIX, data, ignore=shutil.ignore_patterns("store", "*.py", "known.json", "__pycache__"))
+
+    def run(who, *args, store=FIX / "store"):
+        if who:
+            monkeypatch.setenv("BEADS_ACTOR", who)
+        else:
+            monkeypatch.delenv("BEADS_ACTOR", raising=False)
+        return main([*args, "--data", str(data), "--store", str(store), "--out", str(tmp_path / "out")])
+
+    return data, run
+
+
+def lots(data):
+    return json.loads((data / "transcription" / ERA / "lots.geojson").read_text())["features"]
+
+
+def checks(data):
+    return json.loads((data / "checks" / f"{ERA}.json").read_text())
+
+
+def iou(a, b):
+    return a.intersection(b).area / a.union(b).area
+
+
+def extracted(data, run):
+    assert run(None, "extract", ERA, "--area", AREA) == 0
+    return [f for f in lots(data) if f["properties"]["status"] == "candidate"]
+
+
+def refused(run, *args, who):
+    with pytest.raises(SystemExit) as e:
+        run(who, *args)
+    return str(e.value.code)
+
+
+# ---- extraction ----------------------------------------------------------------------------
+def test_extract_closes_at_least_90_percent_of_the_drawn_lots(tree):
+    data, run = tree
+    cands = [Polygon(f["properties"]["polygon_px"]) for f in extracted(data, run)]
+    inside = [Polygon(k["ring_px"]) for k in KNOWN["lots"] if k["in_area"]]
+    outside = [Polygon(k["ring_px"]) for k in KNOWN["lots"] if not k["in_area"]]
+    closed = [k for k in inside if any(iou(k, c) >= 0.8 for c in cands)]
+    assert len(closed) >= 0.9 * len(inside), f"closed {len(closed)} of {len(inside)}"
+    # nothing from outside the area, no building, no street
+    assert not any(iou(k, c) > 0.5 for k in outside for c in cands)
+    for b in KNOWN["buildings_px"]:
+        x0, y0, x1, y1 = b
+        assert not any(iou(Polygon([(x0, y0), (x1, y0), (x1, y1), (x0, y1)]), c) > 0.5 for c in cands)
+    assert len(cands) <= len(inside) + 1
+
+
+def test_candidates_are_saved_in_sheet_pixels_and_wgs84(tree):
+    data, run = tree
+    fit = F.from_json(json.loads((data / "sheets" / ERA / f"{SHEET}.json").read_text()))
+    for f in extracted(data, run):
+        p = f["properties"]
+        assert p["kind"] == "lot" and p["sheet"] == SHEET and p["reading"] == 0 and p["name"] is None
+        assert p["lot"].startswith(f"{SHEET}-") and len(p["lot"]) == len(SHEET) + 5
+        ring = np.asarray(p["polygon_px"], float)
+        assert (ring[0] == ring[-1]).all()
+        lon, lat = np.asarray(f["geometry"]["coordinates"][0]).T
+        x, y = F.from_wgs84(lon, lat)
+        px, py = fit.map_to_pixel(x, y)
+        back = Polygon(np.column_stack([px, py]))
+        assert iou(back, Polygon(ring)) > 0.999
+
+
+def test_extract_twice_needs_again_and_adds_no_duplicates(tree):
+    data, run = tree
+    n = len(extracted(data, run))
+    assert "--again" in refused(run, "extract", ERA, "--area", AREA, who=None)
+    assert run(None, "extract", ERA, "--area", AREA, "--again") == 0
+    assert len(lots(data)) == n
+
+
+# ---- tracing -----------------------------------------------------------------------------------
+def test_keep_move_insert_drop_and_add_record_the_tracer(tree):
+    data, run = tree
+    lot = extracted(data, run)[0]["properties"]["lot"]
+    assert "BEADS_ACTOR" in refused(run, "keep", lot, who=None)
+    assert run("tracer-a", "keep", lot) == 0
+    ring = next(f for f in lots(data) if f["properties"]["lot"] == lot)["properties"]["polygon_px"]
+    x, y = ring[0]
+    assert run("tracer-b", "move-vertex", lot, "0", str(x + 2), str(y + 1)) == 0
+    p = next(f for f in lots(data) if f["properties"]["lot"] == lot)["properties"]
+    assert p["polygon_px"][0] == [x + 2, y + 1] == p["polygon_px"][-1] and p["tracer"] == "tracer-b"
+    n = len(p["polygon_px"])
+    assert run("tracer-b", "insert-vertex", lot, "0", str(x + 20), str(y)) == 0
+    assert run("tracer-b", "drop-vertex", lot, "1") == 0
+    p = next(f for f in lots(data) if f["properties"]["lot"] == lot)["properties"]
+    assert len(p["polygon_px"]) == n
+    assert "outside the sheet" in refused(run, "move-vertex", lot, "0", "5000", "900", who="tracer-b")
+    assert "crosses itself" in refused(run, "add", SHEET, "10,10", "50,50", "50,10", "10,50", who="tracer-b")
+
+    assert run("tracer-c", "add", SHEET, "700,460", "740,460", "740,520", "700,520") == 0
+    added = [f for f in lots(data) if f["properties"]["tracer"] == "tracer-c"]
+    assert len(added) == 1 and added[0]["properties"]["status"] == "traced"
+    new_id = added[0]["properties"]["lot"]
+    run("reader-r", "name", new_id, "Wrong", "--box", "700", "460", "740", "480")
+    assert run(None, "delete", new_id) == 0
+    assert run("tracer-c", "add", SHEET, "700,460", "740,460", "740,520") == 0
+    again = [f for f in lots(data) if f["properties"]["tracer"] == "tracer-c"][0]["properties"]["lot"]
+    assert again > new_id  # the id of a deleted lot that was read is never given out again
+
+
+# ---- reading and crops -------------------------------------------------------------------------
+def test_name_cuts_the_crop_at_full_resolution_and_a_reread_raises_the_reading(tree):
+    data, run = tree
+    lot = extracted(data, run)[0]["properties"]["lot"]
+    assert "candidate" in refused(run, "name", lot, "Testowner A", "--box", "140", "240", "260", "270", who="reader-r")
+    run("tracer-t", "keep", lot)
+    assert run("reader-r", "name", lot, "Testowner A", "--box", "140", "240", "260", "270") == 0
+    p = next(f for f in lots(data) if f["properties"]["lot"] == lot)["properties"]
+    assert p["reading"] == 1 and p["name"] == "Testowner A" and p["reader"] == "reader-r"
+    assert p["crop"] == f"data/transcription/{ERA}/crops/{lot}-r1.png" and p["crop_box_px"] == [140, 240, 260, 270]
+    crop = np.asarray(Image.open(data.parent / p["crop"]))
+    scan = np.asarray(Image.open(SCAN).convert("RGB"))
+    assert (crop == scan[240:270, 140:260]).all()
+
+    assert run("reader-s", "name", lot, "Testowner A.", "--box", "140", "240", "270", "272") == 0
+    p = next(f for f in lots(data) if f["properties"]["lot"] == lot)["properties"]
+    assert p["reading"] == 2 and p["crop"].endswith("-r2.png") and p["reader"] == "reader-s"
+    assert (data.parent / p["crop"]).is_file() and (data.parent / p["crop"].replace("-r2", "-r1")).is_file()
+
+
+def test_no_name_and_name_point(tree):
+    data, run = tree
+    lot = extracted(data, run)[0]["properties"]["lot"]
+    run("tracer-t", "keep", lot)
+    assert run("reader-r", "no-name", lot) == 0
+    p = next(f for f in lots(data) if f["properties"]["lot"] == lot)["properties"]
+    assert p["reading"] == 1 and p["name"] is None and p["crop"] is None and p["reader"] == "reader-r"
+    assert run("reader-r", "name-point", SHEET, "700,480", "Sample C", "--box", "680", "470", "760", "495") == 0
+    pts = [f for f in lots(data) if f["properties"]["kind"] == "name_point"]
+    assert len(pts) == 1
+    q = pts[0]["properties"]
+    assert q["id"] == f"{SHEET}-n0001" and q["reading"] == 1 and q["point_px"] == [700, 480]
+    assert pts[0]["geometry"]["type"] == "Point" and (data.parent / q["crop"]).is_file()
+
+
+def test_crops_check_matches_byte_for_byte_and_skips_without_a_store(tree, tmp_path, capsys):
+    data, run = tree
+    lot = extracted(data, run)[0]["properties"]["lot"]
+    run("tracer-t", "keep", lot)
+    run("reader-r", "name", lot, "Q. Example", "--box", "35", "85", "125", "112")
+    assert run(None, "crops", "--check") == 0
+    crop = data / "transcription" / ERA / "crops" / f"{lot}-r1.png"
+    good = crop.read_bytes()
+    Image.open(crop).transpose(Image.FLIP_LEFT_RIGHT).save(crop)
+    assert run(None, "crops", "--check") == 1
+    assert run(None, "crops") == 0 and crop.read_bytes() == good
+    capsys.readouterr()
+    assert run(None, "crops", "--check", store=tmp_path / "no-store") == 0
+    assert "skipped" in capsys.readouterr().out
+
+
+# ---- checking ----------------------------------------------------------------------------------
+def test_check_refuses_the_tracer_and_the_reader_as_checker(tree):
+    data, run = tree
+    lot = extracted(data, run)[0]["properties"]["lot"]
+    run("tracer-t", "keep", lot)
+    assert "not been read" in refused(run, "check", lot, "--name", "pass", "--line", "pass", "--note", "x",
+                                      who="checker-c")
+    run("reader-r", "name", lot, "Q. Example", "--box", "35", "85", "125", "112")
+    msg = refused(run, "check", lot, "--name", "pass", "--line", "pass", "--note", "compared", who="tracer-t")
+    assert "refused" in msg and "tracer" in msg
+    msg = refused(run, "check", lot, "--name", "pass", "--line", "pass", "--note", "compared", who="reader-r")
+    assert "refused" in msg and "reader" in msg
+    assert not (data / "checks" / f"{ERA}.json").exists()
+    assert run("checker-c", "check", lot, "--name", "pass", "--line", "pass", "--note", "name and line match") == 0
+    v = checks(data)["verdicts"]
+    assert v == [{"lot": lot, "reading": 1, "name": "pass", "line": "pass", "checker": "checker-c",
+                  "date": v[0]["date"], "note": "name and line match"}]
+    # a passed line is settled: changing it needs a fail on record first
+    assert "passed its check" in refused(run, "move-vertex", lot, "0", "21", "21", who="tracer-t")
+
+
+def test_area_done_refuses_until_every_lot_passes_on_its_latest_reading(tree, capsys):
+    data, run = tree
+    cands = extracted(data, run)
+    assert run(None, "area-done", ERA, AREA) == 1
+    assert "candidate" in capsys.readouterr().err
+    ids = [f["properties"]["lot"] for f in cands]
+    for i, lot in enumerate(ids):
+        run("tracer-t", "keep", lot)
+        if i % 3:
+            run("reader-r", "no-name", lot)
+        else:
+            run("reader-r", "name", lot, f"Name {i}", "--box", "40", "40", "80", "60")
+        run("checker-c", "check", lot, "--name", "pass", "--line", "pass", "--note", "ok")
+    run("reader-r", "name", ids[0], "Name 0 again", "--box", "40", "40", "90", "60")  # a re-read: unchecked
+    assert run(None, "area-done", ERA, AREA) == 1
+    assert "reading 2 not checked" in capsys.readouterr().err
+    run("checker-c", "check", ids[0], "--name", "fail", "--line", "pass", "--note", "a letter differs")
+    assert run(None, "area-done", ERA, AREA) == 1
+    run("checker-d", "check", ids[0], "--name", "pass", "--line", "pass", "--note", "matches on a second look")
+    assert run(None, "area-done", ERA, AREA) == 0
+    assert checks(data)["areas_done"] == [AREA]
+
+    capsys.readouterr()
+    assert run(None, "status", "--edition", ERA) == 0
+    out = capsys.readouterr().out
+    assert f"traced {len(ids)}" in out and "untraced candidates 0" in out and "failed 0" in out
+    assert "unchecked 0" in out and f"areas done 1 ({AREA})" in out
+
+
+# ---- pages ------------------------------------------------------------------------------------
+def test_page_writes_a_picture_per_lot_and_an_html_index(tree, tmp_path):
+    data, run = tree
+    cands = extracted(data, run)
+    lot = cands[0]["properties"]["lot"]
+    assert run(None, "page", lot) == 0
+    png = tmp_path / "out" / "trace" / ERA / f"{lot}.png"
+    assert png.is_file() and Image.open(png).size[0] > 100
+    assert run(None, "page", "--era", ERA, "--area", AREA) == 0
+    index = (tmp_path / "out" / "trace" / ERA / "index.html").read_text()
+    assert all(f["properties"]["lot"] in index for f in cands)
+    assert run(None, "view", SHEET, "--box", "0", "0", "700", "500") == 0
+    assert (tmp_path / "out" / "trace" / ERA / f"{SHEET}_0_0_700_500.png").is_file()
