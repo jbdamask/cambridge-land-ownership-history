@@ -740,7 +740,7 @@ Slice 1 starts the log with the seven wider rows the spec lists under "The gap l
 | `hex_radius_m` | `50` | A hex tile's center-to-corner distance, in EPSG:26986 meters | `hex` |
 | `rule8_min_share` | `0.1` | The least fraction of today's lot's area an older lot's overlap must cover to be listed under rule 8 | `overlap` |
 | `adjacent_within_m` | `0.5` | Two owners' territories within this distance of each other, in meters, are neighbors and get different colors wherever the palette allows | `colors` |
-| `card_cell_deg` | `[0.001, 0.00075]` | The `[longitude, latitude]` size, in WGS84 degrees, of the grid cells the owner card's lookup files are cut into (about 83 by 83 meters); on the build of 2026-12-07 the largest cell file was 449 KB | `card` |
+| `card_cell_deg` | `[0.001, 0.00075]` | The `[longitude, latitude]` size, in WGS84 degrees, of the grid cells the owner card's lookup files are cut into (about 83 by 83 meters); on the build of 2026-12-07 (21 eras, with the city eras' same-deed links) the largest cell file was 576 KB | `card` |
 | `note` | text | What each key means, for a person reading the file; the build does not read it | nothing |
 
 The hex grid is pointy-top, in axial coordinates `q`, `r` laid in EPSG:26986 from that system's origin: with R the `hex_radius_m`, tile `q,r` is centered at x = R·√3·(q + r/2), y = 1.5·R·r. A tile is in the grid when it overlaps the city outline with area.
