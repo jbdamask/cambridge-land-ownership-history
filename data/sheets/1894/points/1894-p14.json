@@ -1,0 +1,169 @@
+{
+  "sheet": "1894-p14",
+  "era": "1894",
+  "image": {
+    "width": 8175,
+    "height": 5222,
+    "sha256": "fcaa47ef6608fcc64f01c052d57d30d6e5bbc9d5cb85326a843aa1fa7f7f37e1"
+  },
+  "control_points": [
+    {
+      "px": 5013,
+      "py": 1195,
+      "x": 232571.339,
+      "y": 901687.821,
+      "intersection": "Magazine St & Green St",
+      "residual_m": 2.564
+    },
+    {
+      "px": 6227,
+      "py": 1195,
+      "x": 232688.025,
+      "y": 901593.799,
+      "intersection": "Pearl St & Green St",
+      "residual_m": 0.763
+    },
+    {
+      "px": 7285,
+      "py": 1195,
+      "x": 232790.557,
+      "y": 901511.656,
+      "intersection": "Brookline St & Green St",
+      "residual_m": 2.781
+    },
+    {
+      "px": 5013,
+      "py": 2390,
+      "x": 232479.1,
+      "y": 901573.512,
+      "intersection": "Magazine St & Auburn St",
+      "residual_m": 1.556
+    },
+    {
+      "px": 6227,
+      "py": 2390,
+      "x": 232595.884,
+      "y": 901479.984,
+      "intersection": "Pearl St & Auburn St",
+      "residual_m": 1.85
+    },
+    {
+      "px": 975,
+      "py": 1805,
+      "x": 232125.583,
+      "y": 901935.441,
+      "intersection": "Hancock St & Franklin St",
+      "residual_m": 0.822
+    },
+    {
+      "px": 962,
+      "py": 1195,
+      "x": 232170.02,
+      "y": 901993.734,
+      "intersection": "Hancock St & Green St",
+      "residual_m": 2.27
+    },
+    {
+      "px": 4984,
+      "py": 3465,
+      "x": 232396.264,
+      "y": 901471.571,
+      "intersection": "Magazine St & Cottage St",
+      "residual_m": 2.283
+    },
+    {
+      "px": 6190,
+      "py": 3718,
+      "x": 232492.56,
+      "y": 901351.919,
+      "intersection": "Pearl St & Lopez St",
+      "residual_m": 2.908
+    },
+    {
+      "px": 3704,
+      "py": 3410,
+      "x": 232269.684,
+      "y": 901578.657,
+      "intersection": "Pleasant St & Cottage St",
+      "residual_m": 5.538
+    },
+    {
+      "px": 7383,
+      "py": 2441,
+      "x": 232707.819,
+      "y": 901390.516,
+      "intersection": "Brookline St & Auburn St",
+      "residual_m": 3.967
+    },
+    {
+      "px": 4961,
+      "py": 4170,
+      "x": 232339.949,
+      "y": 901401.897,
+      "intersection": "Magazine St & Perry St",
+      "residual_m": 3.386
+    },
+    {
+      "px": 4982,
+      "py": 2882,
+      "x": 232438.424,
+      "y": 901523.927,
+      "intersection": "Magazine St & William St",
+      "residual_m": 3.284
+    },
+    {
+      "px": 1965,
+      "py": 3922,
+      "x": 232061.749,
+      "y": 901656.25,
+      "intersection": "Western Ave & Howard St",
+      "residual_m": 1.291
+    },
+    {
+      "px": 1210,
+      "py": 2319,
+      "x": 232110.541,
+      "y": 901870.516,
+      "intersection": "Jay St & Kinnaird St",
+      "residual_m": 1.747
+    },
+    {
+      "px": 2800,
+      "py": 3096,
+      "x": 232207.233,
+      "y": 901673.864,
+      "intersection": "Western Ave & Kinnaird St",
+      "residual_m": 0.919
+    },
+    {
+      "px": 4182,
+      "py": 2376,
+      "x": 232398.44,
+      "y": 901638.334,
+      "intersection": "River St & Auburn St",
+      "residual_m": 1.653
+    }
+  ],
+  "neatline_px": [
+    [
+      585,
+      327
+    ],
+    [
+      7497,
+      327
+    ],
+    [
+      7497,
+      4830
+    ],
+    [
+      585,
+      4830
+    ],
+    [
+      585,
+      327
+    ]
+  ]
+}

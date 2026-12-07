@@ -1,0 +1,113 @@
+{
+  "sheet": "1930-p06",
+  "era": "1930",
+  "image": {
+    "width": 8685,
+    "height": 5419,
+    "sha256": "ffb4544f8153e620f4da0020c5b998de380d3fe68fb3632ff6c2212f2f8a6dc5"
+  },
+  "control_points": [
+    {
+      "px": 2400,
+      "py": 680,
+      "x": 232620.034,
+      "y": 901750.467,
+      "intersection": "Magazine St & Massachusetts Ave",
+      "residual_m": 1.17
+    },
+    {
+      "px": 4505,
+      "py": 1285,
+      "x": 232790.557,
+      "y": 901511.656,
+      "intersection": "Brookline St & Green St",
+      "residual_m": 0.847
+    },
+    {
+      "px": 3500,
+      "py": 2440,
+      "x": 232595.884,
+      "y": 901479.984,
+      "intersection": "Pearl St & Auburn St",
+      "residual_m": 1.504
+    },
+    {
+      "px": 5875,
+      "py": 1290,
+      "x": 232934.655,
+      "y": 901397.544,
+      "intersection": "Sidney St & Green St",
+      "residual_m": 1.064
+    },
+    {
+      "px": 4655,
+      "py": 4260,
+      "x": 232580.742,
+      "y": 901209.601,
+      "intersection": "Brookline St & Tudor St",
+      "residual_m": 1.273
+    },
+    {
+      "px": 2392,
+      "py": 1833,
+      "x": 232525.021,
+      "y": 901630.516,
+      "intersection": "Magazine St & Franklin St",
+      "residual_m": 0.542
+    },
+    {
+      "px": 4677,
+      "py": 3658,
+      "x": 232625.971,
+      "y": 901267.894,
+      "intersection": "Brookline St & Pacific St",
+      "residual_m": 2.191
+    },
+    {
+      "px": 3525,
+      "py": 1270,
+      "x": 232688.025,
+      "y": 901593.799,
+      "intersection": "Pearl St & Green St",
+      "residual_m": 2.147
+    },
+    {
+      "px": 1108,
+      "py": 4283,
+      "x": 232195.16,
+      "y": 901486.516,
+      "intersection": "Pleasant St & Upton St",
+      "residual_m": 0.326
+    },
+    {
+      "px": 5826,
+      "py": 3666,
+      "x": 232747.306,
+      "y": 901171.894,
+      "intersection": "Sidney St & Pacific St",
+      "residual_m": 1.1
+    }
+  ],
+  "neatline_px": [
+    [
+      868,
+      376
+    ],
+    [
+      7798,
+      376
+    ],
+    [
+      7820,
+      5026
+    ],
+    [
+      900,
+      5090
+    ],
+    [
+      868,
+      376
+    ]
+  ]
+}

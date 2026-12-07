@@ -1,0 +1,193 @@
+{
+  "sheet": "1903-p25",
+  "era": "1903",
+  "image": {
+    "width": 8963,
+    "height": 5737,
+    "sha256": "03ee8b3393c8f5fe95e954937919e7cf8b0ac188592e097cc67cee2187a688df"
+  },
+  "control_points": [
+    {
+      "px": 2765,
+      "py": 2852,
+      "x": 230132.147,
+      "y": 903767.457,
+      "intersection": "Concord Ave & Walden St",
+      "residual_m": 4.718
+    },
+    {
+      "px": 2978,
+      "py": 3785,
+      "x": 230219.735,
+      "y": 903714.114,
+      "intersection": "Concord Ave & Appleton St",
+      "residual_m": 11.42
+    },
+    {
+      "px": 3113,
+      "py": 4539,
+      "x": 230308.212,
+      "y": 903659.781,
+      "intersection": "Concord Ave & Royal Ave",
+      "residual_m": 6.101
+    },
+    {
+      "px": 1751,
+      "py": 4849,
+      "x": 230218.15,
+      "y": 903500.044,
+      "intersection": "Huron Ave & Royal Ave",
+      "residual_m": 4.416
+    },
+    {
+      "px": 3297,
+      "py": 5226,
+      "x": 230387.488,
+      "y": 903609.9,
+      "intersection": "Huron Ave & Concord Ave",
+      "residual_m": 3.578
+    },
+    {
+      "px": 1248,
+      "py": 3041,
+      "x": 230011.998,
+      "y": 903621.479,
+      "intersection": "Walden St & Vassal Ln",
+      "residual_m": 3.051
+    },
+    {
+      "px": 1287,
+      "py": 4230,
+      "x": 230132.147,
+      "y": 903510.733,
+      "intersection": "Huron Ave & Appleton St",
+      "residual_m": 8.176
+    },
+    {
+      "px": 5058,
+      "py": 5095,
+      "x": 230525.547,
+      "y": 903772.407,
+      "intersection": "Huron Ave & Garden St",
+      "residual_m": 1.252
+    },
+    {
+      "px": 6375,
+      "py": 5203,
+      "x": 230649.36,
+      "y": 903872.958,
+      "intersection": "Huron Ave & Upland Rd",
+      "residual_m": 2.354
+    },
+    {
+      "px": 7732,
+      "py": 4544,
+      "x": 230719.428,
+      "y": 904049.819,
+      "intersection": "Upland Rd & Raymond St",
+      "residual_m": 6.306
+    },
+    {
+      "px": 7585,
+      "py": 4987,
+      "x": 230746.449,
+      "y": 903989.346,
+      "intersection": "Raymond St & West Bellevue Ave",
+      "residual_m": 5.439
+    },
+    {
+      "px": 5502,
+      "py": 3294,
+      "x": 230418.562,
+      "y": 903966.584,
+      "intersection": "Sherman St & Stearns St",
+      "residual_m": 3.36
+    },
+    {
+      "px": 4722,
+      "py": 3066,
+      "x": 230324.839,
+      "y": 903918.486,
+      "intersection": "Garden St & Stearns St",
+      "residual_m": 4.489
+    },
+    {
+      "px": 5609,
+      "py": 2784,
+      "x": 230387.29,
+      "y": 904027.647,
+      "intersection": "Sherman St & Walden St",
+      "residual_m": 6.617
+    },
+    {
+      "px": 4696,
+      "py": 2609,
+      "x": 230285.45,
+      "y": 903955.894,
+      "intersection": "Garden St & Walden St",
+      "residual_m": 3.431
+    },
+    {
+      "px": 2422,
+      "py": 1494,
+      "x": 229991.512,
+      "y": 903851.089,
+      "intersection": "Concord Ave & Fayerweather St",
+      "residual_m": 10.44
+    },
+    {
+      "px": 2184,
+      "py": 414,
+      "x": 229868.69,
+      "y": 903923.732,
+      "intersection": "Concord Ave & Alpine St",
+      "residual_m": 1.761
+    },
+    {
+      "px": 3075,
+      "py": 1447,
+      "x": 230030.012,
+      "y": 903915.813,
+      "intersection": "Fayerweather St & Copley St",
+      "residual_m": 8.869
+    },
+    {
+      "px": 3336,
+      "py": 2805,
+      "x": 230181.927,
+      "y": 903828.719,
+      "intersection": "Walden St & Copley St",
+      "residual_m": 5.582
+    },
+    {
+      "px": 831,
+      "py": 1388,
+      "x": 229825.737,
+      "y": 903723.911,
+      "intersection": "Vassal Ln & Chilton St #1",
+      "residual_m": 2.934
+    }
+  ],
+  "neatline_px": [
+    [
+      854,
+      366
+    ],
+    [
+      8335,
+      366
+    ],
+    [
+      8335,
+      5341
+    ],
+    [
+      854,
+      5341
+    ],
+    [
+      854,
+      366
+    ]
+  ]
+}

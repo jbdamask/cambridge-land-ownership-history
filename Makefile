@@ -5,7 +5,7 @@
 PY := .venv/bin/python
 STAMP := .venv/.requirements.stamp
 
-.PHONY: venv test build run live crops crops-check
+.PHONY: venv test test-land build run live crops crops-check
 
 venv: $(STAMP)
 
@@ -18,8 +18,16 @@ $(STAMP): requirements.txt | $(PY)
 	touch $(STAMP)
 
 # Only tests/: land.py runs infinite-source/tests itself.
+# In parallel (pytest-xdist, one worker per core). Session fixtures run once per worker, each in
+# its own temp folder; the browser tests' server takes a free port, so workers never share one.
 test: venv
-	$(PY) -m pytest -q tests
+	$(PY) -m pytest -q -n auto tests
+
+# The landing gate (fast_tests in infinite-source/project.json, run by land.py on the merge): make test, less
+# tests/browser unless web code changed and less needs_store tests unless the store code or manifest changed,
+# judged by the diff against origin/main (tools/land_gate.py). `$(PY) tools/land_gate.py --dry-run` shows the choice.
+test-land: venv
+	$(PY) tools/land_gate.py
 
 build: venv
 	$(PY) -m landmap.build

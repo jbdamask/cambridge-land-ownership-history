@@ -301,6 +301,7 @@ One file per placed sheet, written by the georeferencing tool.
 | `transform` | object | `kind` (`affine` or `poly2`), `to_map` and `to_pixel` coefficients (below) |
 | `residual_m` | number | Root mean square of the control points' `residual_m`, in meters: the sheet's placement error |
 | `neatline_px` | list | The map's border on the sheet, a closed ring of `[x, y]` pixels |
+| `panels` | list, optional | Only on a sheet cut into panels and mounted on linen: each `{"id": "<panel id>", "ring_px": [[x, y], ...], "offset_px": [dx, dy]}` (below). With no `panels` field the scan is one piece and every pixel goes straight to the transform |
 | `footprint` | GeoJSON Polygon | The neatline mapped to WGS84 |
 | `placed_by`, `placed_at` | string | Agent name and date |
 
@@ -308,7 +309,24 @@ Coefficients: for `affine`, 6 numbers `[a, b, c, d, e, f]` with `X = a·px + b·
 
 The transform kind is chosen by leave-one-out error, the root mean square of each control point's miss when the fit is made from the other points. An affine is always fitted. A `poly2` is tried when there are at least 6 points and kept only when its leave-one-out error is lower than the affine's. Comparing in-sample residuals instead would always pick `poly2`, which fits 6 points exactly and would report a placement error of 0 m. `fit --kind affine|poly2` forces a kind. See the docstring of `landmap/georef/fit.py`.
 
-**Points taken from a placed sheet.** A sheet that shows too few of today's street intersections (the 1841 Map of Fresh Pond draws the pond, the turnpike and a few houses) takes control points from features it shares with a sheet already placed: a building, a shore's tip, a road meeting a railroad (lead's decision on bead y93). `add-sheet-point <sheet> <px> <py> --from <placed sheet> <fpx> <fpy> --feature '<what>'` adds one; its `x`, `y` are the placed sheet's placement at `fpx`, `fpy`. Such a point has, instead of `intersection`:
+A traced lot's or name point's WGS84 geometry is its sheet pixels put through its sheet's placement. When a sheet is placed again (a new fit, or panels set), `python -m landmap.trace re-place <era>` puts them through the new placement; a fast test fails while any committed lot is more than 5 cm from where its sheet's current placement puts it.
+
+#### Panels
+
+Some sheets were cut into panels and glued to linen so they fold. On the scan the panels sit a little apart: a strip of linen shows between them, and every line that crosses a cut steps there. One smooth transform would count that strip as ground and spread the step over the ground around it (on 1854-map, a 50 to 72 pixel strip moved ground near it 18 to 33 m). `panels` puts the pieces back together before the transform:
+
+- `ring_px` is the panel's paper on the scan, a closed ring of `[x, y]` pixels drawn along its cut edges, leaving out the linen.
+- `offset_px` is the shift, in pixels, that moves the panel's pixels onto one continuous sheet. One panel has `[0, 0]`; each other panel is shifted to meet it.
+- Pixel to map: a scan pixel inside a panel's ring has that panel's `offset_px` added, then `to_map` is applied. A pixel inside no ring (the linen) takes the offset of the nearest ring. Where rings overlap, the first listed wins.
+- Map to pixel: `to_pixel` gives a pixel of the continuous sheet. The panel is the one whose shifted ring (`ring_px` plus `offset_px`) holds it, else the nearest shifted ring, the first listed winning ties; its `offset_px` is subtracted to give the scan pixel.
+- Every other pixel in the data (control points' `px` and `py`, `neatline_px`, a lot's `polygon_px`, crop boxes) stays a scan pixel, as picked. The fit runs on the shifted pixels of the control points; `residual_m` and the leave-one-out choice of kind are computed as without panels.
+- `footprint`: the neatline is cut into short pieces, the points on linen are dropped, and the rest go through the panels and the transform. Anything else that warps the scan onto the map, such as the historical map, applies the panels the same way.
+
+The offsets are read off the scan, never fitted to the control points: the step in the printed border where it crosses a cut gives the shift along the cut, the width of the linen strip gives the shift across it, and street lines that cross the cut confirm both. Paper stretches unevenly when it is mounted, so a step can change along a cut; then the offset is read from the street lines nearest the ground to be traced, and the change is noted on the bead that set it. The offsets are checked by junctions on both sides of each cut, held out of the fit. A full placement per panel was rejected because a panel can hold too few junctions that exist both then and today to be fitted alone. `georef panel` sets a panel in the points file; `fit` copies the list into the placement.
+
+#### Points taken from a placed sheet
+
+A sheet that shows too few of today's street intersections (the 1841 Map of Fresh Pond draws the pond, the turnpike and a few houses) takes control points from features it shares with a sheet already placed: a building, a shore's tip, a road meeting a railroad (lead's decision on bead y93). `add-sheet-point <sheet> <px> <py> --from <placed sheet> <fpx> <fpy> --feature '<what>'` adds one; its `x`, `y` are the placed sheet's placement at `fpx`, `fpy`. Such a point has, instead of `intersection`:
 
 | Field | Type | Meaning |
 |---|---|---|
@@ -322,7 +340,7 @@ Its `residual_m` is `miss_m` plus `from_residual_m`: the placed sheet's own erro
 
 #### Points file: `data/sheets/<era>/points/<sheet id>.json`
 
-The georeferencing tool keeps a sheet's control points and neatline here while they are picked, before the fit, and after it. `add-point`, `add-sheet-point`, `drop-point` and `neatline` edit it; `fit` reads it, writes the placement above, and writes the fitted residuals back into it.
+The georeferencing tool keeps a sheet's control points, neatline and panels here while they are picked, before the fit, and after it. `add-point`, `add-sheet-point`, `drop-point`, `neatline` and `panel` edit it; `fit` reads it, writes the placement above, and writes the fitted residuals back into it.
 
 | Field | Type | Meaning |
 |---|---|---|
@@ -330,6 +348,7 @@ The georeferencing tool keeps a sheet's control points and neatline here while t
 | `image` | object | `width`, `height` in pixels and `sha256` of the saved copy the points were picked on |
 | `control_points` | list | The same fields as the placement's; `residual_m` is null until the first fit |
 | `neatline_px` | list | The map's border on the sheet, a closed ring of `[x, y]` pixels; empty until set |
+| `panels` | list, optional | The placement's `panels`, as set by `panel`; absent on a sheet in one piece |
 
 `fit` refuses a points file with fewer than 4 control points or no neatline, and one whose `image.sha256` differs from the manifest's copy of the sheet. A points file is not a placement: it has no `transform` or `footprint`. A sheet counts as placed only when `data/sheets/<era>/<sheet id>.json` exists with both. Code that lists placed sheets globs `data/sheets/<era>/*.json` without descending into subfolders, so the `points/` folder is never counted; `georef status` reads each sheet's placement file by its id.
 
@@ -363,7 +382,7 @@ A **name point** (a name the sheet writes with no drawn boundary around it) has 
 
 **Names as printed.** A reader writes `name` by one rule in every atlas era, so the same owner is spelled the same way on the 1873 and 1886 sheets:
 
-- **Letters and punctuation** are written as the sheet prints them: no abbreviation is expanded and no missing period is added. The sheet prints `Mrs Lucia Ela` (1886-p01-0008) and `Wm Saunders Est.` (1873-pA-0018), so those are the names.
+- **Letters and punctuation** are written as the sheet prints them: no abbreviation is expanded and no missing period is added. The sheet prints `Mrs Lucia Ela` (1886-p01-0008) and `Mrs Cole.` (1873-pC-0011), so those are the names.
 - **One space follows each period or colon** inside a name, whatever spacing the engraver left. The sheet prints `T.E. Colburn` and `Jas.Greenleaf`; the names are `T. E. Colburn` (1873-pA-0010) and `Est. of Jas. Greenleaf` (1886-p01-0036).
 - **A raised (superscript) letter** is written inline where it stands, followed by the mark printed beneath it: a dot becomes `.`, a colon becomes `:`, and no mark adds nothing. `Sam` with a raised `l` over a dot is `Saml.` (1886-p01-0003); `W` with a raised `m` over a dot is `Wm.` (1886-p01-0034); `Soc` with a raised `y` over a colon is `Socy:` (1873-pA-0020).
 - **A letter that cannot be read** is `[?]`, one per letter, and the marks around it are still written. A raised letter that could be `l` or `v`, over a dot, gives `Sam[?]. Hutchings` (1873-pA-0006); a letter hidden under a house gives `A[?]el Willard` (1873-pA-0029).
@@ -621,7 +640,7 @@ What the browser and the assistant tools read. `make build` writes them all but 
 
 | File | Written by | Holds |
 |---|---|---|
-| `eras.json` | eras | The era list in order |
+| `eras.json` | eras; hex adds each era's `filled` | The era list in order, with how much of each era is filled in |
 | `city.geojson` | today | The city outline |
 | `areas.geojson` | eras | Transcribed areas and the eras each is done in |
 | `eras/<era>/lots.geojson` | today for `today`, city_eras for the 2014 and 2020 eras, eras for atlas eras, deeds for deed eras; colors fills `color_index` | Lots and ground of one era, with owner or shade |
@@ -639,6 +658,8 @@ What the browser and the assistant tools read. `make build` writes them all but 
 | `version.json` | `make live` only (landmap/live.py), never `make build` | `{"commit", "subject", "built_at"}`: the commit on main the build was made from, its subject line and the UTC time the build finished; the page reads it every 30 seconds to pick up a new build (web/js/live.js) |
 
 **`eras.json`**: `{"eras": [...]}` in year order, each `{"era", "year", "kind", "label", "dataset", "title", "as_of", "fiscal_year"}`. `kind` is `atlas`, `deed` or `city`; the era banner shows it as "atlas", "deeds" or "city data". Every city era, the today era included, has `kind` `city`; there is no `today` kind. `as_of` is the date the era shows owners on (null for an atlas era); the today era's comes from `data/city/today.json` and is null when that file gives the today era's fiscal year none; `fiscal_year` is the city dataset's fiscal year (null unless `kind` is `city`). The today era's `year` is the city dataset's fiscal year (2027); the 2014 and 2020 eras' `year` is their era id. A deed era's `dataset` is `registry-recorded` and its `title` names the Middlesex South Registry of Deeds. The list is built from `data/atlas/editions.json`, `data/deeds/eras.json`, `data/city/eras.json`, and the today era with `data/city/today.json`.
+
+Each era also has `filled`, which the `hex` module adds once every era is drawn: `{"owner", "not_yet_transcribed", "fog"}`, the shares, by area, of the ground the era draws inside the city outline that have an owner from a saved source (its `lot` and `ground` features with `shade` `owner` or `condo`), are "not yet transcribed", and are fog. Each is a fraction from 0 to 1, rounded to 6 decimal places, and the three sum to 1 within that rounding. The ground the era draws is the union of its `lot` and `ground` features, clipped to the city outline: ground no feature covers (streets and water a city era draws no parcel on) is in none of the three, and ground two features cover is counted once, under the first of `owner`, `not_yet_transcribed`, `fog` that covers it. A name point has no area and is not counted. `filled` is null for an era with no built lots. The era stepper draws `filled` as a meter under each era and gives the numbers on hover or keyboard focus, such as "1886: 0.2% owners from the atlas, 88% not yet transcribed, 11% fog".
 
 **`city.geojson`**: a FeatureCollection with one (Multi)Polygon feature, properties `dataset`.
 

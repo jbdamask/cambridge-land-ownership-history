@@ -1,0 +1,105 @@
+{
+  "sheet": "1930-p02",
+  "era": "1930",
+  "image": {
+    "width": 8689,
+    "height": 5411,
+    "sha256": "2b400d669211e5a47cd0a36825a39c1641fca4433fea7cafc7195530e2605379"
+  },
+  "control_points": [
+    {
+      "px": 1240,
+      "py": 1640,
+      "x": 232941.187,
+      "y": 901019.183,
+      "intersection": "Albany St & Pacific St",
+      "residual_m": 1.972
+    },
+    {
+      "px": 955,
+      "py": 990,
+      "x": 232870.82,
+      "y": 901075.102,
+      "intersection": "Purrington St & Pacific St",
+      "residual_m": 4.161
+    },
+    {
+      "px": 4185,
+      "py": 1250,
+      "x": 233279.762,
+      "y": 901226.326,
+      "intersection": "Massachusetts Ave & Albany St",
+      "residual_m": 1.623
+    },
+    {
+      "px": 3280,
+      "py": 1365,
+      "x": 233173.963,
+      "y": 901163.381,
+      "intersection": "Albany St & Cross St",
+      "residual_m": 1.877
+    },
+    {
+      "px": 4595,
+      "py": 2051,
+      "x": 233373.187,
+      "y": 901151.902,
+      "intersection": "Massachusetts Ave & Vassar St",
+      "residual_m": 3.925
+    },
+    {
+      "px": 5025,
+      "py": 4100,
+      "x": 233521.939,
+      "y": 900934.269,
+      "intersection": "Massachusetts Ave & Amherst St",
+      "residual_m": 3.559
+    },
+    {
+      "px": 3580,
+      "py": 4083,
+      "x": 233348.94,
+      "y": 900854.006,
+      "intersection": "Danforth St & Amherst St",
+      "residual_m": 2.693
+    },
+    {
+      "px": 825,
+      "py": 4840,
+      "x": 233054.509,
+      "y": 900617.569,
+      "intersection": "Fowler St & Memorial Dr",
+      "residual_m": 2.414
+    }
+  ],
+  "neatline_px": [
+    [
+      660,
+      130
+    ],
+    [
+      4054,
+      130
+    ],
+    [
+      4054,
+      355
+    ],
+    [
+      7847,
+      355
+    ],
+    [
+      7847,
+      5240
+    ],
+    [
+      660,
+      5330
+    ],
+    [
+      660,
+      130
+    ]
+  ]
+}
