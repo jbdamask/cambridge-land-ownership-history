@@ -168,3 +168,21 @@
 .shade-swatch--fog { background: var(--shade-fog) var(--shade-fog-texture) 0 0 / 128px repeat; }
 .shade-swatch--not-yet-transcribed { background: var(--shade-not-yet-transcribed) var(--shade-not-yet-transcribed-texture) repeat; }
 .shade-swatch--condominium { background: var(--shade-condominium) var(--shade-condominium-texture) repeat; }
+
+/* Fill meter: how much of an era is filled in, in the legend's looks. Owners from a saved source in ink,
+   then the "not yet transcribed" hatch, then fog; a thin parchment line keeps neighbors apart. */
+.fill-meter {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 40px;
+  height: 8px;
+  border: 1px solid var(--ink);
+  background: var(--parchment);
+}
+.fill-meter--not-built { border-style: dashed; border-color: var(--ink-soft); }
+.fill-meter-part { min-width: 2px; height: 100%; }
+.fill-meter-part + .fill-meter-part { border-left: 1px solid var(--parchment); }
+.fill-meter-part--owner { background: var(--ink-soft); }
+.fill-meter-part--not-yet-transcribed { background: var(--shade-not-yet-transcribed) var(--shade-not-yet-transcribed-texture) 0 0 / 16px repeat; }
+.fill-meter-part--fog { background: var(--shade-fog) var(--shade-fog-texture) 0 0 / 64px repeat; }

@@ -1,0 +1,169 @@
+{
+  "sheet": "1916-p20",
+  "era": "1916",
+  "image": {
+    "width": 8510,
+    "height": 5393,
+    "sha256": "1668168ae368f2bfd96822c816d2e652a100acfbfce81f8dedf20f69d8d342ac"
+  },
+  "control_points": [
+    {
+      "px": 7544,
+      "py": 4708,
+      "x": 232037.105,
+      "y": 903571.599,
+      "intersection": "Museum St & Beacon St",
+      "residual_m": 6.019
+    },
+    {
+      "px": 3743,
+      "py": 4368,
+      "x": 231582.044,
+      "y": 903328.331,
+      "intersection": "Oxford St & Everett St",
+      "residual_m": 4.089
+    },
+    {
+      "px": 4084,
+      "py": 539,
+      "x": 231332.345,
+      "y": 903767.756,
+      "intersection": "Garfield St & Massachusetts Ave",
+      "residual_m": 3.796
+    },
+    {
+      "px": 956,
+      "py": 1330,
+      "x": 231050.481,
+      "y": 903454.122,
+      "intersection": "Walker St & Shepard St",
+      "residual_m": 8.603
+    },
+    {
+      "px": 2150,
+      "py": 3046,
+      "x": 231300.18,
+      "y": 903345.851,
+      "intersection": "Massachusetts Ave & Chauncy St",
+      "residual_m": 6.154
+    },
+    {
+      "px": 2984,
+      "py": 1454,
+      "x": 231274.845,
+      "y": 903589.018,
+      "intersection": "Hudson St & Bowdoin St",
+      "residual_m": 5.073
+    },
+    {
+      "px": 1727,
+      "py": 533,
+      "x": 231072.451,
+      "y": 903592.779,
+      "intersection": "Martin St & Avon St",
+      "residual_m": 2.487
+    },
+    {
+      "px": 2484,
+      "py": 550,
+      "x": 231156.18,
+      "y": 903648.597,
+      "intersection": "Martin St & Wright St",
+      "residual_m": 0.949
+    },
+    {
+      "px": 2984,
+      "py": 564,
+      "x": 231213.284,
+      "y": 903686.6,
+      "intersection": "Martin St & Bowdoin St",
+      "residual_m": 1.94
+    },
+    {
+      "px": 5240,
+      "py": 4391,
+      "x": 231745.838,
+      "y": 903434.822,
+      "intersection": "Gorham St & Hammond St",
+      "residual_m": 3.438
+    },
+    {
+      "px": 5873,
+      "py": 4391,
+      "x": 231817.689,
+      "y": 903481.835,
+      "intersection": "Howland St & Hammond St",
+      "residual_m": 2.612
+    },
+    {
+      "px": 6751,
+      "py": 4398,
+      "x": 231915.767,
+      "y": 903548.242,
+      "intersection": "Carver St & Hammond St",
+      "residual_m": 4.227
+    },
+    {
+      "px": 6705,
+      "py": 3827,
+      "x": 231869.55,
+      "y": 903601.783,
+      "intersection": "Carver St & Wendell St",
+      "residual_m": 4.043
+    },
+    {
+      "px": 5385,
+      "py": 3488,
+      "x": 231700.115,
+      "y": 903539.235,
+      "intersection": "Gorham St & Wendell St",
+      "residual_m": 4.638
+    },
+    {
+      "px": 6844,
+      "py": 2803,
+      "x": 231815.415,
+      "y": 903724.407,
+      "intersection": "Harris St & Eustis St",
+      "residual_m": 4.351
+    },
+    {
+      "px": 6551,
+      "py": 1693,
+      "x": 231698.926,
+      "y": 903829.612,
+      "intersection": "Traymore St & Prentiss St",
+      "residual_m": 2.943
+    },
+    {
+      "px": 7368,
+      "py": 3396,
+      "x": 231916.164,
+      "y": 903704.019,
+      "intersection": "Sacramento St & Beacon St",
+      "residual_m": 2.906
+    }
+  ],
+  "neatline_px": [
+    [
+      850,
+      395
+    ],
+    [
+      7780,
+      395
+    ],
+    [
+      7780,
+      5052
+    ],
+    [
+      850,
+      5052
+    ],
+    [
+      850,
+      395
+    ]
+  ]
+}

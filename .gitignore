@@ -12,3 +12,16 @@
 /build/
 __pycache__/
 .pytest_cache/
+
+# Credentials. AWS keys live only in ~/.aws, outside the repo, under the
+# profile sandbox; code names the profile, never a key. These lines stop a
+# stray key file in any tree from being committed by `git add <path>`.
+.env
+.env.*
+.envrc
+.aws/
+*.pem
+*.key
+credentials
+credentials.*
+*.tfvars

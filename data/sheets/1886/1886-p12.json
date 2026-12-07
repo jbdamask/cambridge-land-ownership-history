@@ -1,0 +1,154 @@
+{
+  "sheet": "1886-p12",
+  "era": "1886",
+  "image": {
+    "width": 8774,
+    "height": 5473,
+    "sha256": "badf85d889e6c8095332bcdc6d1cdb334c032bdebd35eed139ea77ef892dc079"
+  },
+  "control_points": [
+    {
+      "px": 4167,
+      "py": 4232,
+      "x": 231838.869,
+      "y": 902833.289,
+      "intersection": "Cambridge St & Prescott St",
+      "residual_m": 6.503
+    },
+    {
+      "px": 3372,
+      "py": 4304,
+      "x": 231764.147,
+      "y": 902846.155,
+      "intersection": "Cambridge St & Quincy St",
+      "residual_m": 5.175
+    },
+    {
+      "px": 6716,
+      "py": 3947,
+      "x": 232115.39,
+      "y": 902786.082,
+      "intersection": "Cambridge St & Trowbridge St",
+      "residual_m": 1.554
+    },
+    {
+      "px": 5718,
+      "py": 1398,
+      "x": 232066.101,
+      "y": 903057.354,
+      "intersection": "Kirkland St & Irving St",
+      "residual_m": 3.301
+    },
+    {
+      "px": 2212,
+      "py": 3654,
+      "x": 231651.719,
+      "y": 902938.394,
+      "intersection": "Kirkland St & Oxford St",
+      "residual_m": 1.079
+    },
+    {
+      "px": 5124,
+      "py": 1834,
+      "x": 231989.005,
+      "y": 903035.086,
+      "intersection": "Kirkland St & Francis Ave",
+      "residual_m": 3.799
+    },
+    {
+      "px": 5010,
+      "py": 4158,
+      "x": 231936.256,
+      "y": 902816.76,
+      "intersection": "Cambridge St & Felton St",
+      "residual_m": 4.266
+    },
+    {
+      "px": 8018,
+      "py": 3815,
+      "x": 232257.51,
+      "y": 902762.228,
+      "intersection": "Cambridge St & Ellery St",
+      "residual_m": 1.824
+    },
+    {
+      "px": 3439,
+      "py": 4943,
+      "x": 231751.678,
+      "y": 902774.798,
+      "intersection": "Broadway & Quincy St #1",
+      "residual_m": 6.403
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.1047891306798891,
+      -0.020143287562455592,
+      231492.63911714562,
+      -0.02760154088118389,
+      -0.09634114417853233,
+      903352.0894326019
+    ],
+    "to_pixel": [
+      9.042431123302558,
+      -1.8896160010318457,
+      -386265.8999578343,
+      -2.5904731974681026,
+      -9.830375559412067,
+      9479969.05127242
+    ]
+  },
+  "residual_m": 4.223,
+  "neatline_px": [
+    [
+      685,
+      425
+    ],
+    [
+      8300,
+      425
+    ],
+    [
+      8300,
+      5095
+    ],
+    [
+      685,
+      5095
+    ],
+    [
+      685,
+      425
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.116826,
+          42.379498
+        ],
+        [
+          -71.1179927,
+          42.3754514
+        ],
+        [
+          -71.1083157,
+          42.3735266
+        ],
+        [
+          -71.1071484,
+          42.3775731
+        ],
+        [
+          -71.116826,
+          42.379498
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-n11",
+  "placed_at": "2026-12-07"
+}

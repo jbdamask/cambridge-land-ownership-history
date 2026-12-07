@@ -1,0 +1,218 @@
+{
+  "sheet": "1916-p30",
+  "era": "1916",
+  "image": {
+    "width": 8476,
+    "height": 5381,
+    "sha256": "bf3ea6e77143f273ea3dc53590d6390b8f5254531f936bc11e9c564c15f3d085"
+  },
+  "control_points": [
+    {
+      "px": 1825,
+      "py": 3717,
+      "x": 229801.49,
+      "y": 905415.591,
+      "intersection": "Whittemore Ave & Kimball St",
+      "residual_m": 2.409
+    },
+    {
+      "px": 2410,
+      "py": 3802,
+      "x": 229880.864,
+      "y": 905409.257,
+      "intersection": "Whittemore Ave & Harrison Ave",
+      "residual_m": 1.882
+    },
+    {
+      "px": 3006,
+      "py": 3889,
+      "x": 229960.237,
+      "y": 905402.627,
+      "intersection": "Whittemore Ave & Madison Ave",
+      "residual_m": 0.881
+    },
+    {
+      "px": 3547,
+      "py": 3967,
+      "x": 230032.88,
+      "y": 905398.964,
+      "intersection": "Whittemore Ave & Magoun St",
+      "residual_m": 1.99
+    },
+    {
+      "px": 2447,
+      "py": 2727,
+      "x": 229878.587,
+      "y": 905549.992,
+      "intersection": "Harrison Ave & Columbus Ave",
+      "residual_m": 1.339
+    },
+    {
+      "px": 3047,
+      "py": 2400,
+      "x": 229957.366,
+      "y": 905604.326,
+      "intersection": "Madison Ave & Columbus Ave",
+      "residual_m": 6.247
+    },
+    {
+      "px": 7044,
+      "py": 3487,
+      "x": 230509.713,
+      "y": 905479.821,
+      "intersection": "Seven Pines Ave & Camp St",
+      "residual_m": 10.326
+    },
+    {
+      "px": 7576,
+      "py": 3917,
+      "x": 230568.896,
+      "y": 905431.724,
+      "intersection": "Cameron Ave & Seven Pines Ave",
+      "residual_m": 5.019
+    },
+    {
+      "px": 3615,
+      "py": 2211,
+      "x": 230030.207,
+      "y": 905626.991,
+      "intersection": "Magoun St & Massachusetts Ave",
+      "residual_m": 2.529
+    },
+    {
+      "px": 3482,
+      "py": 2129,
+      "x": 230008.831,
+      "y": 905640.152,
+      "intersection": "Columbus Ave & Massachusetts Ave",
+      "residual_m": 6.709
+    },
+    {
+      "px": 4032,
+      "py": 1590,
+      "x": 230085.729,
+      "y": 905707.352,
+      "intersection": "Gladstone St & Foch St",
+      "residual_m": 3.181
+    },
+    {
+      "px": 5404,
+      "py": 3656,
+      "x": 230286.736,
+      "y": 905447.461,
+      "intersection": "Massachusetts Ave & Edmunds St",
+      "residual_m": 6.511
+    },
+    {
+      "px": 5536,
+      "py": 3808,
+      "x": 230300.196,
+      "y": 905433.406,
+      "intersection": "Washburn Ave & Massachusetts Ave",
+      "residual_m": 2.203
+    },
+    {
+      "px": 6609,
+      "py": 4187,
+      "x": 230436.277,
+      "y": 905388.671,
+      "intersection": "Fair Oaks St & Camp St",
+      "residual_m": 9.299
+    },
+    {
+      "px": 6955,
+      "py": 4621,
+      "x": 230493.187,
+      "y": 905339.287,
+      "intersection": "Fair Oaks St & Cameron Ave",
+      "residual_m": 4.516
+    },
+    {
+      "px": 4933,
+      "py": 3176,
+      "x": 230219.436,
+      "y": 905508.226,
+      "intersection": "Massachusetts Ave & Cottage Park Ave",
+      "residual_m": 4.693
+    },
+    {
+      "px": 5090,
+      "py": 3297,
+      "x": 230238.044,
+      "y": 905493.281,
+      "intersection": "Massachusetts Ave & Clarendon Ave",
+      "residual_m": 2.148
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.13423441486661825,
+      0.005543806548102589,
+      229535.19314990248,
+      0.006823994258979801,
+      -0.13048539704900716,
+      905890.452464585
+    ],
+    "to_pixel": [
+      7.431565939548425,
+      0.31788647251250135,
+      -1993774.1449155058,
+      0.3887220014135853,
+      -7.641423002888901,
+      6833069.10413772
+    ]
+  },
+  "residual_m": 5.023,
+  "neatline_px": [
+    [
+      977,
+      379
+    ],
+    [
+      7870,
+      377
+    ],
+    [
+      7870,
+      5007
+    ],
+    [
+      977,
+      5007
+    ],
+    [
+      977,
+      379
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.139613,
+          42.4025777
+        ],
+        [
+          -71.1393324,
+          42.3971401
+        ],
+        [
+          -71.1280915,
+          42.3975278
+        ],
+        [
+          -71.1283713,
+          42.4029678
+        ],
+        [
+          -71.139613,
+          42.4025777
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-i7k",
+  "placed_at": "2026-12-07"
+}

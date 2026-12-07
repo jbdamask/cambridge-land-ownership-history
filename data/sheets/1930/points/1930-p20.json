@@ -1,0 +1,153 @@
+{
+  "sheet": "1930-p20",
+  "era": "1930",
+  "image": {
+    "width": 8793,
+    "height": 5395,
+    "sha256": "aa399d282b4aadb88123dd550834df564dac69948ec95899e8853cfc2beda876"
+  },
+  "control_points": [
+    {
+      "px": 1180,
+      "py": 1390,
+      "x": 231050.481,
+      "y": 903454.122,
+      "intersection": "Walker St & Shepard St",
+      "residual_m": 8.701
+    },
+    {
+      "px": 2410,
+      "py": 3060,
+      "x": 231300.18,
+      "y": 903345.851,
+      "intersection": "Massachusetts Ave & Chauncy St",
+      "residual_m": 7.11
+    },
+    {
+      "px": 5965,
+      "py": 1775,
+      "x": 231614.109,
+      "y": 903750.931,
+      "intersection": "Oxford St & Garfield St",
+      "residual_m": 2.404
+    },
+    {
+      "px": 4445,
+      "py": 3725,
+      "x": 231589.466,
+      "y": 903429.876,
+      "intersection": "Oxford St & Mellen St",
+      "residual_m": 9.338
+    },
+    {
+      "px": 2840,
+      "py": 2490,
+      "x": 231307.9,
+      "y": 903442.345,
+      "intersection": "Massachusetts Ave & Mellen St",
+      "residual_m": 5.6
+    },
+    {
+      "px": 1950,
+      "py": 1418,
+      "x": 231132.823,
+      "y": 903497.172,
+      "intersection": "Avon St & Shepard St",
+      "residual_m": 3.59
+    },
+    {
+      "px": 7105,
+      "py": 2790,
+      "x": 231815.415,
+      "y": 903724.407,
+      "intersection": "Harris St & Eustis St",
+      "residual_m": 1.431
+    },
+    {
+      "px": 7090,
+      "py": 4685,
+      "x": 231942.291,
+      "y": 903516.768,
+      "intersection": "Carver St & Museum St",
+      "residual_m": 5.002
+    },
+    {
+      "px": 4220,
+      "py": 585,
+      "x": 231332.345,
+      "y": 903767.756,
+      "intersection": "Massachusetts Ave & Garfield St",
+      "residual_m": 10.714
+    },
+    {
+      "px": 5620,
+      "py": 3478,
+      "x": 231700.115,
+      "y": 903539.235,
+      "intersection": "Gorham St & Wendell St",
+      "residual_m": 4.78
+    },
+    {
+      "px": 6150,
+      "py": 4350,
+      "x": 231817.689,
+      "y": 903481.835,
+      "intersection": "Howland St & Hammond St",
+      "residual_m": 1.135
+    },
+    {
+      "px": 3300,
+      "py": 1790,
+      "x": 231316.115,
+      "y": 903552.695,
+      "intersection": "Massachusetts Ave & Shepard St",
+      "residual_m": 4.641
+    },
+    {
+      "px": 4065,
+      "py": 790,
+      "x": 231328.685,
+      "y": 903718.766,
+      "intersection": "Massachusetts Ave & Martin St",
+      "residual_m": 4.418
+    },
+    {
+      "px": 5515,
+      "py": 4405,
+      "x": 231745.838,
+      "y": 903434.822,
+      "intersection": "Gorham St & Hammond St",
+      "residual_m": 5.729
+    },
+    {
+      "px": 6295,
+      "py": 1280,
+      "x": 231613.518,
+      "y": 903828.719,
+      "intersection": "Oxford St & Prentiss St",
+      "residual_m": 3.845
+    }
+  ],
+  "neatline_px": [
+    [
+      1030,
+      346
+    ],
+    [
+      8033,
+      346
+    ],
+    [
+      8033,
+      5027
+    ],
+    [
+      1030,
+      5027
+    ],
+    [
+      1030,
+      346
+    ]
+  ]
+}

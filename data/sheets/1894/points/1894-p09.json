@@ -1,0 +1,97 @@
+{
+  "sheet": "1894-p09",
+  "era": "1894",
+  "image": {
+    "width": 8169,
+    "height": 5205,
+    "sha256": "09579c20be3c560aeb028a06d1028b625196f5bb352783b340b2ad985ef65bfb"
+  },
+  "control_points": [
+    {
+      "px": 1288,
+      "py": 1232,
+      "x": 232790.557,
+      "y": 901511.656,
+      "intersection": "Brookline St & Green St",
+      "residual_m": 1.361
+    },
+    {
+      "px": 2590,
+      "py": 1823,
+      "x": 232889.032,
+      "y": 901339.943,
+      "intersection": "Sidney St & Franklin St",
+      "residual_m": 2.366
+    },
+    {
+      "px": 1288,
+      "py": 1823,
+      "x": 232749.583,
+      "y": 901450.491,
+      "intersection": "Brookline St & Franklin St",
+      "residual_m": 1.02
+    },
+    {
+      "px": 1290,
+      "py": 2407,
+      "x": 232707.819,
+      "y": 901390.516,
+      "intersection": "Brookline St & Auburn St",
+      "residual_m": 1.757
+    },
+    {
+      "px": 4274,
+      "py": 3614,
+      "x": 232941.187,
+      "y": 901019.183,
+      "intersection": "Albany St & Pacific St",
+      "residual_m": 0.57
+    },
+    {
+      "px": 1323,
+      "py": 4282,
+      "x": 232570.647,
+      "y": 901196.537,
+      "intersection": "Brookline St & Decatur St",
+      "residual_m": 1.896
+    },
+    {
+      "px": 1330,
+      "py": 3574,
+      "x": 232625.971,
+      "y": 901267.894,
+      "intersection": "Brookline St & Pacific St",
+      "residual_m": 0.931
+    },
+    {
+      "px": 2634,
+      "py": 1262,
+      "x": 232934.655,
+      "y": 901397.544,
+      "intersection": "Sidney St & Green St",
+      "residual_m": 1.661
+    }
+  ],
+  "neatline_px": [
+    [
+      590,
+      355
+    ],
+    [
+      7520,
+      355
+    ],
+    [
+      7520,
+      4865
+    ],
+    [
+      590,
+      4865
+    ],
+    [
+      590,
+      355
+    ]
+  ]
+}

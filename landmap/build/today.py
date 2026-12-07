@@ -3,6 +3,8 @@ with every unit owner, or fog with a note; and the city outline.
 
 Reads (docs/DATA.md "City data"): the parcels and the property database of the newest fiscal year that has
 both in data/manifest/city.jsonl, the city boundary, data/city/condo-classes.json and data/areas/areas.geojson.
+A parcel polygon whose id is listed in data/city/not-lots.json (the city's street polygon) is not a lot and is
+left out (`not_lots`; every city era's build uses it).
 Parcels join to property rows by map-lot ID (parcels `ML`, rows `GISID`). A parcel is a condominium when one
 of its rows has a PropertyClass listed in condo-classes.json; the owner field never decides it, and a
 condominium building's own row (whose owner field holds the city's placeholder text) is never shown.
@@ -45,11 +47,13 @@ from pyproj import Transformer
 from shapely.geometry import shape
 
 from landmap import paths
+from landmap.store import Store
 
 ERA = "today"
 MANIFEST = "manifest/city.jsonl"
 CONDO_CLASSES = "city/condo-classes.json"
 MAILING_CONTACTS = "city/mailing-contacts.json"
+NOT_LOTS = "city/not-lots.json"
 AREAS = "areas/areas.geojson"
 REASONS = "gaps/reasons.json"
 NO_ROW, NO_NAME, NO_UNIT = "no_city_row", "no_name_on_city_row", "no_unit_row"  # codes in REASONS
@@ -126,6 +130,13 @@ def mailing_prefixes(data_dir: Path) -> tuple[str, ...]:
 def mailing_contact(v: str | None, prefixes: tuple[str, ...]) -> bool:
     """True when the value starts (leading spaces and letter case ignored) with a mailing-contact prefix."""
     return bool(v) and v.lstrip().casefold().startswith(prefixes)
+
+
+def not_lots(data_dir: Path) -> frozenset[str]:
+    """The parcel-layer ids that name no lot (data/city/not-lots.json): every city era's build leaves their
+    polygons out, so they are not lots, not fog and have no note."""
+    raw = json.loads((Path(data_dir) / NOT_LOTS).read_text(encoding="utf-8"))["lot_ids"]
+    return frozenset(raw)
 
 
 # ---- building --------------------------------------------------------------
@@ -349,10 +360,13 @@ def _write_json(p: Path, obj) -> None:
 
 
 def lot_features(era: _Era, parcels: dict, by_lot: dict[str, list[dict]], condo_classes: set[str],
-                 areas: list[tuple[str, object]], lot_id: str = "ML") -> list[dict]:
+                 areas: list[tuple[str, object]], lot_id: str = "ML",
+                 skip: frozenset[str] = frozenset()) -> list[dict]:
     """One feature per parcel polygon, each lot id's properties made once (several polygons can share an
-    id), with the area its representative point lies in."""
-    feats = [f for f in parcels.get("features", []) if f.get("geometry")]
+    id), with the area its representative point lies in. A polygon whose id is in `skip` (`not_lots`) is
+    left out."""
+    feats = [f for f in parcels.get("features", [])
+             if f.get("geometry") and str(f["properties"].get(lot_id) or "") not in skip]
     points = []
     if areas and feats:
         points = [g.representative_point() for g in _to_map([shape(f["geometry"]) for f in feats])]
@@ -387,12 +401,13 @@ def build(data_dir: Path, store_dir: Path, out_dir: Path) -> None:
     boundary_row = _newest(rows, BOUNDARY, ".geojson")
     condo_classes = set(json.loads((data_dir / CONDO_CLASSES).read_text(encoding="utf-8"))["building_classes"])
 
-    by_lot = _read_property(store_dir / prop["store_path"])
-    parcels = _read_geojson_wgs84(store_dir / parcels_row["store_path"])
+    store = Store(root=store_dir, data_dir=data_dir)  # a copy evicted from the cache comes back from S3
+    by_lot = _read_property(store.path(prop))
+    parcels = _read_geojson_wgs84(store.path(parcels_row))
     era = _Era(prop, year, _reasons(data_dir), mailing_prefixes(data_dir))
-    out_feats = lot_features(era, parcels, by_lot, condo_classes, _areas(data_dir))
+    out_feats = lot_features(era, parcels, by_lot, condo_classes, _areas(data_dir), skip=not_lots(data_dir))
 
-    boundary = _read_geojson_wgs84(store_dir / boundary_row["store_path"])
+    boundary = _read_geojson_wgs84(store.path(boundary_row))
     outline = [f for f in boundary.get("features", []) if f.get("geometry")]
     if len(outline) != 1:
         geom = shapely.geometry.mapping(shapely.union_all([shape(f["geometry"]) for f in outline]))

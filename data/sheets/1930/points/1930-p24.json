@@ -1,0 +1,121 @@
+{
+  "sheet": "1930-p24",
+  "era": "1930",
+  "image": {
+    "width": 8804,
+    "height": 5356,
+    "sha256": "a910a4f9bbca4488faaa2d1f3e8c0dd995c3d2fad11631dddc6dd96e9b6e13f4"
+  },
+  "control_points": [
+    {
+      "px": 5268,
+      "py": 2713,
+      "x": 230738.53,
+      "y": 903573.281,
+      "intersection": "Linnaean St & Garden St",
+      "residual_m": 2.746
+    },
+    {
+      "px": 1572,
+      "py": 4605,
+      "x": 230456.864,
+      "y": 903113.172,
+      "intersection": "Sparks St & Craigie St",
+      "residual_m": 2.218
+    },
+    {
+      "px": 5242,
+      "py": 4695,
+      "x": 230877.68,
+      "y": 903358.022,
+      "intersection": "Garden St & Shepard St",
+      "residual_m": 2.661
+    },
+    {
+      "px": 6590,
+      "py": 2732,
+      "x": 230889.854,
+      "y": 903666.014,
+      "intersection": "Linnaean St & Raymond St",
+      "residual_m": 0.773
+    },
+    {
+      "px": 3144,
+      "py": 1030,
+      "x": 230387.488,
+      "y": 903609.9,
+      "intersection": "Huron Ave & Concord Ave",
+      "residual_m": 4.113
+    },
+    {
+      "px": 2726,
+      "py": 1079,
+      "x": 230340.277,
+      "y": 903564.472,
+      "intersection": "Huron Ave & Manassas Ave",
+      "residual_m": 7.287
+    },
+    {
+      "px": 6760,
+      "py": 4780,
+      "x": 231050.481,
+      "y": 903454.122,
+      "intersection": "Walker St & Shepard St",
+      "residual_m": 3.481
+    },
+    {
+      "px": 7443,
+      "py": 2738,
+      "x": 230987.043,
+      "y": 903727.474,
+      "intersection": "Avon St & Linnaean St",
+      "residual_m": 2.64
+    },
+    {
+      "px": 6808,
+      "py": 1186,
+      "x": 230809.094,
+      "y": 903848.117,
+      "intersection": "Raymond St & Gray Gardens East",
+      "residual_m": 1.882
+    },
+    {
+      "px": 4087,
+      "py": 3700,
+      "x": 230676.082,
+      "y": 903387.813,
+      "intersection": "Concord Ave & Bond St",
+      "residual_m": 2.582
+    },
+    {
+      "px": 2374,
+      "py": 3641,
+      "x": 230483.982,
+      "y": 903272.217,
+      "intersection": "Buckingham St & Parker St",
+      "residual_m": 3.164
+    }
+  ],
+  "neatline_px": [
+    [
+      1062,
+      362
+    ],
+    [
+      8005,
+      362
+    ],
+    [
+      8005,
+      5005
+    ],
+    [
+      1062,
+      5005
+    ],
+    [
+      1062,
+      362
+    ]
+  ]
+}

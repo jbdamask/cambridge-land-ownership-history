@@ -1,0 +1,154 @@
+{
+  "sheet": "1903-p19",
+  "era": "1903",
+  "image": {
+    "width": 8988,
+    "height": 5735,
+    "sha256": "97a8410f6c5f4039b3bd8367d2f7ebd0fff704b2646954010983982fe02da9ba"
+  },
+  "control_points": [
+    {
+      "px": 5780,
+      "py": 3000,
+      "x": 232066.101,
+      "y": 903057.354,
+      "intersection": "Irving St & Kirkland St",
+      "residual_m": 9.696
+    },
+    {
+      "px": 5400,
+      "py": 3590,
+      "x": 231989.005,
+      "y": 903035.086,
+      "intersection": "Francis Ave & Kirkland St",
+      "residual_m": 3.97
+    },
+    {
+      "px": 7010,
+      "py": 4640,
+      "x": 232029.68,
+      "y": 902800.926,
+      "intersection": "Irving St & Cambridge St",
+      "residual_m": 4.225
+    },
+    {
+      "px": 7580,
+      "py": 4330,
+      "x": 232115.39,
+      "y": 902786.082,
+      "intersection": "Trowbridge St & Cambridge St",
+      "residual_m": 11.422
+    },
+    {
+      "px": 4725,
+      "py": 405,
+      "x": 232223.363,
+      "y": 903370.79,
+      "intersection": "Scott St & Beacon St",
+      "residual_m": 1.77
+    },
+    {
+      "px": 4730,
+      "py": 1145,
+      "x": 232158.934,
+      "y": 903308.141,
+      "intersection": "Scott St & Holden St",
+      "residual_m": 3.855
+    },
+    {
+      "px": 6520,
+      "py": 1440,
+      "x": 232271.464,
+      "y": 903117.528,
+      "intersection": "Kirkland St & Holden St",
+      "residual_m": 7.544
+    },
+    {
+      "px": 2465,
+      "py": 410,
+      "x": 232037.105,
+      "y": 903571.599,
+      "intersection": "Museum St & Beacon St",
+      "residual_m": 4.436
+    },
+    {
+      "px": 780,
+      "py": 3730,
+      "x": 231590.457,
+      "y": 903442.442,
+      "intersection": "Hammond St & Oxford St",
+      "residual_m": 1.542
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.08352526873000608,
+      -0.09040660460416033,
+      231863.89144647843,
+      -0.08978313801447539,
+      -0.08487560185325319,
+      903828.3465317024
+    ],
+    "to_pixel": [
+      5.5779272975777126,
+      -5.945725844509019,
+      4080596.0885441387,
+      -5.897267647302796,
+      -5.490227208283572,
+      6329586.783423585
+    ]
+  },
+  "residual_m": 6.281,
+  "neatline_px": [
+    [
+      820,
+      330
+    ],
+    [
+      8300,
+      330
+    ],
+    [
+      8300,
+      5370
+    ],
+    [
+      820,
+      5370
+    ],
+    [
+      820,
+      330
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1125924,
+          42.3833954
+        ],
+        [
+          -71.1181487,
+          42.3795628
+        ],
+        [
+          -71.1105996,
+          42.3734914
+        ],
+        [
+          -71.1050434,
+          42.3773236
+        ],
+        [
+          -71.1125924,
+          42.3833954
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-8ev",
+  "placed_at": "2026-12-07"
+}

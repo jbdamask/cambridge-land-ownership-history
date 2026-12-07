@@ -1,0 +1,202 @@
+{
+  "sheet": "1886-p25",
+  "era": "1886",
+  "image": {
+    "width": 8731,
+    "height": 5465,
+    "sha256": "9cbfc0fb046ff009c4abc43a55d0f7d5cfc17affcd14a3aeec2eea1bb42a9f5b"
+  },
+  "control_points": [
+    {
+      "px": 4518,
+      "py": 3150,
+      "x": 234308.248,
+      "y": 902256.893,
+      "intersection": "Fifth St & Thorndike St",
+      "residual_m": 4.815
+    },
+    {
+      "px": 3321,
+      "py": 3626,
+      "x": 234098.435,
+      "y": 902214.831,
+      "intersection": "Seventh St & Spring St",
+      "residual_m": 1.781
+    },
+    {
+      "px": 6106,
+      "py": 3118,
+      "x": 234580.709,
+      "y": 902212.258,
+      "intersection": "Third St & Thorndike St",
+      "residual_m": 2.72
+    },
+    {
+      "px": 6741,
+      "py": 3569,
+      "x": 234671.366,
+      "y": 902118.337,
+      "intersection": "Second St & Spring St",
+      "residual_m": 1.868
+    },
+    {
+      "px": 3682,
+      "py": 4080,
+      "x": 234146.829,
+      "y": 902129.124,
+      "intersection": "Sixth St & Hurley St",
+      "residual_m": 0.684
+    },
+    {
+      "px": 1969,
+      "py": 1322,
+      "x": 233937.412,
+      "y": 902630.006,
+      "intersection": "Porter St & Warren St",
+      "residual_m": 5.331
+    },
+    {
+      "px": 4473,
+      "py": 1297,
+      "x": 234360.308,
+      "y": 902560.432,
+      "intersection": "Fifth St & Winter St",
+      "residual_m": 1.988
+    },
+    {
+      "px": 6101,
+      "py": 2222,
+      "x": 234605.749,
+      "y": 902364.869,
+      "intersection": "Third St & Cambridge St",
+      "residual_m": 4.709
+    },
+    {
+      "px": 3015,
+      "py": 2240,
+      "x": 234088.734,
+      "y": 902451.761,
+      "intersection": "Eighth St & Cambridge St",
+      "residual_m": 0.868
+    },
+    {
+      "px": 1974,
+      "py": 2273,
+      "x": 233910.986,
+      "y": 902481.65,
+      "intersection": "Warren St & Cambridge St",
+      "residual_m": 6.09
+    },
+    {
+      "px": 5314,
+      "py": 2671,
+      "x": 234457.198,
+      "y": 902309.941,
+      "intersection": "Sciarappa St & Otis St",
+      "residual_m": 2.3
+    },
+    {
+      "px": 3663,
+      "py": 4533,
+      "x": 234134.557,
+      "y": 902053.908,
+      "intersection": "Sixth St & Charles St",
+      "residual_m": 3.91
+    },
+    {
+      "px": 2636,
+      "py": 4536,
+      "x": 233958.888,
+      "y": 902083.3,
+      "intersection": "Fulkerson St & Charles St",
+      "residual_m": 1.928
+    },
+    {
+      "px": 727,
+      "py": 1355,
+      "x": 233739.078,
+      "y": 902663.753,
+      "intersection": "Harding St & Porter St",
+      "residual_m": 5.521
+    },
+    {
+      "px": 490,
+      "py": 2275,
+      "x": 233669.797,
+      "y": 902522.426,
+      "intersection": "Hunting St & Cambridge St",
+      "residual_m": 2.258
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.1664583002314967,
+      -0.028899035582961863,
+      233651.96711768775,
+      -0.030167632362842083,
+      -0.16434936171966694,
+      902910.0745327352
+    ],
+    "to_pixel": [
+      5.821400261465758,
+      -1.0238852738925497,
+      -435705.0784266002,
+      -1.068375790091038,
+      -5.895826373759132,
+      5573029.472974449
+    ]
+  },
+  "residual_m": 3.559,
+  "neatline_px": [
+    [
+      400,
+      230
+    ],
+    [
+      8380,
+      230
+    ],
+    [
+      8380,
+      5150
+    ],
+    [
+      400,
+      5150
+    ],
+    [
+      400,
+      230
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.0906713,
+          42.3755185
+        ],
+        [
+          -71.0924446,
+          42.368245
+        ],
+        [
+          -71.0763326,
+          42.3660195
+        ],
+        [
+          -71.0745576,
+          42.3732927
+        ],
+        [
+          -71.0906713,
+          42.3755185
+        ]
+      ]
+    ]
+  },
+  "placed_by": "unknown",
+  "placed_at": "2026-12-07"
+}
