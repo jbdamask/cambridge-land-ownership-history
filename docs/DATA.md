@@ -660,7 +660,7 @@ The hex grid is pointy-top, in axial coordinates `q`, `r` laid in EPSG:26986 fro
 
 ## Built files, under `build/` (git-ignored)
 
-What the browser and the assistant tools read. `make build` writes them all; nothing in `build/` is edited by hand. Lots and ground are drawn from `build/eras/<era>/`.
+What the browser and the assistant tools read. `make build` writes them all but `version.json`, which only `make live` writes; nothing in `build/` is edited by hand. Lots and ground are drawn from `build/eras/<era>/`.
 
 | File | Written by | Holds |
 |---|---|---|
@@ -679,6 +679,7 @@ What the browser and the assistant tools read. `make build` writes them all; not
 | `eras/<era>/hex.json` | hex | Each hex tile's majority owner or shade in one era |
 | `search.json` | search | The search index |
 | `overlap.json` | overlap | Rule 8 rows |
+| `version.json` | `make live` only (landmap/live.py), never `make build` | `{"commit", "subject", "built_at"}`: the commit on main the build was made from, its subject line and the UTC time the build finished; the page reads it every 30 seconds to pick up a new build (web/js/live.js) |
 
 **`eras.json`**: `{"eras": [...]}` in year order, each `{"era", "year", "kind", "label", "dataset", "title", "as_of", "fiscal_year"}`. `kind` is `atlas`, `deed` or `city`; the era banner shows it as "atlas", "deeds" or "city data". Every city era, the today era included, has `kind` `city`; there is no `today` kind. `as_of` is the date the era shows owners on (null for an atlas era); the today era's comes from `data/city/today.json` and is null when that file gives the today era's fiscal year none; `fiscal_year` is the city dataset's fiscal year (null unless `kind` is `city`). The today era's `year` is the city dataset's fiscal year (2027); the 2014 and 2020 eras' `year` is their era id. A deed era's `dataset` is `registry-recorded` and its `title` names the Middlesex South Registry of Deeds. The list is built from `data/atlas/editions.json`, `data/deeds/eras.json`, `data/city/eras.json`, and the today era with `data/city/today.json`.
 
