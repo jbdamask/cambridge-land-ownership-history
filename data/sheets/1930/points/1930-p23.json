@@ -1,0 +1,137 @@
+{
+  "sheet": "1930-p23",
+  "era": "1930",
+  "image": {
+    "width": 8810,
+    "height": 5377,
+    "sha256": "f53a054dc37d500fae665321ceb0e752eebd83299a4c822739dace8ccd32ff1a"
+  },
+  "control_points": [
+    {
+      "px": 4673,
+      "py": 1183,
+      "x": 229947.767,
+      "y": 903228.177,
+      "intersection": "Highland St & Reservoir St",
+      "residual_m": 4.907
+    },
+    {
+      "px": 6624,
+      "py": 883,
+      "x": 229928.766,
+      "y": 903492.323,
+      "intersection": "Huron Ave & Granville Rd",
+      "residual_m": 3.499
+    },
+    {
+      "px": 6907,
+      "py": 2457,
+      "x": 230132.147,
+      "y": 903510.733,
+      "intersection": "Huron Ave & Appleton St",
+      "residual_m": 3.159
+    },
+    {
+      "px": 4560,
+      "py": 4004,
+      "x": 230307.917,
+      "y": 903185.718,
+      "intersection": "Brewster St & Riedesel Ave",
+      "residual_m": 2.717
+    },
+    {
+      "px": 5367,
+      "py": 4367,
+      "x": 230363.933,
+      "y": 903294.584,
+      "intersection": "Highland St & Sparks St",
+      "residual_m": 7.255
+    },
+    {
+      "px": 3087,
+      "py": 1553,
+      "x": 229985.179,
+      "y": 903013.314,
+      "intersection": "Brattle St & Channing St",
+      "residual_m": 0.315
+    },
+    {
+      "px": 1405,
+      "py": 2040,
+      "x": 230040.799,
+      "y": 902784.695,
+      "intersection": "Mt Auburn St & Channing St",
+      "residual_m": 8.974
+    },
+    {
+      "px": 1405,
+      "py": 3915,
+      "x": 230259.917,
+      "y": 902767.376,
+      "intersection": "Mt Auburn St & Gibson St",
+      "residual_m": 6.99
+    },
+    {
+      "px": 1408,
+      "py": 3628,
+      "x": 230222.405,
+      "y": 902770.345,
+      "intersection": "Mt Auburn St & Lowell St",
+      "residual_m": 8.538
+    },
+    {
+      "px": 1408,
+      "py": 2764,
+      "x": 230127.99,
+      "y": 902777.767,
+      "intersection": "Mt Auburn St & Longfellow Rd",
+      "residual_m": 5.373
+    },
+    {
+      "px": 1410,
+      "py": 1345,
+      "x": 229946.679,
+      "y": 902792.019,
+      "intersection": "Mt Auburn St & Traill St",
+      "residual_m": 2.016
+    },
+    {
+      "px": 2640,
+      "py": 3910,
+      "x": 230274.861,
+      "y": 902930.277,
+      "intersection": "Foster St & Gibson St",
+      "residual_m": 2.366
+    },
+    {
+      "px": 2518,
+      "py": 3240,
+      "x": 230192.22,
+      "y": 902918.502,
+      "intersection": "Lowell St & Foster St",
+      "residual_m": 2.937
+    }
+  ],
+  "neatline_px": [
+    [
+      1097,
+      335
+    ],
+    [
+      8045,
+      295
+    ],
+    [
+      8057,
+      4962
+    ],
+    [
+      1107,
+      5007
+    ],
+    [
+      1097,
+      335
+    ]
+  ]
+}
