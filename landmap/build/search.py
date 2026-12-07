@@ -36,6 +36,7 @@ from shapely.geometry import shape
 
 from landmap.build import geo, overlap
 from landmap.build import today as T
+from landmap.store import Store
 
 ADDRESS_POINTS = "city-address-points"
 NUMBER = re.compile(r"\d")
@@ -75,11 +76,12 @@ def _city_rows(data_dir: Path, store_dir: Path) -> tuple[dict[str, list[dict]], 
     rows = T._read_jsonl(Path(data_dir) / T.MANIFEST)
     fy = T._fiscal_year(rows)
     prop = T._newest(rows, f"city-property-fy{fy}", ".csv")
-    by_lot = T._read_property(Path(store_dir) / prop["store_path"])
+    store = Store(root=store_dir, data_dir=data_dir)  # a copy evicted from the cache comes back from the bucket
+    by_lot = T._read_property(store.path(prop))
     pts: list[dict] = []
     if any(r.get("dataset") == ADDRESS_POINTS and r.get("store_path", "").lower().endswith(".geojson") for r in rows):
         row = T._newest(rows, ADDRESS_POINTS, ".geojson")
-        pts = T._read_geojson_wgs84(Path(store_dir) / row["store_path"]).get("features", [])
+        pts = T._read_geojson_wgs84(store.path(row)).get("features", [])
     return by_lot, pts
 
 
