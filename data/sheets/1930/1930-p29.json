@@ -1,0 +1,186 @@
+{
+  "sheet": "1930-p29",
+  "era": "1930",
+  "image": {
+    "width": 8733,
+    "height": 5392,
+    "sha256": "115d367696a2b5b88daa74aafc4d54057e84005d6ced5951d976ef50c14e99de"
+  },
+  "control_points": [
+    {
+      "px": 1575,
+      "py": 1068,
+      "x": 229937.474,
+      "y": 905289.306,
+      "intersection": "Harvey St & Clifton St",
+      "residual_m": 1.714
+    },
+    {
+      "px": 3515,
+      "py": 1250,
+      "x": 230194.497,
+      "y": 905268.424,
+      "intersection": "Harvey St & Montgomery St",
+      "residual_m": 1.77
+    },
+    {
+      "px": 4966,
+      "py": 1386,
+      "x": 230388.972,
+      "y": 905253.281,
+      "intersection": "Harvey St & Cedar St",
+      "residual_m": 4.266
+    },
+    {
+      "px": 1560,
+      "py": 2658,
+      "x": 229944.402,
+      "y": 905082.559,
+      "intersection": "Dudley St & Clifton St",
+      "residual_m": 2.335
+    },
+    {
+      "px": 3535,
+      "py": 2660,
+      "x": 230200.337,
+      "y": 905090.972,
+      "intersection": "Dudley St & Montgomery St",
+      "residual_m": 3.196
+    },
+    {
+      "px": 4968,
+      "py": 2640,
+      "x": 230392.337,
+      "y": 905097.406,
+      "intersection": "Dudley St & Cedar St",
+      "residual_m": 2.9
+    },
+    {
+      "px": 1578,
+      "py": 4380,
+      "x": 229951.33,
+      "y": 904862.947,
+      "intersection": "Rindge Ave & Clifton St",
+      "residual_m": 2.135
+    },
+    {
+      "px": 3549,
+      "py": 4557,
+      "x": 230208.354,
+      "y": 904842.462,
+      "intersection": "Rindge Ave & Montgomery St",
+      "residual_m": 2.398
+    },
+    {
+      "px": 4970,
+      "py": 4499,
+      "x": 230397.781,
+      "y": 904852.161,
+      "intersection": "Cedar St & Rice St",
+      "residual_m": 3.077
+    },
+    {
+      "px": 5950,
+      "py": 1902,
+      "x": 230513.276,
+      "y": 905191.23,
+      "intersection": "Dudley St & Massachusetts Ave",
+      "residual_m": 4.664
+    },
+    {
+      "px": 6813,
+      "py": 3053,
+      "x": 230634.514,
+      "y": 905047.032,
+      "intersection": "Massachusetts Ave & Rice St",
+      "residual_m": 0.648
+    },
+    {
+      "px": 7777,
+      "py": 2645,
+      "x": 230760.799,
+      "y": 905102.85,
+      "intersection": "Locke St & Meacham Rd",
+      "residual_m": 0.744
+    },
+    {
+      "px": 7360,
+      "py": 2137,
+      "x": 230706.562,
+      "y": 905169.159,
+      "intersection": "Locke St & Woodbridge St",
+      "residual_m": 3.654
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.13167076170310255,
+      0.0033373087261399214,
+      229727.86168179903,
+      0.0027836144296176026,
+      -0.1289658260395347,
+      905421.5800779918
+    ],
+    "to_pixel": [
+      7.590151659030945,
+      0.19633152458023503,
+      -1921431.90371387,
+      0.1637878667505781,
+      -7.7482979453535625,
+      6977850.04512039
+    ]
+  },
+  "residual_m": 2.831,
+  "neatline_px": [
+    [
+      990,
+      320
+    ],
+    [
+      7950,
+      308
+    ],
+    [
+      7978,
+      4990
+    ],
+    [
+      1007,
+      4990
+    ],
+    [
+      990,
+      320
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1373189,
+          42.3983878
+        ],
+        [
+          -71.1371335,
+          42.3929655
+        ],
+        [
+          -71.1259847,
+          42.3931045
+        ],
+        [
+          -71.1261871,
+          42.3985405
+        ],
+        [
+          -71.1373189,
+          42.3983878
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-0nt",
+  "placed_at": "2026-12-07"
+}

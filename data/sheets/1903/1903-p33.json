@@ -1,0 +1,170 @@
+{
+  "sheet": "1903-p33",
+  "era": "1903",
+  "image": {
+    "width": 8966,
+    "height": 5782,
+    "sha256": "a73b5dcc35401c42221d67133e23251141762411106d8224b8a0bb01a86ab27c"
+  },
+  "control_points": [
+    {
+      "px": 1590,
+      "py": 2690,
+      "x": 228717.879,
+      "y": 902765.197,
+      "intersection": "Belmont St & Cushing St",
+      "residual_m": 6.659
+    },
+    {
+      "px": 4500,
+      "py": 2834,
+      "x": 228651.767,
+      "y": 903112.481,
+      "intersection": "Cushing St & Locust St",
+      "residual_m": 7.843
+    },
+    {
+      "px": 4500,
+      "py": 3640,
+      "x": 228754.891,
+      "y": 903132.177,
+      "intersection": "Holworthy St & Locust St",
+      "residual_m": 3.44
+    },
+    {
+      "px": 1257,
+      "py": 4865,
+      "x": 228989.45,
+      "y": 902777.864,
+      "intersection": "Mt Auburn St & Homer Ave",
+      "residual_m": 1.602
+    },
+    {
+      "px": 5308,
+      "py": 2834,
+      "x": 228634.842,
+      "y": 903200.76,
+      "intersection": "Cushing St & Vineyard St",
+      "residual_m": 9.244
+    },
+    {
+      "px": 3331,
+      "py": 3616,
+      "x": 228788.839,
+      "y": 902993.419,
+      "intersection": "Holworthy St & Park Ave",
+      "residual_m": 3.709
+    },
+    {
+      "px": 2100,
+      "py": 1600,
+      "x": 228571.205,
+      "y": 902783.902,
+      "intersection": "Belmont St & Norumbega St",
+      "residual_m": 6.166
+    },
+    {
+      "px": 2440,
+      "py": 480,
+      "x": 228431.756,
+      "y": 902800.432,
+      "intersection": "Belmont St & Ericsson St",
+      "residual_m": 5.253
+    },
+    {
+      "px": 6340,
+      "py": 2850,
+      "x": 228623.064,
+      "y": 903337.14,
+      "intersection": "Cushing St & Huron Ave",
+      "residual_m": 9.927
+    },
+    {
+      "px": 4787,
+      "py": 5340,
+      "x": 228960.847,
+      "y": 903215.113,
+      "intersection": "Park Ave & Huron Ave",
+      "residual_m": 3.615
+    },
+    {
+      "px": 5490,
+      "py": 1890,
+      "x": 228513.406,
+      "y": 903210.757,
+      "intersection": "May St & Vineyard St",
+      "residual_m": 7.812
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      -0.025961700444580727,
+      0.12174084722250192,
+      228431.4154162836,
+      0.12015033443645057,
+      0.027312374184337438,
+      902494.0339129149
+    ],
+    "to_pixel": [
+      -1.7805946149963001,
+      7.934794412349087,
+      -6754359.180501585,
+      7.827333457986973,
+      1.6912382146058884,
+      -3314338.552294543
+    ]
+  },
+  "residual_m": 6.451,
+  "neatline_px": [
+    [
+      974,
+      365
+    ],
+    [
+      8264,
+      365
+    ],
+    [
+      8264,
+      5368
+    ],
+    [
+      974,
+      5368
+    ],
+    [
+      974,
+      365
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1545653,
+          42.3735748
+        ],
+        [
+          -71.1471635,
+          42.3747825
+        ],
+        [
+          -71.1494177,
+          42.3826749
+        ],
+        [
+          -71.1568204,
+          42.3814671
+        ],
+        [
+          -71.1545653,
+          42.3735748
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-8ev",
+  "placed_at": "2026-12-07"
+}

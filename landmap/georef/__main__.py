@@ -16,6 +16,10 @@ street intersections that show on both.
       and that sheet's placement error is added to the point's error at the fit.
   python -m landmap.georef drop-point <sheet> <n>
   python -m landmap.georef neatline <sheet> <px,py> <px,py> <px,py> ...
+  python -m landmap.georef panel <sheet> <panel id> --offset DX DY <px,py> <px,py> <px,py> ...
+  python -m landmap.georef panel <sheet> <panel id> --drop
+      Only for a sheet cut into panels and mounted on linen: the panel's paper on the scan and the
+      shift that puts it back against the others (docs/DATA.md "Panels").
   python -m landmap.georef fit <sheet> [--kind affine|poly2] [--max-error M]
       Writes data/sheets/<era>/<sheet id>.json (docs/DATA.md "Sheet placement"). With --max-error, a
       placement error over M meters writes no placement, only the points' errors into the points file.
@@ -45,7 +49,7 @@ import numpy as np
 
 from landmap import paths
 from landmap.georef import fit as F
-from landmap.store import Store
+from landmap.store import Store, StoreError
 
 STREETS_DATASET = "city-streets"
 # The city's street centerline fields (README saved beside the GeoJSON in the source store).
@@ -120,10 +124,14 @@ class Ctx:
         return hits[0]
 
     def sheet_path(self, sheet: str) -> Path:
-        p = self.store / self.sheet_row(sheet)["store_path"]
-        if not p.is_file():
-            raise SystemExit(f"saved copy missing from the source store: {p}")
-        return p
+        return self.local(self.sheet_row(sheet))
+
+    def local(self, row: dict) -> Path:
+        """The row's saved copy on disk; a copy evicted from the local cache comes back from S3."""
+        try:
+            return Store(root=self.store, data_dir=self.data).path(row)
+        except StoreError as e:
+            raise SystemExit(f"saved copy missing from the source store: {e}")
 
     def placement_path(self, sheet: str) -> Path:
         return self.data / "sheets" / self.era_of(sheet) / f"{sheet}.json"
@@ -230,7 +238,7 @@ class Streets:
                 if r.get("dataset") == STREETS_DATASET and r["store_path"].lower().endswith((".geojson", ".json"))]
         if not rows:
             raise SystemExit(f"no saved copy of {STREETS_DATASET} in {ctx.data / 'manifest'}")
-        return cls(ctx.store / rows[-1]["store_path"])
+        return cls(ctx.local(rows[-1]))
 
     def find(self, name: str) -> str:
         key = norm_name(name)
@@ -390,6 +398,12 @@ def cmd_sheet_view(ctx: Ctx, a) -> int:
         draw_streets(draw, streets, lambda x, y: to_view(*fitted.map_to_pixel(x, y)), view.size)
     draw_grid(draw, view.size, to_view, x0, y0, x1, y1, nice_step(max(bw, bh)), "")
     pts = read_json(ctx.points_path(a.sheet)) or read_json(ctx.placement_path(a.sheet)) or {}
+    for p in pts.get("panels") or []:
+        draw.line([tuple(map(float, to_view(x, y))) for x, y in p["ring_px"]], fill=(230, 120, 0), width=2)
+        cx, cy = np.mean(p["ring_px"][:-1], axis=0)
+        vx, vy = to_view(cx, cy)
+        if 0 <= vx < out_w and 0 <= vy < out_h:
+            label(draw, (float(vx), float(vy)), f"panel {p['id']} {p['offset_px']}", fill=(160, 80, 0))
     ring = pts.get("neatline_px") or []
     if len(ring) >= 2:
         draw.line([tuple(map(float, to_view(x, y))) for x, y in ring], fill=(0, 160, 0), width=3)
@@ -494,7 +508,7 @@ def report_points(pts: dict) -> None:
     res: list[float | None] = [None] * len(cps)
     if len(cps) >= F.MIN_POINTS["affine"]:
         try:
-            fitted = F.fit(cps)
+            fitted = F.fit(cps, panels=pts.get("panels") or None)
             res = point_errors(cps, fitted.residuals_m)
             print(f"fit so far: {fitted.kind}, {len(cps)} points, residual RMS {F._rms(res):.2f} m")
         except ValueError as e:
@@ -618,6 +632,42 @@ def _num(v: float):
     return int(v) if float(v).is_integer() else v
 
 
+def cmd_panel(ctx: Ctx, a) -> int:
+    pts = load_points(ctx, a.sheet)
+    panels = [p for p in pts.get("panels") or [] if p.get("id") != a.id]
+    if a.drop:
+        if len(panels) == len(pts.get("panels") or []):
+            raise SystemExit(f"{a.sheet} has no panel {a.id}")
+    else:
+        if a.offset is None or len(a.corners) < 3:
+            raise SystemExit("a panel needs --offset DX DY and at least 3 corners px,py (or --drop)")
+        ring = []
+        for c in a.corners:
+            m = re.fullmatch(r"\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*", c)
+            if not m:
+                raise SystemExit(f"corner {c!r} is not px,py")
+            ring.append([float(m.group(1)), float(m.group(2))])
+        img = pts["image"]
+        for x, y in ring:
+            if not (0 <= x <= img["width"] and 0 <= y <= img["height"]):
+                raise SystemExit(f"corner {x:g},{y:g} is outside the sheet ({img['width']} x {img['height']})")
+        panels.append({"id": a.id, "ring_px": ring, "offset_px": list(a.offset)})
+    if panels:
+        try:  # the panel at [0, 0] may be set after the others; fit checks that one is
+            panels = F.check_panels(panels, need_origin=False)
+        except ValueError as e:
+            raise SystemExit(str(e))
+        pts["panels"] = panels
+    else:
+        pts.pop("panels", None)
+    save_points(ctx, a.sheet, pts)
+    print(f"{a.sheet}: {len(panels)} panel(s), saved to {ctx.points_path(a.sheet)}")
+    for p in panels:
+        print(f"  {p['id']}: offset {p['offset_px']} px, ring of {len(p['ring_px']) - 1} corners")
+    report_points(pts)
+    return 0
+
+
 def cmd_fit(ctx: Ctx, a) -> int:
     pts = read_json(ctx.points_path(a.sheet))
     if not pts:
@@ -637,7 +687,7 @@ def cmd_fit(ctx: Ctx, a) -> int:
         raise SystemExit(f"the saved copy of {a.sheet} does not match its manifest sha256")
     cps = refresh_sheet_points(ctx, cps)
     try:
-        fitted = F.fit(cps, a.kind)
+        fitted = F.fit(cps, a.kind, pts.get("panels") or None)
         foot = F.footprint(fitted, pts["neatline_px"])
     except ValueError as e:
         raise SystemExit(str(e))
@@ -667,15 +717,21 @@ def cmd_fit(ctx: Ctx, a) -> int:
         "transform": fitted.transform_json(),
         "residual_m": round(residual, 3),
         "neatline_px": pts["neatline_px"],
+    }
+    if fitted.panels is not None:
+        placement["panels"] = fitted.panels_json()
+    placement.update({
         "footprint": foot,
         "placed_by": os.environ.get("BEADS_ACTOR", "").strip() or "unknown",
         "placed_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-    }
+    })
     dest = ctx.placement_path(a.sheet)
     write_json(dest, placement)
     save_points(ctx, a.sheet, pts)
     print(f"placed {a.sheet}: {fitted.kind}, {len(cps)} points, residual RMS {residual:.2f} m "
           f"(leave-one-out RMS of the misses: {held})")
+    if fitted.panels is not None:
+        print("  panels: " + ", ".join(f"{p['id']} {p['offset_px']}" for p in fitted.panels.items))
     for n, p in enumerate(out_points, 1):
         print(f"  {n}: {point_label(p)}  residual {p['residual_m']:.2f} m")
     print(dest)
@@ -763,6 +819,16 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("sheet")
     s.add_argument("corners", nargs="+", metavar="PX,PY")
     s.set_defaults(func=cmd_neatline)
+
+    s = sub.add_parser("panel", parents=[common],
+                       help="set or drop one panel of a sheet mounted in panels (docs/DATA.md \"Panels\")")
+    s.add_argument("sheet")
+    s.add_argument("id", help="panel id, such as left or top-right")
+    s.add_argument("corners", nargs="*", metavar="PX,PY", help="the panel's paper on the scan, corners in order")
+    s.add_argument("--offset", type=float, nargs=2, metavar=("DX", "DY"),
+                   help="pixels that move the panel onto the continuous sheet; one panel has 0 0")
+    s.add_argument("--drop", action="store_true", help="remove the panel")
+    s.set_defaults(func=cmd_panel)
 
     s = sub.add_parser("fit", parents=[common], help="fit the placement and write data/sheets/<era>/<sheet>.json")
     s.add_argument("sheet")

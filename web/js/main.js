@@ -1,11 +1,11 @@
 // Starts the page: reads the era list, draws the map on today at city zoom over the whole city outline,
-// sets up the era stepper and the era banner, then hands the page to the search, card and history
-// modules. The cursor starts in the search box.
+// sets up the era stepper (each era with fill.js's meter of how much of it is filled in) and the era
+// banner, then hands the page to the search, card and history modules. The cursor starts in the search box.
 //
 // window.lotByLot is the app object every module gets from init(app):
 //   state    state.js store: era, zoom, selection, eras
-//   map      map.js hooks;  nav  nav.js;  search, card, history  their modules
-//   eras     build/eras.json "eras", in year order
+//   map      map.js hooks;  nav  nav.js;  search, card, history, live  their modules
+//   eras     build/eras.json "eras", in year order; refreshEras() reads it again (live.js, on a new build)
 //   build    "/build/"; store "/store/" (the source store, so a source opens its saved copy)
 //   el       the page's elements (below)
 
@@ -15,6 +15,8 @@ import * as nav from "./nav.js";
 import * as search from "./search.js";
 import * as card from "./card.js";
 import * as history from "./history.js";
+import * as live from "./live.js";
+import * as fill from "./fill.js";
 
 const BUILD = "/build/";
 const STORE = "/store/";
@@ -35,6 +37,7 @@ function elements() {
     bannerKind: $("era-banner-kind"),
     bannerSource: $("era-banner-source"),
     eraList: $("era-list"),
+    fillNote: $("era-fill-note"),
     previous: $("era-previous"),
     next: $("era-next"),
     animatedHistory: $("animated-history"),
@@ -44,6 +47,7 @@ function elements() {
     sourcePanel: $("source-panel"),
     status: $("map-status"),
     zoomNote: $("zoom-note"),
+    liveNotice: $("live-notice"),
   };
 }
 
@@ -51,8 +55,9 @@ function kindWord(era) {
   return KIND_WORDS[era.kind] || era.kind;
 }
 
-function setupStepper(app) {
+function renderEraList(app) {
   const {el, eras} = app;
+  el.eraList.replaceChildren();
   for (const era of eras) {
     const li = document.createElement("li");
     const button = document.createElement("button");
@@ -60,18 +65,23 @@ function setupStepper(app) {
     button.className = `era-list-item era-list-item--${era.kind}`;
     button.dataset.era = era.era;
     button.dataset.kind = era.kind;
-    button.title = `${era.label}: ${kindWord(era)}, from ${era.title}`;
     const label = document.createElement("span");
     label.className = "era-list-label";
     label.textContent = era.label;
     const kind = document.createElement("span");
     kind.className = "era-list-kind";
     kind.textContent = kindWord(era);
-    button.append(label, kind);
+    button.append(label, kind, fill.meter(era));
     button.addEventListener("click", () => app.map.setEra(era.era));
     li.append(button);
     el.eraList.append(li);
+    fill.attach(button, era, el.fillNote, `${kindWord(era)}, from ${era.title}`);
   }
+}
+
+function setupStepper(app) {
+  const {el} = app;
+  renderEraList(app);
   el.previous.addEventListener("click", () => step(app, -1));
   el.next.addEventListener("click", () => step(app, 1));
   document.addEventListener("keydown", (event) => {
@@ -133,6 +143,17 @@ async function fetchJSON(path) {
   return r.ok ? r.json() : null;
 }
 
+async function refreshEras(app) {
+  // a new build can add or rename eras; the era on show stays on show
+  const list = await fetchJSON(`${BUILD}eras.json`);
+  const eras = (list && list.eras) || [];
+  if (!eras.length || JSON.stringify(eras) === JSON.stringify(app.eras)) return;
+  app.eras = eras;
+  app.state.set({eras});
+  renderEraList(app);
+  showEra(app, app.state.get().era);
+}
+
 async function start() {
   const el = elements();
   const list = await fetchJSON(`${BUILD}eras.json`);
@@ -140,11 +161,13 @@ async function start() {
   if (!eras.length) {
     el.status.hidden = false;
     el.status.textContent = "No built files were found. Run make build, then make run.";
+    live.waitForBuild(BUILD); // make live: the page opens itself once the first build lands
     return;
   }
   const first = eras.find((e) => e.era === "today") || eras[eras.length - 1];
   const state = createState({era: first.era, eras});
-  const app = {state, map, nav, search, card, history, eras, build: BUILD, store: STORE, el};
+  const app = {state, map, nav, search, card, history, live, eras, build: BUILD, store: STORE, el};
+  app.refreshEras = () => refreshEras(app);
   window.lotByLot = app;
 
   setupStepper(app);
@@ -159,6 +182,7 @@ async function start() {
   card.init(app);
   search.init(app);
   history.init(app);
+  live.init(app);
   showBuilt(app);
   el.search.focus();
   document.body.dataset.ready = "true";

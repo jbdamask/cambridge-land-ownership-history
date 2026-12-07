@@ -1,0 +1,234 @@
+{
+  "sheet": "1873-pN",
+  "era": "1873",
+  "image": {
+    "width": 8341,
+    "height": 5077,
+    "sha256": "6518016c1a39df185f4cf437e1cf4207af235126f9026a51c514c810acac36ec"
+  },
+  "control_points": [
+    {
+      "px": 3349,
+      "py": 1356,
+      "x": 232039.084,
+      "y": 901030.269,
+      "intersection": "Magazine St & Putnam Ave",
+      "residual_m": 14.431
+    },
+    {
+      "px": 3222,
+      "py": 1830,
+      "x": 231973.765,
+      "y": 900949.311,
+      "intersection": "Magazine St & Chestnut St",
+      "residual_m": 11.088
+    },
+    {
+      "px": 3821,
+      "py": 2515,
+      "x": 232034.533,
+      "y": 900773.541,
+      "intersection": "Pearl St & Henry St",
+      "residual_m": 8.254
+    },
+    {
+      "px": 4556,
+      "py": 2645,
+      "x": 232164.774,
+      "y": 900674.079,
+      "intersection": "Brookline St & Henry St",
+      "residual_m": 4.023
+    },
+    {
+      "px": 5152,
+      "py": 2717,
+      "x": 232277.502,
+      "y": 900599.555,
+      "intersection": "Sidney St & Henry St",
+      "residual_m": 1.64
+    },
+    {
+      "px": 4781,
+      "py": 1739,
+      "x": 232292.147,
+      "y": 900837.577,
+      "intersection": "Brookline St & Putnam Ave",
+      "residual_m": 4.86
+    },
+    {
+      "px": 5367,
+      "py": 1855,
+      "x": 232399.035,
+      "y": 900755.628,
+      "intersection": "Sidney St & Putnam Ave",
+      "residual_m": 1.228
+    },
+    {
+      "px": 2600,
+      "py": 1262,
+      "x": 231899.043,
+      "y": 901142.499,
+      "intersection": "Pleasant St & Putnam Ave",
+      "residual_m": 9.195
+    },
+    {
+      "px": 3588,
+      "py": 619,
+      "x": 232155.767,
+      "y": 901174.366,
+      "intersection": "Magazine St & Hamilton St",
+      "residual_m": 3.249
+    },
+    {
+      "px": 5915,
+      "py": 1982,
+      "x": 232499.192,
+      "y": 900679.224,
+      "intersection": "Waverly St & Putnam Ave",
+      "residual_m": 2.765
+    },
+    {
+      "px": 4452,
+      "py": 3106,
+      "x": 232103.314,
+      "y": 900582.632,
+      "intersection": "Brookline St & Granite St",
+      "residual_m": 4.58
+    },
+    {
+      "px": 4242,
+      "py": 760,
+      "x": 232274.137,
+      "y": 901079.259,
+      "intersection": "Pearl St & Hamilton St",
+      "residual_m": 2.167
+    },
+    {
+      "px": 4659,
+      "py": 2191,
+      "x": 232228.313,
+      "y": 900756.024,
+      "intersection": "Brookline St & Chestnut St",
+      "residual_m": 3.269
+    },
+    {
+      "px": 2441,
+      "py": 1705,
+      "x": 231834.02,
+      "y": 901062.236,
+      "intersection": "Pleasant St & Chestnut St",
+      "residual_m": 5.474
+    },
+    {
+      "px": 5232,
+      "py": 2288,
+      "x": 232335.1,
+      "y": 900673.783,
+      "intersection": "Sidney St & Chestnut St",
+      "residual_m": 5.909
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.19926861667445156,
+      -0.08985135052421593,
+      231496.51546436673,
+      -0.09366099916519019,
+      -0.20231677536408493,
+      901632.4084277496
+    ],
+    "to_pixel": [
+      4.15256947847053,
+      -1.8418768070313374,
+      699391.4022515047,
+      -1.9175916360946283,
+      -4.082634628132125,
+      4124953.611851729
+    ]
+  },
+  "residual_m": 6.569,
+  "neatline_px": [
+    [
+      809,
+      444
+    ],
+    [
+      1700,
+      444
+    ],
+    [
+      1700,
+      230
+    ],
+    [
+      2050,
+      230
+    ],
+    [
+      2050,
+      444
+    ],
+    [
+      7634,
+      444
+    ],
+    [
+      7634,
+      4804
+    ],
+    [
+      809,
+      4804
+    ],
+    [
+      809,
+      444
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1161733,
+          42.3630618
+        ],
+        [
+          -71.1209765,
+          42.3551363
+        ],
+        [
+          -71.1045049,
+          42.3493258
+        ],
+        [
+          -71.0997,
+          42.3572507
+        ],
+        [
+          -71.1131777,
+          42.3620053
+        ],
+        [
+          -71.1129419,
+          42.3623943
+        ],
+        [
+          -71.1137867,
+          42.3626923
+        ],
+        [
+          -71.1140225,
+          42.3623033
+        ],
+        [
+          -71.1161733,
+          42.3630618
+        ]
+      ]
+    ]
+  },
+  "placed_by": "unknown",
+  "placed_at": "2026-12-07"
+}

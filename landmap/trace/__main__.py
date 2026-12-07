@@ -35,6 +35,8 @@ Checking
   status [--edition <era>]              counts per edition, and for recorded plans (era plans)
   crops [--check]                       cut every crop again from the store, earlier readings' crops
                                         included (boxes from readings.jsonl); --check compares
+  re-place <era> [--sheet S] [--check]  after a sheet is placed again (georef fit, panels): every lot's
+                                        and name point's map geometry from its sheet pixels again
 
 The tracer and reader are BEADS_ACTOR on keep, the vertex commands, add, name, no-name and
 name-point; the checker is BEADS_ACTOR on check, and is refused when it is the lot's tracer or reader.
@@ -67,6 +69,7 @@ PLANS = "plans"  # the era of every recorded plan (docs/DATA.md "Recorded plans"
 LOT_PROPS = ("kind", "lot", "sheet", "status", "polygon_px", "reading", "name", "crop", "crop_box_px", "tracer",
              "reader")
 POINT_PROPS = ("kind", "id", "sheet", "point_px", "reading", "name", "crop", "crop_box_px", "reader")
+RE_PLACE_TOL_M = 0.05  # re-place: a vertex this far from where the placement puts it has moved (WGS84 rounding is ~1 cm)
 SAME_LOT_IOU = 0.5  # extract --again skips a candidate overlapping a lot already there this much
 
 
@@ -733,6 +736,48 @@ def cmd_status(ctx: Ctx, a) -> int:
     return 0
 
 
+def cmd_re_place(ctx: Ctx, a) -> int:
+    """After a sheet is placed again (fit, panels): each lot's and name point's WGS84 geometry from its
+    sheet pixels through the sheet's current placement. --check writes nothing and exits 1 when any
+    feature has moved by more than RE_PLACE_TOL_M."""
+    fc = ctx.load_lots(a.era)
+    fits: dict[str, F.Fit] = {}
+    moved, worst, n = [], 0.0, 0
+    for f in fc["features"]:
+        p = f["properties"]
+        if a.sheet and p.get("sheet") != a.sheet:
+            continue
+        sheet = p["sheet"]
+        if sheet not in fits:
+            fits[sheet] = ctx.fit(sheet)
+        if p.get("kind") == "name_point":
+            geom = X.point_px_to_wgs84(fits[sheet], *p["point_px"])
+        else:
+            geom = X.ring_px_to_wgs84(fits[sheet], p["polygon_px"])
+        old = [F.from_wgs84(*c) for c in (shape(f["geometry"]).exterior.coords if geom["type"] == "Polygon"
+                                         else [f["geometry"]["coordinates"]])]
+        new = [F.from_wgs84(*c) for c in (shape(geom).exterior.coords if geom["type"] == "Polygon"
+                                         else [geom["coordinates"]])]
+        d = max((float(np.hypot(o[0] - w[0], o[1] - w[1])) for o, w in zip(old, new)), default=0.0)
+        if len(old) != len(new):
+            d = float("inf")
+        n += 1
+        worst = max(worst, d)
+        if d > RE_PLACE_TOL_M:
+            moved.append((P.item_id(f), d))
+        f["geometry"] = geom
+    what = f"{n} feature(s) of era {a.era}" + (f" on {a.sheet}" if a.sheet else "")
+    if a.check:
+        for item, d in moved:
+            print(f"  {item}: {d:.2f} m from where its sheet's placement puts it")
+        print(f"{what}: {len(moved)} not where the current placement puts them")
+        return 1 if moved else 0
+    if moved:
+        ctx.save_lots(a.era, fc)
+    print(f"{what}: {len(moved)} moved, by at most {worst:.2f} m")
+    return 0
+
+
 def cmd_crops(ctx: Ctx, a) -> int:
     if not ctx.store.is_dir():
         print(f"skipped: no source store at {ctx.store}, so no crop can be cut again here")
@@ -875,6 +920,10 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("area")
     s = cmd("status", cmd_status, "counts per edition")
     s.add_argument("--edition")
+    s = cmd("re-place", cmd_re_place, "after a sheet is placed again: lots' map geometry from their sheet pixels")
+    s.add_argument("era")
+    s.add_argument("--sheet", help="only the lots on this sheet")
+    s.add_argument("--check", action="store_true", help="write nothing; exit 1 when a lot is not where it belongs")
     s = cmd("crops", cmd_crops, "cut every crop again from the store")
     s.add_argument("--check", action="store_true", help="compare instead of writing; exit 1 on any difference")
     return ap

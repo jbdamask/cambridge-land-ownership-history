@@ -1,0 +1,186 @@
+{
+  "sheet": "1930-p28",
+  "era": "1930",
+  "image": {
+    "width": 8786,
+    "height": 5407,
+    "sha256": "c85a9241d1e547b1b7b4ade7086207968dadf2d21df9729d541170946467de13"
+  },
+  "control_points": [
+    {
+      "px": 7455,
+      "py": 4575,
+      "x": 230968.734,
+      "y": 904651.647,
+      "intersection": "Massachusetts Ave & Russell St",
+      "residual_m": 3.112
+    },
+    {
+      "px": 7122,
+      "py": 3216,
+      "x": 230849.971,
+      "y": 904790.106,
+      "intersection": "Massachusetts Ave & Chester St",
+      "residual_m": 1.627
+    },
+    {
+      "px": 2808,
+      "py": 2830,
+      "x": 230309.203,
+      "y": 904570.494,
+      "intersection": "Pemberton St & Sargent St",
+      "residual_m": 5.232
+    },
+    {
+      "px": 3590,
+      "py": 925,
+      "x": 230297.919,
+      "y": 904835.631,
+      "intersection": "Rindge Ave & Sargent St",
+      "residual_m": 6.282
+    },
+    {
+      "px": 6535,
+      "py": 957,
+      "x": 230657.773,
+      "y": 905019.121,
+      "intersection": "Massachusetts Ave & Meacham Rd",
+      "residual_m": 3.37
+    },
+    {
+      "px": 6922,
+      "py": 2455,
+      "x": 230784.055,
+      "y": 904868.489,
+      "intersection": "Massachusetts Ave & Haskell St",
+      "residual_m": 1.87
+    },
+    {
+      "px": 4985,
+      "py": 2145,
+      "x": 230537.227,
+      "y": 904787.137,
+      "intersection": "Rindge Ave & Yerxa Rd",
+      "residual_m": 2.686
+    },
+    {
+      "px": 3607,
+      "py": 3005,
+      "x": 230419.157,
+      "y": 904604.242,
+      "intersection": "Van Norden St & Middlesex St",
+      "residual_m": 3.168
+    },
+    {
+      "px": 4340,
+      "py": 3440,
+      "x": 230532.082,
+      "y": 904591.675,
+      "intersection": "Van Norden St & Yerxa Rd",
+      "residual_m": 3.878
+    },
+    {
+      "px": 5610,
+      "py": 4640,
+      "x": 230750.21,
+      "y": 904533.677,
+      "intersection": "Pemberton St & Fairfield St",
+      "residual_m": 0.563
+    },
+    {
+      "px": 4890,
+      "py": 4600,
+      "x": 230658.465,
+      "y": 904496.763,
+      "intersection": "Haskell St & Pemberton St",
+      "residual_m": 3.602
+    },
+    {
+      "px": 2303,
+      "py": 2465,
+      "x": 230238.538,
+      "y": 904585.241,
+      "intersection": "Sherman St & Pemberton St",
+      "residual_m": 5.373
+    },
+    {
+      "px": 2025,
+      "py": 3205,
+      "x": 230242.991,
+      "y": 904483.202,
+      "intersection": "Sherman St & Bolton St",
+      "residual_m": 2.489
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.1195745551156279,
+      0.055638299027857316,
+      229820.76973571043,
+      0.060987877232297545,
+      -0.115744204415452,
+      904728.9044271214
+    ],
+    "to_pixel": [
+      6.715544046183455,
+      3.2273812506861366,
+      -4463276.104845138,
+      3.538478118508811,
+      -6.9368944190676975,
+      5462793.555566398
+    ]
+  },
+  "residual_m": 3.666,
+  "neatline_px": [
+    [
+      1025,
+      345
+    ],
+    [
+      7996,
+      337
+    ],
+    [
+      8022,
+      4973
+    ],
+    [
+      1058,
+      5027
+    ],
+    [
+      1025,
+      345
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1360975,
+          42.3926979
+        ],
+        [
+          -71.1329141,
+          42.3878272
+        ],
+        [
+          -71.1228148,
+          42.3916745
+        ],
+        [
+          -71.1259567,
+          42.3965013
+        ],
+        [
+          -71.1360975,
+          42.3926979
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-0nt",
+  "placed_at": "2026-12-07"
+}

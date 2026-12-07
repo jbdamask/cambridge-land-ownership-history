@@ -11,8 +11,14 @@ under its `owner`). `share` is the winner's fraction of the whole tile's area. O
 whose key sorts first wins. A tile nothing in the era covers (streets, water) is left out of that era's
 hex.json and drawn empty.
 
+How much of each era is filled in: from the same lots and ground, each era's `filled` in build/eras.json
+gives the shares of the ground the era draws inside the city outline that have an owner from a saved
+source (shade `owner` or `condo`), are "not yet transcribed" and are fog. Ground two features cover is
+counted once, under the first of those three; a name point has no area and is not counted.
+
 Reads: build/city.geojson, build/eras.json and each era's lots.geojson (with color_index, so colors runs
-first). Writes: build/hex/grid.geojson and build/eras/<era>/hex.json (docs/DATA.md "Built files").
+first). Writes: build/hex/grid.geojson, build/eras/<era>/hex.json and each era's `filled` in
+build/eras.json (docs/DATA.md "Built files").
 """
 from __future__ import annotations
 
@@ -27,6 +33,9 @@ from landmap.build import geo
 from landmap.build import today as T
 
 SHARE_DIGITS = 4  # significant digits, so a tile only slightly covered keeps a share above 0
+FILLED_DIGITS = 6  # decimal places of an era's `filled` shares, so a few lots keep a share above 0
+# each `filled` key and the shades it counts, in the order ground two features cover is counted under
+FILLED = (("owner", ("owner", "condo")), ("not_yet_transcribed", ("not_yet_transcribed",)), ("fog", ("fog",)))
 
 
 def hexagon(q: int, r: int, radius: float) -> Polygon:
@@ -87,6 +96,23 @@ def majority(tiles: list[tuple[str, Polygon]], feats: list[dict], geoms: np.ndar
     return out
 
 
+def filled(city, feats: list[dict], geoms: np.ndarray) -> dict[str, float] | None:
+    """The shares of the ground an era draws inside `city` (EPSG:26986) that have an owner, are "not yet
+    transcribed" and are fog, by area; None when the era draws no ground there."""
+    left = city
+    areas = {}
+    for key, shades in FILLED:
+        mine = [g for f, g in zip(feats, geoms)
+                if f["properties"].get("kind") in ("lot", "ground") and f["properties"].get("shade") in shades]
+        part = shapely.intersection(shapely.union_all(mine), left) if mine else Polygon()
+        areas[key] = float(part.area)
+        left = shapely.difference(left, part)
+    total = sum(areas.values())
+    if total <= 0:
+        return None
+    return {k: round(a / total, FILLED_DIGITS) for k, a in areas.items()}
+
+
 def build(data_dir: Path, store_dir: Path, out_dir: Path) -> None:
     out_dir = Path(out_dir)
     radius = float(geo.config()["hex_radius_m"])
@@ -96,8 +122,13 @@ def build(data_dir: Path, store_dir: Path, out_dir: Path) -> None:
     wgs = geo.to_wgs84([t for _, t in tiles])
     T._write_json(out_dir / "hex" / "grid.geojson", {"type": "FeatureCollection", "features": [
         {"type": "Feature", "properties": {"hex": hid}, "geometry": mapping(g)} for (hid, _), g in zip(tiles, wgs)]})
-    for e in geo.era_list(out_dir):
+    eras = geo.era_list(out_dir)
+    for e in eras:
+        e["filled"] = None
         feats = geo.features(out_dir, e["era"])
         if not geo.era_dir(out_dir, e["era"]).is_dir():
             continue
-        T._write_json(geo.era_dir(out_dir, e["era"]) / "hex.json", majority(tiles, feats, geo.shapes_map(feats)))
+        geoms = geo.shapes_map(feats)
+        T._write_json(geo.era_dir(out_dir, e["era"]) / "hex.json", majority(tiles, feats, geoms))
+        e["filled"] = filled(city, feats, geoms)
+    T._write_json(out_dir / "eras.json", {"eras": eras})
