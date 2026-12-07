@@ -170,7 +170,9 @@ def sha256_file(p: Path) -> str:
 def open_image(p: Path):
     from PIL import Image
 
-    Image.MAX_IMAGE_PIXELS = None  # atlas sheets are large scans, not decompression bombs
+    # Atlas sheets are large scans, not decompression bombs: raise the limit to a bound no scan reaches,
+    # the same one landmap/build/sources.py sets, rather than switch it off process-wide.
+    Image.MAX_IMAGE_PIXELS = 2_000_000_000
     return Image.open(p)
 
 
