@@ -36,9 +36,33 @@ An owner record id is never shared across eras: "Owners belong to one era" in th
 
 ## Source store
 
-Every raw file fetched is saved once in the source store, outside the repo. Its root is `source_store` in `config/paths.json` (default `~/.cambridge-land-ownership-history/sources/`). `landmap.paths.source_store()` resolves it: it expands `~`, takes a relative path from the repo root, and the environment variable `CAMBRIDGE_SOURCE_STORE` overrides the file (tests point it at `tests/fixtures/store/`).
+Every raw file fetched is saved once in the source store, outside the repo. The store has two parts:
 
-Inside the store a saved copy lives at `<group>/<dataset id>/<file name as served>`, such as `city/city-parcels-fy2027/ASSESSING_ParcelsFY2027.geojson` or `atlas-1873/atlas-1873-hopkins/<file>.jpg`. The store is never deleted and never edited; a changed file is a new saved copy with its own manifest row.
+- **The bucket**, the store of record: the private S3 bucket `source_bucket` in `config/paths.json` (`cambridge-land-ownership-history-sources`, region `source_region`), reached with the credentials of the AWS profile `source_profile` (`sandbox`). No key is in the repo. The template and costs are in `infra/README.md`.
+- **The local cache**, one folder on this machine that every worktree shares, so agents can read the bytes from disk. Its root is `source_store` in `config/paths.json` (default `~/.cambridge-land-ownership-history/sources/`), never inside a worktree. `landmap.paths.source_store()` resolves it: it expands `~`, takes a relative path from the repo root, and the environment variable `CAMBRIDGE_SOURCE_STORE` overrides the file (tests point it at `tests/fixtures/store/`). The cache also holds `ledger.jsonl` (the manifest rows of every copy saved through this cache, so a tree whose manifest has not landed yet still finds them) and `.fetch.lock` (the time of the last request to a site, shared by every agent for the pace).
+
+A saved copy lives at `<group>/<dataset id>/<file name as served>`, such as `city/city-parcels-fy2027/ASSESSING_ParcelsFY2027.geojson` or `atlas-1873/atlas-1873-hopkins/<file>.jpg`. That path is both its object key in the bucket and its path in the cache. Its object carries its sha256 twice: S3's own SHA-256 checksum, which S3 checks on upload, and the metadata field `sha256` in hexadecimal. The store is never edited, and the bucket keeps every version of every object; a changed file is a new saved copy with its own manifest row.
+
+`landmap.store` does all reading and writing:
+
+- **A fetch** looks the URL up in every manifest and the ledger. A listed copy comes from the cache, or, when the cache lacks it, is downloaded from the bucket into the cache; the original site is not asked again. An unlisted URL is fetched at one request every 5 seconds or slower, saved in the cache, recorded in the manifest and the ledger, then uploaded. A fetch is done only when the bucket holds the bytes with the row's sha256. If the upload fails, the row stays recorded and the copy stays in the cache, the fetch raises an error, and `upload` sends the copy later.
+- **Code that reads a saved copy** calls `Store.path(row)` (or `Store.get(url)`) rather than joining the cache root and `store_path` itself, so an evicted copy comes back from the bucket. The build (`landmap.build.today`) and `landmap.georef` do this. The local server's `/store/` route will serve the same way: from the cache, and from the bucket on a miss.
+
+| Command (`.venv/bin/python -m landmap.store ...`) | What it does |
+|---|---|
+| `get <url>` | Prints the saved copy's path in the cache, downloading it from the bucket first when the cache lacks it |
+| `where [<url>]` | Prints the cache root, or where the URL's copy goes in the cache, without downloading |
+| `add <file> <url> <group> --dataset <id> --title <title> [--sheet <id>]` | Registers a copy saved through the Claude in Chrome extension: copies it into the cache, records the row and uploads it |
+| `upload` | Sends every copy listed in a manifest or the ledger that the bucket lacks. A cached copy whose sha256 differs from its row is reported and not sent |
+| `verify` | Checks every listed copy against the bucket by size and sha256, with one HEAD request per copy and no download |
+| `verify --download` | Also downloads each object and re-hashes its bytes |
+| `verify --local` | Re-hashes the copies in the local cache instead |
+| `evict --all` | Deletes from the cache every copy the bucket holds with a matching sha256 |
+| `evict --older-than DAYS` | The same, only for copies not read or written in DAYS days (the file's access time; `get` and every read through `Store.path` update it) |
+
+Eviction keeps a copy the bucket lacks or holds with different bytes, the ledger, the lock and any file no row lists (such as a `.part` file a running harvest is still writing). Nothing in the bucket is ever deleted by these commands.
+
+The fast tests never touch AWS: `Store` takes the bucket as an argument, the tests pass an in-memory fake, and `tests/conftest.py` makes any test that reaches the real bucket fail.
 
 The registry's site serves files under names it generates for each session, so registry copies are named by what they hold instead:
 
