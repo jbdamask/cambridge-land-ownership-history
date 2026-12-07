@@ -47,13 +47,16 @@ def sheet_row(rows: list[dict], sheet: dict, sha256: str | None = None) -> dict 
     return by_sha[-1] if by_sha else None
 
 
-def atlas_source(era: str, lot: dict, row: dict, sheet: dict, scale: float | None) -> dict:
+def atlas_source(era: str, lot: dict, row: dict, sheet: dict, scale: float | None,
+                 key_row: dict | None = None) -> dict:
     """The source record of one traced lot's owner, or of a name point's. `lot` is the lot's (or name
     point's) properties in data/transcription/<era>/lots.geojson, `row` its sheet's manifest row, `sheet` the
     sheet's entry in editions.json. The edition is the era's entry in eras.json (same `dataset`). A lot has
     its ring in `outline_px` and `point_px` null; a name point has `outline_px` null and its place in
-    `point_px`."""
+    `point_px`. A name read from a key list (the lot's `key`) also names the key page: `key_row` is that
+    page's manifest row, and `crop` stays the crop of the lot's printed number on the plate."""
     sid = sheet["sheet"]
+    key = lot.get("key")
     return {
         "id": f"{era}:{lot.get('lot') or lot['id']}",
         "kind": "atlas",
@@ -70,6 +73,21 @@ def atlas_source(era: str, lot: dict, row: dict, sheet: dict, scale: float | Non
         "sheet_scale": scale,
         "outline_px": lot.get("polygon_px"),
         "point_px": lot.get("point_px"),
+        "key": key_source(key, key_row) if key else None,
+    }
+
+
+def key_source(key: dict, row: dict) -> dict:
+    """The key page a name was read from (docs/DATA.md "eras/<era>/sources.json", `key`): the page's
+    manifest row's title, URL, store path and fetch date, and the crop of the row the name is in."""
+    return {
+        "sheet": key["sheet"],
+        "title": row["title"],
+        "url": row["url"],
+        "store_path": row["store_path"],
+        "fetched_at": row["fetched_at"],
+        "crop": key.get("crop"),
+        "crop_box_px": key.get("crop_box_px"),
     }
 
 
