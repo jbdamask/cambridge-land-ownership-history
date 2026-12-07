@@ -8,6 +8,7 @@
     "no_name_on_city_row": "The city's property database for that year has rows for the lot's map-lot ID, and none of them names an owner.",
     "no_name_on_unit_row": "The city's property database for that year has a row for the condominium unit, and its owner field names no owner.",
     "no_name_on_sheet": "The atlas sheet covers the lot and writes no owner's name on it.",
+    "no_owner_read": "A copy of the city's property database for that year has a row for the lot or unit whose owner text runs the owner's name and mailing address together, and no city record for that map-lot spells a name the text begins with, so no owner is read from it.",
     "no_sheet_covers": "The era's placed atlas sheets do not cover this ground.",
     "no_unit_row": "The city's property database for that year marks the lot a condominium building and names no owner of any unit in it.",
     "not_confirmed_online": "The source is not confirmed online: where it is served, or what it holds, could not be checked.",

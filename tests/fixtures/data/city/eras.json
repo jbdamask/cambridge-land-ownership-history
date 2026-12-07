@@ -33,7 +33,50 @@
         ],
         "unit": "Account Number"
       },
-      "note": "Fixture entry: the keys of data/city/eras.json's 2014 era, over a cut of the 2026-12-07 copies (bead cambridge-land-ownership-history-3e1). The cut keeps every row of 23 FY2015 parcels: the 20 of the today fixture's block (165-59 has no row; 168-33 and 168-38 have only unit rows, so they are condominiums), 189-9 (one non-unit row and two unit rows whose Account Number begins 189-8), 14-1038 (Account Number 14-1038-AP on two unit rows, Building No 1 and 2) and 267E-269 (no row). It adds 3 rows with GIS ID 0 whose Account Number begins 267E-269, 1 other GIS ID 0 row and the fragment row, none of which joins a parcel."
+      "owner_text": {
+        "file": "ASSESSING_PropertyDatabase_FY2015.csv",
+        "lot_id": "GISID",
+        "map_lot": "Map/Lot",
+        "pid": "PID",
+        "unit": "Unit",
+        "address": "Address",
+        "property_class": "PropertyClass",
+        "fiscal_year": "YearOfAssessment",
+        "owners": "Owners",
+        "condo_building_classes": [
+          "CONDO-BLDG"
+        ],
+        "names": [
+          {
+            "dataset": "city-property-fy2015",
+            "file": "Cambridge_Property_Database_FY2015.csv",
+            "map_lot": "Account Number",
+            "owner": "Owner Name",
+            "co_owner": "Owner's Name2",
+            "pid": "Account Number",
+            "fiscal_year": null,
+            "sale_date": null,
+            "sale_date_format": null,
+            "no_value": []
+          },
+          {
+            "dataset": "city-property-fy2016-fy2027",
+            "file": "eey2-rv59.csv",
+            "map_lot": "Map/Lot",
+            "owner": "Owner_Name",
+            "co_owner": "Owner_CoOwnerName",
+            "pid": "PID",
+            "fiscal_year": "YearOfAssessment",
+            "sale_date": "SaleDate",
+            "sale_date_format": "%m/%d/%Y",
+            "no_value": [
+              "None"
+            ]
+          }
+        ],
+        "note": "Fixture entry: the keys of data/city/eras.json's 2014 owner_text, over a cut of the 2026-12-07 copies (bead cambridge-land-ownership-history-m5u)."
+      },
+      "note": "Fixture entry: the keys of data/city/eras.json's 2014 era, over a cut of the 2026-12-07 copies (bead cambridge-land-ownership-history-3e1). The cut keeps every row of 25 FY2015 parcels: the 20 of the today fixture's block (165-59 has no row; 168-33 and 168-38 have only unit rows, so they are condominiums), 189-9 (one non-unit row and two unit rows whose Account Number begins 189-8), 14-1038 (Account Number 14-1038-AP on two unit rows, Building No 1 and 2), 267E-269, 29-45 and 261-65 (no row). It adds 3 rows with GIS ID 0 whose Account Number begins 267E-269, 1 other GIS ID 0 row and the fragment row, none of which joins a parcel. The GIS repository's FY2015 copy is cut to 13 rows: 7 of 267E-269 (its first CONDO-BLDG row and units 101 to 104, 303 and 501), 29-45, 261-65 and the 4 of 254-100, a lot the portal copy has rows for. The FY2016-FY2027 copy is cut to 9 rows: 29-45 in FY2016 (CAMBRIDGE REDEVELOPMENT AUTHORITY, sale 01/01/1900) and FY2020 (UNITED STATES OF AMERICA, sale 07/07/1976, a name the owner text does not begin with); 261-65 in FY2016 and FY2019 (sales 07/22/2014 and 04/20/2017, after the era's date); 267E-269 units 104 (sale 10/23/2007), 303 (no sale date) and 501 (FY2016 sale 09/11/2014, FY2027 sale 07/15/2016); and 254-100-41B in FY2016."
     },
     {
       "era": "2020",
