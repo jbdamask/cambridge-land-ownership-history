@@ -1,12 +1,13 @@
 """The open page picks up a new build (make live, web/js/live.js; bead cambridge-land-ownership-history-0xu).
 
 A change of build/version.json reloads the era on show in place: the era, the zoom, the view and the open
-owner card stay, the new build's lots are drawn, and a notice gives the build's time and the landed
-commit's subject for a few seconds, then goes.
+owner card stay, the new build's lots are drawn, and a notice says "Map updated at <time>" for a few
+seconds, then goes; it never shows the landed commit's subject (bead arm.36).
 """
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -115,7 +116,9 @@ def test_a_new_build_reloads_the_era_in_place_and_says_so(page, live_build):
     notice = page.locator("#live-notice")
     assert notice.is_visible()
     text = notice.inner_text()
-    assert text.startswith("Map updated at ") and text.endswith(": Add the owners of one more plate")
+    # the build's time only: never the commit's subject (John, 2026-12-07)
+    assert re.fullmatch(r"Map updated at \d{1,2}:\d{2}(\s?[AP]M)?", text), text
+    assert "Add the owners" not in text
     assert notice.get_attribute("data-commit") == "b" * 40
     assert page.evaluate("window.lotByLot.live.check()") is False  # the same build is not picked up twice
     page.wait_for_function("document.getElementById('live-notice').hidden", timeout=15000)

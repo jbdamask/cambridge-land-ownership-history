@@ -1,13 +1,16 @@
 // Picks up a new build while the page is open. make live (landmap/live.py) rebuilds the map as work lands
 // on main and writes build/version.json {commit, subject, built_at}; this module reads that file every
 // POLL_MS. When its commit changes, it reloads the built files in place (the era list, the era on show, the
-// search index and the open owner card), keeping the era, the zoom, the view and the card, then shows a
-// small notice for NOTICE_MS: the build's time and the landed commit's subject. Under make run there is no
-// version.json, so it stops after the first read.
+// search index, the owner records the card and the legend read, and the open owner card), keeping the era,
+// the zoom, the view and the card, then shows a small notice for NOTICE_MS: "Map updated at <time>", the
+// build's time. The notice never shows the commit's subject: that is a message for the team, not the map's
+// user (John, 2026-12-07). Under make run there is no version.json, so it stops after the first read.
 //
 //   init(app)        called once by main.js after the other modules; reads version.json now and every POLL_MS
 //   check()          reads version.json once now and picks up a new build; resolves to true when it did
 //   waitForBuild(b)  for a page that found no built files: reloads the page once b + "eras.json" is there
+
+import * as sources from "./sources.js";
 
 export const POLL_MS = 30000;
 export const NOTICE_MS = 8000;
@@ -30,6 +33,7 @@ async function readVersion() {
 }
 
 async function pickUp() {
+  sources.forget();
   await app.refreshEras();
   await app.map.reload();
   if (app.search && app.search.reload) app.search.reload();
@@ -45,7 +49,7 @@ function timeOf(v) {
 function notice(v) {
   const el = app.el.liveNotice;
   if (!el) return;
-  el.textContent = `Map updated at ${timeOf(v)}: ${v.subject || "new build"}`;
+  el.textContent = `Map updated at ${timeOf(v)}`;
   el.dataset.commit = v.commit;
   el.hidden = false;
   clearTimeout(noticeTimer);
