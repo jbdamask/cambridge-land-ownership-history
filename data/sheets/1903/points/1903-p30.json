@@ -1,0 +1,121 @@
+{
+  "sheet": "1903-p30",
+  "era": "1903",
+  "image": {
+    "width": 8944,
+    "height": 5747,
+    "sha256": "5db9a0569ed87c2636f52173d98e5b7e10f4679481de3dfb0a48649c47600bb4"
+  },
+  "control_points": [
+    {
+      "px": 1838,
+      "py": 4062,
+      "x": 229801.49,
+      "y": 905415.591,
+      "intersection": "Whittemore Ave & Kimball St",
+      "residual_m": 6.239
+    },
+    {
+      "px": 3690,
+      "py": 4228,
+      "x": 230032.88,
+      "y": 905398.964,
+      "intersection": "Whittemore Ave & Magoun St",
+      "residual_m": 3.282
+    },
+    {
+      "px": 2467,
+      "py": 2887,
+      "x": 229878.587,
+      "y": 905549.992,
+      "intersection": "Harrison Ave & Columbus Ave",
+      "residual_m": 10.548
+    },
+    {
+      "px": 7531,
+      "py": 3769,
+      "x": 230509.713,
+      "y": 905479.821,
+      "intersection": "Camp St & Seven Pines Ave",
+      "residual_m": 10.662
+    },
+    {
+      "px": 6979,
+      "py": 4385,
+      "x": 230436.277,
+      "y": 905388.671,
+      "intersection": "Camp St & Fair Oaks St",
+      "residual_m": 3.679
+    },
+    {
+      "px": 7967,
+      "py": 4087,
+      "x": 230568.896,
+      "y": 905431.724,
+      "intersection": "Cameron Ave & Seven Pines Ave",
+      "residual_m": 8.313
+    },
+    {
+      "px": 7393,
+      "py": 4767,
+      "x": 230493.187,
+      "y": 905339.287,
+      "intersection": "Fair Oaks St & Cameron Ave",
+      "residual_m": 5.504
+    },
+    {
+      "px": 5937,
+      "py": 3981,
+      "x": 230300.196,
+      "y": 905433.406,
+      "intersection": "Massachusetts Ave & Washburn Ave",
+      "residual_m": 8.885
+    },
+    {
+      "px": 5470,
+      "py": 3514,
+      "x": 230238.044,
+      "y": 905493.281,
+      "intersection": "Massachusetts Ave & Clarendon Ave",
+      "residual_m": 10.426
+    },
+    {
+      "px": 3808,
+      "py": 2454,
+      "x": 230038.72,
+      "y": 905621.745,
+      "intersection": "Massachusetts Ave & Gladstone St",
+      "residual_m": 2.883
+    },
+    {
+      "px": 4258,
+      "py": 2694,
+      "x": 230093.054,
+      "y": 905590.668,
+      "intersection": "Massachusetts Ave & Newman St",
+      "residual_m": 1.646
+    }
+  ],
+  "neatline_px": [
+    [
+      945,
+      383
+    ],
+    [
+      8395,
+      383
+    ],
+    [
+      8395,
+      5375
+    ],
+    [
+      945,
+      5375
+    ],
+    [
+      945,
+      383
+    ]
+  ]
+}

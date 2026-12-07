@@ -1,0 +1,162 @@
+{
+  "sheet": "1903-p28",
+  "era": "1903",
+  "image": {
+    "width": 8958,
+    "height": 5771,
+    "sha256": "3ca9575e72d522218127d1a3ba341eb5528e9ffd01ac03319e7d0a30e9209401"
+  },
+  "control_points": [
+    {
+      "px": 7229,
+      "py": 2616,
+      "x": 230761.887,
+      "y": 904895.211,
+      "intersection": "Massachusetts Ave & Day St",
+      "residual_m": 3.287
+    },
+    {
+      "px": 7604,
+      "py": 5183,
+      "x": 230968.734,
+      "y": 904651.647,
+      "intersection": "Massachusetts Ave & Russell St",
+      "residual_m": 3.476
+    },
+    {
+      "px": 8396,
+      "py": 1193,
+      "x": 230785.935,
+      "y": 905123.436,
+      "intersection": "Orchard St & Meacham Rd",
+      "residual_m": 2.657
+    },
+    {
+      "px": 1900,
+      "py": 3275,
+      "x": 230242.991,
+      "y": 904483.202,
+      "intersection": "Sherman St & Bolton St",
+      "residual_m": 5.064
+    },
+    {
+      "px": 7000,
+      "py": 1120,
+      "x": 230634.514,
+      "y": 905047.032,
+      "intersection": "Massachusetts Ave & Rice St",
+      "residual_m": 5.168
+    },
+    {
+      "px": 7050,
+      "py": 1395,
+      "x": 230657.773,
+      "y": 905019.121,
+      "intersection": "Massachusetts Ave & Meacham Rd",
+      "residual_m": 3.917
+    },
+    {
+      "px": 3755,
+      "py": 1075,
+      "x": 230297.919,
+      "y": 904835.631,
+      "intersection": "Rindge Ave & Sargent St",
+      "residual_m": 2.645
+    },
+    {
+      "px": 3260,
+      "py": 777,
+      "x": 230227.849,
+      "y": 904840.779,
+      "intersection": "Rindge Ave & Sherman St",
+      "residual_m": 4.335
+    },
+    {
+      "px": 4287,
+      "py": 1443,
+      "x": 230379.274,
+      "y": 904829.297,
+      "intersection": "Rindge Ave & Middlesex St",
+      "residual_m": 4.817
+    },
+    {
+      "px": 7384,
+      "py": 3687,
+      "x": 230849.971,
+      "y": 904790.106,
+      "intersection": "Massachusetts Ave & Chester St",
+      "residual_m": 4.713
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.10423523944712726,
+      0.06596627299331045,
+      229833.9584903966,
+      0.06468557486601573,
+      -0.10674208799194403,
+      904709.5566013436
+    ],
+    "to_pixel": [
+      6.933710496357166,
+      4.285292883744126,
+      -5470547.105537342,
+      4.200689162412674,
+      -6.7685110981283145,
+      5158076.349332282
+    ]
+  },
+  "residual_m": 4.109,
+  "neatline_px": [
+    [
+      900,
+      390
+    ],
+    [
+      8560,
+      390
+    ],
+    [
+      8560,
+      5420
+    ],
+    [
+      900,
+      5420
+    ],
+    [
+      900,
+      390
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1362086,
+          42.3924702
+        ],
+        [
+          -71.1322068,
+          42.3876237
+        ],
+        [
+          -71.1224838,
+          42.392053
+        ],
+        [
+          -71.1264851,
+          42.3968998
+        ],
+        [
+          -71.1362086,
+          42.3924702
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-8ev",
+  "placed_at": "2026-12-07"
+}

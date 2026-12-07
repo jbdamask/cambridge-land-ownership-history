@@ -1,0 +1,178 @@
+{
+  "sheet": "1930-p33",
+  "era": "1930",
+  "image": {
+    "width": 8703,
+    "height": 5381,
+    "sha256": "31d7264faafa7cf698a7db2a711e8f7c9adc13e6d14887cb247c2da651fcf8bf"
+  },
+  "control_points": [
+    {
+      "px": 4205,
+      "py": 2537,
+      "x": 228651.767,
+      "y": 903112.481,
+      "intersection": "Cushing St & Locust St",
+      "residual_m": 5.455
+    },
+    {
+      "px": 4955,
+      "py": 2568,
+      "x": 228634.842,
+      "y": 903200.76,
+      "intersection": "Cushing St & Vineyard St",
+      "residual_m": 5.493
+    },
+    {
+      "px": 3185,
+      "py": 560,
+      "x": 228442.15,
+      "y": 902912.364,
+      "intersection": "Ericsson St & Thingvalla Ave",
+      "residual_m": 3.806
+    },
+    {
+      "px": 1865,
+      "py": 1720,
+      "x": 228622.57,
+      "y": 902777.371,
+      "intersection": "Norman St & Belmont St",
+      "residual_m": 7.285
+    },
+    {
+      "px": 1905,
+      "py": 2350,
+      "x": 228708.771,
+      "y": 902814.483,
+      "intersection": "Cushing St & Spruce Ave",
+      "residual_m": 6.526
+    },
+    {
+      "px": 1875,
+      "py": 3240,
+      "x": 228824.565,
+      "y": 902833.189,
+      "intersection": "Holworthy St & Spruce Ave",
+      "residual_m": 4.088
+    },
+    {
+      "px": 3100,
+      "py": 3255,
+      "x": 228788.839,
+      "y": 902993.419,
+      "intersection": "Holworthy St & Park Ave",
+      "residual_m": 6.22
+    },
+    {
+      "px": 4075,
+      "py": 3290,
+      "x": 228758.158,
+      "y": 903119.607,
+      "intersection": "Holworthy St & High St",
+      "residual_m": 3.071
+    },
+    {
+      "px": 3094,
+      "py": 4019,
+      "x": 228880.581,
+      "y": 903016.084,
+      "intersection": "Holworthy Pl & Park Ave",
+      "residual_m": 0.771
+    },
+    {
+      "px": 5205,
+      "py": 1680,
+      "x": 228513.406,
+      "y": 903210.757,
+      "intersection": "May St & Vineyard St",
+      "residual_m": 2.828
+    },
+    {
+      "px": 5495,
+      "py": 945,
+      "x": 228411.173,
+      "y": 903218.972,
+      "intersection": "Oxford Ave & Fairview Ave",
+      "residual_m": 2.278
+    },
+    {
+      "px": 1142,
+      "py": 4425,
+      "x": 228989.45,
+      "y": 902777.864,
+      "intersection": "Mt Auburn St & Homer Ave",
+      "residual_m": 5.668
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      -0.032373296221167094,
+      0.126815793983788,
+      228470.44210246627,
+      0.12806831136620186,
+      0.03354750399319799,
+      902485.4582538549
+    ],
+    "to_pixel": [
+      -1.9378655036819759,
+      7.315619380784449,
+      -6159493.054008679,
+      7.3852803728148135,
+      1.8636623598609519,
+      -3369242.7652627043
+    ]
+  },
+  "residual_m": 4.838,
+  "neatline_px": [
+    [
+      913,
+      354
+    ],
+    [
+      7880,
+      342
+    ],
+    [
+      7900,
+      5008
+    ],
+    [
+      913,
+      5028
+    ],
+    [
+      913,
+      354
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1541381,
+          42.3735126
+        ],
+        [
+          -71.1469336,
+          42.3749023
+        ],
+        [
+          -71.1496661,
+          42.3829605
+        ],
+        [
+          -71.1568515,
+          42.3815498
+        ],
+        [
+          -71.1541381,
+          42.3735126
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-0nt",
+  "placed_at": "2026-12-07"
+}

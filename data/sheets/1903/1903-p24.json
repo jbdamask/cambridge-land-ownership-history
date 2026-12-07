@@ -1,0 +1,194 @@
+{
+  "sheet": "1903-p24",
+  "era": "1903",
+  "image": {
+    "width": 8959,
+    "height": 5766,
+    "sha256": "7959cedfe6c6474362324304d120df22767ee40e66e672e74e830a57d4a14fd6"
+  },
+  "control_points": [
+    {
+      "px": 5310,
+      "py": 2900,
+      "x": 230738.53,
+      "y": 903573.281,
+      "intersection": "Garden St & Linnaean St",
+      "residual_m": 10.594
+    },
+    {
+      "px": 5250,
+      "py": 4920,
+      "x": 230877.68,
+      "y": 903358.022,
+      "intersection": "Garden St & Shepard St",
+      "residual_m": 1.607
+    },
+    {
+      "px": 6950,
+      "py": 2950,
+      "x": 230911.925,
+      "y": 903680.068,
+      "intersection": "Walker St & Linnaean St",
+      "residual_m": 5.969
+    },
+    {
+      "px": 6880,
+      "py": 5030,
+      "x": 231050.481,
+      "y": 903454.122,
+      "intersection": "Walker St & Shepard St",
+      "residual_m": 5.69
+    },
+    {
+      "px": 7670,
+      "py": 2960,
+      "x": 230987.043,
+      "y": 903727.474,
+      "intersection": "Avon St & Linnaean St",
+      "residual_m": 3.511
+    },
+    {
+      "px": 7610,
+      "py": 5100,
+      "x": 231132.823,
+      "y": 903497.172,
+      "intersection": "Avon St & Shepard St",
+      "residual_m": 7.409
+    },
+    {
+      "px": 3170,
+      "py": 907,
+      "x": 230387.488,
+      "y": 903609.9,
+      "intersection": "Concord Ave & Huron Ave",
+      "residual_m": 5.759
+    },
+    {
+      "px": 3412,
+      "py": 1842,
+      "x": 230488.535,
+      "y": 903528.646,
+      "intersection": "Concord Ave & Madison St",
+      "residual_m": 13.531
+    },
+    {
+      "px": 1349,
+      "py": 4618,
+      "x": 230456.864,
+      "y": 903113.172,
+      "intersection": "Sparks St & Craigie St",
+      "residual_m": 4.82
+    },
+    {
+      "px": 2074,
+      "py": 4737,
+      "x": 230541.284,
+      "y": 903148.505,
+      "intersection": "Craigie St & Buckingham St",
+      "residual_m": 4.114
+    },
+    {
+      "px": 2188,
+      "py": 3701,
+      "x": 230483.982,
+      "y": 903272.217,
+      "intersection": "Parker St & Buckingham St",
+      "residual_m": 7.722
+    },
+    {
+      "px": 3273,
+      "py": 3851,
+      "x": 230610.959,
+      "y": 903330.907,
+      "intersection": "Parker St & Healey St",
+      "residual_m": 9.038
+    },
+    {
+      "px": 4104,
+      "py": 3799,
+      "x": 230676.082,
+      "y": 903387.813,
+      "intersection": "Concord Ave & Bond St",
+      "residual_m": 8.359
+    },
+    {
+      "px": 4496,
+      "py": 5152,
+      "x": 230824.039,
+      "y": 903279.74,
+      "intersection": "Concord Ave & Craigie St",
+      "residual_m": 6.327
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.10139297884027915,
+      0.06921057103337049,
+      230005.29007644486,
+      0.0701892937751668,
+      -0.10087753569707261,
+      903484.2997026689
+    ],
+    "to_pixel": [
+      6.684966743882255,
+      4.586007319482595,
+      -5680962.118094416,
+      4.646260486709561,
+      -6.7105167768173,
+      4994187.223220833
+    ]
+  },
+  "residual_m": 7.357,
+  "neatline_px": [
+    [
+      830,
+      350
+    ],
+    [
+      8320,
+      350
+    ],
+    [
+      8320,
+      5375
+    ],
+    [
+      830,
+      5375
+    ],
+    [
+      830,
+      350
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1343267,
+          42.3814907
+        ],
+        [
+          -71.1301303,
+          42.3769137
+        ],
+        [
+          -71.1208808,
+          42.3816165
+        ],
+        [
+          -71.1250769,
+          42.3861939
+        ],
+        [
+          -71.1343267,
+          42.3814907
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-8ev",
+  "placed_at": "2026-12-07"
+}

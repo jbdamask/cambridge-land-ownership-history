@@ -12,6 +12,7 @@ One long-lived lead hands out work; one-shot agents each do one bead and exit; J
 
 ## Git and landing
 - An agent lands work only with `python3 infinite-source/tools/land.py`: it takes a lock, merges main, runs the fast tests on the merge, pushes only if they pass and releases the lock. A hook refuses an agent's own push to main.
+- land.py refuses (exit 2) a landing whose commits add an AWS key id, AWS secret key or session token, or private key block; it names sha, file, line and kind, never the value. Take the secret out, rotate the key, land again.
 - A bead whose diff changes code runs in a worktree (the lead spawns it with `isolation: "worktree"`); the shared checkout is for notes, docs and beads. Which paths count as code: `shared_tree_may_edit` in infinite-source/project.json.
 - No file that every task must edit (a changelog, a shared counter, an index every bead appends to): agents queue behind it and re-merge it. Generate such a file, or give each task its own file.
 
