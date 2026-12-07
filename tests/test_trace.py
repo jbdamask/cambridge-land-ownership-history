@@ -147,6 +147,24 @@ def test_name_cuts_the_crop_at_full_resolution_and_a_reread_raises_the_reading(t
     assert (data.parent / p["crop"]).is_file() and (data.parent / p["crop"].replace("-r2", "-r1")).is_file()
 
 
+def test_a_name_takes_one_unread_mark_per_letter_or_one_uncounted_run(tree):
+    """docs/DATA.md "Names as printed": [?] is one letter that cannot be read, [...] a run of hidden letters
+    whose number cannot be counted. No other bracketed mark is taken, nor [...] beside another mark."""
+    data, run = tree
+    lot = extracted(data, run)[0]["properties"]["lot"]
+    run("tracer-t", "keep", lot)
+    box = ["--box", "140", "240", "260", "270"]
+    for bad in ("Q. Hen[..]an", "Q. Hen[?][...]an", "Q. Hen[...][...]an", "Q. Hen[...][?]an", "Q. Hen[3]an",
+                "Q. Hen[?an", "Q. Hen]an"):
+        why = refused(run, "name", lot, bad, *box, who="reader-r")
+        assert "square brackets" in why or "whole hidden run" in why, bad
+    assert all(f["properties"]["reading"] in (None, 0) for f in lots(data) if f["properties"]["lot"] == lot)
+    assert run("reader-r", "name", lot, "Q. Hen[...]an", *box) == 0
+    assert run("reader-s", "name", lot, "Q. He[?]n[...]an", *box) == 0
+    p = next(f for f in lots(data) if f["properties"]["lot"] == lot)["properties"]
+    assert p["reading"] == 2 and p["name"] == "Q. He[?]n[...]an"
+
+
 def test_no_name_and_name_point(tree):
     data, run = tree
     lot = extracted(data, run)[0]["properties"]["lot"]
