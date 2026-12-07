@@ -1,0 +1,233 @@
+{
+  "sheet": "1854-map",
+  "era": "1854",
+  "image": {
+    "width": 9846,
+    "height": 8266,
+    "sha256": "add8383981e3c0c6fde6dcd0ca70e12944bebb767d1b0d8decbb731340748b6c"
+  },
+  "control_points": [
+    {
+      "px": 3283,
+      "py": 4373,
+      "x": 230928.354,
+      "y": 902893.759,
+      "intersection": "Brattle St & Ash St",
+      "residual_m": 14.579
+    },
+    {
+      "px": 3542,
+      "py": 4543,
+      "x": 231103.626,
+      "y": 902774.6,
+      "intersection": "Brattle St & Hilliard St",
+      "residual_m": 9.757
+    },
+    {
+      "px": 3589,
+      "py": 4603,
+      "x": 231151.132,
+      "y": 902710.964,
+      "intersection": "Brattle St & Story St",
+      "residual_m": 12.179
+    },
+    {
+      "px": 3333,
+      "py": 4690,
+      "x": 230954.283,
+      "y": 902657.221,
+      "intersection": "Mt Auburn St & Hilliard St",
+      "residual_m": 3.448
+    },
+    {
+      "px": 3433,
+      "py": 4734,
+      "x": 231018.514,
+      "y": 902625.751,
+      "intersection": "Mt Auburn St & Story St",
+      "residual_m": 7.608
+    },
+    {
+      "px": 2585,
+      "py": 1812,
+      "x": 230397.781,
+      "y": 904852.161,
+      "intersection": "Cedar St & Rice St",
+      "residual_m": 7.303
+    },
+    {
+      "px": 2904,
+      "py": 1560,
+      "x": 230634.514,
+      "y": 905047.032,
+      "intersection": "Massachusetts Ave & Rice St",
+      "residual_m": 7.727
+    },
+    {
+      "px": 3807,
+      "py": 3532,
+      "x": 231314.926,
+      "y": 903537.751,
+      "intersection": "Massachusetts Ave & Wendell St",
+      "residual_m": 4.073
+    },
+    {
+      "px": 3795,
+      "py": 3785,
+      "x": 231300.18,
+      "y": 903345.851,
+      "intersection": "Massachusetts Ave & Everett St",
+      "residual_m": 6.948
+    },
+    {
+      "px": 8282,
+      "py": 4986,
+      "x": 234605.749,
+      "y": 902364.869,
+      "intersection": "Cambridge St & Third St",
+      "residual_m": 7.581
+    },
+    {
+      "px": 8254,
+      "py": 5182,
+      "x": 234580.709,
+      "y": 902212.258,
+      "intersection": "Thorndike St & Third St",
+      "residual_m": 0.935
+    },
+    {
+      "px": 7693,
+      "py": 4907,
+      "x": 234198.392,
+      "y": 902433.452,
+      "intersection": "Cambridge St & Sixth St",
+      "residual_m": 15.159
+    },
+    {
+      "px": 2346,
+      "py": 4554,
+      "x": 230222.405,
+      "y": 902770.345,
+      "intersection": "Mt Auburn St & Lowell St",
+      "residual_m": 11.413
+    },
+    {
+      "px": 2638,
+      "py": 4568,
+      "x": 230424.896,
+      "y": 902754.312,
+      "intersection": "Mt Auburn St & Sparks St",
+      "residual_m": 7.058
+    },
+    {
+      "px": 1911,
+      "py": 4289,
+      "x": 229870.372,
+      "y": 902987.086,
+      "intersection": "Brattle St & Elmwood Ave",
+      "residual_m": 14.832
+    },
+    {
+      "px": 2293,
+      "py": 4182,
+      "x": 230165.203,
+      "y": 903051.219,
+      "intersection": "Brattle St & Lowell St",
+      "residual_m": 3.807
+    },
+    {
+      "px": 4264,
+      "py": 4304,
+      "x": 231651.719,
+      "y": 902938.394,
+      "intersection": "Kirkland St & Oxford St",
+      "residual_m": 1.384
+    },
+    {
+      "px": 4346,
+      "py": 4886,
+      "x": 231697.74,
+      "y": 902493.924,
+      "intersection": "Massachusetts Ave & Quincy St",
+      "residual_m": 6.618
+    },
+    {
+      "px": 5225,
+      "py": 6640,
+      "x": 232319.561,
+      "y": 901136.659,
+      "intersection": "Pearl St & Erie St",
+      "residual_m": 5.057
+    },
+    {
+      "px": 5153,
+      "py": 6728,
+      "x": 232274.137,
+      "y": 901079.259,
+      "intersection": "Pearl St & Hamilton St",
+      "residual_m": 6.456
+    },
+    {
+      "px": 5939,
+      "py": 5288,
+      "x": 232862.707,
+      "y": 902167.324,
+      "intersection": "Broadway & Prospect St",
+      "residual_m": 12.924
+    },
+    {
+      "px": 3035,
+      "py": 3472,
+      "x": 230738.53,
+      "y": 903573.281,
+      "intersection": "Linnaean St & Garden St",
+      "residual_m": 13.5
+    }
+  ],
+  "neatline_px": [
+    [
+      454,
+      383
+    ],
+    [
+      4897,
+      378
+    ],
+    [
+      4955,
+      360
+    ],
+    [
+      9321,
+      296
+    ],
+    [
+      9347,
+      4160
+    ],
+    [
+      9367,
+      4165
+    ],
+    [
+      9400,
+      7950
+    ],
+    [
+      4955,
+      7965
+    ],
+    [
+      4897,
+      7985
+    ],
+    [
+      454,
+      7979
+    ],
+    [
+      454,
+      383
+    ]
+  ]
+}
