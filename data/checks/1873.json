@@ -342,7 +342,18 @@
       "checker": "e-cambridge-land-ownership-history-cux",
       "date": "2026-12-07",
       "note": "Rotated zoom of x 3060-3320 y 2380-3270: 'Samuel Ba' is lettered across the lots west of Hawthorne St and 't chelder' runs into this lot, so this lot is read with the whole name, 'Samuel Batchelder'; the crop covers it all. Line: Brattle St with the rounded corner, Ash St, Acaisey St, Hawthorne St, within 1 px."
+    },
+    {
+      "lot": "1873-pA-0018",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux-2",
+      "date": "2026-12-07",
+      "note": "Reading 2 'Wm. Saunders Est.' matches the sheet: on raw 8x zooms one dot sits centred under the raised m, at the W's baseline (Saunders has no i to own it), so DATA.md 'Names as printed' gives 'Wm.'. Lot geometry unchanged since reading 1; all four edges lie on the drawn lines."
     }
   ],
-  "areas_done": []
+  "areas_done": [
+    "area-1"
+  ]
 }

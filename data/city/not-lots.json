@@ -1,0 +1,6 @@
+{
+  "lot_ids": [
+    "ROAD"
+  ],
+  "note": "A parcel polygon whose map-lot ID is listed here is not a lot: every city era's build (today, 2014, 2020) leaves it out, so it is not drawn, not fog, has no note and no gap log row. ROAD is the city's public streets: in the FY2015 parcels (the 2014 era) 6 polygons, 3,150,237 square meters, with no map or lot number and no property database row; 87.3% of the length of today's street centerlines (city-streets) lies inside them, and they overlap the FY2021 and FY2027 parcels on 1.0% and 1.1% of their area. The FY2021 and FY2027 parcels draw no street polygon, so the 2020 and today eras already show streets as the space between lots. Not listed, so kept as lots: water (FY2027 POLY_TYPE WATER, 266-31, Fresh Pond, whose row names the city as owner), rail rights of way (RAIL_ROW, and the ids --R, --RR and RR) and private ways (PRIV_ROW, and the ids -, --, --- and --MD). They are owned land; where no property database row names an owner, they are fog with a gap row. Counts from the copies saved 2026-12-07."
+}

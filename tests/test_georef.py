@@ -380,4 +380,128 @@ def test_status_counts_map_sheets_per_edition(capsys):
 
 def test_committed_fixture_placement_matches_the_known_transform():
     placed = json.loads((FIX / "sheets" / "1901" / f"{SHEET}.json").read_text())
-    assert max_error_m(F.from_json(placed)) < 0.5
+    assert "panels" not in placed
+    fitted = F.from_json(placed)
+    assert fitted.panels is None  # a sheet in one piece reads as it always did
+    assert max_error_m(fitted) < 0.5
+
+
+# ---- panels (docs/DATA.md "Panels") --------------------------------------------------------
+# The fixture's sheet cut at x 400 and mounted with its right half 30 pixels to the right and 9 pixels
+# up on the scan, the way 1854-map's panels sit on their linen.
+CUT, GAP, STEP = 400, 30, 9
+PANELS = [
+    {"id": "left", "ring_px": [[0, 0], [CUT, 0], [CUT, 600], [0, 600], [0, 0]], "offset_px": [0, 0]},
+    {"id": "right", "ring_px": [[CUT + GAP, 0], [800, 0], [800, 600], [CUT + GAP, 600], [CUT + GAP, 0]],
+     "offset_px": [-GAP, STEP]},
+]
+
+
+def scan_of(sx, sy):
+    """Where the mounted scan shows a pixel of the uncut sheet."""
+    right = np.asarray(sx) >= CUT
+    return np.asarray(sx) + GAP * right, np.asarray(sy) - STEP * right
+
+
+def scan_points(streets, pairs):
+    pts = []
+    for a, b in pairs:
+        (x, y), = streets.meet(a, b)
+        px, py = scan_of(*known_to_pixel(x, y))
+        pts.append({"px": float(px), "py": float(py), "x": x, "y": y, "intersection": f"{a} & {b}"})
+    return pts
+
+
+def uncut_grid():
+    """Pixels of the uncut sheet on both sides of the cut, none on the cut itself."""
+    xs, ys = np.meshgrid(np.r_[np.linspace(30, CUT - 5, 5), np.linspace(CUT + 5, 760, 5)], np.linspace(30, 570, 6))
+    return xs.ravel(), ys.ravel()
+
+
+def test_panels_put_a_cut_sheet_back_together(streets):
+    pts = scan_points(streets, INTERSECTIONS)
+    assert {p["px"] < CUT for p in pts} == {True, False}  # points on both panels
+
+    one_piece = F.fit(pts)
+    gx, gy = uncut_grid()
+    kx, ky = known_to_map(gx, gy)
+    sx, sy = scan_of(gx, gy)
+    X, Y = one_piece.pixel_to_map(sx, sy)
+    assert np.hypot(X - kx, Y - ky).max() > 5  # one smooth transform counts the linen as ground
+
+    fitted = F.fit(pts, panels=PANELS)
+    assert fitted.residual_m < 0.05
+    X, Y = fitted.pixel_to_map(sx, sy)
+    assert np.hypot(X - kx, Y - ky).max() < 0.5
+    # to_pixel lands back on the scan pixel, on the right panel too
+    bx, by = fitted.map_to_pixel(kx, ky)
+    assert np.hypot(bx - sx, by - sy).max() < 0.05
+    # scalars in, scalars out, as callers use it
+    x, y = fitted.pixel_to_map(float(sx[-1]), float(sy[-1]))
+    assert np.ndim(x) == 0 and math.hypot(float(x) - kx[-1], float(y) - ky[-1]) < 0.5
+    # a pixel on the linen takes the nearest panel's offset
+    lx, ly = fitted.pixel_to_map(CUT + GAP - 3, 300)
+    rx, ry = fitted.pixel_to_map(CUT + GAP, 300)
+    assert math.hypot(float(lx) - float(rx), float(ly) - float(ry)) < 3
+
+
+def test_the_footprint_leaves_out_the_linen(streets):
+    fitted = F.fit(scan_points(streets, INTERSECTIONS), panels=PANELS)
+    neat_scan = [[20, 20], [CUT, 20], [CUT + GAP, 20 - STEP], [780 + GAP - 30, 20 - STEP],
+                 [780 + GAP - 30, 580 - STEP], [CUT + GAP, 580 - STEP], [CUT, 580], [20, 580]]
+    for kind_fit in (fitted, F.fit(scan_points(streets, INTERSECTIONS), "poly2", PANELS)):
+        foot = shape(F.footprint(kind_fit, neat_scan))
+        want = Polygon([F.to_wgs84(*known_to_map(x, y)) for x, y in [[20, 20], [750, 20], [750, 580], [20, 580]]])
+        assert foot.is_valid and foot.symmetric_difference(want).area / want.area < 1e-3
+
+
+def test_panel_command_and_fit_keep_the_panels(tree, streets, capsys):
+    data, run = tree
+    for p in scan_points(streets, INTERSECTIONS[::2]):
+        assert run("add-point", SHEET, f"{p['px']:.3f}", f"{p['py']:.3f}", "--intersection", p["intersection"]) == 0
+    neat = [[20, 20], [CUT, 20], [CUT + GAP, 11], [790, 11], [790, 571], [CUT + GAP, 571], [CUT, 580], [20, 580]]
+    assert run("neatline", SHEET, *[f"{x},{y}" for x, y in neat]) == 0
+    right = PANELS[1]
+    assert run("panel", SHEET, "right", *[f"{x},{y}" for x, y in right["ring_px"][:-1]],
+               "--offset", str(-GAP), str(STEP)) == 0
+    with pytest.raises(SystemExit, match=r"offset_px \[0, 0\]"):
+        run("fit", SHEET)  # no panel left at [0, 0] yet
+    assert run("panel", SHEET, "left", "0,0", f"{CUT},0", f"{CUT},600", "0,600", "--offset", "0", "0") == 0
+    assert run("fit", SHEET) == 0
+    assert "panels: right [-30, 9], left [0, 0]" in capsys.readouterr().out
+
+    placed = json.loads((data / "sheets" / "1901" / f"{SHEET}.json").read_text())
+    assert [p["id"] for p in placed["panels"]] == ["right", "left"]
+    assert placed["panels"][0]["offset_px"] == [-GAP, STEP]
+    assert placed["control_points"][0]["px"] == pytest.approx(scan_points(streets, INTERSECTIONS[:1])[0]["px"], abs=1e-3)
+    fitted = F.from_json(placed)
+    gx, gy = uncut_grid()
+    X, Y = fitted.pixel_to_map(*scan_of(gx, gy))
+    kx, ky = known_to_map(gx, gy)
+    assert np.hypot(X - kx, Y - ky).max() < 0.5
+    assert run("sheet-view", SHEET, "--streets") == 0
+
+    points = json.loads((data / "sheets" / "1901" / "points" / f"{SHEET}.json").read_text())
+    assert [p["id"] for p in points["panels"]] == ["right", "left"]
+    assert run("panel", SHEET, "right", "--drop") == 0
+    assert run("panel", SHEET, "left", "--drop") == 0
+    assert "panels" not in json.loads((data / "sheets" / "1901" / "points" / f"{SHEET}.json").read_text())
+    with pytest.raises(SystemExit, match="no panel"):
+        run("panel", SHEET, "left", "--drop")
+    with pytest.raises(SystemExit, match="outside the sheet"):
+        run("panel", SHEET, "far", "0,0", "900,0", "900,600", "--offset", "0", "0")
+
+
+def test_bad_panels_are_refused():
+    left = PANELS[0]
+    with pytest.raises(ValueError, match="listed twice"):
+        F.check_panels([left, dict(left)])
+    with pytest.raises(ValueError, match="offset_px"):
+        F.check_panels([dict(left, offset_px=[0])])
+    with pytest.raises(ValueError, match="crosses itself"):
+        F.check_panels([dict(left, ring_px=[[0, 0], [10, 10], [10, 0], [0, 10]])])
+    with pytest.raises(ValueError, match="needs at least 3"):
+        F.check_panels([dict(left, ring_px=[[0, 0], [1, 1]])])
+    with pytest.raises(ValueError, match=r"offset_px \[0, 0\]"):
+        F.check_panels([PANELS[1]])
+    assert F.check_panels([PANELS[1]], need_origin=False)[0]["offset_px"] == [-GAP, STEP]
