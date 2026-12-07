@@ -18,7 +18,8 @@ street intersections that show on both.
       Per edition, counting map sheets only: listed, saved, placed, not saved, not placed.
 
 Every command takes --data DIR (default data/) and --store DIR (default the source store). Pictures go
-to --out DIR (default the agent's scratch folder). A sheet ties to its manifest row by sheet id.
+to --out DIR (default the agent's scratch folder). A sheet's saved copy is its master: the manifest row
+with its sheet id whose url equals its image_url in data/atlas/editions.json.
 Control points and the neatline are kept, until and after the fit, in data/sheets/<era>/points/<sheet id>.json.
 """
 from __future__ import annotations
@@ -74,17 +75,44 @@ class Ctx:
             return []
         return json.loads(p.read_text(encoding="utf-8")).get("editions", [])
 
-    def era_of(self, sheet: str) -> str:
+    def listed_sheet(self, sheet: str) -> tuple[dict, dict] | None:
+        """The edition and the editions.json entry that list this sheet, or None."""
         for ed in self.editions():
-            if any(s.get("sheet") == sheet for s in ed.get("sheets", [])):
-                return str(ed["era"])
-        return sheet.rsplit("-", 1)[0]  # sheet ids are <era>-p<plate> or <era>-<kind>
+            for s in ed.get("sheets", []):
+                if s.get("sheet") == sheet:
+                    return ed, s
+        return None
+
+    def era_of(self, sheet: str) -> str:
+        listed = self.listed_sheet(sheet)
+        if listed:
+            return str(listed[0]["era"])
+        # docs/DATA.md "Ids": <era>-p<plate>, <era>-<kind>, <era>-<kind>-<n>; a recorded plan's era is "plans"
+        if sheet.startswith("plan-"):
+            return "plans"
+        m = re.match(r"(\d{4}b?)-", sheet)
+        if not m:
+            raise SystemExit(f"sheet {sheet} is not in {self.data / 'atlas' / 'editions.json'} and its id names no era")
+        return m.group(1)
 
     def sheet_row(self, sheet: str) -> dict:
+        """The manifest row of the sheet's master copy: the one whose url equals the sheet's image_url
+        in editions.json (docs/DATA.md "Atlas editions"), never the first or last row with that sheet."""
         hits = [r for r in self.manifest_rows() if r.get("sheet") == sheet]
         if not hits:
             raise SystemExit(f"no saved copy of sheet {sheet}: no manifest row in {self.data / 'manifest'} has sheet {sheet!r}")
-        return hits[-1]
+        listed = self.listed_sheet(sheet)
+        if listed and listed[1].get("image_url"):
+            url = listed[1]["image_url"]
+            master = [r for r in hits if r.get("url") == url]
+            if not master:
+                raise SystemExit(f"no saved master copy of sheet {sheet}: none of its {len(hits)} manifest row(s) "
+                                 f"has url {url}, its image_url in editions.json")
+            return master[-1]
+        if len(hits) > 1:
+            raise SystemExit(f"sheet {sheet} has {len(hits)} manifest rows and no image_url in editions.json "
+                             f"to say which is its master copy")
+        return hits[0]
 
     def sheet_path(self, sheet: str) -> Path:
         p = self.store / self.sheet_row(sheet)["store_path"]
@@ -579,11 +607,13 @@ def cmd_status(ctx: Ctx, a) -> int:
         print(f"no editions listed in {ctx.data / 'atlas' / 'editions.json'}"
               + (f" for {a.edition}" if a.edition else ""))
         return 1 if a.edition else 0
-    saved_ids = {r.get("sheet") for r in ctx.manifest_rows() if r.get("sheet")}
+    # saved means the master copy is saved: a row whose url equals the sheet's image_url
+    saved_keys = {(r.get("sheet"), r.get("url")) for r in ctx.manifest_rows() if r.get("sheet")}
     for ed in eds:
         era = str(ed["era"])
-        sheets = [s["sheet"] for s in ed.get("sheets", []) if s.get("kind") == "map"]
-        saved = [s for s in sheets if s in saved_ids]
+        listed = [s for s in ed.get("sheets", []) if s.get("kind") == "map"]
+        sheets = [s["sheet"] for s in listed]
+        saved = [s["sheet"] for s in listed if (s["sheet"], s.get("image_url")) in saved_keys]
         placed = []
         for s in sheets:
             p = read_json(ctx.data / "sheets" / era / f"{s}.json")

@@ -10,7 +10,7 @@ import pytest
 from shapely.geometry import Polygon, shape
 
 from landmap.georef import fit as F
-from landmap.georef.__main__ import Streets, main, norm_name
+from landmap.georef.__main__ import Ctx, Streets, main, norm_name
 
 FIX = Path(__file__).parent / "fixtures" / "georef"
 KNOWN = json.loads((FIX / "known.json").read_text())
@@ -207,6 +207,50 @@ def test_streets_meeting_twice_need_a_pick(tree, capsys):
     assert run("drop-point", SHEET, "1") == 0
     pts = json.loads((data / "sheets" / "1901" / "points" / f"{SHEET}.json").read_text())
     assert pts["control_points"] == []
+
+
+def with_jpeg_row(data, where):
+    """Give SHEET a second, earlier JPEG manifest row (docs/DATA.md "Atlas editions"), saved as a different
+    file, before or after its PNG master row."""
+    man = data / "manifest" / "atlas-1901.jsonl"
+    rows = [json.loads(line) for line in man.read_text().splitlines()]
+    master = next(r for r in rows if r["sheet"] == SHEET)
+    other = next(r for r in rows if r["sheet"] == "1901-title")
+    jpeg = dict(other, url="https://example.org/1901-p01.jpg", sheet=SHEET, title="Test plate 1, JPEG")
+    rows = [jpeg, *rows] if where == "first" else [*rows, jpeg]
+    man.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    return master, jpeg
+
+
+@pytest.mark.parametrize("where", ["first", "last"])
+def test_the_master_row_is_the_one_whose_url_is_the_image_url(tree, where):
+    data, run = tree
+    master, jpeg = with_jpeg_row(data, where)
+    assert master["sha256"] != jpeg["sha256"]
+    assert run("add-point", SHEET, "100", "100", "--intersection", "Alpha St & Kappa Ave") == 0
+    pts = json.loads((data / "sheets" / "1901" / "points" / f"{SHEET}.json").read_text())
+    assert pts["image"] == {"width": 800, "height": 600, "sha256": master["sha256"]}
+
+
+def test_a_sheet_with_no_master_row_has_no_saved_copy(tree, capsys):
+    data, run = tree
+    with_jpeg_row(data, "last")
+    man = data / "manifest" / "atlas-1901.jsonl"
+    rows = [json.loads(line) for line in man.read_text().splitlines()]
+    man.write_text("".join(json.dumps(r) + "\n" for r in rows if r["url"] != "https://example.org/1901-p01.png"))
+    with pytest.raises(SystemExit, match="no saved master copy of sheet 1901-p01"):
+        run("add-point", SHEET, "100", "100", "--intersection", "Alpha St & Kappa Ave")
+    assert run("status", "--edition", "1901") == 0
+    assert capsys.readouterr().out.splitlines()[0].startswith("1901: listed 3, saved 0,")
+
+
+def test_era_of_a_sheet_missing_from_editions_comes_from_its_id(tmp_path):
+    ctx = Ctx(data=tmp_path, store=tmp_path, out=tmp_path)
+    assert ctx.era_of("1873-title-2") == "1873"
+    assert ctx.era_of("1873-pA") == "1873"
+    assert ctx.era_of("1886b-p07") == "1886b"
+    assert ctx.era_of("plan-123-45") == "plans"
+    assert Ctx(data=FIX, store=FIX / "store", out=tmp_path).era_of(SHEET) == "1901"
 
 
 def test_views_render_pngs(tree, capsys):

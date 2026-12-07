@@ -129,7 +129,7 @@ def main() -> None:
     draw_sheet().save(ip, optimize=True)
 
     (HERE / "manifest").mkdir()
-    row = {"url": f"https://example.org/{ERA}/p01.png", "fetched_at": "2026-12-07T12:00:00Z", "sha256": sha(ip),
+    row = {"url": "https://example.org/p01.png",  # the sheet's image_url: its master copy "fetched_at": "2026-12-07T12:00:00Z", "sha256": sha(ip),
            "bytes": ip.stat().st_size, "store_path": ip.relative_to(store).as_posix(), "dataset": DATASET,
            "sheet": SHEET, "title": "Test plate 1", "via": "curl"}
     (HERE / "manifest" / f"atlas-{ERA}.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
