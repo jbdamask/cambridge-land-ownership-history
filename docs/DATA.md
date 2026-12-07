@@ -223,6 +223,21 @@ One file per placed sheet, written by the georeferencing tool.
 
 Coefficients: for `affine`, 6 numbers `[a, b, c, d, e, f]` with `X = a·px + b·py + c` and `Y = d·px + e·py + f`. For `poly2`, 12 numbers: 6 for X, then 6 for Y, over the terms `1, px, py, px², px·py, py²`. `to_pixel` has the same form from map meters back to pixels, fitted on the same points.
 
+The transform kind is chosen by leave-one-out error, the root mean square of each control point's miss when the fit is made from the other points. An affine is always fitted. A `poly2` is tried when there are at least 6 points and kept only when its leave-one-out error is lower than the affine's. Comparing in-sample residuals instead would always pick `poly2`, which fits 6 points exactly and would report a placement error of 0 m. `fit --kind affine|poly2` forces a kind. See the docstring of `landmap/georef/fit.py`.
+
+#### Points file: `data/sheets/<era>/points/<sheet id>.json`
+
+The georeferencing tool keeps a sheet's control points and neatline here while they are picked, before the fit, and after it. `add-point`, `drop-point` and `neatline` edit it; `fit` reads it, writes the placement above, and writes the fitted residuals back into it.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `sheet`, `era` | string | Ids |
+| `image` | object | `width`, `height` in pixels and `sha256` of the saved copy the points were picked on |
+| `control_points` | list | The same fields as the placement's; `residual_m` is null until the first fit |
+| `neatline_px` | list | The map's border on the sheet, a closed ring of `[x, y]` pixels; empty until set |
+
+`fit` refuses a points file with fewer than 4 control points or no neatline, and one whose `image.sha256` differs from the manifest's copy of the sheet. A points file is not a placement: it has no `transform` or `footprint`. A sheet counts as placed only when `data/sheets/<era>/<sheet id>.json` exists with both. Code that lists placed sheets globs `data/sheets/<era>/*.json` without descending into subfolders, so the `points/` folder is never counted; `georef status` reads each sheet's placement file by its id.
+
 ### Transcribed areas: `data/areas/areas.geojson`
 
 A FeatureCollection of WGS84 Polygons, each with properties `id` (area id) and `label` (the words shown on the map). Whether an area is done in an era is recorded in that era's checks file, not here.
