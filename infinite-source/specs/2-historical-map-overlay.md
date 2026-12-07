@@ -60,7 +60,78 @@ About 7 beads: the tile cutter with its fixture tests; the overlay folder in `co
 - **Putting the map on the web**, which stays John's decision (spec 1 DECIDED; infinite-source/TEAM.md "Who decides" row 6).
 
 ## What the user does
-(For the experience designer.)
+Experience designer: e-cambridge-land-ownership-history-shh, 2026-12-07.
+
+**The feature can be made easy with one change to what will be built.** "How the historical map is made" step 7 and its DECIDED line have `make run` cut tiles *before* it opens the map. The whole city at the sheets' detail is about 23,000 tiles an era at zoom 20 (0.11 m a pixel at Cambridge's latitude, over 18.5 km²), so some 250,000 tiles for eight eras. That is an estimate from tile counts, not a measurement, but it puts the first `make run` at tens of minutes, and every later run re-cuts a whole era each time issue #1 places one more sheet in it. During that time John has typed his one command and sees no map. Rule 5 below opens the map first and cuts the tiles after it opens. The slider starts at "Owner colors", so nothing on screen needs a tile until the user moves it. The rest needs only the interaction rules below, which "What the user sees" does not state. Acceptance items 3 and 10 as written conflict with rule 2, and none of the rules has an acceptance item yet. The spec's one revision should add them.
+
+1. **Each end of the slider is a button.** Clicking "Original map" moves the slider all the way there, and clicking "Owner colors" moves it back. Dragging is needed only for a point between. A slider move is not a jump, so Back (spec 1 rule 6) does not undo it.
+2. **Eras with no historical map show the owner colors at full strength**, whatever the slider's position. The slider keeps its position, greyed, above the one-line reason. Without this rule, a user at "Original map" who steps into 1950 sees only lines over empty ground: it reads as missing owners, and Animated history would flash empty eras between 1930 and today.
+3. **The lot in the owner card and the lots of a searched street stay marked at full strength** by their outline at every slider position. At "Original map" every fill is gone, so a fill-only highlight would leave the user unable to tell which lot the card describes.
+4. **Arrow keys keep stepping eras after a drag.** Releasing the slider gives the keyboard back to the map. A keyboard user who reaches the slider with Tab moves it with the arrow keys in tenths, and Escape gives the keys back to the map.
+5. **The map opens first; tiles are cut after** (the change above). In an atlas era whose historical map is not cut yet, the era shows its owner colors at full strength (as rule 2) and the line under the slider says "This era's historical map is still being made; it appears when ready". When the saved atlas scans are not on this machine (the source store is absent), the line says "Historical maps need the saved atlas scans, which are not on this machine". So the slider has five one-line reasons: the spec's three (owners from deeds, owners from city data, no sheet of this atlas placed yet) and these two.
+6. **An assistant never reads names out of the historical map.** It names the edition and points to the ink, and gives owners only from `owners_at`. A name an assistant read off a screenshot would be an AI-read owner shown before any check (PROJECT.md "Never").
+
+### The steps, on screen
+| What the user does, in their words | What happens | Decisions | If they do nothing |
+|---|---|---|---|
+| "I run the command in the README." | The map opens as spec 1 draws it, with the slider at "Owner colors". Historical maps that are new or out of date are cut after it opens, and the terminal names each era it cuts. | 0 | Nothing on screen changes; the map is spec 1's map. |
+| "I click 'Original map'." (Or drag part way.) | The owner colors, shades and hex tiles fade to nothing over the era's ink. Lot lines, territory borders, the transcribed areas' outlines and labels, and the marked lot (rule 3) stay. The placement line appears under the slider, and the attribution names the edition and links its catalog page. | 1 (how far) | The slider stays at "Owner colors". |
+| "I search an address or a street, or zoom in." | Lot zoom shows the traced lot lines lying on the ink lines, and the ink's names are as readable as on the scan. | 0 (spec 1's search) | The zoom stays. |
+| "I click the lot." | The owner card opens as in spec 1; its name crop comes from the same sheet as the ink under the lot. | 0 | The card follows the era. |
+| "I step to the next era, or press Animated history." | Each atlas era shows its own historical map. Deed and city eras show their colors at full strength, with the slider greyed above the reason (rule 2). The slider's position is kept throughout. | 0 | The era stays. |
+| "I click 'Owner colors'." | The map is spec 1's map again. | 0 | The slider stays where it is. |
+
+### Fewer
+| Decision | As the issue read | As the spec read before the designer | After | How the user undoes it |
+|---|---|---|---|---|
+| Turn the historical map on | An on/off switch | Folded into the slider | One click on "Original map" (rule 1) | Click "Owner colors" |
+| How strong the colors are | An opacity control | Drag the slider | Drag only for a point between the ends | Drag, or click an end |
+| Which era's map to show | One historical map per atlas era: a list of maps could ask for each of 8 | System: it follows the era | Same | Era stepper |
+| Which sheet is on top where two overlap | Not stated | System (step 3) | Same | None needed: every pixel comes from one placed sheet |
+| Move the slider back to see owners in a deed or city era, then forward again in the next atlas era | Not stated | Not stated; as acceptance item 3 reads, the colors would stay faded | System: full colors where there is no map (rule 2) | None needed |
+| Wait for tiles before the map opens | Not stated | `make run` cuts first, and the user waits | System: map first, tiles after (rule 5) | None needed |
+
+Counts for one pass through all 17 eras with the ink showing:
+- **As the issue read:** 2 decisions (on, how strong) plus one map to pick in each of the 8 atlas eras: 10.
+- **As the spec read:** 1 decision, made by a drag. With the colors faded in the 9 eras that have no map, the user has to move the slider back in 1940 and forward again in 1854 on the next pass, or see empty ground: up to 3 drags.
+- **After:** 1 decision, made by 1 click.
+
+For checking a whole street against its sheets, in the product test's terms (a street of 10 lots, the 8 atlas eras):
+- **Before (spec 1 only):** open the source panel once, click each of the 10 lots in each era, and step 7 times: 88 actions, comparing one name crop at a time.
+- **After:** search the street, click "Original map", step 7 times: 9 actions, with the whole street's colors over its ink in each era. The user clicks a lot only where color and ink disagree.
+
+For one lot, the product test as written, the feature adds one click a place. The source panel is still how the user opens a deed or a city source.
+
+What the user accepts without being asked, and what tells them so:
+| The system decided | What the user sees | What they would have been asked |
+|---|---|---|
+| Which edition's map to show | The attribution names the edition's publisher and year, with its catalog link | "Which atlas?" |
+| Which sheet is on top where two overlap | The placement line gives the edition's error, median and largest | "Which sheet on top?" |
+| Full colors in an era with no historical map | The greyed slider and the one-line reason | "Show the colors here?" |
+| Open the map before the tiles are cut | "This era's historical map is still being made; it appears when ready" | "Wait for the tiles?" |
+| Start at "Owner colors" | The slider at its "Owner colors" end | Nothing; spec 1's map is unchanged |
+
+### By assistant
+> **John:** Show me Brattle Street on the 1873 map, with the original ink.
+> **Assistant** (search, then show with era 1873 and historical map 1): Brattle Street has <n> lots, highlighted, at lot zoom in 1873 with the original map. <n> of <n> sheets are placed, to within <n> m (median) and <n> m at most. The ink is the Hopkins atlas of 1873 (G. M. Hopkins & Co.), catalog page <URL>. Screenshot: <path>.
+> **John:** Does the owner of 105 match the ink?
+> **Assistant** (owners_at): In 1873 the map gives <owner as spelled>, from plate <n>. Its name crop at <path> was checked against the sheet when it was transcribed, and it is cut from the same sheet that is under the lot now. I don't read names off the ink myself, because an unchecked reading isn't an owner. Compare the crop with the ink on screen.
+> **John:** Play the whole history like that.
+> **Assistant** (play_history): It played 1854 to today. The 8 atlas eras showed their original maps. The deed and city eras showed owner colors, since no atlas sheet covers them. It is paused on today.
+> **John:** Put the colors back.
+> **Assistant** (show with historical map 0): Back to owner colors.
+
+These change spec 1's tools; no new tool is needed:
+| Tool | Takes | Returns |
+|---|---|---|
+| show | place, era, zoom, and now historical map (0 "Owner colors" to 1 "Original map"); each optional | What is on screen now, with the slider's position and either the placement line and attribution (edition, publisher, year, catalog URL) or the one-line reason; a screenshot path |
+| eras | nothing | As spec 1, and for each era whether it has a historical map: its sheets placed out of the edition's map sheets, median and largest placement error, attribution; or the reason it has none |
+| play_history / pause_history | zoom and historical map (each optional) | As spec 1, and for each era played whether its historical map showed |
+
+Screen and tools match: slider and its end buttons and show's historical map; placement line, attribution and reason and the returns of show and eras; Animated history and play_history. The screen shows no sheet-by-sheet list, so no tool returns one. The sheet under a lot comes from owners_at, as it does on the owner card.
+
+### Tested on a made-up example from another field
+A clinic's image viewer shows a radiologist's traced outlines, filled in color, over CT slices. It has one slider, "Outlines" to "Original scan". Clicking "Original scan" faded the fills and kept the outlines, and the reader could see at once where a traced edge left the gray edge under it. That part worked as written. It broke three times. A visit with only a lab report and no scan went empty at "Original scan": the fills faded over nothing, so it looked as if the findings were gone. That is rule 2. Radiologists page through slices with the arrow keys, and after a drag the keys moved the slider instead. That is rule 4. Asked "what does the scan show here?", an assistant answered with its own reading of the image, which is an unreviewed finding presented as a reviewed one. That is rule 6, the same mistake as an owner name read off the ink.
 
 ## Acceptance
 The epic is checked once issue #1's slice 1 has placed the sheets covering area-1 in every atlas era; each item holds for every sheet placed when it is checked.

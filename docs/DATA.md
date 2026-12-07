@@ -90,7 +90,7 @@ Field names below are spelled exactly as the saved copy spells them, case includ
 
 70 features have an `ML` with no map or lot number (such as `---`, `--R`, `--MD`, `RR`), nearly all private or rail rights of way; no property database row has those ids. 12,853 `ML` values are distinct, so one map-lot ID can name several polygons: 9 ids name 76 features (`---` 55, `--R` 4, `--MD` 4, `-` 3, `RR` 2, and `104-96`, `171-1`, `199-175` and `21-XL` 2 each). The build gives every polygon with one id the same properties, owner and note; the map draws each polygon, and a click on any of them opens the same owner card.
 
-**Cambridge Property Database FY2027**, `city-property-fy2027`: `ASSESSING_PropertyDatabase_FY2027.csv` from the same City GIS folder (the open data portal publishes it as id `4xjz-zvc9`; that copy is not saved). 30,255 rows, `YearOfAssessment` `2027` on every row, 12,831 distinct `GISID` and 28,934 distinct `MapLot`. The file starts with a UTF-8 byte order mark: read it as `utf-8-sig`, or the first header reads `﻿PID`.
+**Cambridge Property Database FY2027**, `city-property-fy2027`: `ASSESSING_PropertyDatabase_FY2027.csv` from the same City GIS folder (the open data portal publishes it as id `4xjz-zvc9`, and FY2016 to FY2027 together as `eey2-rv59`; their CSVs are not saved, their portal metadata `4xjz-zvc9.json` and `eey2-rv59.json` are). 30,255 rows, `YearOfAssessment` `2027` on every row, 12,831 distinct `GISID` and 28,934 distinct `MapLot`. The file starts with a UTF-8 byte order mark: read it as `utf-8-sig`, or the first header reads `﻿PID`.
 
 A parcel has one row per building (`BldgNum`) and one row per condominium unit with `Unit` set. A unit row's `MapLot` is usually `<GISID>-<Unit>` (15,973 of 16,019 unit rows) but not always (`87-82-365/2` for unit `36.5/2`), and 98 rows without a unit have a `MapLot` other than their `GISID` (such as `102-2E`). So rows join to their parcel by `GISID` only; `MapLot` is kept as the city wrote it and never parsed.
 
@@ -147,6 +147,24 @@ The build keeps no other owner field: not `Owner_Address`, `Owner_Address2`, `Ow
 | geometry | The neighborhood's boundary |
 
 The names are the GeoJSON's `NAME` values, which differ from the descriptions of `N_HOOD` in the saved `README.md` (the GeoJSON has `The Port`, `Area 2/MIT`, `Neighborhood Nine` and `West Cambridge` where the README describes `The Port/Area IV`, `MIT/Area 2`, `Neighborhood 9` and `Neighborhood 10`). Only `NAME` is read.
+
+### The today era's assessment date: `data/city/today.json`
+
+The date the today era shows owners on, as a saved city source states it, so `eras.json` gives the today era an `as_of` from data, never code.
+
+```json
+{
+  "as_of": [
+    {"fiscal_year": 2027, "as_of": "2026-01-01", "url": "<the source's URL>", "sha256": "<its manifest row's sha256>",
+     "store_path": "<its store path>", "pages": [2, 3, 5], "quotes": ["<the words that state the date, as written>"]}
+  ],
+  "note": "<where the date was looked for and found>"
+}
+```
+
+- The today era takes the entry whose `fiscal_year` is the newest city data year; with none, its `as_of` stays null. An entry whose `url` and `sha256` match no manifest row stops the build.
+- `pages` are the PDF pages, counting from 1, that hold each of `quotes`, in the same order.
+- FY2027: neither portal page for the property database (`4xjz-zvc9.json`, `eey2-rv59.json`) nor the city's property database search page (`propertydatabase.html`) states the date. The City's "FY27 Understanding Your Taxes" newsletter, `fy27understandingyourtaxesnewsletter.pdf`, linked from the Assessing page (`assess.html`), does: "FY27 assessed values are established as of January 1, 2026" (page 2), "Assessed Owner → Person who owned the property as of January 1, 2026." (page 3) and "The assessment date is January 1, 2026." (page 5). All four copies are saved under `city-property-fy2027` on 2026-12-07, so the FY2027 `as_of` is `2026-01-01`.
 
 ### Past city eras: `data/city/eras.json`
 
@@ -530,7 +548,17 @@ Slice 1 starts the log with the seven wider rows the spec lists under "The gap l
 ### Configuration
 
 - `config/paths.json`: `source_store`, as above.
-- `config/map.json`: map settings the build reads (owner palette size, hex tile size, the rule 8 overlap fraction); its bead names its fields here through a discovered-from bead.
+- `config/map.json`: map settings the build reads through `landmap.build.geo.config()`. Its keys:
+
+| Key | Value on 2026-12-07 | Meaning | Read by |
+|---|---|---|---|
+| `palette_size` | `24` | How many owner colors there are: `color_index` runs from 0 to `palette_size` minus 1 (0 to 23), matching `--owner-0` to `--owner-23` in `web/theme.css` | `colors` |
+| `hex_radius_m` | `50` | A hex tile's center-to-corner distance, in EPSG:26986 meters | `hex` |
+| `rule8_min_share` | `0.1` | The least fraction of today's lot's area an older lot's overlap must cover to be listed under rule 8 | `overlap` |
+| `adjacent_within_m` | `0.5` | Two owners' territories within this distance of each other, in meters, are neighbors and get different colors wherever the palette allows | `colors` |
+| `note` | text | What each key means, for a person reading the file; the build does not read it | nothing |
+
+The hex grid is pointy-top, in axial coordinates `q`, `r` laid in EPSG:26986 from that system's origin: with R the `hex_radius_m`, tile `q,r` is centered at x = R·√3·(q + r/2), y = 1.5·R·r. A tile is in the grid when it overlaps the city outline with area.
 
 ## Built files, under `build/` (git-ignored)
 
@@ -554,7 +582,7 @@ What the browser and the assistant tools read. `make build` writes them all; not
 | `search.json` | search | The search index |
 | `overlap.json` | overlap | Rule 8 rows |
 
-**`eras.json`**: `{"eras": [...]}` in year order, each `{"era", "year", "kind", "label", "dataset", "title", "as_of", "fiscal_year"}`. `kind` is `atlas`, `deed` or `city`; the era banner shows it as "atlas", "deeds" or "city data". Every city era, the today era included, has `kind` `city`; there is no `today` kind. `as_of` is the date the era shows owners on (null for an atlas era); `fiscal_year` is the city dataset's fiscal year (null unless `kind` is `city`). The today era's `year` is the city dataset's fiscal year (2027); the 2014 and 2020 eras' `year` is their era id. A deed era's `dataset` is `registry-recorded` and its `title` names the Middlesex South Registry of Deeds. The list is built from `data/atlas/editions.json`, `data/deeds/eras.json`, `data/city/eras.json` and the today era.
+**`eras.json`**: `{"eras": [...]}` in year order, each `{"era", "year", "kind", "label", "dataset", "title", "as_of", "fiscal_year"}`. `kind` is `atlas`, `deed` or `city`; the era banner shows it as "atlas", "deeds" or "city data". Every city era, the today era included, has `kind` `city`; there is no `today` kind. `as_of` is the date the era shows owners on (null for an atlas era); the today era's comes from `data/city/today.json` and is null when that file gives the today era's fiscal year none; `fiscal_year` is the city dataset's fiscal year (null unless `kind` is `city`). The today era's `year` is the city dataset's fiscal year (2027); the 2014 and 2020 eras' `year` is their era id. A deed era's `dataset` is `registry-recorded` and its `title` names the Middlesex South Registry of Deeds. The list is built from `data/atlas/editions.json`, `data/deeds/eras.json`, `data/city/eras.json`, and the today era with `data/city/today.json`.
 
 **`city.geojson`**: a FeatureCollection with one (Multi)Polygon feature, properties `dataset`.
 
@@ -604,7 +632,7 @@ A deed source holds exactly the keys listed above and nothing else; the acceptan
 
 **`links.json`**: `{"links": [{"id", "owners": [owner record ids], "source": {"kind", "dataset", "deed", "book", "page", "url"}, "note"}]}`: the committed links from `data/links/` and every link a counted deed in force across several deed eras makes, whose `id` is `deed:<deed id>`.
 
-**`hex/grid.geojson`**: a FeatureCollection of WGS84 hexagons, properties `hex` (`"<q>,<r>"`, axial coordinates in EPSG:26986). **`eras/<era>/hex.json`**: `{"<hex>": {"shade", "owner" (or null), "color_index" (or null), "share"}}`, where `share` is the fraction of the tile's area the winner covers.
+**`hex/grid.geojson`**: a FeatureCollection of WGS84 hexagons, properties `hex` (`"<q>,<r>"`, axial coordinates in EPSG:26986). **`eras/<era>/hex.json`**: `{"<hex>": {"shade", "owner" (or null), "color_index" (or null), "share"}}`, where `share` is the fraction of the tile's area the winner covers, written to 4 significant digits so a tile only slightly covered keeps a share above 0. The winner is the owner, or the shade (`condo`, `fog`, `not_yet_transcribed`), covering most of the tile among the era's `lot` and `ground` features, an owner's area being the sum of the lots whose `owner` it is; on a tie, the one whose shade, then owner record id, sorts first. A tile nothing in the era covers (streets, water) is left out of that era's `hex.json` and drawn empty. The grid's geometry is under "Configuration" above.
 
 **`search.json`**:
 
@@ -620,7 +648,11 @@ A deed source holds exactly the keys listed above and nothing else; the acceptan
 
 `same_name_not_confirmed` is true when the spelling appears in more than one era; the screen then shows the label "same name, not confirmed the same person".
 
-**`overlap.json`**: `{"<today's lot id>": {"<past era>": [{"lot", "owner" (or null), "share", "sheet"}]}}`, listing only past lots whose overlap covers at least the rule 8 fraction of today's lot's area and, shrunk inward by that sheet's `residual_m`, still has area. `share` is the overlap's fraction of today's lot. A lot drawn from city parcels (the 2014 and 2020 eras, and a deed era's `city` line) has no placement error and `sheet` null; a deed era's `atlas` or `plan` line takes its sheet's `residual_m`.
+- **`addresses`** come from the newest city data: every `Address` of the newest property database's rows, condominium units included, joined to today's lot by `GISID`; and, when `city-address-points` is saved, every `Full_Addr` of the address points, joined by `ml`. An address whose lot has no parcel on the map is left out. `center` is the address point, or else a point inside the lot. Addresses are listed once per lot, ignoring case and runs of spaces, in alphabetical order.
+- **`streets`** are those addresses' streets: an address point's `StName`, or else the address with its leading house number (its first word, when that word holds a digit) taken off. Spellings that differ only in case or spacing are one street, written in its most frequent spelling. `bbox` bounds the street's lots.
+- **`owners`** has one entry per spelling, exactly as each source spells it, and one row per owner record. A today's row's `today_addresses` are its lots' addresses and its units' own addresses; a past era's are the addresses of the today's lots that list its lots in `overlap.json`, and for a name point, the addresses of the today's lots it lies in.
+
+**`overlap.json`**: `{"<today's lot id>": {"<past era>": [{"lot", "owner" (or null), "share", "sheet"}]}}`, listing only past lots whose overlap covers at least the rule 8 fraction of today's lot's area and, shrunk inward by that sheet's `residual_m`, still has area. `share` is the overlap's fraction of today's lot, rounded to 4 decimal places. Each list runs in order of `share`, largest first (on a tie, by lot id). An era with nothing listed for a today's lot has no key under that lot, and a today's lot with nothing listed in any era has no entry. All of one lot id's polygons are taken together, for today's lot and the older lot alike. A lot drawn from city parcels (the 2014 and 2020 eras, and a deed era's `city` line) has no placement error and `sheet` null; a deed era's `atlas` or `plan` line takes its sheet's `residual_m`.
 
 ## Build interface
 

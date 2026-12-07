@@ -1,0 +1,177 @@
+{
+  "sheet": "1873-pA",
+  "era": "1873",
+  "image": {
+    "width": 8252,
+    "height": 5070,
+    "sha256": "4e57f46904b7477d276e8cb54124b6634fbe6d93ad2623d002ffc699c40e121a"
+  },
+  "control_points": [
+    {
+      "px": 1840,
+      "py": 2422,
+      "x": 230954.283,
+      "y": 902657.221,
+      "intersection": "Mt Auburn St & Hilliard St",
+      "residual_m": 4.061
+    },
+    {
+      "px": 2271,
+      "py": 1655,
+      "x": 231103.626,
+      "y": 902774.6,
+      "intersection": "Brattle St & Hilliard St",
+      "residual_m": 1.271
+    },
+    {
+      "px": 2158,
+      "py": 2448,
+      "x": 231018.514,
+      "y": 902625.751,
+      "intersection": "Mt Auburn St & Story St",
+      "residual_m": 4.668
+    },
+    {
+      "px": 5873,
+      "py": 768,
+      "x": 231919.629,
+      "y": 902664.646,
+      "intersection": "Broadway & Ware St",
+      "residual_m": 3.785
+    },
+    {
+      "px": 5879,
+      "py": 1839,
+      "x": 231839.363,
+      "y": 902442.855,
+      "intersection": "Harvard St & Ware St",
+      "residual_m": 6.125
+    },
+    {
+      "px": 6448,
+      "py": 1843,
+      "x": 231956.94,
+      "y": 902400.497,
+      "intersection": "Harvard St & Trowbridge St",
+      "residual_m": 6.076
+    },
+    {
+      "px": 7348,
+      "py": 2706,
+      "x": 232062.736,
+      "y": 902145.949,
+      "intersection": "Massachusetts Ave & Dana St",
+      "residual_m": 5.929
+    },
+    {
+      "px": 6896,
+      "py": 2687,
+      "x": 231969.805,
+      "y": 902190.98,
+      "intersection": "Massachusetts Ave & Ellery St",
+      "residual_m": 3.402
+    },
+    {
+      "px": 6069,
+      "py": 3542,
+      "x": 231736.633,
+      "y": 902097.156,
+      "intersection": "Banks St & Cowperthwaite St",
+      "residual_m": 12.008
+    },
+    {
+      "px": 5958,
+      "py": 3232,
+      "x": 231741.187,
+      "y": 902161.783,
+      "intersection": "Banks St & Grant St",
+      "residual_m": 8.393
+    },
+    {
+      "px": 4982,
+      "py": 568,
+      "x": 231751.678,
+      "y": 902774.798,
+      "intersection": "Broadway & Quincy St #1",
+      "residual_m": 3.341
+    },
+    {
+      "px": 1330,
+      "py": 1468,
+      "x": 230928.354,
+      "y": 902893.759,
+      "intersection": "Brattle St & Ash St",
+      "residual_m": 5.105
+    },
+    {
+      "px": 3822,
+      "py": 2472,
+      "x": 231352.535,
+      "y": 902486.499,
+      "intersection": "Mt Auburn St & Dunster St",
+      "residual_m": 3.506
+    },
+    {
+      "px": 4135,
+      "py": 2472,
+      "x": 231415.678,
+      "y": 902455.425,
+      "intersection": "Mt Auburn St & Holyoke St",
+      "residual_m": 6.408
+    },
+    {
+      "px": 3822,
+      "py": 2982,
+      "x": 231306.416,
+      "y": 902374.171,
+      "intersection": "Dunster St & South St",
+      "residual_m": 10.485
+    },
+    {
+      "px": 4184,
+      "py": 3209,
+      "x": 231357.879,
+      "y": 902305.289,
+      "intersection": "Holyoke St & Mill St",
+      "residual_m": 11.101
+    }
+  ],
+  "neatline_px": [
+    [
+      873,
+      427
+    ],
+    [
+      2600,
+      422
+    ],
+    [
+      2600,
+      200
+    ],
+    [
+      4200,
+      200
+    ],
+    [
+      4200,
+      422
+    ],
+    [
+      7675,
+      424
+    ],
+    [
+      7677,
+      4655
+    ],
+    [
+      889,
+      4675
+    ],
+    [
+      873,
+      427
+    ]
+  ]
+}
