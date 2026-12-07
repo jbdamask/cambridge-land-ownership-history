@@ -283,6 +283,74 @@ def test_area_done_refuses_until_every_lot_passes_on_its_latest_reading(tree, ca
     assert "unchecked 0" in out and f"areas done 1 ({AREA})" in out
 
 
+# ---- recorded plans ----------------------------------------------------------------------------
+PLAN = "plan-12-34"
+
+
+@pytest.fixture
+def plan_tree(tree):
+    """The fixture scan saved and placed a second time as recorded plan plan-12-34 (era plans)."""
+    data, run = tree
+    placed = json.loads((data / "sheets" / ERA / f"{SHEET}.json").read_text())
+    placed["sheet"], placed["era"] = PLAN, "plans"
+    (data / "sheets" / "plans").mkdir(parents=True)
+    (data / "sheets" / "plans" / f"{PLAN}.json").write_text(json.dumps(placed))
+    row = json.loads((data / "manifest" / "atlas-1901.jsonl").read_text().splitlines()[0])
+    row.update(url="https://example.org/plan-12-34.png", dataset="registry-plans", sheet=PLAN, title="Test plan")
+    (data / "manifest" / "registry-plans.jsonl").write_text(json.dumps(row) + "\n")
+    return data, run
+
+
+def test_a_plan_lot_is_traced_in_era_plans_and_checked_on_its_line_only(plan_tree, capsys):
+    data, run = plan_tree
+    assert run("tracer-t", "add", PLAN, "700,460", "740,460", "740,520", "700,520") == 0
+    fc = json.loads((data / "transcription" / "plans" / "lots.geojson").read_text())
+    [f] = fc["features"]
+    p = f["properties"]
+    lot = f"{PLAN}-0001"
+    assert p["lot"] == lot and p["sheet"] == PLAN and p["tracer"] == "tracer-t"
+    assert p["status"] == "traced" and p["reading"] == 0 and p["name"] is None
+    assert sorted(d.name for d in (data / "transcription").iterdir()) == ["plans"]  # never era plan-12
+
+    # a plan is not an owner source: its lots are never read
+    assert "never read" in refused(run, "name", lot, "Someone", "--box", "700", "460", "740", "480", who="reader-r")
+    assert "never read" in refused(run, "no-name", lot, who="reader-r")
+    assert "never read" in refused(run, "name-point", PLAN, "700,480", "X", "--box", "680", "470", "760", "495",
+                                   who="reader-r")
+    # the check judges the line only, and never by the tracer
+    assert "no name" in refused(run, "check", lot, "--name", "pass", "--line", "pass", "--note", "x", who="checker-c")
+    assert "--line" in refused(run, "check", lot, "--note", "x", who="checker-c")
+    msg = refused(run, "check", lot, "--line", "pass", "--note", "matches the plan", who="tracer-t")
+    assert "refused" in msg and "tracer" in msg
+    assert run("checker-c", "check", lot, "--line", "pass", "--note", "line matches the plan") == 0
+    plans = json.loads((data / "checks" / "plans.json").read_text())
+    assert plans["era"] == "plans" and plans["areas_done"] == []
+    assert plans["verdicts"] == [{"lot": lot, "reading": 0, "name": None, "line": "pass", "checker": "checker-c",
+                                  "date": plans["verdicts"][0]["date"], "note": "line matches the plan"}]
+    assert "passed its check" in refused(run, "move-vertex", lot, "0", "702", "461", who="tracer-t")
+    assert "no areas done" in refused(run, "area-done", "plans", AREA, who=None)
+
+    # an atlas lot still needs --name
+    cand = extracted(data, run)[0]["properties"]["lot"]
+    run("tracer-t", "keep", cand)
+    run("reader-r", "no-name", cand)
+    assert "--name" in refused(run, "check", cand, "--line", "pass", "--note", "x", who="checker-c")
+
+    capsys.readouterr()
+    assert run(None, "status") == 0
+    out = capsys.readouterr().out
+    assert "plans: untraced candidates 0, traced 1, checked 1, failed 0, unchecked 0, areas done 0" in out
+    run("tracer-t", "add", PLAN, "800,460", "840,460", "840,520")
+    assert run(None, "status", "--edition", "plans") == 0
+    assert "traced 2, checked 1, failed 0, unchecked 1" in capsys.readouterr().out
+
+
+def test_status_counts_placed_plans_before_any_is_traced(plan_tree, capsys):
+    data, run = plan_tree
+    assert run(None, "status") == 0
+    assert "plans: untraced candidates 0, traced 0" in capsys.readouterr().out
+
+
 # ---- pages ------------------------------------------------------------------------------------
 def test_page_writes_a_picture_per_lot_and_an_html_index(tree, tmp_path):
     data, run = tree

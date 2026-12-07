@@ -299,7 +299,7 @@ Every verdict ever given in the era, kept with the readings they judge (`reading
 
 `name` and `line` are `pass` or `fail`; `line` is null for a name point (its `id` goes in `lot`). Verdicts are appended, never edited. A lot counts by its latest verdict on its latest reading: the last verdict in the list whose `reading` equals the lot's `reading`. The checker is never the lot's tracer or reader. `areas_done` lists the areas whose every lot in this era passed; only the check beads add to it.
 
-Recorded plans (below) are checked the same way in `data/checks/plans.json`, with `"era": "plans"`, a verdict per plan lot, `name` null and `areas_done` empty.
+Recorded plans (below) are checked the same way in `data/checks/plans.json`, with `"era": "plans"`, a verdict per plan lot, `name` null and `areas_done` empty. A plan lot is never read, so its verdicts have `reading` 0 and judge the line only: `check <lot> --line pass|fail --note '...'`.
 
 ### Deed eras: `data/deeds/eras.json`
 
@@ -370,7 +370,7 @@ One file per today's lot whose chain is walked, written by the bead that walks i
 
 ### Recorded plans
 
-A plan a deed cites is harvested from the registry's plans (`registry-plans`), then placed and traced like an atlas sheet: placement in `data/sheets/plans/<sheet id>.json` (fields as for an atlas sheet, `era` `plans`), lots in `data/transcription/plans/lots.geojson` (fields as for atlas lots; `name` null, since a plan's lot is not an owner source), crops in `data/transcription/plans/crops/`. The plan's sheet id takes the plan's book (or year) and number as the deed writes them.
+A plan a deed cites is harvested from the registry's plans (`registry-plans`), then placed and traced like an atlas sheet: placement in `data/sheets/plans/<sheet id>.json` (fields as for an atlas sheet, `era` `plans`), lots in `data/transcription/plans/lots.geojson` (fields as for atlas lots; `name` null and `reading` 0, since a plan's lot is not an owner source: the tracing tool refuses `name`, `no-name` and `name-point` on a plan), crops in `data/transcription/plans/crops/`. The plan's sheet id takes the plan's book (or year) and number as the deed writes them.
 
 ### Deed and chain checks: `data/checks/deeds/<deed id>.json` and `data/checks/chains/<today's lot id>.json`
 

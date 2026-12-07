@@ -5,6 +5,10 @@ data/transcription/<era>/lots.geojson, every reading (earlier ones too) in
 data/transcription/<era>/readings.jsonl, verdicts in data/checks/<era>.json, name crops in
 data/transcription/<era>/crops/ (docs/DATA.md). Today's parcel lines are never read here.
 
+A recorded plan (sheet id plan-<book>-<number>, era plans) is placed and traced like an atlas sheet, but
+its lots are never read: a plan is not an owner source, so name stays null, and its check judges the
+line only (docs/DATA.md "Recorded plans").
+
 Tracing
   extract <era> --area <id> [--again]   candidate lots from the scan inside the area, by OpenCV
   page <lot> [<lot> ...]                picture of each lot over the scan, with a sheet-pixel grid
@@ -22,8 +26,9 @@ Reading
   name-point <sheet> <px,py> '<as spelled>' --box x0 y0 x1 y1   a name with no drawn boundary
 Checking
   check <lot> --name pass|fail [--line pass|fail] --note '...'   a verdict on the lot's latest reading
+  check <plan lot> --line pass|fail --note '...'   a recorded plan's lot: the line only, no reading
   area-done <era> <area>                every lot in the area passed: record the area as done
-  status [--edition <era>]              counts per edition
+  status [--edition <era>]              counts per edition, and for recorded plans (era plans)
   crops [--check]                       cut every crop again from the store, earlier readings' crops
                                         included (boxes from readings.jsonl); --check compares
 
@@ -54,6 +59,7 @@ from landmap.trace import extract as X
 from landmap.trace import page as P
 
 PASS_FAIL = ("pass", "fail")
+PLANS = "plans"  # the era of every recorded plan (docs/DATA.md "Recorded plans")
 LOT_PROPS = ("kind", "lot", "sheet", "status", "polygon_px", "reading", "name", "crop", "crop_box_px", "tracer",
              "reader")
 POINT_PROPS = ("kind", "id", "sheet", "point_px", "reading", "name", "crop", "crop_box_px", "reader")
@@ -255,10 +261,21 @@ def latest_verdict(checks: dict, item: str, reading: int) -> dict | None:
     return hits[-1] if hits else None
 
 
-def passed(f: dict, v: dict | None) -> bool:
-    if not v or v.get("name") != "pass":
+def passed(f: dict, v: dict | None, era: str) -> bool:
+    if not v:
+        return False
+    if era == PLANS:  # a plan lot's verdict judges the line only; its name is null
+        return v.get("line") == "pass"
+    if v.get("name") != "pass":
         return False
     return f["properties"]["kind"] != "lot" or v.get("line") == "pass"
+
+
+def refuse_plan_reading(era: str, what: str) -> None:
+    if era == PLANS:
+        raise SystemExit(f"refused: {what} is on a recorded plan, which is not an owner source, so its lots are "
+                         f"never read and their name stays null (docs/DATA.md \"Recorded plans\"). Check a plan "
+                         f"lot's line with: check <lot> --line pass|fail --note '...'")
 
 
 def refuse_if_passed(ctx: Ctx, era: str, f: dict) -> None:
@@ -499,6 +516,7 @@ def _spelled(text: str) -> str:
 def cmd_name(ctx: Ctx, a) -> int:
     who = actor("reader")
     era, fc, f = find(ctx, a.lot)
+    refuse_plan_reading(era, a.lot)
     p = f["properties"]
     if p["kind"] == "lot" and p["status"] != "traced":
         raise SystemExit(f"{a.lot} is still a candidate; keep or correct it before reading its name")
@@ -517,6 +535,7 @@ def cmd_name(ctx: Ctx, a) -> int:
 def cmd_no_name(ctx: Ctx, a) -> int:
     who = actor("reader")
     era, fc, f = find(ctx, a.lot)
+    refuse_plan_reading(era, a.lot)
     p = f["properties"]
     if p["kind"] != "lot":
         raise SystemExit(f"{a.lot} is a name point: it exists because a name is written there")
@@ -533,6 +552,7 @@ def cmd_no_name(ctx: Ctx, a) -> int:
 def cmd_name_point(ctx: Ctx, a) -> int:
     who = actor("reader")
     era = ctx.era_of(a.sheet)
+    refuse_plan_reading(era, a.sheet)
     px, py = parse_xy(a.point)
     w, h = image_size(ctx, a.sheet)
     if not (0 <= px <= w and 0 <= py <= h):
@@ -559,29 +579,43 @@ def cmd_check(ctx: Ctx, a) -> int:
     is_lot = p["kind"] == "lot"
     if is_lot and p["status"] != "traced":
         raise SystemExit(f"{a.lot} is a candidate; only traced lots are checked")
-    if not p.get("reading"):
-        raise SystemExit(f"{a.lot} has not been read yet (name or no-name first)")
-    if is_lot and a.line is None:
-        raise SystemExit("a lot's check needs --line pass|fail as well as --name")
-    if not is_lot and a.line is not None:
-        raise SystemExit("a name point has no line; give --name only")
+    if era == PLANS:
+        # a recorded plan's lot is never read: the verdict judges its line, on reading 0, with name null
+        if a.name is not None:
+            raise SystemExit(f"{a.lot} is on a recorded plan: it has no name to check. Give --line only")
+        if a.line is None:
+            raise SystemExit("a plan lot's check needs --line pass|fail")
+    else:
+        if a.name is None:
+            raise SystemExit("--name pass|fail is needed: it judges the name as read")
+        if not p.get("reading"):
+            raise SystemExit(f"{a.lot} has not been read yet (name or no-name first)")
+        if is_lot and a.line is None:
+            raise SystemExit("a lot's check needs --line pass|fail as well as --name")
+        if not is_lot and a.line is not None:
+            raise SystemExit("a name point has no line; give --name only")
     if who in {p.get("tracer"), p.get("reader")}:
         role = "tracer" if who == p.get("tracer") else "reader"
         raise SystemExit(f"refused: {who} is {a.lot}'s {role}. A different agent checks it")
     if not a.note.strip():
         raise SystemExit("--note says what was compared")
     checks = ctx.load_checks(era)
-    v = {"lot": a.lot, "reading": p["reading"], "name": a.name, "line": a.line if is_lot else None,
+    reading = int(p.get("reading") or 0)
+    v = {"lot": a.lot, "reading": reading, "name": a.name, "line": a.line if is_lot else None,
          "checker": who, "date": today(), "note": a.note.strip()}
     checks["verdicts"].append(v)
     ctx.save_checks(era, checks)
-    print(f"{a.lot} reading {p['reading']}: name {a.name}" + (f", line {a.line}" if is_lot else "")
-          + f", checked by {who}")
+    said = [f"name {a.name}"] if a.name is not None else []
+    said += [f"line {a.line}"] if is_lot else []
+    print(f"{a.lot} reading {reading}: {', '.join(said)}, checked by {who}")
     return 0
 
 
 def cmd_area_done(ctx: Ctx, a) -> int:
     era = a.era
+    if era == PLANS:
+        raise SystemExit("refused: recorded plans have no areas done; data/checks/plans.json keeps areas_done "
+                         "empty (docs/DATA.md \"Checks\")")
     feats = items_for(ctx, era, a.area)
     if not feats:
         raise SystemExit(f"no lots traced in {a.area} in era {era}; run extract first")
@@ -598,7 +632,7 @@ def cmd_area_done(ctx: Ctx, a) -> int:
             v = latest_verdict(checks, item, p["reading"])
             if v is None:
                 problems.append(f"{item}: reading {p['reading']} not checked")
-            elif not passed(f, v):
+            elif not passed(f, v, era):
                 problems.append(f"{item}: reading {p['reading']} failed its check (name {v['name']}, line {v['line']})")
     if problems:
         print(f"refused: {len(problems)} of {len(feats)} in {a.area} are not done:", file=sys.stderr)
@@ -615,8 +649,9 @@ def cmd_area_done(ctx: Ctx, a) -> int:
 def counts(ctx: Ctx, era: str) -> dict:
     feats = ctx.load_lots(era)["features"]
     checks = ctx.load_checks(era)
-    c = dict.fromkeys(("untraced candidates", "traced", "named", "no-name", "name points", "checked", "failed",
-                       "unchecked"), 0)
+    plan = era == PLANS  # a plan lot is never read: it is checked on reading 0, and has no name to count
+    read = () if plan else ("named", "no-name", "name points")
+    c = dict.fromkeys(("untraced candidates", "traced", *read, "checked", "failed", "unchecked"), 0)
     for f in feats:
         p = f["properties"]
         if p["kind"] == "lot":
@@ -624,13 +659,13 @@ def counts(ctx: Ctx, era: str) -> dict:
                 c["untraced candidates"] += 1
                 continue
             c["traced"] += 1
-            if p.get("reading"):
+            if p.get("reading") and not plan:
                 c["named" if p.get("name") is not None else "no-name"] += 1
         else:
             c["name points"] += 1
-        if p.get("reading"):
-            v = latest_verdict(checks, P.item_id(f), p["reading"])
-            c["unchecked" if v is None else "checked" if passed(f, v) else "failed"] += 1
+        if plan or p.get("reading"):
+            v = latest_verdict(checks, P.item_id(f), int(p.get("reading") or 0))
+            c["unchecked" if v is None else "checked" if passed(f, v, era) else "failed"] += 1
     c["areas done"] = checks.get("areas_done", [])
     return c
 
@@ -638,6 +673,8 @@ def counts(ctx: Ctx, era: str) -> dict:
 def cmd_status(ctx: Ctx, a) -> int:
     eras = [str(e["era"]) for e in ctx.editions()]
     eras += [e for e in ctx.eras_with_transcription() if e not in eras]
+    if PLANS not in eras and ctx.placed_sheets(PLANS):
+        eras.append(PLANS)
     if a.edition:
         eras = [e for e in eras if e == a.edition]
         if not eras:
@@ -776,7 +813,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = cmd("check", cmd_check, "a verdict on the latest reading")
     s.add_argument("lot")
-    s.add_argument("--name", required=True, choices=PASS_FAIL)
+    s.add_argument("--name", choices=PASS_FAIL, help="needed, except on a recorded plan's lot, which has no name")
     s.add_argument("--line", choices=PASS_FAIL)
     s.add_argument("--note", required=True)
     s = cmd("area-done", cmd_area_done, "record an area as done in an era")

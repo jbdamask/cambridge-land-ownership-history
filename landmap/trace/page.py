@@ -120,7 +120,8 @@ def describe(feature: dict, verdict: dict | None) -> str:
     if p.get("reading"):
         words.append(f"name {name!r}" if name is not None else "no name on the sheet")
     if verdict:
-        words.append(f"checked: name {verdict['name']}, line {verdict['line']}")
+        said = [f"{k} {verdict[k]}" for k in ("name", "line") if verdict.get(k) is not None]
+        words.append("checked: " + ", ".join(said))
     return "; ".join(str(w) for w in words)
 
 
