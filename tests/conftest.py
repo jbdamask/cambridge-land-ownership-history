@@ -1,7 +1,8 @@
 """Fixtures shared by more than one test file.
 
 `_no_aws` (every test): the S3 bucket is replaced by a stand-in that fails the test if it is reached,
-so no test touches AWS; a test that needs a bucket passes a fake one to Store.
+so no test touches AWS; a test that needs a bucket passes a fake one to Store, or takes `memory_bucket`, which
+every Store made without a bucket then uses (a build module's, say).
 
 `deeds_built`: the deed eras built from the fixture (tests/fixtures/make_deeds_fixture.py says what it holds),
 after the modules that run before `deeds` in the one build command. A deed era borrows a line from the 2014
@@ -11,6 +12,7 @@ fixture era is used.
 """
 from __future__ import annotations
 
+import hashlib
 import importlib
 import importlib.util
 import json
@@ -45,6 +47,35 @@ class _NoAWS:
 @pytest.fixture(autouse=True)
 def _no_aws(monkeypatch):
     monkeypatch.setattr(store_mod, "default_bucket", lambda: _NoAWS())
+
+
+class MemoryBucket:
+    """The S3 bucket, in memory: object key -> bytes. Records each download."""
+
+    def __init__(self):
+        self.objects: dict[str, bytes] = {}
+        self.downloads: list[str] = []
+
+    def head(self, key):
+        body = self.objects.get(key)
+        return None if body is None else {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()}
+
+    def put(self, key, path, sha256):
+        body = Path(path).read_bytes()
+        assert hashlib.sha256(body).hexdigest() == sha256  # S3 refuses a wrong checksum
+        self.objects[key] = body
+
+    def download(self, key, dest):
+        self.downloads.append(key)
+        Path(dest).write_bytes(self.objects[key])
+
+
+@pytest.fixture
+def memory_bucket(monkeypatch) -> MemoryBucket:
+    """An empty in-memory bucket that every Store made without a bucket uses, in place of _no_aws's."""
+    b = MemoryBucket()
+    monkeypatch.setattr(store_mod, "default_bucket", lambda: b)
+    return b
 
 
 def _stand_in_2014(out: Path) -> None:

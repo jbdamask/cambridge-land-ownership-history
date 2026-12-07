@@ -35,7 +35,8 @@ def built(tmp_path_factory) -> Path:
 @pytest.fixture(scope="session")
 def server(built):
     proc = subprocess.Popen(
-        [sys.executable, "-m", "landmap.serve", "--port", "0", "--build", str(built), "--store", str(STORE)],
+        [sys.executable, "-m", "landmap.serve", "--port", "0", "--build", str(built), "--store", str(STORE),
+         "--data", str(FIX / "data")],
         cwd=paths.ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     first = proc.stdout.readline().strip()
     if not first.startswith("Serving "):

@@ -1,0 +1,177 @@
+{
+  "sheet": "1916-p14",
+  "era": "1916",
+  "image": {
+    "width": 8520,
+    "height": 5431,
+    "sha256": "36f520c3e92f076c58fc0f69b30a0cdf14e76079fb835ddc3d7972ad34da51a5"
+  },
+  "control_points": [
+    {
+      "px": 1303,
+      "py": 5093,
+      "x": 232052.345,
+      "y": 902594.475,
+      "intersection": "Broadway & Trowbridge St",
+      "residual_m": 3.436
+    },
+    {
+      "px": 2122,
+      "py": 5093,
+      "x": 232143.795,
+      "y": 902545.585,
+      "intersection": "Broadway & Ellery St",
+      "residual_m": 1.702
+    },
+    {
+      "px": 4154,
+      "py": 5083,
+      "x": 232381.716,
+      "y": 902420.687,
+      "intersection": "Broadway & Highland Ave",
+      "residual_m": 2.452
+    },
+    {
+      "px": 6887,
+      "py": 5070,
+      "x": 232704.85,
+      "y": 902250.459,
+      "intersection": "Broadway & Inman St",
+      "residual_m": 1.511
+    },
+    {
+      "px": 7557,
+      "py": 5065,
+      "x": 232781.947,
+      "y": 902209.682,
+      "intersection": "Broadway & Amory St",
+      "residual_m": 1.899
+    },
+    {
+      "px": 2098,
+      "py": 3201,
+      "x": 232257.51,
+      "y": 902762.228,
+      "intersection": "Cambridge St & Ellery St",
+      "residual_m": 2.041
+    },
+    {
+      "px": 2334,
+      "py": 3122,
+      "x": 232295.019,
+      "y": 902755.797,
+      "intersection": "Cambridge St & Hovey Ave",
+      "residual_m": 3.317
+    },
+    {
+      "px": 4220,
+      "py": 2480,
+      "x": 232553.822,
+      "y": 902711.951,
+      "intersection": "Cambridge St & Highland Ave",
+      "residual_m": 1.808
+    },
+    {
+      "px": 6745,
+      "py": 1598,
+      "x": 232901.005,
+      "y": 902653.164,
+      "intersection": "Cambridge St & Springfield St",
+      "residual_m": 1.373
+    },
+    {
+      "px": 958,
+      "py": 697,
+      "x": 232278.59,
+      "y": 903119.704,
+      "intersection": "Kirkland St & Roberts Rd",
+      "residual_m": 2.215
+    },
+    {
+      "px": 1051,
+      "py": 606,
+      "x": 232297.692,
+      "y": 903125.544,
+      "intersection": "Kirkland St & Myrtle Ave",
+      "residual_m": 1.078
+    },
+    {
+      "px": 6319,
+      "py": 1760,
+      "x": 232842.943,
+      "y": 902664.835,
+      "intersection": "Cambridge St & Antrim St",
+      "residual_m": 2.489
+    },
+    {
+      "px": 5795,
+      "py": 1907,
+      "x": 232770.962,
+      "y": 902675.235,
+      "intersection": "Cambridge St & Fayette St",
+      "residual_m": 3.497
+    },
+    {
+      "px": 6872,
+      "py": 3749,
+      "x": 232781.651,
+      "y": 902399.409,
+      "intersection": "Inman St & St Mary Rd",
+      "residual_m": 2.561
+    },
+    {
+      "px": 7540,
+      "py": 3749,
+      "x": 232859.835,
+      "y": 902358.632,
+      "intersection": "Amory St & St Mary Rd",
+      "residual_m": 1.977
+    },
+    {
+      "px": 3978,
+      "py": 2572,
+      "x": 232520.964,
+      "y": 902717.496,
+      "intersection": "Cambridge St & Camelia Ave",
+      "residual_m": 3.017
+    },
+    {
+      "px": 5000,
+      "py": 2213,
+      "x": 232663.382,
+      "y": 902693.544,
+      "intersection": "Cambridge St & Maple Ave",
+      "residual_m": 3.711
+    },
+    {
+      "px": 1592,
+      "py": 1382,
+      "x": 232309.369,
+      "y": 903004.606,
+      "intersection": "Magnolia Ave & Lamont Ave",
+      "residual_m": 4.106
+    }
+  ],
+  "neatline_px": [
+    [
+      806,
+      377
+    ],
+    [
+      7796,
+      370
+    ],
+    [
+      7816,
+      5059
+    ],
+    [
+      817,
+      5093
+    ],
+    [
+      806,
+      377
+    ]
+  ]
+}

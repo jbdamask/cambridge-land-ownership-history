@@ -12,7 +12,8 @@ fails, or writes no eras.json, keeps the last good one on show, prints why and s
 <home>/last-failed.log; that commit is not tried again. The two newest builds are kept, older ones removed.
 
 It serves <home>/current/web and <home>/current/build with landmap.serve, on the same port rules as make
-run. The page reads /build/version.json every 30 s and picks up a new build in place (web/js/live.js).
+run, and /data/ from <home>/checkout/data, so a crop (a repo path the owner card loads at "/" + path)
+committed after live started is there as soon as its commit is checked out. The page reads /build/version.json every 30 s and picks up a new build in place (web/js/live.js).
 Default home: ~/.cambridge-land-ownership-history/live/. Ctrl+C stops it.
 """
 from __future__ import annotations
@@ -155,6 +156,12 @@ class Live:
             if p not in kept:
                 shutil.rmtree(p, ignore_errors=True)
 
+    def server(self, port: int, store: Path, quiet: bool = True):
+        """landmap.serve.bind on the build on show, with /data/ from this checkout's data/ (not the data/ of
+        the tree make live was started from), so crops follow main."""
+        return serve.bind(port, self.current / "web", self.current / "build", store, quiet=quiet,
+                          data=self.checkout / "data")
+
     def watch(self, every: float, stop: threading.Event) -> None:
         while not stop.wait(every):
             try:
@@ -179,7 +186,7 @@ def main(argv: list[str] | None = None) -> int:
     live.check()  # the first build, before serving, unless the last one is still current
     if live.version() is None:
         print("No build to serve yet: the page shows nothing until a commit on main builds.", flush=True)
-    server = serve.bind(args.port, live.current / "web", live.current / "build", store)
+    server = live.server(args.port, store)
     url = f"http://127.0.0.1:{server.server_address[1]}/"
     print(f"Serving {url}\nPress Ctrl+C to stop.", flush=True)
     stop = threading.Event()

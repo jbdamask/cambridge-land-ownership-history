@@ -33,6 +33,7 @@ from shapely.geometry import mapping, shape
 from landmap import gaps as G
 from landmap.build import geo
 from landmap.build import sources as S
+from landmap.store import Store, StoreError
 
 NEIGHBORHOODS = "city-neighborhoods"
 NAME_FIELD = "NAME"  # the neighborhood's name, as the saved copy spells it (docs/DATA.md "Neighborhoods")
@@ -190,13 +191,16 @@ def _today_lots(build_dir: Path) -> tuple[_Overlaps, dict[str, str | None]]:
 
 
 def neighborhoods_copy(data_dir: Path, store_dir: Path) -> Path | None:
-    """The saved city-neighborhoods GeoJSON, by its manifest row."""
+    """The saved city-neighborhoods GeoJSON, by its manifest row: from the local cache, else restored from the
+    bucket. None when no row's copy is in either."""
     rows = [r for r in S.manifest_rows(data_dir) if r.get("dataset") == NEIGHBORHOODS
             and str(r.get("store_path", "")).endswith(".geojson")]
+    store = Store(root=store_dir, data_dir=data_dir)
     for r in reversed(rows):
-        p = Path(store_dir) / r["store_path"]
-        if p.is_file():
-            return p
+        try:
+            return store.path(r)
+        except StoreError:
+            continue
     return None
 
 
@@ -306,7 +310,7 @@ def sync(gaps_dir: Path = G.GAPS_DIR, build_dir: Path | None = None, data_dir: P
     hoods_path = neighborhoods_copy(data_dir, store_dir)
     if hoods_path is None:
         raise G.GapError([f"no saved {NEIGHBORHOODS} copy: no manifest row in {data_dir / 'manifest'} names a "
-                          f".geojson of that dataset found in the source store {store_dir}"])
+                          f".geojson of that dataset found in the source store {store_dir} or its bucket"])
     if not (geo.era_dir(build_dir, TODAY) / "lots.geojson").is_file():
         raise G.GapError([f"{geo.era_dir(build_dir, TODAY) / 'lots.geojson'} is missing: today's lots and "
                           "addresses come from it"])

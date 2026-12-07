@@ -374,7 +374,8 @@ def test_a_gap_nothing_fills_is_left_open_and_reported(fx, capsys):
     assert G.status(_rows(gaps_dir)["1873:1873-pG-0001"]) == "open"
 
 
-def test_sync_refuses_without_the_neighborhoods_copy(fx, tmp_path, capsys):
+def test_sync_refuses_without_the_neighborhoods_copy(fx, tmp_path, capsys, memory_bucket):
+    # neither in the local cache nor in the (empty) bucket
     gaps_dir, build_dir = fx
     before = (gaps_dir / G.LOG).read_text()
     assert main(["sync", "--gaps", str(gaps_dir), "--build", str(build_dir), "--data", str(DATA),
