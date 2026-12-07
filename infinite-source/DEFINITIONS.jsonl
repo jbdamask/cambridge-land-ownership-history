@@ -14,3 +14,4 @@
 {"term": "Harvest", "definition": "The one-time fetching of a source into saved raw copies, at a slow pace, by curl or else through the Claude in Chrome extension.", "source": "own term", "deprecated": ["scrape", "crawl"]}
 {"term": "Animated history", "definition": "The control that plays every era in order so the user watches the land being divided and joined from about 1850 to today.", "source": "own term", "deprecated": ["timelapse", "playback"]}
 {"term": "Owner card", "definition": "The panel shown when a lot is clicked: its owners by era, each with a link to its source.", "source": "own term", "deprecated": ["popup", "info box"]}
+{"term": "Not yet transcribed", "definition": "The shade, distinct from fog, on ground in an era that a saved, placed source (an atlas sheet) covers but whose owners nobody has read yet; clicking it names the sources that cover it.", "source": "own term", "deprecated": ["untranscribed"]}
