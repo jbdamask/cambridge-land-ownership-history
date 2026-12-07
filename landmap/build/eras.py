@@ -3,7 +3,8 @@ with notes, and "not yet transcribed" ground.
 
 The era list (build/eras.json) is every edition in data/atlas/editions.json (the 1854 map is one of them),
 every deed era in data/deeds/eras.json, every past city era in data/city/eras.json and the today era, in
-year order. No year is written here.
+year order. The today era's as_of is the assessment date data/city/today.json gives its fiscal year, from a
+saved copy listed in a manifest; null when it gives none. No year is written here.
 
 An atlas era, for each edition (spec "Eras", "How a name gets onto the map" step 4; docs/DATA.md):
 - An area is transcribed in the era only when data/checks/<era>.json lists it in `areas_done`.
@@ -12,6 +13,11 @@ An atlas era, for each edition (spec "Eras", "How a name gets onto the map" step
   (landmap.build.sources); a passed lot with no name is fog with a note naming its sheet. A lot not yet
   passed is "not yet transcribed". A lot counts as inside an area when its representative point is.
 - Ground inside a transcribed area with no lot shown is fog, with a note naming the sheets searched.
+- A name point (a name the sheet writes with no lot line around it) inside a transcribed area whose latest
+  verdict on its latest reading passes the name shows its owner as a Point feature, kind `name_point`, with
+  a source record. No lot line is drawn for it: the fog piece it lies on stays fog, and its note says the
+  sheet writes the name there with no lot line (reason `no_lot_line_on_sheet`). A name point not yet
+  passed turns the fog piece it lies on "not yet transcribed".
 - Ground a placed sheet's footprint (data/sheets/<era>/*.json) covers outside every transcribed area is
   "not yet transcribed", naming the covering sheets; never fog.
 - Ground inside the city outline that no placed sheet covers is fog, with a note naming the edition.
@@ -47,6 +53,7 @@ from landmap.build import today as T
 EDITIONS = "atlas/editions.json"
 DEED_ERAS = "deeds/eras.json"
 CITY_ERAS = "city/eras.json"
+TODAY_AS_OF = "city/today.json"  # docs/DATA.md "The today era's assessment date"
 GAPS = "gaps/gaps.jsonl"
 DEED_DATASET = "registry-recorded"  # docs/DATA.md "eras.json": a deed era's dataset
 MAP_CRS = T.MAP_CRS
@@ -99,6 +106,12 @@ def _pieces(g) -> list:
     return sorted(out, key=lambda p: (round(p.bounds[0], 3), round(p.bounds[1], 3)))
 
 
+def _names(names: list[str]) -> str:
+    """Names as spelled, each in quotation marks, joined for a sentence."""
+    q = [f"“{n}”" for n in names]
+    return q[0] if len(q) == 1 else ", ".join(q[:-1]) + " and " + q[-1]
+
+
 def _union(geoms: list):
     return shapely.union_all(geoms) if geoms else shapely.geometry.Polygon()
 
@@ -129,8 +142,23 @@ def era_list(data_dir: Path) -> list[dict]:
     fy = T._fiscal_year(city)
     prop = T._newest(city, f"city-property-fy{fy}", ".csv")
     out.append({"era": T.ERA, "year": fy, "kind": "city", "label": "Today", "dataset": prop["dataset"],
-                "title": prop["title"], "as_of": None, "fiscal_year": fy})
+                "title": prop["title"], "as_of": today_as_of(data_dir, fy, rows), "fiscal_year": fy})
     return sorted(out, key=lambda e: (e["year"], e["era"]))
+
+
+def today_as_of(data_dir: Path, fy: int, rows: list[dict]) -> str | None:
+    """The assessment date data/city/today.json gives fiscal year fy, or None when it gives none.
+
+    The entry must name a saved copy listed in a manifest (url and sha256), so the date keeps its source."""
+    hits = [e for e in (_json(Path(data_dir) / TODAY_AS_OF) or {}).get("as_of", []) if e.get("fiscal_year") == fy]
+    if not hits:
+        return None
+    if len(hits) > 1:
+        raise SystemExit(f"{TODAY_AS_OF}: more than one as_of for fiscal year {fy}")
+    e = hits[0]
+    if not any(r.get("url") == e.get("url") and r.get("sha256") == e.get("sha256") for r in rows):
+        raise SystemExit(f"{TODAY_AS_OF}: the source of fiscal year {fy}'s as_of has no manifest row: {e.get('url')}")
+    return e["as_of"]
 
 
 # ---- fog ground ids --------------------------------------------------------
@@ -168,10 +196,11 @@ def ground_ids(era: str, pieces: list, gap_rows: list[dict]) -> list[str]:
 
 
 # ---- one atlas era ---------------------------------------------------------
-def _passes(verdicts: list[dict], lot: str, reading: int) -> bool:
-    """A lot counts by the last verdict on its latest reading (docs/DATA.md "Checks")."""
+def _passes(verdicts: list[dict], lot: str, reading: int, line: bool = True) -> bool:
+    """A lot counts by the last verdict on its latest reading (docs/DATA.md "Checks"); a name point has no
+    line, so `line=False` judges the name alone."""
     mine = [v for v in verdicts if v.get("lot") == lot and v.get("reading") == reading]
-    return bool(mine) and mine[-1].get("name") == "pass" and mine[-1].get("line") == "pass"
+    return bool(mine) and mine[-1].get("name") == "pass" and (not line or mine[-1].get("line") == "pass")
 
 
 class _AtlasEra:
@@ -187,6 +216,7 @@ class _AtlasEra:
         self.features: list[dict] = []
         self.web: dict[str, float] = {}
         self.pending = 0
+        self.placed: dict[str, dict] = {}
 
     def _area_of(self, g) -> str | None:
         pt = g.representative_point()
@@ -219,7 +249,7 @@ class _AtlasEra:
         return nid
 
     def build(self) -> None:
-        placed = self.placements()
+        placed = self.placed = self.placements()
         checks = _json(self.data_dir / "checks" / f"{self.era}.json") or {}
         verdicts = checks.get("verdicts", [])
         done = [g for aid, g in self.areas if aid in set(checks.get("areas_done", []))]
@@ -227,15 +257,26 @@ class _AtlasEra:
         trans = (_json(self.data_dir / "transcription" / self.era / "lots.geojson") or {}).get("features", [])
 
         shown, pending = [], []
+        points = []  # name points shown: (feature, map point, manifest row)
+        pending_points = []  # map points of name points not yet passed
         for f in trans:
             p = f["properties"]
-            if p.get("kind") != "lot" or not f.get("geometry"):
+            kind = p.get("kind")
+            if kind not in ("lot", "name_point") or not f.get("geometry"):
                 continue
             g = _to_map(shape(f["geometry"]))
             if done_union.is_empty or not done_union.contains(g.representative_point()):
                 continue  # outside every transcribed area: its ground is "not yet transcribed"
             info = placed.get(p["sheet"])
             row = info["row"] if info else S.sheet_row(self.rows, self._sheet(p["sheet"]))
+            if kind == "name_point":
+                if not p.get("name") or not _passes(verdicts, p["id"], p.get("reading", 0), line=False) \
+                        or row is None:
+                    pending_points.append(g)
+                    self.pending += 1
+                else:
+                    points.append((f, g, row))
+                continue
             if p.get("status") != "traced" or not _passes(verdicts, p["lot"], p.get("reading", 0)) or row is None:
                 pending.append(g)
                 self.pending += 1
@@ -246,8 +287,10 @@ class _AtlasEra:
         foot = {sid: i["footprint"] for sid, i in placed.items()}
         covered_by_sheets = _union(list(foot.values())).intersection(self.city)
         covered = _union(shown)
-        pend = _union(pending)
-        fog_in = done_union.intersection(covered_by_sheets).difference(covered).difference(pend)
+        fog_in = done_union.intersection(covered_by_sheets).difference(covered).difference(_union(pending))
+        # a name not yet checked lies on this ground: a record naming its owner exists but is not yet read
+        held = [q for q in _pieces(fog_in) if any(q.intersects(pt) for pt in pending_points)]
+        fog_in = fog_in.difference(_union(held))
         nyt = covered_by_sheets.difference(covered).difference(fog_in)
         fog_out = self.city.difference(covered_by_sheets).difference(covered)
 
@@ -263,41 +306,79 @@ class _AtlasEra:
         for (piece, where), nid in zip(fog, ids):
             if where == "in":
                 sheets = over(piece)
-                searched = [S.sheet_searched(placed[s]["row"], self._sheet(s), NO_LOT_ON_GROUND) for s in sheets]
-                text = (f"No owner found: no lot or name is drawn on this ground on {self._sheet_names(sheets)} "
-                        f"of the {self.ed['title']}.")
-                self._note(nid, text, "no_name_on_sheet", searched)
+                named = [(f["properties"], g) for f, g, _ in points if piece.intersects(g)]
+                if named:
+                    self._named_ground_note(nid, sheets, [p for p, _ in named])
+                else:
+                    searched = [S.sheet_searched(placed[s]["row"], self._sheet(s), NO_LOT_ON_GROUND)
+                                for s in sheets]
+                    text = (f"No owner found: no lot or name is drawn on this ground on "
+                            f"{self._sheet_names(sheets)} of the {self.ed['title']}.")
+                    self._note(nid, text, "no_name_on_sheet", searched)
             else:
                 text = f"No owner found: no placed sheet of the {self.ed['title']} covers this ground."
                 self._note(nid, text, "no_sheet_covers", [S.edition_searched(self.ed, NO_SHEET)])
             self.features.append({"type": "Feature", "geometry": mapping(_to_wgs84(piece)), "properties": self._props(
                 kind="ground", shade="fog", note=nid, area=self._area_of(piece))})
 
+        for f, g, row in points:  # drawn over the ground they lie on
+            self._name_point(f, g, row)
+
     def _sheet_names(self, sheets: list[str]) -> str:
         return ", ".join(f"sheet {s}" + (f" (plate {self._sheet(s)['plate']})" if self._sheet(s).get("plate") else "")
                          for s in sheets)
 
+    def _named_ground_note(self, nid: str, sheets: list[str], named: list[dict]) -> None:
+        """The note of fog ground a sheet writes owners' names on with no lot line around them."""
+        placed = self.placed
+        on = sorted({p["sheet"] for p in named} | set(sheets))
+        searched = []
+        for s in on:
+            mine = [p["name"] for p in named if p["sheet"] == s]
+            result = (f"The sheet writes {_names(mine)} on this ground and draws no lot line around "
+                      f"{'it' if len(mine) == 1 else 'them'}." if mine else NO_LOT_ON_GROUND)
+            row = placed[s]["row"] if s in placed else S.sheet_row(self.rows, self._sheet(s))
+            searched.append(S.sheet_searched(row, self._sheet(s), result))
+        names = [p["name"] for p in named]
+        one = len(names) == 1
+        text = (f"No lot line found: {self._sheet_names(on)} of the {self.ed['title']} writes {_names(names)} on "
+                f"this ground but draws no lot line around {'it' if one else 'them'}, so where "
+                f"{'that owner' if one else 'each owner'}'s ground ends is not known.")
+        self._note(nid, text, "no_lot_line_on_sheet", searched)
+
+    def _owner(self, p: dict, item: str, row: dict) -> tuple[str, str]:
+        """The owner record and source record of a passed lot or name point with a name: (owner id, source id)."""
+        era = self.era
+        if p["sheet"] not in self.web:
+            self.web[p["sheet"]] = S.sheet_web_copy(self.store_dir, row, self.out_dir)
+        src = S.atlas_source(era, p, row, self._sheet(p["sheet"]), self.web[p["sheet"]])
+        self.sources[src["id"]] = src
+        oid = f"{era}:{p['name']}"
+        rec = self.owners.setdefault(oid, {"id": oid, "era": era, "name": p["name"], "co_owner": None,
+                                           "lots": [], "units": [], "sources": [], "color_index": None})
+        rec["lots"].append(item)
+        rec["sources"].append(src["id"])
+        return oid, src["id"]
+
+    def _name_point(self, f: dict, g, row: dict) -> None:
+        p = f["properties"]
+        oid, sid = self._owner(p, p["id"], row)
+        props = self._props(kind="name_point", lot=p["id"], shade="owner", owner=oid, owners=[oid], source=sid,
+                            area=self._area_of(g))
+        self.features.append({"type": "Feature", "geometry": f["geometry"], "properties": props})
+
     def _lot(self, f: dict, g, row: dict) -> None:
         p = f["properties"]
         lot, era = p["lot"], self.era
-        sheet = self._sheet(p["sheet"])
         props = self._props(lot=lot, area=self._area_of(g))
         if p.get("name") is None:
             nid = self._note(f"{era}:{lot}", f"No owner found: {self._sheet_names([p['sheet']])} of the "
                                              f"{self.ed['title']} covers this lot and writes no name on it.",
-                             "no_name_on_sheet", [S.sheet_searched(row, sheet, NO_NAME_ON_LOT)])
+                             "no_name_on_sheet", [S.sheet_searched(row, self._sheet(p["sheet"]), NO_NAME_ON_LOT)])
             props.update(shade="fog", note=nid)
         else:
-            if p["sheet"] not in self.web:
-                self.web[p["sheet"]] = S.sheet_web_copy(self.store_dir, row, self.out_dir)
-            src = S.atlas_source(era, p, row, sheet, self.web[p["sheet"]])
-            self.sources[src["id"]] = src
-            oid = f"{era}:{p['name']}"
-            rec = self.owners.setdefault(oid, {"id": oid, "era": era, "name": p["name"], "co_owner": None,
-                                               "lots": [], "units": [], "sources": [], "color_index": None})
-            rec["lots"].append(lot)
-            rec["sources"].append(src["id"])
-            props.update(shade="owner", owner=oid, owners=[oid], source=src["id"])
+            oid, sid = self._owner(p, lot, row)
+            props.update(shade="owner", owner=oid, owners=[oid], source=sid)
         self.features.append({"type": "Feature", "geometry": f["geometry"], "properties": props})
 
     def write(self) -> None:
@@ -352,6 +433,7 @@ def report(out_dir: Path) -> list[dict]:
         count = lambda kind, shade: sum(1 for f in feats  # noqa: E731
                                         if f["properties"]["kind"] == kind and f["properties"]["shade"] == shade)
         out.append({"era": e["era"], "title": e["title"], "owner_lots": count("lot", "owner"),
+                    "name_points": count("name_point", "owner"),
                     "fog_lots": count("lot", "fog"), "fog_ground": count("ground", "fog"),
                     "not_yet_transcribed": count("ground", "not_yet_transcribed"),
                     "owner_records": len(_json(d / "owners.json")), "notes": len(_json(d / "notes.json"))})
@@ -370,7 +452,8 @@ def main(argv: list[str] | None = None) -> int:
         for e in _json(args.out / "eras.json")["eras"]:
             print(f"{e['era']}: {e['kind']}, {e['title']}")
         for r in report(args.out):
-            print(f"{r['era']}: {r['owner_lots']} lots with owners ({r['owner_records']} owner records), "
+            print(f"{r['era']}: {r['owner_lots']} lots with owners, {r['name_points']} names with no lot line "
+                  f"({r['owner_records']} owner records), "
                   f"{r['fog_lots']} fog lots, {r['fog_ground']} fog ground, "
                   f"{r['not_yet_transcribed']} not yet transcribed, {r['notes']} notes")
     return 0
