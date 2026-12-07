@@ -1,0 +1,73 @@
+{
+  "sheet": "1901-p01",
+  "era": "1901",
+  "image": {
+    "width": 800,
+    "height": 600,
+    "sha256": "37e962eeaea9e008c194afc1768a983a557e9a35229306df3de90cdc59b29296"
+  },
+  "control_points": [
+    {
+      "px": 110,
+      "py": 120,
+      "x": 232094.482,
+      "y": 902410.372,
+      "intersection": "Alpha St & Kappa Ave",
+      "residual_m": 0.0
+    },
+    {
+      "px": 700,
+      "py": 120,
+      "x": 232565.332,
+      "y": 902443.297,
+      "intersection": "Alpha St & Tau Ave",
+      "residual_m": 0.0
+    },
+    {
+      "px": 110,
+      "py": 500,
+      "x": 232115.688,
+      "y": 902107.113,
+      "intersection": "Delta St & Kappa Ave",
+      "residual_m": 0.0
+    },
+    {
+      "px": 700,
+      "py": 500,
+      "x": 232586.538,
+      "y": 902140.038,
+      "intersection": "Delta St & Tau Ave",
+      "residual_m": 0.0
+    },
+    {
+      "px": 300,
+      "py": 250,
+      "x": 232253.367,
+      "y": 902317.229,
+      "intersection": "Beta St & Lambda Ave",
+      "residual_m": 0.001
+    }
+  ],
+  "neatline_px": [
+    [
+      20,
+      20
+    ],
+    [
+      780,
+      20
+    ],
+    [
+      780,
+      580
+    ],
+    [
+      20,
+      580
+    ],
+    [
+      20,
+      20
+    ]
+  ]
+}

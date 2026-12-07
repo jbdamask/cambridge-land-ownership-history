@@ -1,0 +1,429 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "ID": "Alpha St_0",
+    "Street": "Alpha St",
+    "Alias": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -71.111400826,
+      42.371485285
+     ],
+     [
+      -71.107426996,
+      42.371677779
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ID": "Alpha St_1",
+    "Street": "Alpha St",
+    "Alias": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -71.107426996,
+      42.371677779
+     ],
+     [
+      -71.103646988,
+      42.371860754
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ID": "Beta St_0",
+    "Street": "Beta St",
+    "Alias": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -71.111318487,
+      42.370550991
+     ],
+     [
+      -71.107344715,
+      42.370743482
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ID": "Beta St_1",
+    "Street": "Beta St",
+    "Alias": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -71.107344715,
+      42.370743482
+     ],
+     [
+      -71.103564763,
+      42.370926455
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ID": "Gamma St_0",
+    "Street": "Gamma St",
+    "Alias": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -71.11123615,
+      42.369616697
+     ],
+     [
+      -71.107262436,
+      42.369809184
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ID": "Gamma St_1",
+    "Street": "Gamma St",
+    "Alias": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -71.107262436,
+      42.369809184
+     ],
+     [
+      -71.10348254,
+      42.369992155
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ID": "Delta St_0",
+    "Street": "Delta St",
+    "Alias": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -71.111160149,
+      42.368754271
+     ],
+     [
+      -71.107186489,
+      42.368946756
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ID": "Delta St_1",
+    "Street": "Delta St",
+    "Alias": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -71.107186489,
+      42.368946756
+     ],
+     [
+      -71.103406645,
+      42.369129724
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ID": "Kappa Ave_0",
+    "Street": "Kappa Ave",
+    "Alias": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -71.110410672,
+      42.372399369
+     ],
+     [
+      -71.11021436,
+      42.370171435
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ID": "Kappa Ave_1",
+    "Street": "Kappa Ave",
+    "Alias": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -71.11021436,
+      42.370171435
+     ],
+     [
+      -71.110030727,
+      42.368087238
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ID": "Lambda Ave_0",
+    "Street": "Lambda Ave",
+    "Alias": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -71.108569116,
+      42.372488575
+     ],
+     [
+      -71.108372869,
+      42.370260637
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ID": "Lambda Ave_1",
+    "Street": "Lambda Ave",
+    "Alias": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -71.108372869,
+      42.370260637
+     ],
+     [
+      -71.108189296,
+      42.368176437
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ID": "Sigma Ave_0",
+    "Street": "Sigma Ave",
+    "Alias": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -71.106436781,
+      42.372591828
+     ],
+     [
+      -71.106240609,
+      42.370363887
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ID": "Sigma Ave_1",
+    "Street": "Sigma Ave",
+    "Alias": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -71.106240609,
+      42.370363887
+     ],
+     [
+      -71.106057106,
+      42.368279684
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ID": "Tau Ave_0",
+    "Street": "Tau Ave",
+    "Alias": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -71.104692139,
+      42.372676279
+     ],
+     [
+      -71.104496028,
+      42.370448335
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ID": "Tau Ave_1",
+    "Street": "Tau Ave",
+    "Alias": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -71.104496028,
+      42.370448335
+     ],
+     [
+      -71.104312582,
+      42.368364129
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ID": "Omega Rd_0",
+    "Street": "Omega Rd",
+    "Alias": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -71.110734478,
+      42.368341843
+     ],
+     [
+      -71.107397332,
+      42.370235705
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ID": "Omega Rd_1",
+    "Street": "Omega Rd",
+    "Alias": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -71.107397332,
+      42.370235705
+     ],
+     [
+      -71.104059985,
+      42.37212947
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ID": "Zeta Ct_0",
+    "Street": "Zeta Ct",
+    "Alias": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -71.105973149,
+      42.371748169
+     ],
+     [
+      -71.106011116,
+      42.372179383
+     ],
+     [
+      -71.105235725,
+      42.372216917
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "ID": "Zeta Ct_1",
+    "Street": "Zeta Ct",
+    "Alias": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -71.105235725,
+      42.372216917
+     ],
+     [
+      -71.105197763,
+      42.371785702
+     ]
+    ]
+   }
+  }
+ ]
+}
