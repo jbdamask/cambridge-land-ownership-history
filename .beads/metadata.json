@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "cambridge_land_ownership_history",
+  "project_id": "060afb92-817f-4b75-903d-e71e2f270440"
+}
