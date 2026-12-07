@@ -33,6 +33,16 @@ def source_store(config: Path | None = None) -> Path:
     return _resolve(cfg["source_store"])
 
 
+DEFAULT_CACHE_CAP_GB = 5.0
+
+
+def source_cache_cap_bytes(config: Path | None = None) -> int:
+    """The local cache's cap in bytes: source_cache_cap_gb in config/paths.json (GB of 10^9 bytes), else 5 GB.
+    `python -m landmap.store evict --to-cap` evicts down to it."""
+    cfg = json.loads((config or CONFIG).read_text(encoding="utf-8"))
+    return int(float(cfg.get("source_cache_cap_gb", DEFAULT_CACHE_CAP_GB)) * 1e9)
+
+
 def source_bucket(config: Path | None = None) -> dict:
     """The source store's bucket on S3: {"bucket", "region", "profile"} from config/paths.json.
 

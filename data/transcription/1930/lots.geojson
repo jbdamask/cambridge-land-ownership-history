@@ -2288,17 +2288,18 @@
             1814
           ]
         ],
-        "reading": 1,
-        "name": "Hrs. Wm. B. Holt",
-        "crop": "data/transcription/1930/crops/1930-p22-0139-r1.png",
+        "reading": 2,
+        "name": "Hrs. Wm B. Holt",
+        "crop": "data/transcription/1930/crops/1930-p22-0139-r2.png",
         "crop_box_px": [
           4385,
           1800,
-          4490,
+          4510,
           2065
         ],
         "tracer": "e-cambridge-land-ownership-history-00j",
-        "reader": "e-cambridge-land-ownership-history-00j"
+        "reader": "e-cambridge-land-ownership-history-arm-35",
+        "held_with": null
       },
       "geometry": {
         "type": "Polygon",
@@ -3340,17 +3341,18 @@
             1570
           ]
         ],
-        "reading": 1,
-        "name": "Margt. Coggin",
-        "crop": "data/transcription/1930/crops/1930-p22-0151-r1.png",
+        "reading": 2,
+        "name": "Margt Coggin",
+        "crop": "data/transcription/1930/crops/1930-p22-0151-r2.png",
         "crop_box_px": [
           4940,
-          1535,
-          5080,
+          1518,
+          5090,
           1645
         ],
         "tracer": "e-cambridge-land-ownership-history-00j",
-        "reader": "e-cambridge-land-ownership-history-00j"
+        "reader": "e-cambridge-land-ownership-history-arm-35",
+        "held_with": null
       },
       "geometry": {
         "type": "Polygon",
@@ -4476,18 +4478,18 @@
             1908
           ]
         ],
-        "reading": 1,
-        "name": "Jere. O'Meara",
-        "crop": "data/transcription/1930/crops/1930-p22-0166-r1.png",
+        "reading": 2,
+        "name": "Jere O'Meara",
+        "crop": "data/transcription/1930/crops/1930-p22-0166-r2.png",
         "crop_box_px": [
-          5700,
+          5682,
           1920,
-          5775,
-          2080
+          5778,
+          2088
         ],
         "held_with": null,
         "tracer": "e-cambridge-land-ownership-history-par6",
-        "reader": "e-cambridge-land-ownership-history-00j"
+        "reader": "e-cambridge-land-ownership-history-arm-35"
       },
       "geometry": {
         "type": "Polygon",
@@ -4693,18 +4695,18 @@
             1954
           ]
         ],
-        "reading": 1,
-        "name": "Wm. F. Haley",
-        "crop": "data/transcription/1930/crops/1930-p22-0169-r1.png",
+        "reading": 2,
+        "name": "Wm F. Haley",
+        "crop": "data/transcription/1930/crops/1930-p22-0169-r2.png",
         "crop_box_px": [
           5615,
-          1955,
+          1925,
           5680,
-          2140
+          2145
         ],
         "held_with": null,
         "tracer": "e-cambridge-land-ownership-history-par6",
-        "reader": "e-cambridge-land-ownership-history-00j"
+        "reader": "e-cambridge-land-ownership-history-arm-35"
       },
       "geometry": {
         "type": "Polygon",
