@@ -1,0 +1,170 @@
+{
+  "sheet": "1894-p18",
+  "era": "1894",
+  "image": {
+    "width": 8184,
+    "height": 5222,
+    "sha256": "adb8205a6a9ea3d6637069468f520b2b15146c0f8d5a0bedf0a6837b23bfc205"
+  },
+  "control_points": [
+    {
+      "px": 2142,
+      "py": 2042,
+      "x": 231695.662,
+      "y": 902320.627,
+      "intersection": "Athens St & Mount Auburn St",
+      "residual_m": 3.028
+    },
+    {
+      "px": 2712,
+      "py": 2137,
+      "x": 231754.942,
+      "y": 902292.521,
+      "intersection": "Banks St & Mount Auburn St",
+      "residual_m": 3.68
+    },
+    {
+      "px": 3608,
+      "py": 3074,
+      "x": 231838.772,
+      "y": 902157.824,
+      "intersection": "Putnam Ave & Green St",
+      "residual_m": 8.329
+    },
+    {
+      "px": 4596,
+      "py": 2468,
+      "x": 231969.805,
+      "y": 902190.98,
+      "intersection": "Ellery St & Massachusetts Ave",
+      "residual_m": 2.283
+    },
+    {
+      "px": 5400,
+      "py": 2632,
+      "x": 232062.736,
+      "y": 902145.949,
+      "intersection": "Dana St & Massachusetts Ave",
+      "residual_m": 2.714
+    },
+    {
+      "px": 5720,
+      "py": 980,
+      "x": 232153.494,
+      "y": 902329.634,
+      "intersection": "Dana St & Harvard St",
+      "residual_m": 2.432
+    },
+    {
+      "px": 5600,
+      "py": 1816,
+      "x": 232108.362,
+      "y": 902238.483,
+      "intersection": "Dana St & Centre St",
+      "residual_m": 4.776
+    },
+    {
+      "px": 3294,
+      "py": 801,
+      "x": 231869.252,
+      "y": 902432.166,
+      "intersection": "Remington St & Harvard St",
+      "residual_m": 1.617
+    },
+    {
+      "px": 4041,
+      "py": 853,
+      "x": 231956.94,
+      "y": 902400.497,
+      "intersection": "Trowbridge St & Harvard St",
+      "residual_m": 2.14
+    },
+    {
+      "px": 5443,
+      "py": 3862,
+      "x": 232033.64,
+      "y": 901990.269,
+      "intersection": "Franklin St & Bay St",
+      "residual_m": 6.135
+    },
+    {
+      "px": 5425,
+      "py": 4360,
+      "x": 232007.116,
+      "y": 901931.186,
+      "intersection": "Kinnaird St & Bay St",
+      "residual_m": 5.39
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.11864473403843842,
+      -0.031208878037371282,
+      231503.54819899888,
+      -0.03342611270970429,
+      -0.12019077627663151,
+      902640.1571354773
+    ],
+    "to_pixel": [
+      7.850974596919483,
+      -2.039196712240068,
+      23133.77348404983,
+      -2.181928491019202,
+      -7.748453136855783,
+      7499189.985488786
+    ]
+  },
+  "residual_m": 4.341,
+  "neatline_px": [
+    [
+      668,
+      399
+    ],
+    [
+      7583,
+      409
+    ],
+    [
+      7583,
+      4810
+    ],
+    [
+      678,
+      4830
+    ],
+    [
+      668,
+      399
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1166895,
+          42.3729942
+        ],
+        [
+          -71.118383,
+          42.3682023
+        ],
+        [
+          -71.1084422,
+          42.3661126
+        ],
+        [
+          -71.1067452,
+          42.3708689
+        ],
+        [
+          -71.1166895,
+          42.3729942
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-3mi",
+  "placed_at": "2026-12-07"
+}

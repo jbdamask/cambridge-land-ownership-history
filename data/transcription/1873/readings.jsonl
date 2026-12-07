@@ -36,3 +36,4 @@
 {"lot": "1873-pC-0008", "sheet": "1873-pC", "reading": 1, "name": null, "crop": null, "crop_box_px": null, "reader": "e-cambridge-land-ownership-history-bao", "date": "2026-12-07"}
 {"lot": "1873-pC-0009", "sheet": "1873-pC", "reading": 1, "name": null, "crop": null, "crop_box_px": null, "reader": "e-cambridge-land-ownership-history-bao", "date": "2026-12-07"}
 {"lot": "1873-pC-0010", "sheet": "1873-pC", "reading": 1, "name": null, "crop": null, "crop_box_px": null, "reader": "e-cambridge-land-ownership-history-bao", "date": "2026-12-07"}
+{"lot": "1873-pA-0018", "sheet": "1873-pA", "reading": 2, "name": "Wm. Saunders Est.", "crop": "data/transcription/1873/crops/1873-pA-0018-r2.png", "crop_box_px": [2084, 1676, 2220, 1844], "reader": "e-cambridge-land-ownership-history-arm-22", "date": "2026-12-07"}
