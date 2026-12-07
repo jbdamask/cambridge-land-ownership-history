@@ -5,7 +5,9 @@
 URL paths:
   /           web/ (index.html, js/, theme.css, art/, fonts/, vendor/)
   /build/     the built files (docs/DATA.md "Built files"), default build/
-  /store/     the source store (config/paths.json), so a source opens its saved copy
+  /store/     the source store (config/paths.json), so a source opens its saved copy. Only a store_path
+              that a manifest row (under --data) or the cache's ledger lists is served, through
+              Store.path: from the local cache, else restored from the bucket into the cache
   /data/      the committed data, default data/, so a built source's crop (a repo path such as
               data/transcription/<era>/crops/<file>.png) is served at "/" + that path
 
@@ -14,7 +16,7 @@ one of the 20 after it, else any free port. --port 0 takes a free port. Each fol
 request, so a folder that is a link is followed to where it points now: make live (landmap/live.py) swaps
 the build that way. The first line printed on stdout
 is "Serving <url>", which tests read to find the port. --open opens that URL in the default browser.
-Standard library only.
+Standard library only, but for restoring an evicted copy from the bucket (landmap.store).
 """
 from __future__ import annotations
 
@@ -25,13 +27,19 @@ import http.server
 import os
 import posixpath
 import sys
+import threading
 import urllib.parse
 import webbrowser
 from pathlib import Path
 
 from landmap import paths
+from landmap.store import Store
 
 WEB_DIR = paths.ROOT / "web"
+_RESTORE = threading.Lock()
+# a path that never exists (nothing is under /dev/null), so the handler answers 404; a NUL byte in it
+# would make open() raise ValueError and drop the connection instead
+MISSING = os.path.join(os.devnull, "missing")
 TYPES = {
     ".mjs": "text/javascript",
     ".js": "text/javascript",
@@ -69,22 +77,45 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if clean in (".", ""):
             clean = "/"
         parts = [p for p in clean.split("/") if p and p not in (".", "..")]
-        root = self.roots[""]
+        root, name = self.roots[""], ""
         if parts and parts[0] in self.roots and parts[0] != "":
-            root, parts = self.roots[parts[0]], parts[1:]
+            name = parts[0]
+            root, parts = self.roots[name], parts[1:]
         # resolved on each request, so a root that is a link (make live swaps one) is followed to the
         # folder it names now, and the whole file comes from that one folder
         root = root.resolve()
-        target = root.joinpath(*parts) if parts else root
+        if name == "store":
+            target = self._saved_copy(root, "/".join(parts))
+            if target is None:
+                return MISSING
+        else:
+            target = root.joinpath(*parts) if parts else root
         # a path that leaves its root (a link, say) is served as missing
         try:
             target.resolve().relative_to(root)
         except ValueError:
-            return str(root / "\0missing")
+            return MISSING
         out = str(target)
         if path.endswith("/") and not out.endswith("/"):
             out += "/"
         return out
+
+    def _saved_copy(self, root: Path, store_path: str) -> Path | None:
+        """The saved copy a manifest or ledger row lists at store_path, through Store.path: from the
+        cache, else restored from the bucket into the cache (never a request to the original site).
+        None when no row lists it or the bucket cannot give it back."""
+        store = Store(root=root, data_dir=self.roots["data"])
+        row = next((r for r in store.all_rows() if r.get("store_path") == store_path), None)
+        if row is None:
+            return None
+        try:
+            if (root / store_path).is_file():
+                return store.path(row)
+            with _RESTORE:  # one download at a time: Store.path names its temp file by process
+                return store.path(row)
+        except Exception as err:  # no AWS access, or the bucket lacks it: served as missing
+            print(f"could not restore {store_path} from the bucket: {err}", file=sys.stderr, flush=True)
+            return None
 
     def end_headers(self) -> None:
         # the page and the build change between runs; never serve a stale copy

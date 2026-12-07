@@ -2745,17 +2745,18 @@
             1948
           ]
         ],
-        "reading": 1,
+        "reading": 2,
         "name": "Hrs. Rich. Baldwin",
-        "crop": "data/transcription/1916/crops/1916-p22-0068-r1.png",
+        "crop": "data/transcription/1916/crops/1916-p22-0068-r2.png",
         "crop_box_px": [
-          5398,
-          1942,
+          5378,
+          1922,
           5468,
-          2098
+          2102
         ],
         "tracer": "e-cambridge-land-ownership-history-9an",
-        "reader": "e-cambridge-land-ownership-history-9an"
+        "reader": "e-cambridge-land-ownership-history-arm-31",
+        "held_with": null
       },
       "geometry": {
         "type": "Polygon",
@@ -3317,9 +3318,9 @@
             1948
           ]
         ],
-        "reading": 1,
-        "name": "Hrs. Wm. B. Holt",
-        "crop": "data/transcription/1916/crops/1916-p22-0076-r1.png",
+        "reading": 2,
+        "name": "Hrs. Wm B. Holt",
+        "crop": "data/transcription/1916/crops/1916-p22-0076-r2.png",
         "crop_box_px": [
           4330,
           1950,
@@ -3327,7 +3328,8 @@
           2140
         ],
         "tracer": "e-cambridge-land-ownership-history-9an",
-        "reader": "e-cambridge-land-ownership-history-9an"
+        "reader": "e-cambridge-land-ownership-history-arm-31",
+        "held_with": null
       },
       "geometry": {
         "type": "Polygon",
@@ -3390,9 +3392,9 @@
             1925
           ]
         ],
-        "reading": 1,
-        "name": "Hrs. Wm. B. Holt",
-        "crop": "data/transcription/1916/crops/1916-p22-0077-r1.png",
+        "reading": 2,
+        "name": "Hrs. Wm B. Holt",
+        "crop": "data/transcription/1916/crops/1916-p22-0077-r2.png",
         "crop_box_px": [
           4330,
           1950,
@@ -3400,7 +3402,8 @@
           2140
         ],
         "tracer": "e-cambridge-land-ownership-history-9an",
-        "reader": "e-cambridge-land-ownership-history-9an"
+        "reader": "e-cambridge-land-ownership-history-arm-31",
+        "held_with": null
       },
       "geometry": {
         "type": "Polygon",
