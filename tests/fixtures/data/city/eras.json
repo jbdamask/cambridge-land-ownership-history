@@ -5,18 +5,67 @@
       "year": 2014,
       "fiscal_year": 2015,
       "as_of": "2014-01-01",
-      "parcels": {"dataset": "city-parcels-fy2015"},
-      "property": {"dataset": "city-property-fy2015"},
-      "note": "Fixture entry for the era list. Bead cambridge-land-ownership-history-3e1 adds the fixture copies, their manifest rows, file names, headers and condo_building_classes."
+      "parcels": {
+        "dataset": "city-parcels-fy2015",
+        "file": "ASSESSING_ParcelsFY2015.geojson",
+        "lot_id": "ML"
+      },
+      "property": {
+        "dataset": "city-property-fy2015",
+        "file": "Cambridge_Property_Database_FY2015.csv",
+        "lot_id": "GIS ID",
+        "pid": "Account Number",
+        "building": "Building No",
+        "unit": null,
+        "address": "Location",
+        "address_file": null,
+        "address_join": null,
+        "property_class": "Building Type",
+        "owner": "Owner Name",
+        "co_owner": "Owner's Name2",
+        "no_value": []
+      },
+      "condo_building_classes": [],
+      "condo_units": {
+        "classes": [
+          "CondoUnit",
+          "Comm Condo"
+        ],
+        "unit": "Account Number"
+      },
+      "note": "Fixture entry: the keys of data/city/eras.json's 2014 era, over a cut of the 2026-12-07 copies (bead cambridge-land-ownership-history-3e1). The cut keeps every row of 23 FY2015 parcels: the 20 of the today fixture's block (165-59 has no row; 168-33 and 168-38 have only unit rows, so they are condominiums), 189-9 (one non-unit row and two unit rows whose Account Number begins 189-8), 14-1038 (Account Number 14-1038-AP on two unit rows, Building No 1 and 2) and 267E-269 (no row). It adds 3 rows with GIS ID 0 whose Account Number begins 267E-269, 1 other GIS ID 0 row and the fragment row, none of which joins a parcel."
     },
     {
       "era": "2020",
       "year": 2020,
       "fiscal_year": 2021,
       "as_of": "2020-01-01",
-      "parcels": {"dataset": "city-parcels-fy2021"},
-      "property": {"dataset": "city-property-fy2021"},
-      "note": "Fixture entry for the era list. Bead cambridge-land-ownership-history-3e1 adds the fixture copies, their manifest rows, file names, headers and condo_building_classes."
+      "parcels": {
+        "dataset": "city-parcels-fy2021",
+        "file": "ASSESSING_ParcelsFY2021.geojson",
+        "lot_id": "ML"
+      },
+      "property": {
+        "dataset": "city-property-fy2021",
+        "file": "Cambridge_Property_Database_FY2021.csv",
+        "lot_id": "GISID",
+        "pid": "PID",
+        "building": "BldgNum",
+        "unit": "Unit",
+        "address": "Address",
+        "address_file": "ASSESSING_PropertyDatabase_FY2021.csv",
+        "address_join": "PID",
+        "property_class": "PropertyClass",
+        "owner": "Owner_Name",
+        "co_owner": "Owner_CoOwnerName",
+        "no_value": [
+          "None"
+        ]
+      },
+      "condo_building_classes": [
+        "CONDO-BLDG"
+      ],
+      "note": "Fixture entry: the keys of data/city/eras.json's 2020 era, over a cut of the 2026-12-07 copies (bead cambridge-land-ownership-history-3e1). The cut keeps every row of 21 FY2021 parcels, in both property copies (the GIS copy cut to the rows with the same PID): the 20 of the today fixture's block (165-59 has no row; 168-33 and 168-38 are CONDO-BLDG parcels) and 227-25, whose unit 10 (PID 190633) has Owner_Name 'None' in the portal copy and two rows in the GIS copy, one naming an owner. Columns are cut to those the build reads plus the owner address, value, sale and book and page columns it must leave out."
     }
   ]
 }

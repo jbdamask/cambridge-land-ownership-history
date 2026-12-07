@@ -1,0 +1,113 @@
+{
+  "sheet": "1886-p02",
+  "era": "1886",
+  "image": {
+    "width": 8702,
+    "height": 5490,
+    "sha256": "99ffb9c315ce7b50bed70c69471936242434d85013aad5ae496f21403b06f913"
+  },
+  "control_points": [
+    {
+      "px": 1840,
+      "py": 700,
+      "x": 230845.021,
+      "y": 902710.863,
+      "intersection": "Mt Auburn St & Ash St",
+      "residual_m": 2.165
+    },
+    {
+      "px": 7080,
+      "py": 980,
+      "x": 231352.535,
+      "y": 902486.499,
+      "intersection": "Mt Auburn St & Dunster St",
+      "residual_m": 2.367
+    },
+    {
+      "px": 7050,
+      "py": 2140,
+      "x": 231306.416,
+      "y": 902374.171,
+      "intersection": "South St & Dunster St",
+      "residual_m": 6.22
+    },
+    {
+      "px": 7760,
+      "py": 1080,
+      "x": 231415.678,
+      "y": 902455.425,
+      "intersection": "Mt Auburn St & Holyoke St",
+      "residual_m": 2.267
+    },
+    {
+      "px": 2400,
+      "py": 770,
+      "x": 230895.496,
+      "y": 902686.022,
+      "intersection": "Mt Auburn St & Brewer St",
+      "residual_m": 2.077
+    },
+    {
+      "px": 6300,
+      "py": 1490,
+      "x": 231257.822,
+      "y": 902475.118,
+      "intersection": "JFK St & Winthrop St",
+      "residual_m": 6.047
+    },
+    {
+      "px": 6090,
+      "py": 2150,
+      "x": 231222.392,
+      "y": 902417.124,
+      "intersection": "JFK St & South St",
+      "residual_m": 7.183
+    },
+    {
+      "px": 7058,
+      "py": 1550,
+      "x": 231329.474,
+      "y": 902431.672,
+      "intersection": "Winthrop St & Dunster St",
+      "residual_m": 3.298
+    },
+    {
+      "px": 7695,
+      "py": 1690,
+      "x": 231389.749,
+      "y": 902396.736,
+      "intersection": "Winthrop St & Holyoke St",
+      "residual_m": 1.039
+    },
+    {
+      "px": 7680,
+      "py": 2215,
+      "x": 231368.47,
+      "y": 902347.251,
+      "intersection": "South St & Holyoke St",
+      "residual_m": 2.003
+    }
+  ],
+  "neatline_px": [
+    [
+      687,
+      461
+    ],
+    [
+      8250,
+      461
+    ],
+    [
+      8250,
+      5120
+    ],
+    [
+      687,
+      5120
+    ],
+    [
+      687,
+      461
+    ]
+  ]
+}
