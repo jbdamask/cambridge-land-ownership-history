@@ -1,0 +1,97 @@
+{
+  "sheet": "1894-p03",
+  "era": "1894",
+  "image": {
+    "width": 8138,
+    "height": 5183,
+    "sha256": "811a2cb7f429690ea317521419cb5671c79cd0757f0d89015ca9f644f9c882e1"
+  },
+  "control_points": [
+    {
+      "px": 645,
+      "py": 4759,
+      "x": 234567.645,
+      "y": 902136.448,
+      "intersection": "Third St & Spring St",
+      "residual_m": 1.044
+    },
+    {
+      "px": 1490,
+      "py": 4759,
+      "x": 234671.366,
+      "y": 902118.337,
+      "intersection": "Second St & Spring St",
+      "residual_m": 0.142
+    },
+    {
+      "px": 2618,
+      "py": 4759,
+      "x": 234808.34,
+      "y": 902095.276,
+      "intersection": "First St & Spring St",
+      "residual_m": 0.215
+    },
+    {
+      "px": 645,
+      "py": 2893,
+      "x": 234605.749,
+      "y": 902364.869,
+      "intersection": "Third St & Cambridge St",
+      "residual_m": 1.431
+    },
+    {
+      "px": 2618,
+      "py": 2893,
+      "x": 234845.947,
+      "y": 902323.401,
+      "intersection": "First St & Cambridge St",
+      "residual_m": 1.188
+    },
+    {
+      "px": 1522,
+      "py": 2242,
+      "x": 234721.149,
+      "y": 902425.436,
+      "intersection": "Second St & Gore St",
+      "residual_m": 3.159
+    },
+    {
+      "px": 645,
+      "py": 2242,
+      "x": 234618.812,
+      "y": 902442.361,
+      "intersection": "Third St & Gore St",
+      "residual_m": 1.424
+    },
+    {
+      "px": 1490,
+      "py": 3519,
+      "x": 234696.604,
+      "y": 902267.976,
+      "intersection": "Second St & Otis St",
+      "residual_m": 2.144
+    }
+  ],
+  "neatline_px": [
+    [
+      564,
+      344
+    ],
+    [
+      7733,
+      344
+    ],
+    [
+      7733,
+      4884
+    ],
+    [
+      564,
+      4884
+    ],
+    [
+      564,
+      344
+    ]
+  ]
+}

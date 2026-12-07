@@ -1,0 +1,170 @@
+{
+  "sheet": "1850-map",
+  "era": "1850",
+  "image": {
+    "width": 4245,
+    "height": 3096,
+    "sha256": "ceebe73f1db77935c2220cbfd7bba571cfa78b76bb3e8aa947f953fcb3f46110"
+  },
+  "control_points": [
+    {
+      "px": 738,
+      "py": 1261,
+      "x": 230165.203,
+      "y": 903051.219,
+      "intersection": "Lowell St & Brattle St",
+      "residual_m": 2.999
+    },
+    {
+      "px": 916,
+      "py": 1780,
+      "x": 230192.22,
+      "y": 902918.502,
+      "intersection": "Lowell St & Foster St",
+      "residual_m": 4.481
+    },
+    {
+      "px": 1058,
+      "py": 2363,
+      "x": 230222.405,
+      "y": 902770.345,
+      "intersection": "Lowell St & Mount Auburn St",
+      "residual_m": 2.04
+    },
+    {
+      "px": 1858,
+      "py": 962,
+      "x": 230457.952,
+      "y": 903103.772,
+      "intersection": "Sparks St & Brattle St",
+      "residual_m": 1.406
+    },
+    {
+      "px": 1858,
+      "py": 1730,
+      "x": 230440.039,
+      "y": 902914.046,
+      "intersection": "Sparks St & Foster St",
+      "residual_m": 1.407
+    },
+    {
+      "px": 1858,
+      "py": 2363,
+      "x": 230424.896,
+      "y": 902754.312,
+      "intersection": "Sparks St & Mount Auburn St",
+      "residual_m": 1.442
+    },
+    {
+      "px": 2708,
+      "py": 1353,
+      "x": 230665.887,
+      "y": 902989.759,
+      "intersection": "Willard St & Brattle St",
+      "residual_m": 1.567
+    },
+    {
+      "px": 2560,
+      "py": 1912,
+      "x": 230620.063,
+      "y": 902855.061,
+      "intersection": "Willard St & Foster St",
+      "residual_m": 3.564
+    },
+    {
+      "px": 2553,
+      "py": 2363,
+      "x": 230602.744,
+      "y": 902740.456,
+      "intersection": "Willard St & Mount Auburn St",
+      "residual_m": 2.47
+    },
+    {
+      "px": 3757,
+      "py": 1665,
+      "x": 230928.354,
+      "y": 902893.759,
+      "intersection": "Ash St & Brattle St",
+      "residual_m": 2.869
+    },
+    {
+      "px": 3475,
+      "py": 2398,
+      "x": 230845.021,
+      "y": 902710.863,
+      "intersection": "Ash St & Mount Auburn St",
+      "residual_m": 4.405
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.2573783027096391,
+      -0.021987377098782377,
+      230000.07976741824,
+      -0.01955574100742846,
+      -0.25034110507666774,
+      903382.0798824244
+    ],
+    "to_pixel": [
+      3.8591696360092103,
+      -0.3389512340696756,
+      -581406.631215761,
+      -0.3014554861637871,
+      -3.9676008039863606,
+      3653594.4661607197
+    ]
+  },
+  "residual_m": 2.831,
+  "neatline_px": [
+    [
+      242,
+      373
+    ],
+    [
+      3780,
+      395
+    ],
+    [
+      3790,
+      2668
+    ],
+    [
+      237,
+      2671
+    ],
+    [
+      242,
+      373
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1350609,
+          42.3794829
+        ],
+        [
+          -71.1357199,
+          42.3743067
+        ],
+        [
+          -71.1246197,
+          42.3736522
+        ],
+        [
+          -71.1240137,
+          42.3787749
+        ],
+        [
+          -71.1350609,
+          42.3794829
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-0ex",
+  "placed_at": "2026-12-07"
+}
