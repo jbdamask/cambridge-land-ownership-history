@@ -105,6 +105,58 @@ def test_the_list_follows_the_files_not_the_code(tmp_path):
     assert e["kind"] == "deed" and e["as_of"] == added["as_of"]
 
 
+def _today(listed):
+    return next(e for e in listed if e["era"] == today.ERA)
+
+
+def _with_today_as_of(tmp_path, fy_delta=0, listed_row=True):
+    """A copy of the fixture data whose data/city/today.json gives the today era's fiscal year (plus
+    fy_delta) an as_of, from a source whose manifest row is added when listed_row is set."""
+    d = tmp_path / "data"
+    shutil.copytree(DATA, d)
+    fy = _today(eras.era_list(d))["fiscal_year"]
+    row = {"url": "https://example.org/fixture-newsletter", "sha256": "ab" * 32, "dataset": f"city-property-fy{fy}",
+           "store_path": f"city/city-property-fy{fy}/fixture-newsletter.pdf", "title": "Fixture newsletter"}
+    entry = {"fiscal_year": fy + fy_delta, "as_of": f"{fy - 1}-01-01", "url": row["url"], "sha256": row["sha256"]}
+    (d / eras.TODAY_AS_OF).write_text(json.dumps({"as_of": [entry]}), encoding="utf-8")
+    if listed_row:
+        with (d / "manifest" / "city.jsonl").open("a", encoding="utf-8") as f:
+            f.write(json.dumps(row) + "\n")
+    return d, entry
+
+
+def test_the_today_era_takes_its_as_of_from_today_json(tmp_path):
+    assert not (DATA / eras.TODAY_AS_OF).exists()
+    assert _today(eras.era_list(DATA))["as_of"] is None
+    d, entry = _with_today_as_of(tmp_path)
+    assert _today(eras.era_list(d))["as_of"] == entry["as_of"]
+
+
+def test_an_as_of_for_another_fiscal_year_leaves_today_null(tmp_path):
+    d, _ = _with_today_as_of(tmp_path, fy_delta=-1)
+    assert _today(eras.era_list(d))["as_of"] is None
+
+
+def test_an_as_of_whose_source_is_not_saved_stops_the_build(tmp_path):
+    d, _ = _with_today_as_of(tmp_path, listed_row=False)
+    with pytest.raises(SystemExit, match="no manifest row"):
+        eras.era_list(d)
+
+
+def test_the_today_as_of_in_data_names_a_saved_copy_and_a_quote():
+    doc = _load(paths.DATA_DIR / eras.TODAY_AS_OF)
+    rows = {(r["url"], r["sha256"]): r for r in
+            (json.loads(line) for line in (paths.DATA_DIR / "manifest" / "city.jsonl").read_text().splitlines()
+             if line.strip())}
+    assert doc["as_of"] and doc["note"]
+    for e in doc["as_of"]:
+        row = rows[(e["url"], e["sha256"])]
+        assert row["store_path"] == e["store_path"] and row["dataset"] == f"city-property-fy{e['fiscal_year']}"
+        assert e["quotes"] and len(e["pages"]) == len(e["quotes"])
+        day = e["as_of"]
+        assert len(day) == 10 and day[4] == day[7] == "-"
+
+
 def test_the_deed_eras_in_data_are_each_dated_1_january_of_their_year():
     deeds = _deeds(paths.DATA_DIR)
     assert deeds["note"]
