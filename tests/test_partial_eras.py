@@ -164,11 +164,7 @@ def _log(out: Path, gaps_dir: Path) -> None:
     """A log with a row for every fog note of the build: the lot and ground rows written as sync would
     (bead cambridge-land-ownership-history-9d0), and the outside-map area row written with add."""
     gaps_dir.mkdir()
-    reasons = _load(DATA / "gaps" / "reasons.json")
-    # The build writes no_lot_line_on_sheet but reasons.json does not list it yet: bug bead
-    # cambridge-land-ownership-history-65n, which drops this line.
-    reasons["reasons"].setdefault("no_lot_line_on_sheet", "The sheet writes a name here and draws no lot line.")
-    (gaps_dir / "reasons.json").write_text(json.dumps(reasons), encoding="utf-8")
+    shutil.copyfile(DATA / "gaps" / "reasons.json", gaps_dir / "reasons.json")
     rows = []
     for e in _load(out / "eras.json")["eras"]:
         d = out / "eras" / e["era"]

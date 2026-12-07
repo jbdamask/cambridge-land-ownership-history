@@ -4,6 +4,7 @@
     "index_stops": "The online index or record series stops at a year, so records past it cannot be searched online.",
     "no_city_row": "No row of the city's property database for that year can be joined to the lot by its map-lot ID.",
     "no_citywide_list": "The search found no public record that lists every Cambridge owner for these years.",
+    "no_lot_line_on_sheet": "The atlas sheet writes an owner's name on this ground and draws no lot line around it, so where that owner's ground ends is not known.",
     "no_name_on_city_row": "The city's property database for that year has rows for the lot's map-lot ID, and none of them names an owner.",
     "no_name_on_sheet": "The atlas sheet covers the lot and writes no owner's name on it.",
     "no_sheet_covers": "The era's placed atlas sheets do not cover this ground.",
