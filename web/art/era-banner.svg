@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="96" viewBox="0 0 480 96">
+  <title>Era banner: a parchment ribbon with folded tails; stretches between x 80 and x 400 (border-image slice 0 80)</title>
+  <defs>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4e8c8"/>
+      <stop offset="0.55" stop-color="#e6d3a4"/>
+      <stop offset="1" stop-color="#cfb57e"/>
+    </linearGradient>
+    <linearGradient id="tail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9ab70"/>
+      <stop offset="1" stop-color="#a5874f"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#2a2118" stroke-width="2.5" stroke-linejoin="round">
+    <polygon points="2,30 72,30 72,90 2,90 20,60" fill="url(#tail)"/>
+    <polygon points="478,30 408,30 408,90 478,90 460,60" fill="url(#tail)"/>
+    <polygon points="56,72 72,72 72,90" fill="#6f5630"/>
+    <polygon points="424,72 408,72 408,90" fill="#6f5630"/>
+    <rect x="56" y="6" width="368" height="66" fill="url(#face)"/>
+  </g>
+  <rect x="62" y="11" width="356" height="56" fill="none" stroke="#2a2118" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="57.5" y="7.5" width="365" height="3" fill="#ffffff" fill-opacity="0.35"/>
+</svg>

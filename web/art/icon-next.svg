@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <title>Next era: one solid shape, used as a CSS mask so it takes the text color</title>
+  <polygon points="11,10 31,24 11,38"/>
+  <rect x="33" y="10" width="5" height="28"/>
+</svg>

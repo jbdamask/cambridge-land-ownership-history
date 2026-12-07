@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Button plaque: a cut-corner parchment plate with a bevel; stretches between 16 and 48 on both axes (border-image slice 16)</title>
+  <defs>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4e8c8"/>
+      <stop offset="1" stop-color="#c8ab72"/>
+    </linearGradient>
+  </defs>
+  <polygon points="12,2 52,2 62,12 62,52 52,62 12,62 2,52 2,12" fill="url(#face)" stroke="#2a2118" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="14,6 50,6 58,14 58,50 50,58 14,58 6,50 6,14" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.5"/>
+</svg>
