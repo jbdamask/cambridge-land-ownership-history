@@ -34,6 +34,15 @@
     .era-list-item[aria-pressed="true"] { background: var(--highlight); border-color: var(--ink); }
     .era-list-label { font-size: 17px; font-weight: 700; line-height: 20px; }
     .era-list-kind { font-size: 11px; line-height: 13px; color: var(--ink-soft); white-space: nowrap; }
+    .era-list-item .fill-meter { margin-top: 3px; }
+
+    /* Above the stepper: the hovered or focused era's numbers (fill.js) */
+    #era-fill-note { position: fixed; z-index: 4; max-width: 420px; padding: 4px 10px; font-size: 14px; line-height: 18px;
+      pointer-events: none; }
+    #era-fill-note .era-fill-numbers { display: block; font-weight: 700; }
+    #era-fill-note .era-fill-detail { display: block; font-size: 12px; line-height: 15px; color: var(--ink-soft); }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
     /* Right: the owner card and the source panel */
     #side-panel { position: absolute; top: 12px; right: 12px; bottom: 96px; z-index: 3; width: 380px;
@@ -89,6 +98,8 @@
     <!-- history.js shows this button -->
     <button id="animated-history" type="button" class="map-button map-button--animated-history" hidden>Animated history</button>
   </nav>
+  <!-- fill.js shows a hovered or focused era's numbers here -->
+  <div id="era-fill-note" class="parchment" role="tooltip" hidden></div>
 
   <aside id="side-panel">
     <!-- card.js fills these -->

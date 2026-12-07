@@ -621,7 +621,7 @@ What the browser and the assistant tools read. `make build` writes them all; not
 
 | File | Written by | Holds |
 |---|---|---|
-| `eras.json` | eras | The era list in order |
+| `eras.json` | eras; hex adds each era's `filled` | The era list in order, with how much of each era is filled in |
 | `city.geojson` | today | The city outline |
 | `areas.geojson` | eras | Transcribed areas and the eras each is done in |
 | `eras/<era>/lots.geojson` | today for `today`, city_eras for the 2014 and 2020 eras, eras for atlas eras, deeds for deed eras; colors fills `color_index` | Lots and ground of one era, with owner or shade |
@@ -638,6 +638,8 @@ What the browser and the assistant tools read. `make build` writes them all; not
 | `overlap.json` | overlap | Rule 8 rows |
 
 **`eras.json`**: `{"eras": [...]}` in year order, each `{"era", "year", "kind", "label", "dataset", "title", "as_of", "fiscal_year"}`. `kind` is `atlas`, `deed` or `city`; the era banner shows it as "atlas", "deeds" or "city data". Every city era, the today era included, has `kind` `city`; there is no `today` kind. `as_of` is the date the era shows owners on (null for an atlas era); the today era's comes from `data/city/today.json` and is null when that file gives the today era's fiscal year none; `fiscal_year` is the city dataset's fiscal year (null unless `kind` is `city`). The today era's `year` is the city dataset's fiscal year (2027); the 2014 and 2020 eras' `year` is their era id. A deed era's `dataset` is `registry-recorded` and its `title` names the Middlesex South Registry of Deeds. The list is built from `data/atlas/editions.json`, `data/deeds/eras.json`, `data/city/eras.json`, and the today era with `data/city/today.json`.
+
+Each era also has `filled`, which the `hex` module adds once every era is drawn: `{"owner", "not_yet_transcribed", "fog"}`, the shares, by area, of the ground the era draws inside the city outline that have an owner from a saved source (its `lot` and `ground` features with `shade` `owner` or `condo`), are "not yet transcribed", and are fog. Each is a fraction from 0 to 1, rounded to 6 decimal places, and the three sum to 1 within that rounding. The ground the era draws is the union of its `lot` and `ground` features, clipped to the city outline: ground no feature covers (streets and water a city era draws no parcel on) is in none of the three, and ground two features cover is counted once, under the first of `owner`, `not_yet_transcribed`, `fog` that covers it. A name point has no area and is not counted. `filled` is null for an era with no built lots. The era stepper draws `filled` as a meter under each era and gives the numbers on hover or keyboard focus, such as "1886: 0.2% owners from the atlas, 88% not yet transcribed, 11% fog".
 
 **`city.geojson`**: a FeatureCollection with one (Multi)Polygon feature, properties `dataset`.
 
