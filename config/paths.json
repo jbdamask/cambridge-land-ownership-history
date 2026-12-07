@@ -1,3 +1,5 @@
 {
-  "source_store": "~/.cambridge-land-ownership-history/sources/"
+  "source_store": "~/.cambridge-land-ownership-history/sources/",
+  "source_bucket": "cambridge-land-ownership-history-sources",
+  "source_region": "us-east-1"
 }
