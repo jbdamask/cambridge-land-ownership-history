@@ -22,6 +22,8 @@
 //   view() / moveTo(view)      the map's {center: [lon, lat], zoom}; moveTo jumps there without animation
 //   lotsOf(era)                resolves to that era's built lots FeatureCollection (empty when not built)
 //   settled()                  resolves when the era on show is drawn and the map is idle
+//   reload()                   a new build landed (live.js): fetches the built files again and redraws the
+//                              era on show in place; the view, the era, the highlights and the territory stay
 //   LOT_ZOOM                   the zoom level at and above which lot lines replace hex tiles
 //   map()                      the MapLibre map, for tests
 
@@ -43,6 +45,8 @@ let showing = null; // {era, tiles, promise}: tiles resolves when its hex tiles 
 let highlightIds = [];
 let territoryOwner = null;
 const clickHandlers = [];
+const areaMarkers = [];
+let generation = 0; // reload() adds one, so a draw begun on the build before it is dropped
 
 // ---------- theme ----------
 
@@ -386,6 +390,7 @@ function applyFilters() {
 
 function addAreaLabels() {
   // HTML labels, so no glyph server is needed; each sits above its area's northernmost corner
+  for (const m of areaMarkers.splice(0)) m.remove();
   for (const f of app.areas.features) {
     const rings = f.geometry.type === "Polygon" ? [f.geometry.coordinates[0]]
       : f.geometry.coordinates.map((p) => p[0]);
@@ -396,7 +401,7 @@ function addAreaLabels() {
     el.className = "area-label";
     el.dataset.area = f.properties.id;
     el.textContent = f.properties.label;
-    new maplibregl.Marker({element: el, anchor: "bottom", offset: [0, -4]}).setLngLat(top).addTo(mapObj);
+    areaMarkers.push(new maplibregl.Marker({element: el, anchor: "bottom", offset: [0, -4]}).setLngLat(top).addTo(mapObj));
   }
 }
 
@@ -475,26 +480,32 @@ export async function init(a) {
   await showing.tiles;
 }
 
-function show(era) {
+function show(era, inPlace = false) {
   if (showing && showing.era === era) return showing.promise;
+  const gen = generation;
+  // a later step, or a reload (a new build), wins
+  const stale = () => app.state.get().era !== era || gen !== generation;
   const data = eraData(era);
   const tiles = (async () => {
     const h = await data.hex;
-    if (app.state.get().era !== era) return false; // a later step won
-    current = {era, lots: EMPTY, boxes: []};
+    if (stale()) return false;
     mapObj.getSource("hex").setData(h.hex);
     mapObj.getSource("hex-borders").setData(h.borders);
-    // the last era's lot lines go now, so lot zoom never shows them under this era's banner
-    mapObj.getSource("lots").setData(EMPTY);
+    if (!inPlace) {
+      // the last era's lot lines go now, so lot zoom never shows them under this era's banner; a reload
+      // of the same era keeps them until the new ones come
+      current = {era, lots: EMPTY, boxes: []};
+      mapObj.getSource("lots").setData(EMPTY);
+    }
     applyFilters();
     return true;
   })();
   const promise = (async () => {
     if (!(await tiles)) return;
     await idle();
-    if (app.state.get().era !== era) return;
+    if (stale()) return;
     const d = await data.lots();
-    if (app.state.get().era !== era) return;
+    if (stale()) return;
     current = {era, lots: d.lots, boxes: d.boxes};
     mapObj.getSource("lots").setData(d.lots);
     applyFilters();
@@ -504,6 +515,28 @@ function show(era) {
   })();
   showing = {era, tiles, promise};
   return promise;
+}
+
+export async function reload() {
+  generation += 1;
+  eras.clear();
+  const [city, areas, gridFC] = await Promise.all([
+    fetchJSON(`${app.build}city.geojson`), fetchJSON(`${app.build}areas.geojson`), fetchJSON(`${app.build}hex/grid.geojson`)]);
+  if (city) {
+    app.city = city;
+    mapObj.getSource("city").setData(city);
+  }
+  if (areas) {
+    app.areas = areas;
+    mapObj.getSource("areas").setData(areas);
+    addAreaLabels();
+  }
+  if (gridFC) {
+    grid = gridFC;
+    gridIndex = null;
+  }
+  showing = null;
+  await show(app.state.get().era, true);
 }
 
 export function setEra(era) {
