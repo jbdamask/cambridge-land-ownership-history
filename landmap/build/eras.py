@@ -3,7 +3,8 @@ with notes, and "not yet transcribed" ground.
 
 The era list (build/eras.json) is every edition in data/atlas/editions.json (the 1854 map is one of them),
 every deed era in data/deeds/eras.json, every past city era in data/city/eras.json and the today era, in
-year order. No year is written here.
+year order. The today era's as_of is the assessment date data/city/today.json gives its fiscal year, from a
+saved copy listed in a manifest; null when it gives none. No year is written here.
 
 An atlas era, for each edition (spec "Eras", "How a name gets onto the map" step 4; docs/DATA.md):
 - An area is transcribed in the era only when data/checks/<era>.json lists it in `areas_done`.
@@ -52,6 +53,7 @@ from landmap.build import today as T
 EDITIONS = "atlas/editions.json"
 DEED_ERAS = "deeds/eras.json"
 CITY_ERAS = "city/eras.json"
+TODAY_AS_OF = "city/today.json"  # docs/DATA.md "The today era's assessment date"
 GAPS = "gaps/gaps.jsonl"
 DEED_DATASET = "registry-recorded"  # docs/DATA.md "eras.json": a deed era's dataset
 MAP_CRS = T.MAP_CRS
@@ -140,8 +142,23 @@ def era_list(data_dir: Path) -> list[dict]:
     fy = T._fiscal_year(city)
     prop = T._newest(city, f"city-property-fy{fy}", ".csv")
     out.append({"era": T.ERA, "year": fy, "kind": "city", "label": "Today", "dataset": prop["dataset"],
-                "title": prop["title"], "as_of": None, "fiscal_year": fy})
+                "title": prop["title"], "as_of": today_as_of(data_dir, fy, rows), "fiscal_year": fy})
     return sorted(out, key=lambda e: (e["year"], e["era"]))
+
+
+def today_as_of(data_dir: Path, fy: int, rows: list[dict]) -> str | None:
+    """The assessment date data/city/today.json gives fiscal year fy, or None when it gives none.
+
+    The entry must name a saved copy listed in a manifest (url and sha256), so the date keeps its source."""
+    hits = [e for e in (_json(Path(data_dir) / TODAY_AS_OF) or {}).get("as_of", []) if e.get("fiscal_year") == fy]
+    if not hits:
+        return None
+    if len(hits) > 1:
+        raise SystemExit(f"{TODAY_AS_OF}: more than one as_of for fiscal year {fy}")
+    e = hits[0]
+    if not any(r.get("url") == e.get("url") and r.get("sha256") == e.get("sha256") for r in rows):
+        raise SystemExit(f"{TODAY_AS_OF}: the source of fiscal year {fy}'s as_of has no manifest row: {e.get('url')}")
+    return e["as_of"]
 
 
 # ---- fog ground ids --------------------------------------------------------

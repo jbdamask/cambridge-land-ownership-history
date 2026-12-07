@@ -1,0 +1,8 @@
+{
+  "reasons": {
+    "chain_stops": "Fixture: the chain of title stops.",
+    "index_stops": "Fixture: the index stops at a year.",
+    "no_name_on_sheet": "Fixture: the sheet writes no name on the lot.",
+    "no_sheet_covers": "Fixture: no placed sheet covers the ground."
+  }
+}
