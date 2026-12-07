@@ -280,7 +280,7 @@ A map becomes an era when it prints owners' names on Cambridge lots, whether it 
 - **Same year as a whole-city atlas.** A map naming owners in the year of a whole-city atlas edition is not a new era: its sheets are added to that edition's `sheets` (with the map's own `catalog_url`), and its names are a second source in that era.
 - **Era ids.** As for every edition, the era id is the year (`1841`, `1850`, `1879`), and a second era in one year takes `<year>b` (see "Ids").
 
-The partial eras so far: 1841 (Map of Fresh Pond, Geo. A. Parker: the proprietors' division lines across the pond), 1850 (Plan of the Craigie Estate, F. E. White: the abutters' names around the sale lots) and 1879 (Plan of Fresh Pond and surroundings, W. S. Barbour, plate I: owners around Fresh Pond and in North Cambridge, part of it in Belmont until 1880). The 1841 map makes 1841 the first era.
+The partial eras so far: 1841 (Map of Fresh Pond, Geo. A. Parker: the proprietors' division lines across the pond), 1850 (Plan of the Craigie Estate, F. E. White: the abutters' names around the sale lots) and 1879 (Plan of Fresh Pond and surroundings, W. S. Barbour, plate I: owners around Fresh Pond and in North Cambridge, part of it in Belmont until 1880; the report's plates II to VI are boring sections and water-level charts that name no owners, bead arm.12). The 1841 map makes 1841 the first era.
 
 ### Sheet placement: `data/sheets/<era>/<sheet id>.json`
 
