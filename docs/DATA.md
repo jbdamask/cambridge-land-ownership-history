@@ -280,7 +280,7 @@ A map becomes an era when it prints owners' names on Cambridge lots, whether it 
 - **Same year as a whole-city atlas.** A map naming owners in the year of a whole-city atlas edition is not a new era: its sheets are added to that edition's `sheets` (with the map's own `catalog_url`), and its names are a second source in that era.
 - **Era ids.** As for every edition, the era id is the year (`1841`, `1850`, `1879`), and a second era in one year takes `<year>b` (see "Ids").
 
-The partial eras so far: 1841 (Map of Fresh Pond, Geo. A. Parker: the proprietors' division lines across the pond), 1850 (Plan of the Craigie Estate, F. E. White: the abutters' names around the sale lots) and 1879 (Plan of Fresh Pond and surroundings, W. S. Barbour, plate I: owners around Fresh Pond and in North Cambridge, part of it in Belmont until 1880). The 1841 map makes 1841 the first era.
+The partial eras so far: 1841 (Map of Fresh Pond, Geo. A. Parker: the proprietors' division lines across the pond), 1850 (Plan of the Craigie Estate, F. E. White: the abutters' names around the sale lots) and 1879 (Plan of Fresh Pond and surroundings, W. S. Barbour, plate I: owners around Fresh Pond and in North Cambridge, part of it in Belmont until 1880; the report's plates II to VI are boring sections and water-level charts that name no owners, bead arm.12). The 1841 map makes 1841 the first era.
 
 ### Sheet placement: `data/sheets/<era>/<sheet id>.json`
 
@@ -335,7 +335,10 @@ A **lot** feature has a WGS84 Polygon geometry and these properties:
 | `name` | string or null | The owner as spelled, with `[?]` for each letter that cannot be read; null when the sheet writes no name on the lot |
 | `crop` | string or null | Path of the name crop, `data/transcription/<era>/crops/<lot id>-r<reading>.png` |
 | `crop_box_px` | list or null | `[x0, y0, x1, y1]` on the sheet the crop was cut from |
+| `key` | object, only on a name read from a key list | `{"sheet", "crop", "crop_box_px"}`: the key page, the crop of its row that names the owner (`data/transcription/<era>/crops/<lot id>-r<reading>-key.png`), and that crop's box on the key page. Absent otherwise |
 | `tracer`, `reader` | string or null | Agent names, from `BEADS_ACTOR` |
+
+**A name read from a key list.** An atlas that prints its owners in a list rather than on the lot (the 1900 Stadly atlas: each plate's lots carry a house number and an area in square feet, and the key page "Names of property owners in Cambridge plate No. N", kind `key`, lists street side, house number, owner and area) is read with `name <lot> '<as the row spells it>' --box <the lot's printed number on the plate> --key <key sheet> --key-box <the row>`. A lot takes a row only when the street side and the house number both match what the plate prints on the lot and the row's area agrees with the area printed there. With anything less (no number on the lot, two rows that fit, an area that disagrees) the lot is read `no-name`, and the reader's bead note names the candidate row. A name printed on the plate's face takes precedence over the list and is read as on any other sheet, with no `--key`. Such a reading has two crops: `crop` (the lot's printed number, on the lot's own sheet) and `key.crop` (the row, on the key page); the checker compares the name with the row and the row's number and area with the plate's. The key page must be a sheet of the lot's own edition with kind `key`; it is never placed, so `--key-box` is checked against the saved scan's size.
 
 A **name point** (a name the sheet writes with no drawn boundary around it) has a WGS84 Point geometry and properties `kind` (`name_point`), `id` (name point id), `sheet`, `point_px` (`[x, y]`), `reading`, `name`, `crop`, `crop_box_px` and `reader`.
 
@@ -356,9 +359,9 @@ A feature's `name`, `crop`, `crop_box_px` and `reader` are its latest reading's.
 {"lot": "1873-pG-0012", "sheet": "1873-pG", "reading": 1, "name": "J. Brown", "crop": "data/transcription/1873/crops/1873-pG-0012-r1.png", "crop_box_px": [140, 240, 260, 270], "reader": "<agent name>", "date": "2026-12-07"}
 ```
 
-`lot` is the lot id or the name point id; `name`, `crop` and `crop_box_px` are null for a no-name reading. A verdict in the checks file judges the reading with the same `lot` and `reading`, so the pair is one of check 3's stored cases: the name as read, the crop it was read from, and the checked answer. The feature in `lots.geojson` matches its latest line here.
+`lot` is the lot id or the name point id; `name`, `crop` and `crop_box_px` are null for a no-name reading. A name read from a key list also has `key`, as in the feature; `sheet` stays the lot's own sheet. A verdict in the checks file judges the reading with the same `lot` and `reading`, so the pair is one of check 3's stored cases: the name as read, the crop it was read from, and the checked answer. The feature in `lots.geojson` matches its latest line here.
 
-**Crops** are PNGs in `data/transcription/<era>/crops/`, cut at full resolution with no scaling from the saved scan at `crop_box_px`. They are generated from the store, so a re-cut must match byte for byte. `crops --check` cuts again every crop that `readings.jsonl` names, earlier readings' included, and exits 1 on any difference, on a crop in `crops/` that no reading names, and on a feature that disagrees with its latest reading.
+**Crops** are PNGs in `data/transcription/<era>/crops/`, cut at full resolution with no scaling from the saved scan at `crop_box_px`. They are generated from the store, so a re-cut must match byte for byte. `crops --check` cuts again every crop that `readings.jsonl` names, earlier readings' included, and a key-list reading's row from its key page at `key.crop_box_px`, and exits 1 on any difference, on a crop in `crops/` that no reading names, and on a feature that disagrees with its latest reading.
 
 ### Checks: `data/checks/<era>.json`
 
