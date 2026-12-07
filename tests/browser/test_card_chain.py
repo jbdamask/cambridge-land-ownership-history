@@ -327,7 +327,8 @@ def test_the_2014_and_2020_rows_name_the_city_dataset_fiscal_year_and_date(app, 
 def test_deeds_a_search_found_and_not_yet_checked_show_under_the_chain_never_in_it(app, built):
     """docs/DATA.md "chains.json": until the chain's check passes its links, the deed a search found and every
     older one wait under `pending`. The fixture's chains are all checked, so the test serves chains.json with
-    one chain as the build writes it before that check."""
+    one chain as the build writes it before that check: in the card's cell files (build/card/), where the card
+    reads chains, and in chains.json."""
     page = app
     chains = _load(built / "chains.json")
     cases = []
@@ -346,7 +347,17 @@ def test_deeds_a_search_found_and_not_yet_checked_show_under_the_chain_never_in_
     def handle(route):
         route.fulfill(status=200, content_type="application/json", body=json.dumps(served))
 
+    def handle_cell(route):
+        if route.request.url.endswith("/index.json"):
+            route.continue_()
+            return
+        cell = route.fetch().json()
+        if lot in cell.get("chains", {}):
+            cell["chains"][lot] = served[lot]
+        route.fulfill(status=200, content_type="application/json", body=json.dumps(cell))
+
     page.route("**/build/chains.json", handle)
+    page.route("**/build/card/*.json", handle_cell)
     _open_at(page, pt)
     listed = _chain_list(page, lot)
     assert [d["deed"] for d in listed["deeds"]] == [d["deed"] for d in kept], (SEED, lot)

@@ -8,14 +8,22 @@
 // address.
 //
 //   init(app)        called once by card.js
+//   cell(point)      resolves to what the owner card needs for a point [lon, lat], from the one lookup file of
+//                    the grid cell it lies in (build/card/<cell>.json, docs/DATA.md "Built files"), so a click
+//                    fetches a few hundred kilobytes, never every era's files (spec item 7, acceptance 34):
+//                      {eras: {<era>: {lots: FeatureCollection, owners, sources, notes, details, details_head}},
+//                       overlap: {<today's lot>: rule 8 rows}, chains: {<today's lot>: chain of title}}
+//                    lots holds only the features a point in the cell can need, each geometry cut to the cell;
+//                    an era with nothing there is absent. The records a cell brings are kept by era, so the
+//                    panel opens a card's source without fetching the era's whole files
 //   files(era)       resolves to that era's {sources, notes, owners} (sources.json, notes.json, owners.json),
-//                    each {} when the build has none; fetched once per era
+//                    each {} when the build has none; fetched once per era. The panel falls back on it only
+//                    for a record no cell brought
 //   owners(era)      resolves to that era's owners.json alone ({} when absent), the same copy files(era) holds
 //   details(era)     resolves to a city era's details.json (the lot details: docs/DATA.md "Lot details"), or
-//                    null when the era has none; fetched only when asked, once per era
-//   forget()         a new build landed (live.js): the next files(), owners(), details(), overlap() and
-//                    chains() fetch again
-//   overlap()        resolves to build/overlap.json (rule 8 rows), {} when absent
+//                    null when the era has none; the panel falls back on it only for a lot no cell brought
+//   forget()         a new build landed (live.js): the next cell(), files(), owners(), details() and chains()
+//                    fetch again
 //   show(item)       opens the panel on an item. An item is a plain object:
 //                      {era, source: <source id>, unit: <unit or null>, feature: <lot properties or null>}
 //                                                       an owner's source (atlas, city or deed)
@@ -46,8 +54,12 @@ let token = 0;
 const cache = new Map(); // era -> Promise of {sources, notes, owners}
 const ownersCache = new Map(); // era -> Promise of owners.json, which the legend reads without the rest
 const detailsCache = new Map(); // era -> Promise of details.json or null
-let overlapPromise = null;
 let chainsPromise = null;
+let indexPromise = null; // build/card/index.json: the grid's cell size
+const cells = new Map(); // cell id -> Promise of the decoded cell, the newest last
+const CELLS_KEPT = 16;
+const known = new Map(); // era -> {sources, notes, details, head}: the records the cells fetched so far brought
+let knownChains = {};
 
 async function fetchJSON(path) {
   try {
@@ -56,6 +68,78 @@ async function fetchJSON(path) {
   } catch {
     return null;
   }
+}
+
+// the cell a point lies in, computed as the build computes it (landmap/build/card.py `cell_of`)
+function cellOf(point, size) {
+  return `${Math.floor(point[0] / size[0])}_${Math.floor(point[1] / size[1])}`;
+}
+
+function remember(era, e) {
+  if (!known.has(era)) known.set(era, {sources: {}, notes: {}, details: null, head: null});
+  const k = known.get(era);
+  Object.assign(k.sources, e.sources);
+  Object.assign(k.notes, e.notes);
+  if (e.details) {
+    k.details = Object.assign(k.details || {}, e.details);
+    k.head = e.details_head;
+  }
+}
+
+function decode(raw) {
+  const geoms = raw.geometries || [];
+  const eras = {};
+  for (const [era, e] of Object.entries(raw.eras || {})) {
+    const features = (e.features || []).map((f) => (
+      {type: "Feature", geometry: f.g === null || f.g === undefined ? null : geoms[f.g], properties: f.properties}));
+    eras[era] = {lots: {type: "FeatureCollection", features}, owners: e.owners || {}, sources: e.sources || {},
+      notes: e.notes || {}, details: e.details ?? null, details_head: e.details_head ?? null};
+    remember(era, eras[era]);
+  }
+  Object.assign(knownChains, raw.chains || {});
+  return {eras, overlap: raw.overlap || {}, chains: raw.chains || {}};
+}
+
+export async function cell(point) {
+  if (!point) return {eras: {}, overlap: {}, chains: {}};
+  if (!indexPromise) indexPromise = fetchJSON(`${app.build}card/index.json`);
+  const index = await indexPromise;
+  if (!index || !index.cell) return {eras: {}, overlap: {}, chains: {}};
+  const id = cellOf(point, index.cell);
+  if (cells.has(id)) {
+    const p = cells.get(id);
+    cells.delete(id);
+    cells.set(id, p);
+    return p;
+  }
+  const p = fetchJSON(`${app.build}card/${id}.json`).then((raw) => decode(raw || {}));
+  cells.set(id, p);
+  while (cells.size > CELLS_KEPT) cells.delete(cells.keys().next().value);
+  return p;
+}
+
+// an era's {sources, notes} holding the records an item names: the cells' when they hold them, else the era's files
+async function recordsFor(it) {
+  const k = known.get(it.era);
+  const has = (map, id) => !id || (k && Object.prototype.hasOwnProperty.call(map, id));
+  if (k && has(k.sources, it.source) && has(k.notes, it.note)) return k;
+  if (!it.source && !it.note) return {sources: {}, notes: {}};
+  return files(it.era);
+}
+
+// the chains of title a cell brought (every chain its features name), else build/chains.json
+async function chainsFor(it) {
+  if (it.deed ? knownChains[it.chain] : known.size) return knownChains;
+  return chains();
+}
+
+// a city era's lot details for one lot: the cells' when they hold it, else the era's details.json
+async function detailsFor(era, lot) {
+  const k = known.get(era);
+  if (k && k.details && Object.prototype.hasOwnProperty.call(k.details, lot)) {
+    return {source: k.head.source, parcels: k.head.parcels, lots: k.details};
+  }
+  return details(era);
 }
 
 export function files(era) {
@@ -107,13 +191,11 @@ export function forget() {
   cache.clear();
   ownersCache.clear();
   detailsCache.clear();
-  overlapPromise = null;
   chainsPromise = null;
-}
-
-export function overlap() {
-  if (!overlapPromise) overlapPromise = fetchJSON(`${app.build}overlap.json`).then((o) => o || {});
-  return overlapPromise;
+  indexPromise = null;
+  cells.clear();
+  known.clear();
+  knownChains = {};
 }
 
 export function chains() {
@@ -360,7 +442,7 @@ const DETAIL_WORDS = {pid: "Row (PID)", address: "Address", property_class: "Pro
 
 // a city lot's details (details.json): each value with the column of the city row it is read from
 async function detailsBody(box, it) {
-  const d = await details(it.era);
+  const d = await detailsFor(it.era, it.details);
   const rec = d && d.lots ? d.lots[it.details] : null;
   if (!rec) {
     box.append(el("p", null, `The build holds no details for lot ${it.details} in this era.`));
@@ -455,7 +537,7 @@ async function chainDeedBody(box, it, all) {
   }
   // a deed an era shows has a source record with its crops and saved copy; any other deed has its page images
   const era = d.source ? String(d.source).split(":")[0] : null;
-  const s = era ? (await files(era)).sources[d.source] : null;
+  const s = era ? (await recordsFor({era, source: d.source})).sources[d.source] : null;
   if (s && s.deed === d.deed) {
     deedImages(box, s);
     links(box, s);
@@ -515,7 +597,7 @@ export async function show(it) {
   const mine = ++token;
   const panel = app.el.sourcePanel;
   const era = eraOf(it.era);
-  const [{sources, notes}, all] = await Promise.all([files(it.era), chains()]);
+  const [{sources, notes}, all] = await Promise.all([recordsFor(it), chainsFor(it)]);
   if (mine !== token) return;
   const box = el("div", "source-body");
   const head = el("header", "source-head");

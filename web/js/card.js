@@ -36,6 +36,9 @@
 // title from build/chains.json, newest deed first (recording date, book and page, grantor, grantee), each
 // deed opening its page images in the source panel; deeds a search found that are not yet checked are
 // listed under the chain, never in it.
+// Everything above (each era's lots, owners, sources and notes, the lot details, rule 8's rows and the chains)
+// is read from the one lookup file of the grid cell the point lies in (sources.cell, build/card/<cell>.json),
+// a few hundred kilobytes; the card never fetches an era's whole files (spec item 7, acceptance 34).
 // Rule 3: a click at city zoom jumps to lot zoom centered on the spot with the card open; at lot zoom a
 // click opens the card. Rule 4: clicking a row moves the map to its era (a jump, so Back undoes it); the
 // row of the era on show is marked (aria-current), and an open source panel shows that era's source.
@@ -132,8 +135,13 @@ function entriesOf(feature, era, data, share) {
   return [{...base, shade: f.shade, f, item: {era: era.era, feature: f}}];
 }
 
-async function rowFor(era, p, ov) {
-  const [fc, data] = await Promise.all([app.map.lotsOf(era.era), sources.files(era.era)]);
+const NOTHING = {lots: {type: "FeatureCollection", features: []}, owners: {}, sources: {}, notes: {}, details: null,
+  details_head: null};
+
+function rowFor(era, p, ov, cell) {
+  // cell: the point's cell (sources.cell), which holds every feature and record of each era a point in it needs
+  const data = cell.eras[era.era] || NOTHING;
+  const fc = data.lots;
   let picked = [];
   if (ov && era.era !== p.era && ov[era.era] && ov[era.era].length) {
     // rule 8: every lot that overlaps today's lot enough in this era
@@ -387,7 +395,8 @@ function sheetOf(lot) {
 
 async function cityLot(row, f) {
   const era = row.era;
-  const d = await sources.details(era.era);
+  const {details: lots, details_head: head} = row.data;
+  const d = lots ? {source: head.source, parcels: head.parcels, lots} : null;
   const rec = d && d.lots ? d.lots[f.lot] : null;
   const parts = [];
   const pairs = [["Map-lot", f.lot, "lot"]];
@@ -516,11 +525,12 @@ async function render(p, mine) {
   const card = app.el.card;
   card.dataset.ready = "false";
   card.hidden = false;
-  const ov = p.via === "search" && p.lot ? (await sources.overlap())[p.lot] || {} : null;
-  const built = await Promise.all(app.eras.map((era) => rowFor(era, p, ov)));
-  const todayFc = await app.map.lotsOf("today");
-  const todayLot = p.point ? under(todayFc, p.point) : null;
-  const all = await sources.chains();
+  // one small file for the point's cell, never every era's files (spec item 7: at most 2 MB a click)
+  const cell = await sources.cell(p.point);
+  const ov = p.via === "search" && p.lot ? cell.overlap[p.lot] || {} : null;
+  const built = app.eras.map((era) => rowFor(era, p, ov, cell));
+  const todayLot = p.point ? under((cell.eras.today || NOTHING).lots, p.point) : null;
+  const all = cell.chains;
   if (mine !== token) return;
   rows = built;
   chainData = all;
