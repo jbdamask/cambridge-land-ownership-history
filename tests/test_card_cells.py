@@ -101,8 +101,8 @@ def _records(p, era: str, files: dict) -> dict:
         out["source"] = s
         for u in (s or {}).get("units") or []:
             us = files["sources"].get(u.get("source"))
-            if us and us.get("name_from"):
-                out.setdefault("name_from", []).append(us["name_from"])
+            if us and (us.get("name_from") or us.get("links")):
+                out.setdefault("units", []).append(us)
     if p.get("note"):
         out["note"] = files["notes"].get(p["note"])
     if files["details"] is not None and p.get("kind") == "lot":
@@ -146,6 +146,13 @@ def check(out: Path, points, addresses) -> list[str]:
                 continue
             if a and _records(a, era, ff) != _records(b, era, cell_files(c, era)):
                 problems.append(f"{pt} {era} lot {a.get('lot')}: records differ")
+            # a city row's same-deed links open the other year's row
+            rec = _records(a, era, ff) if a else {}
+            for s in [rec.get("source")] + rec.get("units", []) + [o[3] for o in rec.get("owners", [])]:
+                for link in (s or {}).get("links") or []:
+                    want = full.files[link["era"]]["sources"].get(link["source"])
+                    if want != cell_files(c, link["era"])["sources"].get(link["source"]):
+                        problems.append(f"{pt} {era}: linked row {link['source']} differs")
             if a and e["kind"] == "deed" and a.get("chain"):
                 chain_ids.append(a["chain"])
             if lot and era != "today":

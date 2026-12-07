@@ -15,7 +15,8 @@ and each cell's file holds, for every era, only what a point inside the cell can
 - for each of those, the lots overlap.json lists in every past era (properties only when their polygon does
   not touch the cell) and its rows;
 - each feature's owner records (name, co-owner and only the sources the card can open), its source and note,
-  the unit sources that carry `name_from`, a city lot's details, and the chain of title of each of today's
+  the unit sources that carry `name_from` or `links`, the other year's row each same-deed link names, a city
+  lot's details, and the chain of title of each of today's
   lots of the cell and of each deed era feature's `chain`, with the deed sources those chains name.
 
 A polygon whose bounding box leaves the widened cell is clipped to it: the card only tests whether the point,
@@ -220,7 +221,7 @@ def _cell_file(c, size, eras: list[_Era], addr_lots: dict, overlap: dict, chains
                 srcs[p["source"]] = s
                 for u in s.get("units") or []:
                     us = e.sources.get(u.get("source"))
-                    if us and us.get("name_from"):
+                    if us and (us.get("name_from") or us.get("links")):
                         srcs[u["source"]] = us
                     if u.get("note") in e.notes:
                         notes[u["note"]] = e.notes[u["note"]]
@@ -237,6 +238,18 @@ def _cell_file(c, size, eras: list[_Era], addr_lots: dict, overlap: dict, chains
                 srcs.setdefault(sid, e.sources[sid])
         out_eras[era] = {"features": feats, "owners": owners, "sources": srcs, "notes": notes,
                          "details": details if e.details is not None else None, "details_head": e.details_head}
+    # a city row's same-deed links open the other year's row: bring those rows too
+    for era, oe in list(out_eras.items()):
+        for s in list(oe["sources"].values()):
+            for link in s.get("links") or []:
+                other = by_era.get(link.get("era"))
+                if other is None or link.get("source") not in other.sources:
+                    continue
+                if link["era"] not in out_eras:
+                    out_eras[link["era"]] = {"features": [], "owners": {}, "sources": {}, "notes": {},
+                                             "details": {} if other.details is not None else None,
+                                             "details_head": other.details_head}
+                out_eras[link["era"]]["sources"].setdefault(link["source"], other.sources[link["source"]])
     return {"cell": cell_id(c), "geometries": geoms, "eras": out_eras, "overlap": ov, "chains": ch_out}
 
 
