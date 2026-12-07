@@ -40,3 +40,12 @@ def test_repo_folders():
     assert paths.ROOT == Path(__file__).resolve().parent.parent
     assert paths.DATA_DIR == paths.ROOT / "data"
     assert paths.BUILD_DIR == paths.ROOT / "build"
+
+
+def test_cache_cap_comes_from_config_and_defaults_to_5_gb(tmp_path):
+    assert paths.source_cache_cap_bytes() == 5_000_000_000  # config/paths.json source_cache_cap_gb
+    cfg = tmp_path / "paths.json"
+    cfg.write_text(json.dumps({"source_store": "~/s/"}), encoding="utf-8")
+    assert paths.source_cache_cap_bytes(cfg) == 5_000_000_000
+    cfg.write_text(json.dumps({"source_store": "~/s/", "source_cache_cap_gb": 2.5}), encoding="utf-8")
+    assert paths.source_cache_cap_bytes(cfg) == 2_500_000_000

@@ -1,5 +1,6 @@
 {
   "source_store": "~/.cambridge-land-ownership-history/sources/",
+  "source_cache_cap_gb": 5,
   "source_bucket": "cambridge-land-ownership-history-sources",
   "source_region": "us-east-1",
   "source_profile": "sandbox"

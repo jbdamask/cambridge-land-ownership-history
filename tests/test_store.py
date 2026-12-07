@@ -410,6 +410,110 @@ def test_where_finds_a_registry_copy_by_deed_and_page(env, monkeypatch, capsys):
     assert store_mod.main(["where", "--deed", "cert-9", "--image-page", "2"]) == 1
 
 
+def _sheets_env(env):
+    """Four atlas sheets of 100 bytes each, used one day apart (1873-pA longest ago), and a city file."""
+    s, _, clock, _, tmp = env
+    for i, sid in enumerate(["1873-pA", "1873-pB", "1886-p01", "1886-p02"]):
+        f = tmp / f"{sid}.jpg"
+        f.write_bytes(bytes([i]) * 100)
+        res = s.add(f, f"https://maps.example.org/{sid}", f"atlas-{sid[:4]}", f"atlas-{sid[:4]}-x", sid, sheet=sid)
+        t = clock.now - (10 - i) * 86400
+        os.utime(res.path, (t, t))
+    f = tmp / "parcels.geojson"
+    f.write_bytes(b"c" * 100)
+    res = s.add(f, "https://city.example.org/parcels", "city", "city-parcels", "Parcels")
+    os.utime(res.path, (clock.now, clock.now))  # used now
+    return s
+
+
+def test_evict_to_cap_evicts_least_recently_used_first_and_stops_at_the_cap(env):
+    s = _sheets_env(env)
+    size = s.cache_bytes()
+    r = s.evict_to_cap(size - 150, keep=set())
+    assert r["before"] == size and r["evicted"] == 2 and r["bytes"] == 200
+    assert r["after"] == size - 200 and not r["over_cap"]
+    gone = [sid for sid in ["1873-pA", "1873-pB", "1886-p01", "1886-p02"]
+            if not (s.root / f"atlas-{sid[:4]}/atlas-{sid[:4]}-x/{sid}.jpg").exists()]
+    assert gone == ["1873-pA", "1873-pB"]
+    assert (s.root / store_mod.LEDGER_NAME).is_file()
+    # An evicted copy comes back from the bucket.
+    assert s.get("https://maps.example.org/1873-pA").read_bytes() == bytes([0]) * 100
+
+
+def test_evict_to_cap_never_evicts_a_copy_in_use_or_one_the_bucket_lacks(env):
+    s = _sheets_env(env)
+    del s.bucket.objects["atlas-1873/atlas-1873-x/1873-pB.jpg"]
+    keep = {"atlas-1873/atlas-1873-x/1873-pA.jpg": "sheet 1873-pA: named by in-progress bead b1"}
+    r = s.evict_to_cap(0, keep)
+    assert r["in_use"] == ["atlas-1873/atlas-1873-x/1873-pA.jpg"] and r["in_use_bytes"] == 100
+    assert r["kept_not_in_bucket"] == ["atlas-1873/atlas-1873-x/1873-pB.jpg"]
+    assert r["evicted"] == 3 and r["over_cap"]  # the kept copies and the ledger stay over a cap of 0
+    assert (s.root / "atlas-1873/atlas-1873-x/1873-pA.jpg").is_file()
+    assert (s.root / "atlas-1873/atlas-1873-x/1873-pB.jpg").is_file()
+    assert not (s.root / "atlas-1886/atlas-1886-x/1886-p02.jpg").exists()
+
+
+def _write(p, obj):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(obj), encoding="utf-8")
+
+
+def test_in_use_keeps_city_area_sheets_traced_sheets_and_what_in_progress_beads_name(env):
+    s = _sheets_env(env)
+    for sid, x in [("1930-p01", 0), ("1930-p02", 10)]:
+        f = env[4] / f"{sid}.jpg"
+        f.write_bytes(b"x")
+        s.add(f, f"https://maps.example.org/{sid}", "atlas-1930", "atlas-1930-x", sid, sheet=sid)
+    d = s.data_dir
+    square = lambda x: {"type": "Polygon", "coordinates": [[[x, 0], [x + 1, 0], [x + 1, 1], [x, 1], [x, 0]]]}
+    _write(d / "areas/areas.geojson", {"type": "FeatureCollection", "features": [
+        {"type": "Feature", "properties": {"id": "area-1"}, "geometry": square(0.5)}]})
+    _write(d / "sheets/1886/1886-p01.json", {"sheet": "1886-p01", "footprint": square(0)})  # overlaps area-1
+    _write(d / "sheets/1886/1886-p02.json", {"sheet": "1886-p02", "footprint": square(5)})  # does not
+    _write(d / "sheets/1886/points/1886-p02.json", {"sheet": "1886-p02", "footprint": square(0)})  # not a placement
+    _write(d / "transcription/1873/lots.geojson", {"type": "FeatureCollection", "features": [
+        {"type": "Feature", "properties": {"kind": "lot", "lot": "1873-pB-0001", "sheet": "1873-pB"}}]})
+    beads = [
+        {"id": "b1", "title": "Re-read 1930-p02-0005 and 0006", "description": "see data/checks/1930.json"},
+        {"id": "b2", "title": "Check area-1 for 1873", "description": "every lot"},
+    ]
+    keep = store_mod.in_use(s.all_rows(), d, beads)
+    assert keep["city/city-parcels/parcels.geojson"] == "city data, read by every build"
+    assert keep["atlas-1886/atlas-1886-x/1886-p01.jpg"] == "sheet 1886-p01: on a transcribed area"
+    assert "atlas-1886/atlas-1886-x/1886-p02.jpg" not in keep
+    assert keep["atlas-1873/atlas-1873-x/1873-pB.jpg"] == "sheet 1873-pB: traced lots on it"
+    # b1 names a sheet: only that sheet, not the rest of its edition.
+    assert keep["atlas-1930/atlas-1930-x/1930-p02.jpg"] == "sheet 1930-p02: named by in-progress bead b1"
+    assert "atlas-1930/atlas-1930-x/1930-p01.jpg" not in keep
+    # b2 names no sheet: every copy of the edition its title names.
+    assert keep["atlas-1873/atlas-1873-x/1873-pA.jpg"] == "edition 1873: in-progress bead b2"
+
+
+def test_evict_to_cap_command_keeps_what_in_progress_beads_use(env, monkeypatch, capsys):
+    s = _sheets_env(env)
+    monkeypatch.setattr(store_mod.paths, "source_store", lambda: s.root)
+    monkeypatch.setattr(store_mod.paths, "DATA_DIR", s.data_dir)
+    monkeypatch.setattr(store_mod, "default_bucket", lambda: s.bucket)
+    monkeypatch.setattr(store_mod, "in_progress_beads",
+                        lambda: [{"id": "b1", "title": "Trace 1873-pA", "description": ""}])
+    ledger = (s.root / store_mod.LEDGER_NAME).stat().st_size
+    assert store_mod.main(["evict", "--to-cap", "--cap-gb", f"{(ledger + 250) / 1e9}"]) == 0
+    out = capsys.readouterr().out
+    assert "KEPT (in use) 1 copy: sheet 1873-pA: named by in-progress bead b1" in out
+    assert "KEPT (in use) 1 copy: city data, read by every build" in out
+    assert (s.root / "atlas-1873/atlas-1873-x/1873-pA.jpg").is_file()  # used longest ago, but in use
+    assert s.cache_bytes() <= ledger + 250
+    assert store_mod.main(["evict", "--to-cap", "--cap-gb", "0"]) == 1  # what is in use is over a cap of 0
+
+    def no_bd():
+        raise store_mod.StoreError("cannot list the in-progress beads")
+
+    monkeypatch.setattr(store_mod, "in_progress_beads", no_bd)
+    before = s.cache_bytes()
+    assert store_mod.main(["evict", "--to-cap"]) == 1
+    assert s.cache_bytes() == before  # nothing evicted without knowing what is in use
+
+
 def test_served_name_prefers_content_disposition():
     assert store_mod._served_name("https://x.org/api/rows.csv?a=1", {}) == "rows.csv"
     h = {"Content-Disposition": 'attachment; filename="Property_DB.csv"'}

@@ -33,7 +33,7 @@ CLI:
   .venv/bin/python -m landmap.store where (--deed <id> --image-page <n> | --query '<json>')
   .venv/bin/python -m landmap.store upload
   .venv/bin/python -m landmap.store verify [--download | --local]
-  .venv/bin/python -m landmap.store evict (--older-than DAYS | --all)
+  .venv/bin/python -m landmap.store evict (--older-than DAYS | --all | --to-cap [--cap-gb GB])
 """
 from __future__ import annotations
 
@@ -45,6 +45,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import time
 from dataclasses import dataclass
@@ -523,9 +524,145 @@ class Store:
             freed += st.st_size
         return {"evicted": evicted, "bytes": freed, "kept_not_in_bucket": kept}
 
+    def cache_bytes(self) -> int:
+        """Bytes of every file in the local cache: saved copies, the ledger, the lock and any .part file."""
+        total = 0
+        if self.root.is_dir():
+            for p in self.root.rglob("*"):
+                try:
+                    if p.is_file():
+                        total += p.stat().st_size
+                except OSError:
+                    pass  # removed while counting
+        return total
+
+    def evict_to_cap(self, cap_bytes: int, keep: dict[str, str] | set[str]) -> dict:
+        """Delete the least recently used cached copies (by access or write time, the later) until the cache
+        holds at most cap_bytes. Never evicts a store path in keep (copies in use: in_use()), a copy the
+        bucket lacks or holds with other bytes, or a path two rows list with different sha256. When what is
+        kept alone is over the cap, everything else the bucket holds is evicted and `over_cap` is True."""
+        before = self.cache_bytes()
+        shas: dict[str, set[str]] = {}
+        rows: dict[str, dict] = {}
+        for row in self.all_rows():
+            shas.setdefault(row["store_path"], set()).add(row["sha256"])
+            rows.setdefault(row["store_path"], row)
+        cached, in_use, in_use_bytes = [], [], 0
+        for rel, row in rows.items():
+            p = self.root / rel
+            try:
+                st = p.stat()
+            except OSError:
+                continue  # evicted already
+            if rel in keep:
+                in_use.append(rel)
+                in_use_bytes += st.st_size
+            elif len(shas[rel]) == 1:
+                cached.append((max(st.st_atime, st.st_mtime), rel, row, st.st_size))
+        cached.sort(key=lambda c: (c[0], c[1]))  # least recently used first
+        size, evicted, freed, kept = before, 0, 0, []
+        for _, rel, row, n in cached:
+            if size <= cap_bytes:
+                break
+            if not self.in_bucket(row):
+                kept.append(rel)
+                continue
+            (self.root / rel).unlink(missing_ok=True)
+            evicted += 1
+            freed += n
+            size -= n
+        after = self.cache_bytes()
+        return {"before": before, "after": after, "cap": cap_bytes, "evicted": evicted, "bytes": freed,
+                "in_use": sorted(in_use), "in_use_bytes": in_use_bytes, "kept_not_in_bucket": kept,
+                "over_cap": after > cap_bytes}
+
     def where(self, url: str) -> Path | None:
         hit = self.lookup(url)
         return self.root / hit["store_path"] if hit else None
+
+
+# ---- copies in use, which evict --to-cap keeps -------------------------------
+def in_use(rows: list[dict], data_dir: Path, beads: list[dict]) -> dict[str, str]:
+    """The store paths evict --to-cap never evicts, each with why (docs/DATA.md "Source store"):
+    - the city's copies (store paths under city/), which every build reads;
+    - every saved copy of a sheet whose placement (data/sheets/<era>/<sheet>.json) overlaps an area in
+      data/areas/areas.geojson, or that a traced lot or name point is on or was read from as a key page
+      (data/transcription/<era>/lots.geojson), as every build cuts its web copy from it;
+    - for each in-progress bead (beads: bd's JSON rows, with title and description), the copies of every sheet
+      id its title or description names, or, when it names none, every copy of each atlas edition whose year
+      its title names (store paths under atlas-<year>/)."""
+    keep: dict[str, str] = {}
+
+    def pin(store_paths, why: str) -> None:
+        for p in store_paths:
+            keep.setdefault(p, why)
+
+    by_sheet: dict[str, list[str]] = {}
+    for r in rows:
+        if r.get("sheet"):
+            by_sheet.setdefault(r["sheet"], []).append(r["store_path"])
+    pin((r["store_path"] for r in rows if r["store_path"].startswith("city/")), "city data, read by every build")
+    for sid in sorted(_area_sheets(Path(data_dir))):
+        pin(by_sheet.get(sid, []), f"sheet {sid}: on a transcribed area")
+    for sid in sorted(_traced_sheets(Path(data_dir))):
+        pin(by_sheet.get(sid, []), f"sheet {sid}: traced lots on it")
+    for b in beads:
+        title = b.get("title") or ""
+        text = f"{title}\n{b.get('description') or ''}"
+        named = [s for s in by_sheet if re.search(rf"(?<![\w-]){re.escape(s)}(?![A-Za-z0-9])", text)]
+        for s in sorted(named):
+            pin(by_sheet[s], f"sheet {s}: named by in-progress bead {b.get('id')}")
+        if not named:
+            for year in sorted(set(re.findall(r"(?<!\d)(1[6-9]\d\d)(?!\d)", title))):
+                pin((r["store_path"] for r in rows if r["store_path"].startswith(f"atlas-{year}/")),
+                    f"edition {year}: in-progress bead {b.get('id')}")
+    return keep
+
+
+def _area_sheets(data_dir: Path) -> set[str]:
+    """Ids of the placed sheets whose footprint overlaps an area in data/areas/areas.geojson."""
+    f = data_dir / "areas" / "areas.geojson"
+    if not f.is_file():
+        return set()
+    from shapely.geometry import shape
+
+    areas = [shape(a["geometry"]) for a in json.loads(f.read_text(encoding="utf-8")).get("features", [])]
+    out = set()
+    for p in sorted((data_dir / "sheets").glob("*/*.json")):  # placement files only, never points/
+        try:
+            placed = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        fp = placed.get("footprint")
+        if fp and placed.get("sheet") and any(shape(fp).intersects(a) for a in areas):
+            out.add(placed["sheet"])
+    return out
+
+
+def _traced_sheets(data_dir: Path) -> set[str]:
+    """Ids of the sheets a traced lot or name point is on, and of the key pages names were read from."""
+    out = set()
+    for f in sorted((data_dir / "transcription").glob("*/lots.geojson")):
+        for feat in json.loads(f.read_text(encoding="utf-8")).get("features", []):
+            props = feat.get("properties") or {}
+            if props.get("sheet"):
+                out.add(props["sheet"])
+            if (props.get("key") or {}).get("sheet"):
+                out.add(props["key"]["sheet"])
+    return out
+
+
+def in_progress_beads() -> list[dict]:
+    """Every in-progress bead, from `bd list --status in_progress --json`. Raises StoreError when bd cannot
+    list them, so evict --to-cap never runs without knowing which copies are in use."""
+    try:
+        out = subprocess.run(["bd", "list", "--status", "in_progress", "--json", "--limit", "0"],
+                             cwd=paths.ROOT, capture_output=True, text=True, timeout=120)
+        if out.returncode != 0:
+            raise StoreError(f"bd list failed: {out.stderr.strip()[:300]}")
+        return json.loads(out.stdout or "[]") or []
+    except (OSError, subprocess.SubprocessError, json.JSONDecodeError) as e:
+        raise StoreError(f"cannot list the in-progress beads ({e}); nothing evicted") from e
 
 
 # ---- helpers ---------------------------------------------------------------
@@ -655,6 +792,10 @@ def main(argv: list[str] | None = None) -> int:
     which = e.add_mutually_exclusive_group(required=True)
     which.add_argument("--older-than", type=float, metavar="DAYS", help="only copies not used in DAYS days")
     which.add_argument("--all", action="store_true")
+    which.add_argument("--to-cap", action="store_true",
+                       help="least recently used copies first, until the cache is at most the cap "
+                            "(config source_cache_cap_gb), keeping the copies in-progress beads and builds use")
+    e.add_argument("--cap-gb", type=float, help="with --to-cap: the cap in GB instead of the config's")
     args = ap.parse_args(argv)
     store = Store()
 
@@ -693,7 +834,29 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{r['checked']} copies checked in the bucket, {len(r['mismatches'])} mismatches, "
                       f"{len(r['missing'])} missing")
             return 1 if (r["mismatches"] or r["missing"]) else 0
+        if args.cmd == "evict" and args.to_cap:
+            cap = int(args.cap_gb * 1e9) if args.cap_gb is not None else paths.source_cache_cap_bytes()
+            keep = in_use(store.all_rows(), store.data_dir, in_progress_beads())
+            r = store.evict_to_cap(cap, keep)
+            for p in r["kept_not_in_bucket"]:
+                print(f"KEPT (not in the bucket) {p}")
+            whys: dict[str, int] = {}
+            for p in r["in_use"]:
+                whys[keep[p]] = whys.get(keep[p], 0) + 1
+            for why, n in sorted(whys.items()):
+                print(f"KEPT (in use) {n} {'copy' if n == 1 else 'copies'}: {why}")
+            print(f"cache {store.root}: {_gb(r['before'])} before, {_gb(r['after'])} after, cap {_gb(r['cap'])}; "
+                  f"{r['evicted']} copies evicted ({_gb(r['bytes'])}), {len(r['in_use'])} in use kept "
+                  f"({_gb(r['in_use_bytes'])})")
+            if r["over_cap"]:
+                print("still over the cap: the copies in use, the copies the bucket lacks and the files no row "
+                      "lists come to more than the cap", file=sys.stderr)
+                return 1
+            return 0
         if args.cmd == "evict":
+            if args.cap_gb is not None:
+                print("--cap-gb goes with --to-cap", file=sys.stderr)
+                return 2
             r = store.evict(None if args.all else args.older_than)
             for p in r["kept_not_in_bucket"]:
                 print(f"KEPT (not in the bucket) {p}")
