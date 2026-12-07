@@ -1,0 +1,105 @@
+{
+  "sheet": "1886-p10",
+  "era": "1886",
+  "image": {
+    "width": 8775,
+    "height": 5470,
+    "sha256": "12e501f09c89315e2eb0c80bd259c3a49704c19e52c01c393396cd786f26e6f2"
+  },
+  "control_points": [
+    {
+      "px": 5243,
+      "py": 390,
+      "x": 231307.9,
+      "y": 903442.345,
+      "intersection": "Massachusetts Ave & Mellen St",
+      "residual_m": 5.973
+    },
+    {
+      "px": 5284,
+      "py": 1278,
+      "x": 231300.18,
+      "y": 903345.851,
+      "intersection": "Massachusetts Ave & Everett St",
+      "residual_m": 7.454
+    },
+    {
+      "px": 7978,
+      "py": 1021,
+      "x": 231582.044,
+      "y": 903328.331,
+      "intersection": "Everett St & Oxford St",
+      "residual_m": 7.269
+    },
+    {
+      "px": 2258,
+      "py": 3228,
+      "x": 230950.82,
+      "y": 903230.749,
+      "intersection": "Chauncy St & Garden St",
+      "residual_m": 13.911
+    },
+    {
+      "px": 3677,
+      "py": 4550,
+      "x": 231059.784,
+      "y": 903046.665,
+      "intersection": "Waterhouse St & Garden St",
+      "residual_m": 5.849
+    },
+    {
+      "px": 4975,
+      "py": 3738,
+      "x": 231215.265,
+      "y": 903106.244,
+      "intersection": "Waterhouse St & Follen St",
+      "residual_m": 1.056
+    },
+    {
+      "px": 3071,
+      "py": 3738,
+      "x": 231018.416,
+      "y": 903146.725,
+      "intersection": "Follen St & Concord Ave",
+      "residual_m": 1.124
+    },
+    {
+      "px": 2742,
+      "py": 3635,
+      "x": 230989.615,
+      "y": 903159.392,
+      "intersection": "Garden St & Concord Ave",
+      "residual_m": 5.889
+    },
+    {
+      "px": 5235,
+      "py": 3652,
+      "x": 231241.987,
+      "y": 903110.006,
+      "intersection": "Massachusetts Ave & Waterhouse St #1",
+      "residual_m": 0.782
+    }
+  ],
+  "neatline_px": [
+    [
+      685,
+      385
+    ],
+    [
+      8295,
+      385
+    ],
+    [
+      8295,
+      5050
+    ],
+    [
+      685,
+      5050
+    ],
+    [
+      685,
+      385
+    ]
+  ]
+}

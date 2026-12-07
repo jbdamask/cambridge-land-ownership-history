@@ -1,0 +1,113 @@
+{
+  "sheet": "1886-p09",
+  "era": "1886",
+  "image": {
+    "width": 8761,
+    "height": 5454,
+    "sha256": "8e2aaf4ca4a00e03e8d8436e723847dd777becd12de0578d286d005dba6a1bf6"
+  },
+  "control_points": [
+    {
+      "px": 2464,
+      "py": 2190,
+      "x": 230738.53,
+      "y": 903573.281,
+      "intersection": "Garden St & Linnaean St",
+      "residual_m": 7.088
+    },
+    {
+      "px": 2464,
+      "py": 3368,
+      "x": 230877.68,
+      "y": 903358.022,
+      "intersection": "Garden St & Shepard St",
+      "residual_m": 5.108
+    },
+    {
+      "px": 3406,
+      "py": 2234,
+      "x": 230911.925,
+      "y": 903680.068,
+      "intersection": "Linnaean St & Walker St",
+      "residual_m": 11.267
+    },
+    {
+      "px": 3406,
+      "py": 3423,
+      "x": 231050.481,
+      "y": 903454.122,
+      "intersection": "Shepard St & Walker St",
+      "residual_m": 9.685
+    },
+    {
+      "px": 5696,
+      "py": 2584,
+      "x": 231341.749,
+      "y": 903888.201,
+      "intersection": "Massachusetts Ave & Linnaean St",
+      "residual_m": 5.589
+    },
+    {
+      "px": 4942,
+      "py": 3483,
+      "x": 231322.348,
+      "y": 903633.949,
+      "intersection": "Massachusetts Ave & Sacramento St",
+      "residual_m": 4.759
+    },
+    {
+      "px": 4929,
+      "py": 3012,
+      "x": 231268.41,
+      "y": 903723.021,
+      "intersection": "Martin St & Hurlbut St",
+      "residual_m": 6.317
+    },
+    {
+      "px": 4709,
+      "py": 1422,
+      "x": 231024.649,
+      "y": 903958.171,
+      "intersection": "Washington Ave & Hillside Ave",
+      "residual_m": 12.215
+    },
+    {
+      "px": 6013,
+      "py": 4240,
+      "x": 231605.203,
+      "y": 903633.653,
+      "intersection": "Oxford St & Sacramento St",
+      "residual_m": 2.029
+    },
+    {
+      "px": 6347,
+      "py": 3787,
+      "x": 231614.109,
+      "y": 903750.931,
+      "intersection": "Oxford St & Garfield St",
+      "residual_m": 6.142
+    }
+  ],
+  "neatline_px": [
+    [
+      685,
+      425
+    ],
+    [
+      8300,
+      425
+    ],
+    [
+      8300,
+      5095
+    ],
+    [
+      685,
+      5095
+    ],
+    [
+      685,
+      425
+    ]
+  ]
+}
