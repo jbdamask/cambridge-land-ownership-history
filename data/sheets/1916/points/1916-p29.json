@@ -1,0 +1,145 @@
+{
+  "sheet": "1916-p29",
+  "era": "1916",
+  "image": {
+    "width": 8465,
+    "height": 5371,
+    "sha256": "cea1c1af2e98c6116585c11fa9e4d4f975bbe7399516aaf7c01c5bc854877053"
+  },
+  "control_points": [
+    {
+      "px": 1441,
+      "py": 1078,
+      "x": 229937.474,
+      "y": 905289.306,
+      "intersection": "Harvey St & Clifton St",
+      "residual_m": 2.568
+    },
+    {
+      "px": 2100,
+      "py": 1124,
+      "x": 230023.282,
+      "y": 905282.28,
+      "intersection": "Harvey St & Jackson St",
+      "residual_m": 2.298
+    },
+    {
+      "px": 4011,
+      "py": 1356,
+      "x": 230280.305,
+      "y": 905261.694,
+      "intersection": "Harvey St & Reed St",
+      "residual_m": 1.567
+    },
+    {
+      "px": 1444,
+      "py": 2650,
+      "x": 229944.402,
+      "y": 905082.559,
+      "intersection": "Dudley St & Clifton St",
+      "residual_m": 1.047
+    },
+    {
+      "px": 3361,
+      "py": 2641,
+      "x": 230200.337,
+      "y": 905090.972,
+      "intersection": "Dudley St & Montgomery St",
+      "residual_m": 1.647
+    },
+    {
+      "px": 1441,
+      "py": 4341,
+      "x": 229951.33,
+      "y": 904862.947,
+      "intersection": "Rindge Ave & Clifton St",
+      "residual_m": 1.013
+    },
+    {
+      "px": 3369,
+      "py": 4560,
+      "x": 230208.354,
+      "y": 904842.462,
+      "intersection": "Rindge Ave & Montgomery St",
+      "residual_m": 1.309
+    },
+    {
+      "px": 4017,
+      "py": 4627,
+      "x": 230293.862,
+      "y": 904836.027,
+      "intersection": "Rindge Ave & Reed St",
+      "residual_m": 3.002
+    },
+    {
+      "px": 6626,
+      "py": 3110,
+      "x": 230634.514,
+      "y": 905047.032,
+      "intersection": "Massachusetts Ave & Rice St",
+      "residual_m": 4.783
+    },
+    {
+      "px": 6738,
+      "py": 3298,
+      "x": 230657.773,
+      "y": 905019.121,
+      "intersection": "Massachusetts Ave & Meacham Rd",
+      "residual_m": 4.391
+    },
+    {
+      "px": 4765,
+      "py": 4553,
+      "x": 230397.781,
+      "y": 904852.161,
+      "intersection": "Cedar St & Rice St",
+      "residual_m": 2.414
+    },
+    {
+      "px": 6110,
+      "py": 2534,
+      "x": 230569.393,
+      "y": 905124.226,
+      "intersection": "Massachusetts Ave & Norris St",
+      "residual_m": 5.335
+    },
+    {
+      "px": 6334,
+      "py": 2799,
+      "x": 230603.043,
+      "y": 905084.44,
+      "intersection": "Massachusetts Ave & Woodbridge St",
+      "residual_m": 4.443
+    },
+    {
+      "px": 5222,
+      "py": 1289,
+      "x": 230440.435,
+      "y": 905277.924,
+      "intersection": "Massachusetts Ave & Cameron Ave",
+      "residual_m": 2.815
+    }
+  ],
+  "neatline_px": [
+    [
+      959,
+      380
+    ],
+    [
+      7863,
+      393
+    ],
+    [
+      7850,
+      4999
+    ],
+    [
+      966,
+      4999
+    ],
+    [
+      959,
+      380
+    ]
+  ]
+}

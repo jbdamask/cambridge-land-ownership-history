@@ -1,0 +1,178 @@
+{
+  "sheet": "1930-p05",
+  "era": "1930",
+  "image": {
+    "width": 8698,
+    "height": 5418,
+    "sha256": "58199a7436c0fef5e50edb7cf63175fd12d5da3dd04b8ad0c2f2f9856fe34ffb"
+  },
+  "control_points": [
+    {
+      "px": 4195,
+      "py": 820,
+      "x": 232339.949,
+      "y": 901401.897,
+      "intersection": "Magazine St & Perry St",
+      "residual_m": 1.71
+    },
+    {
+      "px": 5345,
+      "py": 826,
+      "x": 232457.13,
+      "y": 901307.976,
+      "intersection": "Pearl St & Perry St",
+      "residual_m": 3.059
+    },
+    {
+      "px": 6577,
+      "py": 2498,
+      "x": 232445.55,
+      "y": 901035.414,
+      "intersection": "Brookline St & Erie St",
+      "residual_m": 0.804
+    },
+    {
+      "px": 6605,
+      "py": 4450,
+      "x": 232292.147,
+      "y": 900837.577,
+      "intersection": "Brookline St & Putnam Ave",
+      "residual_m": 0.911
+    },
+    {
+      "px": 4205,
+      "py": 4530,
+      "x": 232039.084,
+      "y": 901030.269,
+      "intersection": "Magazine St & Putnam Ave",
+      "residual_m": 1.687
+    },
+    {
+      "px": 2834,
+      "py": 4535,
+      "x": 231899.043,
+      "y": 901142.499,
+      "intersection": "Pleasant St & Putnam Ave",
+      "residual_m": 0.856
+    },
+    {
+      "px": 5360,
+      "py": 3064,
+      "x": 232274.137,
+      "y": 901079.259,
+      "intersection": "Pearl St & Hamilton St",
+      "residual_m": 1.893
+    },
+    {
+      "px": 5350,
+      "py": 3685,
+      "x": 232226.234,
+      "y": 901018.394,
+      "intersection": "Pearl St & Allston St",
+      "residual_m": 1.529
+    },
+    {
+      "px": 7600,
+      "py": 2485,
+      "x": 232550.954,
+      "y": 900950.697,
+      "intersection": "Sidney St & Erie St",
+      "residual_m": 1.553
+    },
+    {
+      "px": 7625,
+      "py": 4420,
+      "x": 232399.035,
+      "y": 900755.628,
+      "intersection": "Sidney St & Putnam Ave",
+      "residual_m": 0.915
+    },
+    {
+      "px": 4200,
+      "py": 2475,
+      "x": 232201.591,
+      "y": 901230.977,
+      "intersection": "Magazine St & Erie St",
+      "residual_m": 5.276
+    },
+    {
+      "px": 1330,
+      "py": 3420,
+      "x": 231834.614,
+      "y": 901378.442,
+      "intersection": "River St & Putnam Ave",
+      "residual_m": 0.229
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.10236321757410496,
+      -0.08090980981510008,
+      231975.2224870341,
+      -0.08304873943234546,
+      -0.1002878035512328,
+      901832.1066429184
+    ],
+    "to_pixel": [
+      5.904308392829745,
+      -4.763552128590711,
+      2926271.013959615,
+      -4.888725567356178,
+      -6.025719919705185,
+      6568251.334965121
+    ]
+  },
+  "residual_m": 2.129,
+  "neatline_px": [
+    [
+      884,
+      370
+    ],
+    [
+      7840,
+      370
+    ],
+    [
+      7845,
+      5065
+    ],
+    [
+      890,
+      5065
+    ],
+    [
+      884,
+      370
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1110856,
+          42.3653384
+        ],
+        [
+          -71.1157155,
+          42.3611105
+        ],
+        [
+          -71.1071056,
+          42.3558813
+        ],
+        [
+          -71.1024742,
+          42.3601081
+        ],
+        [
+          -71.1110856,
+          42.3653384
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-3xa",
+  "placed_at": "2026-12-07"
+}

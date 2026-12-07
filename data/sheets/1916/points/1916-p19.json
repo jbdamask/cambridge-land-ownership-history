@@ -1,0 +1,153 @@
+{
+  "sheet": "1916-p19",
+  "era": "1916",
+  "image": {
+    "width": 8507,
+    "height": 5407,
+    "sha256": "cd658f4ba727332b86331cd48467ed24eb459cd3fa558d601e7aa5a79ab32c9d"
+  },
+  "control_points": [
+    {
+      "px": 938,
+      "py": 3542,
+      "x": 231590.457,
+      "y": 903442.442,
+      "intersection": "Hammond St & Oxford St",
+      "residual_m": 4.521
+    },
+    {
+      "px": 5165,
+      "py": 3487,
+      "x": 231989.005,
+      "y": 903035.086,
+      "intersection": "Francis Ave & Kirkland St",
+      "residual_m": 6.074
+    },
+    {
+      "px": 2720,
+      "py": 1257,
+      "x": 231979.605,
+      "y": 903481.042,
+      "intersection": "Francis Ave & Irving St",
+      "residual_m": 3.241
+    },
+    {
+      "px": 3429,
+      "py": 2423,
+      "x": 231925.765,
+      "y": 903309.232,
+      "intersection": "Bryant St & Francis Ave",
+      "residual_m": 5.239
+    },
+    {
+      "px": 2240,
+      "py": 2850,
+      "x": 231775.132,
+      "y": 903387.219,
+      "intersection": "Gorham St & Museum St",
+      "residual_m": 5.312
+    },
+    {
+      "px": 4960,
+      "py": 3890,
+      "x": 231927.051,
+      "y": 903017.075,
+      "intersection": "Sumner Rd & Kirkland St",
+      "residual_m": 8.226
+    },
+    {
+      "px": 6700,
+      "py": 4565,
+      "x": 232029.68,
+      "y": 902800.926,
+      "intersection": "Irving St & Cambridge St",
+      "residual_m": 6.279
+    },
+    {
+      "px": 3910,
+      "py": 1954,
+      "x": 232015.132,
+      "y": 903306.757,
+      "intersection": "Irving St & Bryant St",
+      "residual_m": 7.313
+    },
+    {
+      "px": 2500,
+      "py": 462,
+      "x": 232037.105,
+      "y": 903571.599,
+      "intersection": "Museum St & Beacon St",
+      "residual_m": 4.387
+    },
+    {
+      "px": 7154,
+      "py": 4152,
+      "x": 232115.39,
+      "y": 902786.082,
+      "intersection": "Trowbridge St & Cambridge St",
+      "residual_m": 4.776
+    },
+    {
+      "px": 6177,
+      "py": 3810,
+      "x": 232050.267,
+      "y": 902917.213,
+      "intersection": "Ashton Pl & Irving St",
+      "residual_m": 4.121
+    },
+    {
+      "px": 5525,
+      "py": 4677,
+      "x": 231907.455,
+      "y": 902897.718,
+      "intersection": "Irving Ter & Sumner Rd",
+      "residual_m": 0.703
+    },
+    {
+      "px": 4569,
+      "py": 1169,
+      "x": 232158.934,
+      "y": 903308.141,
+      "intersection": "Scott St & Holden St",
+      "residual_m": 1.019
+    },
+    {
+      "px": 6185,
+      "py": 1538,
+      "x": 232278.59,
+      "y": 903119.704,
+      "intersection": "Roberts Rd & Kirkland St",
+      "residual_m": 4.201
+    },
+    {
+      "px": 4569,
+      "py": 462,
+      "x": 232223.363,
+      "y": 903370.79,
+      "intersection": "Scott St & Beacon St",
+      "residual_m": 4.698
+    }
+  ],
+  "neatline_px": [
+    [
+      850,
+      395
+    ],
+    [
+      7790,
+      395
+    ],
+    [
+      7790,
+      5045
+    ],
+    [
+      850,
+      5045
+    ],
+    [
+      850,
+      395
+    ]
+  ]
+}

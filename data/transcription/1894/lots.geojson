@@ -2381,9 +2381,9 @@
             788
           ]
         ],
-        "reading": 1,
-        "name": "P.A. Waters",
-        "crop": "data/transcription/1894/crops/1894-p19-0022-r1.png",
+        "reading": 2,
+        "name": "P. A. Waters",
+        "crop": "data/transcription/1894/crops/1894-p19-0022-r2.png",
         "crop_box_px": [
           2400,
           840,
@@ -2391,7 +2391,7 @@
           1000
         ],
         "tracer": "e-cambridge-land-ownership-history-74g",
-        "reader": "e-cambridge-land-ownership-history-74g"
+        "reader": "e-cambridge-land-ownership-history-arm-25"
       },
       "geometry": {
         "type": "Polygon",
@@ -2519,9 +2519,9 @@
             1638
           ]
         ],
-        "reading": 1,
-        "name": "M.A. Balch",
-        "crop": "data/transcription/1894/crops/1894-p19-0024-r1.png",
+        "reading": 2,
+        "name": "M. A. Balch",
+        "crop": "data/transcription/1894/crops/1894-p19-0024-r2.png",
         "crop_box_px": [
           1485,
           1640,
@@ -2529,7 +2529,7 @@
           1858
         ],
         "tracer": "e-cambridge-land-ownership-history-74g",
-        "reader": "e-cambridge-land-ownership-history-74g"
+        "reader": "e-cambridge-land-ownership-history-arm-25"
       },
       "geometry": {
         "type": "Polygon",
@@ -4086,9 +4086,9 @@
             3798
           ]
         ],
-        "reading": 1,
-        "name": "Hrs. F.B. Gilman",
-        "crop": "data/transcription/1894/crops/1894-p20-0013-r1.png",
+        "reading": 2,
+        "name": "Hrs. F. B. Gilman",
+        "crop": "data/transcription/1894/crops/1894-p20-0013-r2.png",
         "crop_box_px": [
           4975,
           3810,
@@ -4096,7 +4096,7 @@
           3990
         ],
         "tracer": "e-cambridge-land-ownership-history-74g",
-        "reader": "e-cambridge-land-ownership-history-74g"
+        "reader": "e-cambridge-land-ownership-history-arm-25"
       },
       "geometry": {
         "type": "Polygon",
@@ -4297,9 +4297,9 @@
             3864
           ]
         ],
-        "reading": 1,
-        "name": "Abby B.S. Cole",
-        "crop": "data/transcription/1894/crops/1894-p20-0016-r1.png",
+        "reading": 2,
+        "name": "Abby B. S. Cole",
+        "crop": "data/transcription/1894/crops/1894-p20-0016-r2.png",
         "crop_box_px": [
           5315,
           3890,
@@ -4307,7 +4307,7 @@
           4125
         ],
         "tracer": "e-cambridge-land-ownership-history-74g",
-        "reader": "e-cambridge-land-ownership-history-74g"
+        "reader": "e-cambridge-land-ownership-history-arm-25"
       },
       "geometry": {
         "type": "Polygon",

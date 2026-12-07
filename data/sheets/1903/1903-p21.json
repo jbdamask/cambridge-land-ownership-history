@@ -1,0 +1,162 @@
+{
+  "sheet": "1903-p21",
+  "era": "1903",
+  "image": {
+    "width": 8960,
+    "height": 5751,
+    "sha256": "c81c5dfe9feee59d2cd2645421c5a7384c77664a0c75e616f00fd5f5c51cfbd8"
+  },
+  "control_points": [
+    {
+      "px": 1180,
+      "py": 3460,
+      "x": 230729.624,
+      "y": 903235.797,
+      "intersection": "Craigie St & Berkeley St",
+      "residual_m": 0.719
+    },
+    {
+      "px": 1470,
+      "py": 2700,
+      "x": 230824.039,
+      "y": 903279.74,
+      "intersection": "Craigie St & Concord Ave",
+      "residual_m": 10.691
+    },
+    {
+      "px": 1990,
+      "py": 2186,
+      "x": 230907.868,
+      "y": 903307.053,
+      "intersection": "Garden St & Walker St",
+      "residual_m": 7.084
+    },
+    {
+      "px": 5739,
+      "py": 4890,
+      "x": 231103.626,
+      "y": 902774.6,
+      "intersection": "Brattle St & Appian Way",
+      "residual_m": 3.409
+    },
+    {
+      "px": 5802,
+      "py": 3575,
+      "x": 231215.265,
+      "y": 902899.3,
+      "intersection": "Garden St & Appian Way",
+      "residual_m": 5.288
+    },
+    {
+      "px": 6206,
+      "py": 5027,
+      "x": 231140.839,
+      "y": 902726.996,
+      "intersection": "Brattle St & Farwell Pl",
+      "residual_m": 3.615
+    },
+    {
+      "px": 7045,
+      "py": 4359,
+      "x": 231282.663,
+      "y": 902722.345,
+      "intersection": "Church St & Palmer St",
+      "residual_m": 8.123
+    },
+    {
+      "px": 3370,
+      "py": 2796,
+      "x": 231018.416,
+      "y": 903146.725,
+      "intersection": "Concord Ave & Follen St",
+      "residual_m": 6.017
+    },
+    {
+      "px": 4400,
+      "py": 2796,
+      "x": 231122.728,
+      "y": 903069.726,
+      "intersection": "Concord Ave & Waterhouse St",
+      "residual_m": 1.468
+    },
+    {
+      "px": 1540,
+      "py": 1950,
+      "x": 230877.68,
+      "y": 903358.022,
+      "intersection": "Garden St & Shepard St",
+      "residual_m": 5.516
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.10626091936176953,
+      -0.07646537158099795,
+      230868.5852633858,
+      -0.07107760487130702,
+      -0.09773770605332431,
+      903657.1565032457
+    ],
+    "to_pixel": [
+      6.174194657819564,
+      -4.833095012874451,
+      2942033.9695849037,
+      -4.4807482257007045,
+      -6.707205453326333,
+      7095482.050843738
+    ]
+  },
+  "residual_m": 5.937,
+  "neatline_px": [
+    [
+      868,
+      395
+    ],
+    [
+      8275,
+      395
+    ],
+    [
+      8275,
+      5345
+    ],
+    [
+      868,
+      5345
+    ],
+    [
+      868,
+      395
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1244039,
+          42.3819053
+        ],
+        [
+          -71.1290257,
+          42.3775647
+        ],
+        [
+          -71.1194974,
+          42.3727939
+        ],
+        [
+          -71.1148753,
+          42.3771341
+        ],
+        [
+          -71.1244039,
+          42.3819053
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-8ev",
+  "placed_at": "2026-12-07"
+}

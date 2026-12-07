@@ -107,6 +107,7 @@ def _real_store() -> Path:
     return p if p.is_absolute() else paths.ROOT / p
 
 
+@pytest.mark.needs_store
 def test_real_store_copies_match_their_sha256_when_present(capsys):
     root = _real_store()
     if not root.is_dir():

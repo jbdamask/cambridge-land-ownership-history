@@ -1,0 +1,153 @@
+{
+  "sheet": "1916-p23",
+  "era": "1916",
+  "image": {
+    "width": 8514,
+    "height": 5424,
+    "sha256": "a3116fb6dbc3746c0abbc837799566c1de035678df45621614eb32e9a51a0a55"
+  },
+  "control_points": [
+    {
+      "px": 1276,
+      "py": 2184,
+      "x": 230040.799,
+      "y": 902784.695,
+      "intersection": "Mount Auburn St & Channing St",
+      "residual_m": 4.125
+    },
+    {
+      "px": 4736,
+      "py": 2836,
+      "x": 230154.712,
+      "y": 903245.791,
+      "intersection": "Highland St & Appleton St",
+      "residual_m": 4.615
+    },
+    {
+      "px": 2758,
+      "py": 769,
+      "x": 229870.372,
+      "y": 902987.086,
+      "intersection": "Brattle St & Fayerweather St",
+      "residual_m": 6.436
+    },
+    {
+      "px": 2906,
+      "py": 1644,
+      "x": 229985.179,
+      "y": 903013.314,
+      "intersection": "Brattle St & Channing St",
+      "residual_m": 6.418
+    },
+    {
+      "px": 1272,
+      "py": 3685,
+      "x": 230222.405,
+      "y": 902770.345,
+      "intersection": "Mount Auburn St & Lowell St",
+      "residual_m": 4.515
+    },
+    {
+      "px": 3189,
+      "py": 2573,
+      "x": 230109.482,
+      "y": 903040.727,
+      "intersection": "Kennedy Rd & Brattle St",
+      "residual_m": 6.036
+    },
+    {
+      "px": 2400,
+      "py": 3308,
+      "x": 230192.22,
+      "y": 902918.502,
+      "intersection": "Lowell St & Foster St",
+      "residual_m": 8.485
+    },
+    {
+      "px": 4093,
+      "py": 3017,
+      "x": 230173.119,
+      "y": 903156.226,
+      "intersection": "Brewster St & Appleton St",
+      "residual_m": 6.105
+    },
+    {
+      "px": 3275,
+      "py": 3044,
+      "x": 230165.203,
+      "y": 903051.219,
+      "intersection": "Lowell St & Brattle St",
+      "residual_m": 4.211
+    },
+    {
+      "px": 4508,
+      "py": 1300,
+      "x": 229947.767,
+      "y": 903228.177,
+      "intersection": "Highland St & Reservoir St",
+      "residual_m": 7.376
+    },
+    {
+      "px": 6482,
+      "py": 1409,
+      "x": 229991.71,
+      "y": 903499.154,
+      "intersection": "Huron Ave & Reservoir St",
+      "residual_m": 7.251
+    },
+    {
+      "px": 6674,
+      "py": 2550,
+      "x": 230132.147,
+      "y": 903510.733,
+      "intersection": "Huron Ave & Appleton St",
+      "residual_m": 2.161
+    },
+    {
+      "px": 6466,
+      "py": 1005,
+      "x": 229928.766,
+      "y": 903492.323,
+      "intersection": "Huron Ave & Granville Rd",
+      "residual_m": 6.96
+    },
+    {
+      "px": 5159,
+      "py": 4552,
+      "x": 230363.933,
+      "y": 903294.584,
+      "intersection": "Highland St & Sparks St",
+      "residual_m": 6.335
+    },
+    {
+      "px": 1262,
+      "py": 3975,
+      "x": 230259.917,
+      "y": 902767.376,
+      "intersection": "Gibson St & Mount Auburn St",
+      "residual_m": 3.416
+    }
+  ],
+  "neatline_px": [
+    [
+      905,
+      420
+    ],
+    [
+      7815,
+      420
+    ],
+    [
+      7815,
+      5090
+    ],
+    [
+      905,
+      5090
+    ],
+    [
+      905,
+      420
+    ]
+  ]
+}

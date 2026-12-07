@@ -29,6 +29,13 @@ The first run also downloads the headless Chromium the browser tests use.
 |---|---|
 | `make build` | Builds the map's files into `build/` without opening the map |
 | `make test` | Runs the tests, browser tests included |
+| `make test-land` | Runs the tests the landing gate runs: `make test` without the browser tests unless web code changed, and without the source-store test unless store code changed (`tools/land_gate.py` says how it decides) |
 | `.venv/bin/python -m landmap.serve --open --port 8800` | Serves the map already built, starting from another port |
+
+## Tests on GitHub
+
+GitHub Actions runs the team's tests and the whole project suite on every push to main and on every pull request (`.github/workflows/tests.yml`). It has no secrets and no AWS access, so the tests marked `needs_store`, which read the real source store, are left out there; `make test` runs them on a machine that has the store.
+
+A failed run on main opens a GitHub issue titled "Tests fail on main" with the `bug` label, or adds a comment to that issue while it is open. `infinite-source/tools/issue_check.py` reports `bug` issues, so the lead's next check-in turns it into a bug bead.
 
 Where each data file comes from and what it holds is in docs/DATA.md; the map's own art and name are in docs/ART.md.
