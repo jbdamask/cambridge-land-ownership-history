@@ -436,6 +436,35 @@
         "tracer": "fixture-tracer",
         "reader": "fixture-reader"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.1237218,
+          42.3739695
+        ]
+      },
+      "properties": {
+        "kind": "name_point",
+        "id": "1873-p01-n0001",
+        "sheet": "1873-p01",
+        "point_px": [
+          649,
+          929
+        ],
+        "reading": 1,
+        "name": "Wid. R. Pointwell",
+        "crop": "data/transcription/1873/crops/1873-p01-n0001-r1.png",
+        "crop_box_px": [
+          584,
+          919,
+          714,
+          939
+        ],
+        "reader": "fixture-reader"
+      }
     }
   ]
 }
