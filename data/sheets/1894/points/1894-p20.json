@@ -1,0 +1,165 @@
+{
+  "sheet": "1894-p20",
+  "era": "1894",
+  "image": {
+    "width": 8205,
+    "height": 5220,
+    "sha256": "acabd3a9b20cc8f477618614dbb3698be528412ebd206a075400f93c2375727c"
+  },
+  "control_points": [
+    {
+      "px": 5576,
+      "py": 2924,
+      "x": 230830.869,
+      "y": 902926.321,
+      "intersection": "Hawthorn St & Brattle St",
+      "residual_m": 6.316
+    },
+    {
+      "px": 4565,
+      "py": 4350,
+      "x": 230768.22,
+      "y": 902725.807,
+      "intersection": "Hawthorn St & Mount Auburn St",
+      "residual_m": 0.276
+    },
+    {
+      "px": 545,
+      "py": 2675,
+      "x": 230222.405,
+      "y": 902770.345,
+      "intersection": "Lowell St & Mount Auburn St",
+      "residual_m": 3.424
+    },
+    {
+      "px": 7750,
+      "py": 3370,
+      "x": 231115.998,
+      "y": 902964.323,
+      "intersection": "Mason St & Garden St",
+      "residual_m": 3.87
+    },
+    {
+      "px": 2070,
+      "py": 3277,
+      "x": 230424.896,
+      "y": 902754.312,
+      "intersection": "Sparks St & Mount Auburn St",
+      "residual_m": 2.345
+    },
+    {
+      "px": 5555,
+      "py": 340,
+      "x": 230729.624,
+      "y": 903235.797,
+      "intersection": "Craigie St & Berkeley St",
+      "residual_m": 0.906
+    },
+    {
+      "px": 5081,
+      "py": 3632,
+      "x": 230800.98,
+      "y": 902833.091,
+      "intersection": "Acacia St & Hawthorn St",
+      "residual_m": 3.519
+    },
+    {
+      "px": 3365,
+      "py": 3830,
+      "x": 230602.744,
+      "y": 902740.456,
+      "intersection": "Willard St & Mount Auburn St",
+      "residual_m": 0.876
+    }
+  ],
+  "neatline_px": [
+    [
+      665,
+      335
+    ],
+    [
+      4700,
+      335
+    ],
+    [
+      6280,
+      225
+    ],
+    [
+      6330,
+      120
+    ],
+    [
+      6460,
+      120
+    ],
+    [
+      6600,
+      371
+    ],
+    [
+      7627,
+      371
+    ],
+    [
+      7627,
+      2000
+    ],
+    [
+      7800,
+      2400
+    ],
+    [
+      7870,
+      3300
+    ],
+    [
+      7870,
+      3480
+    ],
+    [
+      7630,
+      3480
+    ],
+    [
+      7630,
+      4877
+    ],
+    [
+      3000,
+      4877
+    ],
+    [
+      3000,
+      4700
+    ],
+    [
+      650,
+      4700
+    ],
+    [
+      650,
+      2860
+    ],
+    [
+      394,
+      2860
+    ],
+    [
+      394,
+      2560
+    ],
+    [
+      490,
+      2520
+    ],
+    [
+      665,
+      465
+    ],
+    [
+      665,
+      335
+    ]
+  ]
+}

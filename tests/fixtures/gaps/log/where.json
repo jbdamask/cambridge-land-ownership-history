@@ -1,0 +1,11 @@
+{
+  "where": {
+    "index_stops": [
+      {"where": "Fixture paper index", "what": "The entries the online index does not reach", "url": null},
+      {"where": "Fixture court files", "what": "Files after the index stops", "url": "https://example.org/court"}
+    ],
+    "no_sheet_covers": [
+      {"where": "Fixture catalog", "what": "A sheet not yet harvested", "url": "https://example.org/catalog"}
+    ]
+  }
+}
