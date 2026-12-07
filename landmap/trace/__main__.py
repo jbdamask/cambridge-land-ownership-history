@@ -523,10 +523,22 @@ def cmd_add(ctx: Ctx, a) -> int:
 
 
 # ---- commands: reading ------------------------------------------------------------------------
+UNREAD = "[?]"  # one letter that cannot be read (docs/DATA.md "Names as printed")
+UNCOUNTED = "[...]"  # a run of letters hidden by drawn lines whose number the image cannot settle
+
+
 def _spelled(text: str) -> str:
     s = text.strip()
     if not s:
         raise SystemExit("the name is empty; for a lot with no name on the sheet use no-name")
+    bracketed = r"\[[^\[\]]*\]"
+    rest = re.sub(bracketed, "", s)
+    if any(m not in (UNREAD, UNCOUNTED) for m in re.findall(bracketed, s)) or "[" in rest or "]" in rest:
+        raise SystemExit(f"{s!r}: the only marks in square brackets are {UNREAD} for one letter that cannot be "
+                         f"read and {UNCOUNTED} for a run of hidden letters that cannot be counted")
+    if re.search(r"\[(\?|\.\.\.)\]\[\.\.\.\]|\[\.\.\.\]\[(\?|\.\.\.)\]", s):
+        raise SystemExit(f"{s!r}: {UNCOUNTED} already stands for the whole hidden run; write no {UNREAD} or "
+                         f"second {UNCOUNTED} beside it")
     return s
 
 
