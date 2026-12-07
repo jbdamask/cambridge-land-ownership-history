@@ -1,0 +1,3 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[-71.1,42.37],[-71.0995,42.37],[-71.0995,42.3704],[-71.1,42.3704],[-71.1,42.37]]]},"properties":{"kind":"ground","lot":null,"shade":"fog","owner":null,"owners":[],"color_index":null,"source":null,"note":"1950:9-100","sheets":[],"area":"area-fixture","address":null,"chain":"9-100","line":null,"registry":null}}
+]}

@@ -3,3 +3,4 @@
 {"lot": "1873-p01-0003", "sheet": "1873-p01", "reading": 1, "name": null, "crop": null, "crop_box_px": null, "reader": "fixture-reader", "date": "2026-12-07"}
 {"lot": "1873-p01-0004", "sheet": "1873-p01", "reading": 1, "name": "Eben. Testwell", "crop": "data/transcription/1873/crops/1873-p01-0004-r1.png", "crop_box_px": [1022, 764, 1137, 784], "reader": "fixture-reader", "date": "2026-12-07"}
 {"lot": "1873-p01-0005", "sheet": "1873-p01", "reading": 1, "name": "Mrs. Q. Fixture", "crop": "data/transcription/1873/crops/1873-p01-0005-r1.png", "crop_box_px": [1202, 660, 1312, 681], "reader": "fixture-reader", "date": "2026-12-07"}
+{"lot": "1873-p01-n0001", "sheet": "1873-p01", "reading": 1, "name": "Wid. R. Pointwell", "crop": "data/transcription/1873/crops/1873-p01-n0001-r1.png", "crop_box_px": [584, 919, 714, 939], "reader": "fixture-reader", "date": "2026-12-07"}

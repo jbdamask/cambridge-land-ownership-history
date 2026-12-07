@@ -1,0 +1,22 @@
+{
+  "eras": [
+    {
+      "era": "2014",
+      "year": 2014,
+      "fiscal_year": 2015,
+      "as_of": "2014-01-01",
+      "parcels": {"dataset": "city-parcels-fy2015"},
+      "property": {"dataset": "city-property-fy2015"},
+      "note": "Fixture entry for the era list. Bead cambridge-land-ownership-history-3e1 adds the fixture copies, their manifest rows, file names, headers and condo_building_classes."
+    },
+    {
+      "era": "2020",
+      "year": 2020,
+      "fiscal_year": 2021,
+      "as_of": "2020-01-01",
+      "parcels": {"dataset": "city-parcels-fy2021"},
+      "property": {"dataset": "city-property-fy2021"},
+      "note": "Fixture entry for the era list. Bead cambridge-land-ownership-history-3e1 adds the fixture copies, their manifest rows, file names, headers and condo_building_classes."
+    }
+  ]
+}

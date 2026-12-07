@@ -20,8 +20,9 @@ from landmap.store import Store
 GROUP = "city"
 GIS = "https://raw.githubusercontent.com/cambridgegis/cambridgegis_data/main"
 PORTAL = "https://data.cambridgema.gov"
+CITY = "https://www.cambridgema.gov"
 
-# (dataset id, title, url). Checked on 2026-12-07: the GIS repository has parcels and a property
+# (dataset id, title, url[, file name to save as]). Checked on 2026-12-07: the GIS repository has parcels and a property
 # database for FY2013 to FY2027; the portal's "Cambridge Property Database FY2026" is waa7-ibdu.
 FILES = [
     ("city-parcels-fy2027", "Assessing Parcels FY2027 (GeoJSON)",
@@ -38,6 +39,19 @@ FILES = [
      f"{PORTAL}/api/views/waa7-ibdu.json"),
     ("city-property-fy2027", "Assessing Property Database FY2027 (CSV, City GIS repository)",
      f"{GIS}/Assessing/FY2027/FY2027_Parcels/ASSESSING_PropertyDatabase_FY2027.csv"),
+    ("city-property-fy2027", "Cambridge Property Database FY2027 (portal metadata, 4xjz-zvc9)",
+     f"{PORTAL}/api/views/4xjz-zvc9.json"),
+    ("city-property-fy2027", "Cambridge Property Database FY2016-FY2027 (portal metadata, eey2-rv59)",
+     f"{PORTAL}/api/views/eey2-rv59.json"),
+    # Neither portal page states FY2027's assessment date; these city pages were saved looking for it,
+    # and the newsletter states it (data/city/today.json).
+    ("city-property-fy2027", "Cambridge Property Database search page (City of Cambridge Assessing)",
+     f"{CITY}/propertydatabase", "propertydatabase.html"),
+    ("city-property-fy2027", "Assessing Department page (City of Cambridge), the portal metadata attribution link",
+     f"{CITY}/assess", "assess.html"),
+    ("city-property-fy2027", "FY27 Understanding Your Taxes Newsletter (City of Cambridge Finance)",
+     f"{CITY}/Departments/Finance/publications/2026/fy27understandingyourtaxesnewsletter",
+     "fy27understandingyourtaxesnewsletter.pdf"),
     ("city-portal-catalog", "Open data portal search: property database",
      f"{PORTAL}/api/catalog/v1?domains=data.cambridgema.gov&q=property%20database&limit=50"),
     ("city-boundary", "City Boundary (GeoJSON)",
@@ -52,6 +66,29 @@ FILES = [
      f"{GIS}/Address/Address_Points/ADDRESS_AddressPoints.geojson"),
     ("city-address-points", "Address Points README",
      f"{GIS}/Address/Address_Points/README.md"),
+    # The 2014 and 2020 eras (docs/DATA.md "Past city eras"), and today's neighborhoods for the gap log.
+    # Checked on 2026-12-07: the GIS repository lists Assessing/FY2015/FY2015_Parcels and
+    # Assessing/FY2021/FY2021_Parcels, and Boundary/CDD_Neighborhoods.
+    ("city-property-fy2015", "Cambridge Property Database FY2015 (CSV export, crnm-mw9n)",
+     f"{PORTAL}/api/views/crnm-mw9n/rows.csv?accessType=DOWNLOAD"),
+    ("city-property-fy2015", "Cambridge Property Database FY2015 (portal metadata, crnm-mw9n)",
+     f"{PORTAL}/api/views/crnm-mw9n.json"),
+    ("city-parcels-fy2015", "Assessing Parcels FY2015 (GeoJSON)",
+     f"{GIS}/Assessing/FY2015/FY2015_Parcels/ASSESSING_ParcelsFY2015.geojson"),
+    ("city-parcels-fy2015", "Assessing Parcels FY2015 data dictionary",
+     f"{GIS}/Assessing/FY2015/FY2015_Parcels/ASSESSING_ParcelsFY2015.md"),
+    ("city-property-fy2021", "Cambridge Property Database FY2021 (CSV export, k3sc-zkk7)",
+     f"{PORTAL}/api/views/k3sc-zkk7/rows.csv?accessType=DOWNLOAD"),
+    ("city-property-fy2021", "Cambridge Property Database FY2021 (portal metadata, k3sc-zkk7)",
+     f"{PORTAL}/api/views/k3sc-zkk7.json"),
+    ("city-parcels-fy2021", "Assessing Parcels FY2021 (GeoJSON)",
+     f"{GIS}/Assessing/FY2021/FY2021_Parcels/ASSESSING_ParcelsFY2021.geojson"),
+    ("city-parcels-fy2021", "Assessing Parcels FY2021 data dictionary",
+     f"{GIS}/Assessing/FY2021/FY2021_Parcels/ASSESSING_ParcelsFY2021.md"),
+    ("city-neighborhoods", "CDD Neighborhoods (GeoJSON)",
+     f"{GIS}/Boundary/CDD_Neighborhoods/BOUNDARY_CDDNeighborhoods.geojson"),
+    ("city-neighborhoods", "CDD Neighborhoods README",
+     f"{GIS}/Boundary/CDD_Neighborhoods/README.md"),
 ]
 
 
@@ -71,8 +108,8 @@ def count_rows(path) -> str:
 def harvest(store: Store | None = None, out=sys.stdout) -> int:
     """Fetch every file not yet saved. Returns the number of requests made."""
     store = store or Store()
-    for dataset, title, url in FILES:
-        res = store.fetch(url, GROUP, dataset, title)
+    for dataset, title, url, *name in FILES:
+        res = store.fetch(url, GROUP, dataset, title, filename=name[0] if name else None)
         how = "fetched" if res.requested else "saved copy"
         print(f"{dataset}: {how}: {res.row['store_path']} ({count_rows(res.path)})", file=out)
     print(f"{store.requests} requests made; {len(FILES)} files listed in data/manifest/{GROUP}.jsonl", file=out)
