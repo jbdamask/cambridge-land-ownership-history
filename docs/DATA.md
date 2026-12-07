@@ -309,6 +309,8 @@ Coefficients: for `affine`, 6 numbers `[a, b, c, d, e, f]` with `X = a·px + b·
 
 The transform kind is chosen by leave-one-out error, the root mean square of each control point's miss when the fit is made from the other points. An affine is always fitted. A `poly2` is tried when there are at least 6 points and kept only when its leave-one-out error is lower than the affine's. Comparing in-sample residuals instead would always pick `poly2`, which fits 6 points exactly and would report a placement error of 0 m. `fit --kind affine|poly2` forces a kind. See the docstring of `landmap/georef/fit.py`.
 
+A traced lot's or name point's WGS84 geometry is its sheet pixels put through its sheet's placement. When a sheet is placed again (a new fit, or panels set), `python -m landmap.trace re-place <era>` puts them through the new placement; a fast test fails while any committed lot is more than 5 cm from where its sheet's current placement puts it.
+
 #### Panels
 
 Some sheets were cut into panels and glued to linen so they fold. On the scan the panels sit a little apart: a strip of linen shows between them, and every line that crosses a cut steps there. One smooth transform would count that strip as ground and spread the step over the ground around it (on 1854-map, a 50 to 72 pixel strip moved ground near it 18 to 33 m). `panels` puts the pieces back together before the transform:
