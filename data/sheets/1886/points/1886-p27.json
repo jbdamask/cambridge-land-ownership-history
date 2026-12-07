@@ -1,0 +1,105 @@
+{
+  "sheet": "1886-p27",
+  "era": "1886",
+  "image": {
+    "width": 8631,
+    "height": 5487,
+    "sha256": "a77f59beaa36467a2162818e94d08ff4b62393cd2bb9d5f6e28bb16a921c88e1"
+  },
+  "control_points": [
+    {
+      "px": 893,
+      "py": 3209,
+      "x": 228717.879,
+      "y": 902765.197,
+      "intersection": "Cushing St & Belmont St",
+      "residual_m": 6.048
+    },
+    {
+      "px": 1895,
+      "py": 2907,
+      "x": 228634.842,
+      "y": 903200.76,
+      "intersection": "Cushing St & Vineyard St",
+      "residual_m": 0.95
+    },
+    {
+      "px": 1683,
+      "py": 2619,
+      "x": 228503.113,
+      "y": 903125.544,
+      "intersection": "Lawn St & May St",
+      "residual_m": 2.935
+    },
+    {
+      "px": 1895,
+      "py": 2617,
+      "x": 228513.406,
+      "y": 903210.757,
+      "intersection": "Vineyard St & May St",
+      "residual_m": 4.585
+    },
+    {
+      "px": 4949,
+      "py": 1572,
+      "x": 228226.199,
+      "y": 904546.543,
+      "intersection": "Concord Ave & Blanchard Rd",
+      "residual_m": 2.659
+    },
+    {
+      "px": 1628,
+      "py": 2992,
+      "x": 228655.428,
+      "y": 903092.885,
+      "intersection": "Cushing St & Lawn St",
+      "residual_m": 8.103
+    },
+    {
+      "px": 2670,
+      "py": 1736,
+      "x": 228169.192,
+      "y": 903581.002,
+      "intersection": "Grove St & Huron Ave",
+      "residual_m": 3.906
+    },
+    {
+      "px": 2201,
+      "py": 2846,
+      "x": 228623.064,
+      "y": 903337.14,
+      "intersection": "Cushing St & Huron Ave",
+      "residual_m": 4.701
+    },
+    {
+      "px": 885,
+      "py": 3450,
+      "x": 228811.007,
+      "y": 902745.504,
+      "intersection": "Belmont St & Holworthy St",
+      "residual_m": 7.231
+    }
+  ],
+  "neatline_px": [
+    [
+      502,
+      438
+    ],
+    [
+      8089,
+      428
+    ],
+    [
+      8107,
+      5104
+    ],
+    [
+      502,
+      5118
+    ],
+    [
+      502,
+      438
+    ]
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "sheet": "1886-p11",
+  "era": "1886",
+  "image": {
+    "width": 4543,
+    "height": 5462,
+    "sha256": "a40957b8ee712a4d8297ee52acbb664773f785f8c1640f9ccc0fef77d416db8c"
+  },
+  "control_points": [
+    {
+      "px": 1871,
+      "py": 3602,
+      "x": 231989.005,
+      "y": 903035.086,
+      "intersection": "Kirkland St & Francis Ave",
+      "residual_m": 0.499
+    },
+    {
+      "px": 1086,
+      "py": 342,
+      "x": 231605.203,
+      "y": 903633.653,
+      "intersection": "Oxford St & Sacramento St",
+      "residual_m": 1.376
+    },
+    {
+      "px": 1406,
+      "py": 1425,
+      "x": 231745.838,
+      "y": 903434.822,
+      "intersection": "Hammond St & Gorham St",
+      "residual_m": 3.657
+    },
+    {
+      "px": 1368,
+      "py": 901,
+      "x": 231700.115,
+      "y": 903539.235,
+      "intersection": "Wendell St & Gorham St",
+      "residual_m": 1.587
+    },
+    {
+      "px": 1742,
+      "py": 903,
+      "x": 231774.44,
+      "y": 903566.353,
+      "intersection": "Wendell St & Howland St",
+      "residual_m": 2.086
+    },
+    {
+      "px": 2202,
+      "py": 897,
+      "x": 231869.55,
+      "y": 903601.783,
+      "intersection": "Wendell St & Carver St",
+      "residual_m": 3.407
+    },
+    {
+      "px": 2202,
+      "py": 667,
+      "x": 231851.735,
+      "y": 903651.17,
+      "intersection": "Sacramento St & Carver St",
+      "residual_m": 1.47
+    },
+    {
+      "px": 730,
+      "py": 1166,
+      "x": 231590.457,
+      "y": 903442.442,
+      "intersection": "Oxford St & Hammond St",
+      "residual_m": 2.653
+    },
+    {
+      "px": 2345,
+      "py": 1243,
+      "x": 231915.767,
+      "y": 903548.242,
+      "intersection": "Hammond St & Carver St",
+      "residual_m": 5.016
+    }
+  ],
+  "neatline_px": [
+    [
+      530,
+      385
+    ],
+    [
+      4045,
+      385
+    ],
+    [
+      4045,
+      5050
+    ],
+    [
+      530,
+      5050
+    ],
+    [
+      530,
+      385
+    ]
+  ]
+}
