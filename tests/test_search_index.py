@@ -92,10 +92,13 @@ def test_a_street_returns_every_lot_on_it(idx, out):
 def test_a_today_owner_returns_its_lots_and_units(idx):
     classes = _condo_classes()
     condo_lots = {r["GISID"] for r in _city_rows() if r["PropertyClass"] in classes}
+    mailing = tuple(p.casefold() for p in _load(DATA / "city" / "mailing-contacts.json")["prefixes"])
     want = {}
     for r in _city_rows():
         if r["PropertyClass"] in classes or not r["Owner_Name"].strip():
             continue  # a condominium building's own row is never an owner
+        if r["Owner_Name"].lstrip().casefold().startswith(mailing):
+            continue  # a mailing contact is not an owner (docs/DATA.md)
         unit = r["Unit"].strip()
         want.setdefault(r["Owner_Name"], set()).add((r["GISID"], unit) if r["GISID"] in condo_lots else (r["GISID"], None))
     assert len(want) >= DRAWS

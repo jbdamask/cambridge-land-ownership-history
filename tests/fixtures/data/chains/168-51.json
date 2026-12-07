@@ -1,0 +1,46 @@
+{
+  "lot": "168-51",
+  "start": {
+    "dataset": "city-property-fy2027",
+    "pids": [
+      "13181"
+    ],
+    "book_page": [
+      "1230/180"
+    ],
+    "unit_deed": null
+  },
+  "links": [
+    {
+      "deed": "reg-1230-180",
+      "found_by": "city_book_page",
+      "from": null,
+      "searched": [],
+      "note": null
+    },
+    {
+      "deed": "rec-9800-77",
+      "found_by": "name_search",
+      "from": "reg-1230-180",
+      "searched": [
+        "registry/registry-search/168-51-s01.html"
+      ],
+      "note": null
+    }
+  ],
+  "end": {
+    "reason": "no_online_link",
+    "note": "The 1958 deed cites no earlier deed, and a name search for its grantor as grantee finds none.",
+    "searched": [
+      "registry/registry-search/168-51-s02.html"
+    ]
+  },
+  "line_2014": {
+    "lot": "168-51",
+    "note": "The 2000 deed conveys the same premises as the 1958 deed."
+  },
+  "line_1930": null,
+  "plan_lots": {},
+  "walker": "fixture-walker",
+  "date": "2026-12-07"
+}
