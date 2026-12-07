@@ -53,6 +53,8 @@ A saved copy lives at `<group>/<dataset id>/<file name as served>`, such as `cit
 | `get <url>` | Prints the saved copy's path in the cache, downloading it from the bucket first when the cache lacks it |
 | `where [<url>]` | Prints the cache root, or where the URL's copy goes in the cache, without downloading |
 | `add <file> <url> <group> --dataset <id> --title <title> [--sheet <id>]` | Registers a copy saved through the Claude in Chrome extension: copies it into the cache, records the row and uploads it |
+| `add <file> <url> registry-<lot> --dataset <id> --title <title> (--deed <id> --image-page <n> \| --query '<json>')` | The same for a registry copy: saved at its registry store path (below), its row carrying `deed`, `image_page` and `query`; refused when a row already holds that deed and image page, or that query |
+| `where (--deed <id> --image-page <n> \| --query '<json>')` | Prints where a registry page image or search page is in the cache, or exits 1 when none is saved: the look-up before any registry fetch |
 | `upload` | Sends every copy listed in a manifest or the ledger that the bucket lacks. A cached copy whose sha256 differs from its row is reported and not sent |
 | `verify` | Checks every listed copy against the bucket by size and sha256, with one HEAD request per copy and no download |
 | `verify --download` | Also downloads each object and re-hashes its bytes |
@@ -482,7 +484,7 @@ One file per deed or certificate opened, read once however many chains pass thro
 | `reader` | string | Agent name, from `BEADS_ACTOR` |
 | `note` | string or null | What the reader could not settle |
 
-Crops are cut at full resolution with no scaling from the saved page image at `box_px`, like atlas crops, and so that they show the field read and not the consideration: where a party's name and the price share a line, the crop ends before the price. No file holds the consideration (price), a mortgage, or any party's address or other details (spec "Owners after 1930", step 9); the reader does not transcribe them.
+Crops are cut at full resolution with no scaling from the saved page image at `box_px`, like atlas crops, and so that they show the field read and not the consideration: where a party's name and the price share a line, the crop ends before the price. No file holds the consideration (price), a mortgage, or any party's address or other details (spec "Owners after 1930", step 9); the reader does not transcribe them. Crops are generated from the store: `crops --check` cuts every crop a deed file names again and exits 1 on any difference and on a crop in `data/deeds/crops/` no deed file names. A deed file keeps only its latest reading, so a re-reading removes the earlier reading's crop files (git keeps them).
 
 ### Chains of title: `data/chains/<today's lot id>.json`
 
@@ -502,6 +504,7 @@ One file per today's lot whose chain is walked, written by the bead that walks i
   "line_1930": {"lot": "<past lot id on a 1930 sheet>", "note": "<why>"},
   "plan_lots": {"<deed id>": "<plan lot id>"},
   "walker": "<agent name>",
+  "lines_by": "<agent name>",
   "date": "2026-12-07"
 }
 ```
@@ -509,7 +512,9 @@ One file per today's lot whose chain is walked, written by the bead that walks i
 - `start` holds what the newest property database gives: the parcel's `PID`s and its `BookPage` values as written. For a condominium parcel, whose building row holds `NULL`, `unit_deed` names the deed id of one unit's deed opened from that unit's `BookPage`; the master deed it cites is the first link, `found_by` `cited`, `from` that unit deed.
 - `links` run newest first. `found_by` is `city_book_page` (the deed `start.book_page` names), `cited` (the deed `from` cites it), `name_search` (a registry name search for the `from` deed's grantor as grantee), `grantor_index` (the 1896 to 1973 grantor index) or `certificate` (the Land Court certificate trail). `searched` lists the store paths of the saved search pages that found it; it is empty only for `city_book_page` and `cited`. A walk never uses a value from `BookPage` that is not `<digits>/<digits>` as a link; such a lot starts by name search for today's owner as grantee, and the note says so.
 - `end.reason` is `before_1930` when the oldest link was recorded before 1930-01-01, `no_online_link` when no online record names the next link (`searched` then lists every search page saved for it), or null while the walk is not finished.
-- `line_2014` and `line_1930` name the lot whose line a deed era may borrow (spec step 7), or are null; `plan_lots` maps a deed to the traced lot on the plan it cites. The walker sets them; the chain's checker checks them.
+- `line_2014` and `line_1930` name the lot whose line a deed era may borrow (spec step 7), or are null; `plan_lots` maps a deed to the traced lot on the plan it cites. The walker (or another agent) sets them; the chain's checker checks them.
+- `walker` is the agent that started and walked the chain (`start`, `link`, `end`); `lines_by` is the agent that set `line_2014`, `line_1930` and `plan_lots`, or null while none is set. Each is one agent: the tool refuses `link` and `end` to any agent but the walker, and `line` to any agent but `lines_by` once it is set, so that the chain's checker, who is never either of them, is never an agent who did part of the work. `date` is the day of the last change by either. Files written before `lines_by` existed omit it; a missing field reads as null.
+- `.venv/bin/python -m landmap.deeds` writes these files, the deed files and the deed and chain checks: `start`, `link`, `end`, `line`, `view`, `read`, `check-deed`, `check-chain`, `status`, `validate` (exit 1 on any key in `data/deeds/`, `data/chains/` or their checks that this file does not list) and `crops [--check]` (its module docstring gives each command's arguments).
 
 ### Recorded plans
 

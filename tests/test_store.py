@@ -354,6 +354,62 @@ def test_add_registers_a_chrome_copy(env):
     assert fetcher.calls == []
 
 
+def test_registry_copies_are_named_and_looked_up_by_what_they_hold(env):
+    """docs/DATA.md "Source store": a registry page image at registry/<dataset>/<deed id>/p<nn>.<ext>, a search
+    page at registry/registry-search/<lot>-s<nn>.html, both found by deed and page or by query, never by the
+    site's session URL."""
+    s, fetcher, _, _, tmp = env
+    img, page = tmp / "ViewImage.png", tmp / "results.html"
+    img.write_bytes(b"\x89PNG page one")
+    page.write_bytes(b"<html>one</html>")
+    session = "https://registry.example.org/session/ViewImage"  # the same session URL for every page
+    r = s.add(img, session, "registry-14-1038", "registry-recorded", "Book 70029 Page 124",
+              deed="rec-70029-124", image_page=1)
+    assert r.row["store_path"] == "registry/registry-recorded/rec-70029-124/p01.png"
+    assert (r.row["deed"], r.row["image_page"], r.row["query"]) == ("rec-70029-124", 1, None)
+    q = {"Search Type": "Name Search", "Last Name": "Example", "Party Type": "Grantee"}
+    r2 = s.add(page, session, "registry-14-1038", "registry-search", "Name Search", query=q)
+    assert r2.row["store_path"] == "registry/registry-search/14-1038-s01.html"
+    page.write_bytes(b"<html>two</html>")
+    r3 = s.add(page, session, "registry-14-1038", "registry-search", "Name Search", query=q | {"Last Name": "Other"})
+    assert r3.row["store_path"] == "registry/registry-search/14-1038-s02.html"
+    with pytest.raises(ValueError, match="already saved: rec-70029-124 image page 1"):
+        s.add(img, session + "?2", "registry-14-1038", "registry-recorded", "again", deed="rec-70029-124",
+              image_page=1)
+    with pytest.raises(ValueError, match="already saved: the search"):
+        s.add(page, session, "registry-14-1038", "registry-search", "again", query=q)
+    with pytest.raises(ValueError, match="belong in dataset registry-registered"):
+        s.add(img, session, "registry-14-1038", "registry-recorded", "cert", deed="cert-123", image_page=1)
+    with pytest.raises(ValueError, match="group registry-<today's lot id>"):
+        s.add(img, session, "city", "registry-recorded", "x", deed="rec-1-2", image_page=1)
+    assert s.lookup_registry(deed="rec-70029-124", image_page=1)["store_path"] == r.row["store_path"]
+    assert s.lookup_registry(deed="rec-70029-124", image_page=2) is None
+    assert s.lookup_registry(query=q)["store_path"] == r2.row["store_path"]
+    lines = (s.data_dir / "manifest" / "registry-14-1038.jsonl").read_text().splitlines()
+    assert [json.loads(x)["deed"] for x in lines] == ["rec-70029-124", None, None]
+    assert fetcher.calls == []
+
+
+def test_rows_other_than_registry_rows_keep_their_fields(env):
+    s, _, _, _, _ = env
+    s.fetch("https://example.org/b/rows.csv", "city", "city-x", "rows")
+    row = json.loads((s.data_dir / "manifest" / "city.jsonl").read_text().splitlines()[0])
+    assert tuple(row) == store_mod.ROW_FIELDS
+
+
+def test_where_finds_a_registry_copy_by_deed_and_page(env, monkeypatch, capsys):
+    s, _, _, _, tmp = env
+    img = tmp / "p.png"
+    img.write_bytes(b"page")
+    s.add(img, "https://registry.example.org/s", "registry-1-2", "registry-registered", "cert", deed="cert-9",
+          image_page=1)
+    monkeypatch.setattr(store_mod.paths, "source_store", lambda: s.root)
+    monkeypatch.setattr(store_mod.paths, "DATA_DIR", s.data_dir)
+    assert store_mod.main(["where", "--deed", "cert-9", "--image-page", "1"]) == 0
+    assert capsys.readouterr().out.strip() == str(s.root / "registry/registry-registered/cert-9/p01.png")
+    assert store_mod.main(["where", "--deed", "cert-9", "--image-page", "2"]) == 1
+
+
 def test_served_name_prefers_content_disposition():
     assert store_mod._served_name("https://x.org/api/rows.csv?a=1", {}) == "rows.csv"
     h = {"Content-Disposition": 'attachment; filename="Property_DB.csv"'}
