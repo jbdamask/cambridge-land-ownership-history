@@ -1,0 +1,129 @@
+{
+  "sheet": "1894-p10",
+  "era": "1894",
+  "image": {
+    "width": 8172,
+    "height": 5209,
+    "sha256": "9f3411bfa9adfce43104a5d4c426521bfb3c6c4a49ad916423791e1ae50b6132"
+  },
+  "control_points": [
+    {
+      "px": 3614,
+      "py": 490,
+      "x": 232228.313,
+      "y": 900756.024,
+      "intersection": "Chestnut St & Brookline St",
+      "residual_m": 1.459
+    },
+    {
+      "px": 4462,
+      "py": 490,
+      "x": 232292.147,
+      "y": 900837.577,
+      "intersection": "Putnam Ave & Brookline St",
+      "residual_m": 1.867
+    },
+    {
+      "px": 5280,
+      "py": 490,
+      "x": 232355.686,
+      "y": 900919.62,
+      "intersection": "Allston St & Brookline St",
+      "residual_m": 1.393
+    },
+    {
+      "px": 6423,
+      "py": 490,
+      "x": 232445.55,
+      "y": 901035.414,
+      "intersection": "Erie St & Brookline St",
+      "residual_m": 2.589
+    },
+    {
+      "px": 3614,
+      "py": 1584,
+      "x": 232335.1,
+      "y": 900673.783,
+      "intersection": "Chestnut St & Sidney St",
+      "residual_m": 3.015
+    },
+    {
+      "px": 4475,
+      "py": 1584,
+      "x": 232399.035,
+      "y": 900755.628,
+      "intersection": "Putnam Ave & Sidney St",
+      "residual_m": 1.577
+    },
+    {
+      "px": 4475,
+      "py": 2589,
+      "x": 232499.192,
+      "y": 900679.224,
+      "intersection": "Putnam Ave & Waverly St",
+      "residual_m": 2.362
+    },
+    {
+      "px": 3645,
+      "py": 2589,
+      "x": 232434.069,
+      "y": 900598.366,
+      "intersection": "Chestnut St & Waverly St",
+      "residual_m": 1.148
+    },
+    {
+      "px": 6423,
+      "py": 1634,
+      "x": 232550.954,
+      "y": 900950.697,
+      "intersection": "Erie St & Sidney St",
+      "residual_m": 4.042
+    },
+    {
+      "px": 2810,
+      "py": 485,
+      "x": 232164.774,
+      "y": 900674.079,
+      "intersection": "Henry St & Brookline St",
+      "residual_m": 1.3
+    },
+    {
+      "px": 2893,
+      "py": 1578,
+      "x": 232277.502,
+      "y": 900599.555,
+      "intersection": "Henry St & Sidney St",
+      "residual_m": 0.589
+    },
+    {
+      "px": 5189,
+      "py": 2613,
+      "x": 232552.932,
+      "y": 900747.414,
+      "intersection": "Talbot St & Waverly St",
+      "residual_m": 2.562
+    }
+  ],
+  "neatline_px": [
+    [
+      590,
+      345
+    ],
+    [
+      7690,
+      345
+    ],
+    [
+      7690,
+      4840
+    ],
+    [
+      590,
+      4840
+    ],
+    [
+      590,
+      345
+    ]
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "sheet": "1894-p11",
+  "era": "1894",
+  "image": {
+    "width": 8174,
+    "height": 5215,
+    "sha256": "1294f4c2ac35868f41a45668a367d4c2c1570ec6098b520f84356b31372dffb8"
+  },
+  "control_points": [
+    {
+      "px": 4478,
+      "py": 1120,
+      "x": 231973.765,
+      "y": 900949.311,
+      "intersection": "Magazine St & Chestnut St",
+      "residual_m": 2.462
+    },
+    {
+      "px": 4478,
+      "py": 2881,
+      "x": 231836.495,
+      "y": 900779.482,
+      "intersection": "Magazine St & Granite St",
+      "residual_m": 1.475
+    },
+    {
+      "px": 5736,
+      "py": 2881,
+      "x": 231963.868,
+      "y": 900683.086,
+      "intersection": "Pearl St & Granite St",
+      "residual_m": 1.395
+    },
+    {
+      "px": 7044,
+      "py": 1120,
+      "x": 232228.313,
+      "y": 900756.024,
+      "intersection": "Brookline St & Chestnut St",
+      "residual_m": 0.673
+    },
+    {
+      "px": 3050,
+      "py": 1120,
+      "x": 231834.02,
+      "y": 901062.236,
+      "intersection": "Pleasant St & Chestnut St",
+      "residual_m": 1.628
+    },
+    {
+      "px": 5736,
+      "py": 1120,
+      "x": 232098.465,
+      "y": 900854.993,
+      "intersection": "Pearl St & Chestnut St",
+      "residual_m": 0.76
+    },
+    {
+      "px": 7044,
+      "py": 1962,
+      "x": 232164.774,
+      "y": 900674.079,
+      "intersection": "Brookline St & Henry St",
+      "residual_m": 1.898
+    },
+    {
+      "px": 4478,
+      "py": 1698,
+      "x": 231928.438,
+      "y": 900893.197,
+      "intersection": "Magazine St & Tufts St",
+      "residual_m": 2.22
+    },
+    {
+      "px": 4488,
+      "py": 296,
+      "x": 232039.084,
+      "y": 901030.269,
+      "intersection": "Magazine St & Putnam Ave",
+      "residual_m": 1.385
+    },
+    {
+      "px": 5735,
+      "py": 296,
+      "x": 232162.299,
+      "y": 900936.643,
+      "intersection": "Pearl St & Putnam Ave",
+      "residual_m": 0.719
+    },
+    {
+      "px": 3058,
+      "py": 300,
+      "x": 231899.043,
+      "y": 901142.499,
+      "intersection": "Pleasant St & Putnam Ave",
+      "residual_m": 2.436
+    }
+  ],
+  "neatline_px": [
+    [
+      610,
+      358
+    ],
+    [
+      7579,
+      358
+    ],
+    [
+      7579,
+      4830
+    ],
+    [
+      610,
+      4830
+    ],
+    [
+      610,
+      358
+    ]
+  ]
+}

@@ -1,0 +1,66 @@
+# The whole test suite on GitHub's machines, so John's Mac does not carry it (bead ahn; John, 2026-12-07).
+# Runs on every push to main and on every pull request. The repo is public, so the minutes are free.
+# No secrets and no AWS: tests marked needs_store read the real source store, which is not here, so they are
+# deselected (-m "not needs_store"); make test on a machine with the store still runs them.
+# A red run on main opens a GitHub issue labelled `bug` (or comments on the open one), which
+# infinite-source/tools/issue_check.py turns into a bug bead for the lead (README.md "Tests on GitHub").
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # tests/test_gaps_history.py reads every committed version of the gap log
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Python environment and Chromium (make venv; Python from .python-version)
+        run: make venv
+
+      - name: Chromium's system libraries
+        run: .venv/bin/python -m playwright install-deps chromium
+
+      - name: Team tests (infinite-source/tests)
+        run: .venv/bin/python -m unittest discover -q -s infinite-source/tests
+
+      - name: Project tests, in parallel, without the real source store
+        run: .venv/bin/python -m pytest -q -n auto -m "not needs_store" tests
+
+  report:
+    needs: tests
+    if: failure() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the "Tests fail on main" bug issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SHA: ${{ github.sha }}
+        run: |
+          title="Tests fail on main"
+          body="The tests workflow failed on main at $SHA: $RUN"
+          n=$(gh issue list --state open --label bug --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body "$body"
+          else
+            gh issue create --title "$title" --label bug --body "$body"
+          fi

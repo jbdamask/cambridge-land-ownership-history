@@ -27,6 +27,12 @@ DATA = FIX / "data"
 STORE = FIX / "store"
 
 
+def pytest_configure(config):
+    config.addinivalue_line(
+        "markers", "needs_store: reads the real source store; GitHub Actions deselects it (-m 'not needs_store') "
+        "and make test-land runs it only when data/manifest/ or landmap/store* changed")
+
+
 class _NoAWS:
     """Stands in for the S3 bucket in every test: no test touches AWS."""
 

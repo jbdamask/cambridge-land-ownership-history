@@ -1,0 +1,170 @@
+{
+  "sheet": "1894-p11",
+  "era": "1894",
+  "image": {
+    "width": 8174,
+    "height": 5215,
+    "sha256": "1294f4c2ac35868f41a45668a367d4c2c1570ec6098b520f84356b31372dffb8"
+  },
+  "control_points": [
+    {
+      "px": 4478,
+      "py": 1120,
+      "x": 231973.765,
+      "y": 900949.311,
+      "intersection": "Magazine St & Chestnut St",
+      "residual_m": 2.462
+    },
+    {
+      "px": 4478,
+      "py": 2881,
+      "x": 231836.495,
+      "y": 900779.482,
+      "intersection": "Magazine St & Granite St",
+      "residual_m": 1.475
+    },
+    {
+      "px": 5736,
+      "py": 2881,
+      "x": 231963.868,
+      "y": 900683.086,
+      "intersection": "Pearl St & Granite St",
+      "residual_m": 1.395
+    },
+    {
+      "px": 7044,
+      "py": 1120,
+      "x": 232228.313,
+      "y": 900756.024,
+      "intersection": "Brookline St & Chestnut St",
+      "residual_m": 0.673
+    },
+    {
+      "px": 3050,
+      "py": 1120,
+      "x": 231834.02,
+      "y": 901062.236,
+      "intersection": "Pleasant St & Chestnut St",
+      "residual_m": 1.628
+    },
+    {
+      "px": 5736,
+      "py": 1120,
+      "x": 232098.465,
+      "y": 900854.993,
+      "intersection": "Pearl St & Chestnut St",
+      "residual_m": 0.76
+    },
+    {
+      "px": 7044,
+      "py": 1962,
+      "x": 232164.774,
+      "y": 900674.079,
+      "intersection": "Brookline St & Henry St",
+      "residual_m": 1.898
+    },
+    {
+      "px": 4478,
+      "py": 1698,
+      "x": 231928.438,
+      "y": 900893.197,
+      "intersection": "Magazine St & Tufts St",
+      "residual_m": 2.22
+    },
+    {
+      "px": 4488,
+      "py": 296,
+      "x": 232039.084,
+      "y": 901030.269,
+      "intersection": "Magazine St & Putnam Ave",
+      "residual_m": 1.385
+    },
+    {
+      "px": 5735,
+      "py": 296,
+      "x": 232162.299,
+      "y": 900936.643,
+      "intersection": "Pearl St & Putnam Ave",
+      "residual_m": 0.719
+    },
+    {
+      "px": 3058,
+      "py": 300,
+      "x": 231899.043,
+      "y": 901142.499,
+      "intersection": "Pleasant St & Putnam Ave",
+      "residual_m": 2.436
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.09900852867078752,
+      -0.0775673712830278,
+      231618.04080382275,
+      -0.07647913581849919,
+      -0.09796363195617477,
+      901403.8455600293
+    ],
+    "to_pixel": [
+      6.266944761305253,
+      -4.962160802931463,
+      3021373.4482083004,
+      -4.891445204950902,
+      -6.332786563452534,
+      6841345.229197652
+    ]
+  },
+  "residual_m": 1.672,
+  "neatline_px": [
+    [
+      610,
+      358
+    ],
+    [
+      7579,
+      358
+    ],
+    [
+      7579,
+      4830
+    ],
+    [
+      610,
+      4830
+    ],
+    [
+      610,
+      358
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1157826,
+          42.3617579
+        ],
+        [
+          -71.1200171,
+          42.3578279
+        ],
+        [
+          -71.1116712,
+          42.3530016
+        ],
+        [
+          -71.1074365,
+          42.3569313
+        ],
+        [
+          -71.1157826,
+          42.3617579
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-btu",
+  "placed_at": "2026-12-07"
+}

@@ -162,6 +162,43 @@ def test_no_name_and_name_point(tree):
     assert pts[0]["geometry"]["type"] == "Point" and (data.parent / q["crop"]).is_file()
 
 
+def test_re_place_follows_a_new_placement_with_panels(tree, capsys):
+    data, run = tree
+    lot = extracted(data, run)[0]["properties"]["lot"]
+    assert run("reader-r", "name-point", SHEET, "700,480", "Sample C", "--box", "680", "470", "760", "495") == 0
+    assert run(None, "re-place", ERA, "--check") == 0  # as traced: where the placement puts it
+    before = {f["properties"].get("lot") or f["properties"]["id"]: shape(f["geometry"]) for f in lots(data)}
+
+    # the sheet placed again: its right part (x >= 400) is now a panel 20 pixels off
+    pl_path = data / "sheets" / ERA / f"{SHEET}.json"
+    pl = json.loads(pl_path.read_text())
+    w, h = pl["image"]["width"], pl["image"]["height"]
+    pl["panels"] = [{"id": "left", "ring_px": [[0, 0], [400, 0], [400, h], [0, h], [0, 0]], "offset_px": [0, 0]},
+                    {"id": "right", "ring_px": [[400, 0], [w, 0], [w, h], [400, h], [400, 0]], "offset_px": [-20, 0]}]
+    pl_path.write_text(json.dumps(pl))
+    capsys.readouterr()
+    assert run(None, "re-place", ERA, "--check") == 1
+    assert run(None, "re-place", ERA, "--sheet", SHEET) == 0
+    assert "moved" in capsys.readouterr().out
+    assert run(None, "re-place", ERA, "--check") == 0
+    fitted = F.from_json(pl)
+    after = {f["properties"].get("lot") or f["properties"]["id"]: f for f in lots(data)}
+    pt = after[f"{SHEET}-n0001"]
+    x, y = fitted.pixel_to_map(700, 480)
+    assert np.allclose(pt["geometry"]["coordinates"], F.to_wgs84(float(x), float(y)), atol=1e-6)
+    assert not shape(pt["geometry"]).equals_exact(before[f"{SHEET}-n0001"], 1e-7)  # 20 px moved it
+    assert shape(after[lot]["geometry"]).is_valid
+
+
+def test_committed_lots_sit_where_their_sheets_placements_put_them():
+    """A sheet placed again (georef fit, panels) must be followed by trace re-place, so no committed
+    lot keeps the map geometry of an earlier placement."""
+    data = Path(__file__).resolve().parents[1] / "data"
+    eras = sorted(p.name for p in (data / "transcription").iterdir() if (p / "lots.geojson").is_file())
+    for era in eras:
+        assert main(["re-place", era, "--check", "--data", str(data)]) == 0, era
+
+
 def test_crops_check_matches_byte_for_byte_and_skips_without_a_store(tree, tmp_path, capsys):
     data, run = tree
     lot = extracted(data, run)[0]["properties"]["lot"]
