@@ -1,0 +1,110 @@
+{
+  "deed": "cert-98765",
+  "office": "registered",
+  "instrument": "certificate",
+  "book": null,
+  "page": null,
+  "document": null,
+  "certificate": "98765",
+  "images": [
+    {
+      "store_path": "registry/registry-registered/cert-98765/p01.png",
+      "sha256": "928cac38b58d3dd2e10273ddfa1ef4ad4123a3b73c3002907aaf40baed344e0f",
+      "image_page": 1
+    }
+  ],
+  "reading": 1,
+  "grantors": [
+    "Ruth E. Oldcert"
+  ],
+  "grantees": [
+    "Hollis D. Landcourt"
+  ],
+  "recorded": "1945-02-01",
+  "cites": [
+    {
+      "office": "registered",
+      "book": null,
+      "page": null,
+      "certificate": "41200"
+    }
+  ],
+  "premises": "same",
+  "plans": [],
+  "crops": {
+    "book_page": [
+      {
+        "path": "data/deeds/crops/cert-98765-book_page-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          100,
+          280,
+          122
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/cert-98765-recorded-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          160,
+          329,
+          182
+        ]
+      }
+    ],
+    "grantors": [
+      {
+        "path": "data/deeds/crops/cert-98765-grantors-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          221,
+          166,
+          242
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/cert-98765-grantees-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          340,
+          200,
+          362
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/cert-98765-cites-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          400,
+          533,
+          426
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/cert-98765-premises-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          460,
+          424,
+          486
+        ]
+      }
+    ]
+  },
+  "reader": "fixture-deed-reader",
+  "note": null
+}

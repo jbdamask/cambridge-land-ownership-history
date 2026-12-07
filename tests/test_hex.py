@@ -160,7 +160,11 @@ def test_a_spelling_in_two_eras_gets_two_colors_unless_a_source_links_them(tmp_p
     for era in _eras(out):
         for rec in _load(out / "eras" / era / "owners.json").values():
             by_name.setdefault(rec["name"], []).append(rec)
-    shared = [recs for recs in by_name.values() if len({r["era"] for r in recs}) > 1]
+    # records a saved source links (build/links.json, such as one deed in force across deed eras) may share
+    linked = {frozenset(x["owners"]) for x in (_load(out / "links.json")["links"] if (out / "links.json").is_file()
+                                                else [])}
+    shared = [recs for recs in by_name.values() if len({r["era"] for r in recs}) > 1
+              and not any({r["id"] for r in recs} <= link for link in linked)]
     assert shared, "the fixture holds one spelling in two eras"
     for recs in shared:
         assert len({r["color_index"] for r in recs}) == len(recs)

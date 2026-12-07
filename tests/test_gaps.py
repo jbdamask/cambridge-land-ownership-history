@@ -203,6 +203,86 @@ def test_check_does_not_ask_rows_for_not_yet_transcribed_ground(fx):
     assert G.check(gaps_dir, build_dir) == []
 
 
+# A city era added to a copy of the fixture: one condominium with no unit rows, and one whose unit "2" names no
+# owner (docs/DATA.md "Gap log": each has a note, so each is a gap with a lot row, though neither is fog).
+SQUARE = {"type": "Polygon", "coordinates": [[[-71.1, 42.36], [-71.0995, 42.36], [-71.0995, 42.3604],
+                                              [-71.1, 42.3604], [-71.1, 42.36]]]}
+SEARCHED = {"dataset": "city-property-fixture", "sheet": None, "book": None, "page": None,
+            "title": "Fixture property database", "url": "https://example.org/property.csv"}
+
+
+def _add_city_era(gaps_dir, build_dir):
+    _edit_json(gaps_dir / G.REASONS, lambda r: r["reasons"].update(
+        no_unit_row="Fixture: no unit rows.", no_name_on_unit_row="Fixture: the unit's row names no owner."))
+    _edit_json(build_dir / "eras.json", lambda e: e["eras"].append(
+        {"era": "city", "year": 2026, "kind": "city", "label": "Today", "dataset": "city-property-fixture",
+         "title": "Fixture property database", "as_of": None, "fiscal_year": 2027}))
+    d = build_dir / "eras" / "city"
+    d.mkdir()
+    base = {"kind": "lot", "shade": "condo", "owner": None, "owners": [], "color_index": None, "sheets": [],
+            "area": None, "address": None}
+    (d / "lots.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": [
+        {"type": "Feature", "geometry": SQUARE, "properties": dict(base, lot="5-1", source="city:5-1", note="city:5-1")},
+        {"type": "Feature", "geometry": SQUARE, "properties": dict(base, lot="5-2", source="city:5-2", note=None)},
+    ]}), encoding="utf-8")
+    (d / "sources.json").write_text(json.dumps({
+        "city:5-1": {"id": "city:5-1", "units": []},
+        "city:5-2": {"id": "city:5-2", "units": [
+            {"unit": "1", "name": "Fixture Unit Owner", "co_owner": None, "source": "city:5-2:1", "note": None},
+            {"unit": "2", "name": None, "co_owner": None, "source": "city:5-2:2", "note": "city:5-2:2"}]},
+    }), encoding="utf-8")
+    note = lambda nid, reason: {"id": nid, "era": "city", "text": "Fixture note.", "reason": reason,
+                                "searched": [dict(SEARCHED, query=None, store_path="city/property.csv",
+                                                  result="Fixture result.")]}
+    (d / "notes.json").write_text(json.dumps({"city:5-1": note("city:5-1", "no_unit_row"),
+                                              "city:5-2:2": note("city:5-2:2", "no_name_on_unit_row")}),
+                                  encoding="utf-8")
+
+
+def _city_row(rid, lot, reason):
+    return {"type": "Feature", "geometry": SQUARE, "properties": {
+        "id": rid, "scope": "lot", "era": "city", "years": [2026, 2026], "lot": lot, "today_lots": [lot],
+        "addresses": [], "neighborhoods": [], "reason": reason, "searched": [dict(SEARCHED, result="Fixture result.")],
+        "might_exist": [], "history": [{"date": "2026-12-07", "status": "open", "by": BY, "how": None, "sources": []}]}}
+
+
+def test_check_asks_a_row_for_each_condominium_note(fx):
+    """A condominium with no unit rows and a unit with no owner named each need an open lot row (bead xro)."""
+    gaps_dir, build_dir = fx
+    _add_city_era(gaps_dir, build_dir)
+    problems = G.check(gaps_dir, build_dir)
+    assert any(p.startswith("city:5-1: condominium with no unit rows in era city has no open row") for p in problems)
+    assert any(p.startswith("city:5-2:2: condominium unit 2 with no owner named in era city has no open row")
+               for p in problems)
+    _write_raw(gaps_dir, _rows(gaps_dir) + [_city_row("city:5-1", "5-1", "no_unit_row"),
+                                            _city_row("city:5-2:2", "5-2", "no_name_on_unit_row")])
+    assert G.check(gaps_dir, build_dir) == []
+    assert main(["check", "--gaps", str(gaps_dir), "--build", str(build_dir)]) == 0
+
+
+def test_check_fails_on_a_unit_row_whose_note_is_gone(fx):
+    """A unit that names an owner again has no note; its open row is then reported, as a lot no longer fog."""
+    gaps_dir, build_dir = fx
+    _add_city_era(gaps_dir, build_dir)
+    _write_raw(gaps_dir, _rows(gaps_dir) + [_city_row("city:5-1", "5-1", "no_unit_row"),
+                                            _city_row("city:5-2:2", "5-2", "no_name_on_unit_row")])
+
+    def named(s):
+        s["city:5-2"]["units"][1].update(name="Fixture Owner Two", note=None)
+    _edit_json(build_dir / "eras" / "city" / "sources.json", named)
+    _edit_json(build_dir / "eras" / "city" / "notes.json", lambda n: n.pop("city:5-2:2"))
+    problems = G.check(gaps_dir, build_dir)
+    assert any(p.startswith("city:5-2:2: open lot row has no fog under its id in era city") for p in problems)
+
+
+def test_a_lot_rows_id_is_its_note_id_with_a_unit_or_without():
+    reasons = {"no_unit_row": "x.", "no_name_on_unit_row": "x."}
+    assert G.row_problems(_city_row("city:5-2:2", "5-2", "no_name_on_unit_row"), reasons) == []
+    assert G.row_problems(_city_row("city:5-2", "5-2", "no_unit_row"), reasons) == []
+    for bad in ("city:5-3:2", "city:5-2:", "city:5-22"):
+        assert any("id is not <era>:<lot>" in p for p in G.row_problems(_city_row(bad, "5-2", "no_unit_row"), reasons))
+
+
 # ---------------------------------------------------------------- add
 
 def test_add_writes_a_wider_row_with_its_first_open_event(fx, tmp_path, capsys):

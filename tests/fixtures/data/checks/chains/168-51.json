@@ -1,0 +1,14 @@
+{
+  "lot": "168-51",
+  "verdicts": [
+    {
+      "links": "pass",
+      "line_2014": "pass",
+      "line_1930": null,
+      "plan_lots": null,
+      "checker": "fixture-deed-checker",
+      "date": "2026-12-07",
+      "note": "Fixture verdict: each link and line compared with its pages."
+    }
+  ]
+}
