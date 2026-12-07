@@ -176,11 +176,19 @@ class _Registry:
         return (self.deeds.get(deed_id) or {}).get("recorded")
 
     def first_row(self, deed: dict) -> dict:
-        """The manifest row of a deed's first page image, matched by store path and sha256."""
+        """The manifest row of the deed's saved copy: its first page image, matched by store path and sha256,
+        or the document that page is derived from (docs/DATA.md "Source store"), which is what the site served."""
         imgs = sorted(deed.get("images") or [], key=lambda i: i.get("image_page") or 0)
         if not imgs:
             raise SystemExit(f"{deed['deed']}: the deed file lists no saved page image")
-        return self.image_row(deed["deed"], imgs[0])
+        row = self.image_row(deed["deed"], imgs[0])
+        if row.get("derived_from"):
+            doc = self.by_path.get(row["derived_from"])
+            if doc is None:
+                raise SystemExit(f"{deed['deed']}: {row['store_path']} is derived from {row['derived_from']}, "
+                                 f"which no manifest row lists")
+            return doc
+        return row
 
     def image_row(self, deed_id: str, img: dict) -> dict:
         row = self.by_path.get(img.get("store_path"))

@@ -53,8 +53,9 @@ A saved copy lives at `<group>/<dataset id>/<file name as served>`, such as `cit
 | `get <url>` | Prints the saved copy's path in the cache, downloading it from the bucket first when the cache lacks it |
 | `where [<url>]` | Prints the cache root, or where the URL's copy goes in the cache, without downloading |
 | `add <file> <url> <group> --dataset <id> --title <title> [--sheet <id>]` | Registers a copy saved through the Claude in Chrome extension: copies it into the cache, records the row and uploads it |
-| `add <file> <url> registry-<lot> --dataset <id> --title <title> (--deed <id> --image-page <n> \| --query '<json>')` | The same for a registry copy: saved at its registry store path (below), its row carrying `deed`, `image_page` and `query`; refused when a row already holds that deed and image page, or that query |
-| `where (--deed <id> --image-page <n> \| --query '<json>')` | Prints where a registry page image or search page is in the cache, or exits 1 when none is saved: the look-up before any registry fetch |
+| `add <file> <url> registry-<lot> --dataset <id> --title <title> (--deed <id> --image-page <n> \| --query '<json>')` | The same for a registry copy: saved at its registry store path (below), its row carrying `deed`, `image_page` and `query`; refused when a row already holds that deed and image page, or that query, and refused for a file holding more than one page |
+| `add <file> <url> registry-<lot> --dataset <id> --title <title> --deed <id> --document` | The same for a document the registry served as one multi-page file: saves it whole and derives its pages (below) |
+| `where (--deed <id> (--image-page <n> \| --document) \| --query '<json>')` | Prints where a registry page image, document or search page is in the cache, or exits 1 when none is saved: the look-up before any registry fetch |
 | `upload` | Sends every copy listed in a manifest or the ledger that the bucket lacks. A cached copy whose sha256 differs from its row is reported and not sent |
 | `verify` | Checks every listed copy against the bucket by size and sha256, with one HEAD request per copy and no download |
 | `verify --download` | Also downloads each object and re-hashes its bytes |
@@ -79,15 +80,18 @@ The registry's site serves files under names it generates for each session, so r
 
 | Copy | Store path |
 |---|---|
-| One page image of a deed or certificate | `registry/registry-recorded/<deed id>/p<image page, zero-padded to 2>.<extension as served>`, or `registry/registry-registered/...` for registered land |
+| A whole document served as one multi-page file | `registry/registry-recorded/<deed id>/document.<extension as served>`, or `registry/registry-registered/...` for registered land |
+| One page image of a deed or certificate, served on its own or derived from its document | `registry/registry-recorded/<deed id>/p<image page, zero-padded to 2>.<extension as served, or tif when derived>`, or `registry/registry-registered/...` for registered land |
 | One page image of a recorded plan | `registry/registry-plans/<sheet id>/p<image page, zero-padded to 2>.<extension as served>` |
 | One page of search results (name search, grantor index, book search) | `registry/registry-search/<today's lot id>-s<serial, zero-padded to 2>.html`, the page as Chrome saved it |
+
+**A saved copy is always the bytes the site served.** The Middlesex South registry serves deed images only through its basket download (Basket, TIF, Non-Subscribers, $0.00): a zip holding one multi-page TIFF per document. Each TIFF is saved whole, byte for byte as the zip holds it, with `add --document`: that file is the document's saved copy, and its row gives its number of `pages`. The deed tools open one image per page, so `add --document` also derives one TIFF per page, `p<nn>.tif`, from the document's frame of that number: LZW-compressed in the frame's mode and dpi, reloaded and compared with the frame pixel for pixel before its row is written. A derived page is not a saved copy: its row names the document's store path in `derived_from`, and its title says which frame it was derived from. A deed's `images` list the derived pages, and the build names the document, not a page, as the deed's saved copy. A page split from its document before this rule, with the same pixels as its frame, keeps its file and sha256 when the document is saved; its row is rewritten as derived, in its manifest and the ledger. A page image the site serves on its own is saved as served with `--image-page`, and a file holding more than one page never is.
 
 ## Committed data, under `data/`
 
 ### Manifest: `data/manifest/<group>.jsonl`
 
-One row per saved copy. One file per group, so harvest beads never write the same file: `city.jsonl` (the FY2015 and FY2021 copies of the 2014 and 2020 eras included), `atlas-<era>.jsonl` (the 1854 Walling map is `atlas-1854.jsonl`), `atlas-catalog.jsonl` for catalog pages saved while listing editions, and `registry-<today's lot id>.jsonl` for every registry copy saved while walking that lot's chain of title. A deed or plan already saved for another lot's chain is not saved again; its row stays in the file of the chain that saved it first.
+One row per saved copy, and one per page derived from a registry document ("Source store"). One file per group, so harvest beads never write the same file: `city.jsonl` (the FY2015 and FY2021 copies of the 2014 and 2020 eras included), `atlas-<era>.jsonl` (the 1854 Walling map is `atlas-1854.jsonl`), `atlas-catalog.jsonl` for catalog pages saved while listing editions, and `registry-<today's lot id>.jsonl` for every registry copy saved while walking that lot's chain of title. A deed or plan already saved for another lot's chain is not saved again; its row stays in the file of the chain that saved it first.
 
 | Field | Type | Meaning |
 |---|---|---|
@@ -100,11 +104,13 @@ One row per saved copy. One file per group, so harvest beads never write the sam
 | `sheet` | string or null | Sheet id when the copy is an atlas sheet image, else null |
 | `title` | string | The title the source gives the file or page |
 | `via` | string | `curl`, or `chrome` for a copy saved through the Claude in Chrome extension |
-| `deed` | string or null | Registry copies only: the deed id, or the plan's sheet id, whose page image this is; null for a search page |
-| `image_page` | integer or null | Registry copies only: the page of the document image, counting from 1 |
+| `deed` | string or null | Registry copies only: the deed id, or the plan's sheet id, whose page image or whole document this is; null for a search page |
+| `image_page` | integer or null | Registry copies only: the page of the document image, counting from 1; null for a whole document |
 | `query` | object or null | Registry search pages only: the search form's fields as submitted, keyed by their labels on the page, such as `{"Search Type": "Name Search", "Last Name": "...", "Party Type": "Grantee", "From Date": "1930-01-01"}` |
+| `pages` | integer or null | A registry document saved whole only: its number of pages |
+| `derived_from` | string or null | A page derived from a registry document only: the document's `store_path`. Such a row lists a derived file, not a saved copy ("Source store") |
 
-Rows written before these three fields existed omit them; a missing field reads as null.
+Rows written before these fields existed omit them; a missing field reads as null.
 
 Before any fetch, the harvest looks the URL up in every manifest and skips it when a row exists. A registry page whose URL does not name the document (the site's viewer uses session URLs) is looked up by `deed` and `image_page` instead, and a search by `query`.
 
