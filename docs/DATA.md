@@ -90,7 +90,7 @@ Field names below are spelled exactly as the saved copy spells them, case includ
 
 70 features have an `ML` with no map or lot number (such as `---`, `--R`, `--MD`, `RR`), nearly all private or rail rights of way; no property database row has those ids. 12,853 `ML` values are distinct, so one map-lot ID can name several polygons: 9 ids name 76 features (`---` 55, `--R` 4, `--MD` 4, `-` 3, `RR` 2, and `104-96`, `171-1`, `199-175` and `21-XL` 2 each). The build gives every polygon with one id the same properties, owner and note; the map draws each polygon, and a click on any of them opens the same owner card.
 
-**Cambridge Property Database FY2027**, `city-property-fy2027`: `ASSESSING_PropertyDatabase_FY2027.csv` from the same City GIS folder (the open data portal publishes it as id `4xjz-zvc9`; that copy is not saved). 30,255 rows, `YearOfAssessment` `2027` on every row, 12,831 distinct `GISID` and 28,934 distinct `MapLot`. The file starts with a UTF-8 byte order mark: read it as `utf-8-sig`, or the first header reads `﻿PID`.
+**Cambridge Property Database FY2027**, `city-property-fy2027`: `ASSESSING_PropertyDatabase_FY2027.csv` from the same City GIS folder (the open data portal publishes it as id `4xjz-zvc9`, and FY2016 to FY2027 together as `eey2-rv59`; their CSVs are not saved, their portal metadata `4xjz-zvc9.json` and `eey2-rv59.json` are). 30,255 rows, `YearOfAssessment` `2027` on every row, 12,831 distinct `GISID` and 28,934 distinct `MapLot`. The file starts with a UTF-8 byte order mark: read it as `utf-8-sig`, or the first header reads `﻿PID`.
 
 A parcel has one row per building (`BldgNum`) and one row per condominium unit with `Unit` set. A unit row's `MapLot` is usually `<GISID>-<Unit>` (15,973 of 16,019 unit rows) but not always (`87-82-365/2` for unit `36.5/2`), and 98 rows without a unit have a `MapLot` other than their `GISID` (such as `102-2E`). So rows join to their parcel by `GISID` only; `MapLot` is kept as the city wrote it and never parsed.
 
@@ -145,6 +145,24 @@ The build keeps no other owner field: not `Owner_Address`, `Owner_Address2`, `Ow
 |---|---|
 | `<the name field, as the saved copy spells it>` | The neighborhood's name, written into a gap row's `neighborhoods` exactly as the copy spells it |
 | geometry | The neighborhood's boundary |
+
+### The today era's assessment date: `data/city/today.json`
+
+The date the today era shows owners on, as a saved city source states it, so `eras.json` gives the today era an `as_of` from data, never code.
+
+```json
+{
+  "as_of": [
+    {"fiscal_year": 2027, "as_of": "2026-01-01", "url": "<the source's URL>", "sha256": "<its manifest row's sha256>",
+     "store_path": "<its store path>", "pages": [2, 3, 5], "quotes": ["<the words that state the date, as written>"]}
+  ],
+  "note": "<where the date was looked for and found>"
+}
+```
+
+- The today era takes the entry whose `fiscal_year` is the newest city data year; with none, its `as_of` stays null. An entry whose `url` and `sha256` match no manifest row stops the build.
+- `pages` are the PDF pages, counting from 1, that hold each of `quotes`, in the same order.
+- FY2027: neither portal page for the property database (`4xjz-zvc9.json`, `eey2-rv59.json`) nor the city's property database search page (`propertydatabase.html`) states the date. The City's "FY27 Understanding Your Taxes" newsletter, `fy27understandingyourtaxesnewsletter.pdf`, linked from the Assessing page (`assess.html`), does: "FY27 assessed values are established as of January 1, 2026" (page 2), "Assessed Owner → Person who owned the property as of January 1, 2026." (page 3) and "The assessment date is January 1, 2026." (page 5). All four copies are saved under `city-property-fy2027` on 2026-12-07, so the FY2027 `as_of` is `2026-01-01`.
 
 ### Past city eras: `data/city/eras.json`
 
@@ -527,7 +545,7 @@ What the browser and the assistant tools read. `make build` writes them all; not
 | `search.json` | search | The search index |
 | `overlap.json` | overlap | Rule 8 rows |
 
-**`eras.json`**: `{"eras": [...]}` in year order, each `{"era", "year", "kind", "label", "dataset", "title", "as_of", "fiscal_year"}`. `kind` is `atlas`, `deed` or `city`; the era banner shows it as "atlas", "deeds" or "city data". Every city era, the today era included, has `kind` `city`; there is no `today` kind. `as_of` is the date the era shows owners on (null for an atlas era); `fiscal_year` is the city dataset's fiscal year (null unless `kind` is `city`). The today era's `year` is the city dataset's fiscal year (2027); the 2014 and 2020 eras' `year` is their era id. A deed era's `dataset` is `registry-recorded` and its `title` names the Middlesex South Registry of Deeds. The list is built from `data/atlas/editions.json`, `data/deeds/eras.json`, `data/city/eras.json` and the today era.
+**`eras.json`**: `{"eras": [...]}` in year order, each `{"era", "year", "kind", "label", "dataset", "title", "as_of", "fiscal_year"}`. `kind` is `atlas`, `deed` or `city`; the era banner shows it as "atlas", "deeds" or "city data". Every city era, the today era included, has `kind` `city`; there is no `today` kind. `as_of` is the date the era shows owners on (null for an atlas era); the today era's comes from `data/city/today.json` and is null when that file gives the today era's fiscal year none; `fiscal_year` is the city dataset's fiscal year (null unless `kind` is `city`). The today era's `year` is the city dataset's fiscal year (2027); the 2014 and 2020 eras' `year` is their era id. A deed era's `dataset` is `registry-recorded` and its `title` names the Middlesex South Registry of Deeds. The list is built from `data/atlas/editions.json`, `data/deeds/eras.json`, `data/city/eras.json`, and the today era with `data/city/today.json`.
 
 **`city.geojson`**: a FeatureCollection with one (Multi)Polygon feature, properties `dataset`.
 
