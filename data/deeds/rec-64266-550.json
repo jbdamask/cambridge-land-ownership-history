@@ -1,0 +1,155 @@
+{
+  "deed": "rec-64266-550",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "64266",
+  "page": "550",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-64266-550/p01.tif",
+      "sha256": "86c3258a66d2b62051eb20e3ade19bbc1296e5bc4570966202811698b2c592be",
+      "image_page": 1
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-64266-550/p02.tif",
+      "sha256": "8546e8aeed631f7ad6de02696e656a979ddf5059c51dd3ff16ec48e2d13f94f4",
+      "image_page": 2
+    }
+  ],
+  "reading": 3,
+  "grantors": [
+    "Gladys P. Gifford, also known as Pebble Gifford and Gladys Gifford"
+  ],
+  "grantees": [
+    "Gladys P. Gifford, Trustee of the Gladys P. Gifford 1991 Revocable Trust"
+  ],
+  "recorded": "2014-09-23",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "35561",
+      "page": "174",
+      "certificate": null
+    }
+  ],
+  "premises": "same",
+  "plans": [],
+  "crops": {
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-64266-550-grantors-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          500,
+          500,
+          2210,
+          566
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-64266-550-grantors-2-r3.png",
+        "image_page": 1,
+        "box_px": [
+          350,
+          566,
+          640,
+          627
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-64266-550-grantees-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          1785,
+          628,
+          2210,
+          690
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-64266-550-grantees-2-r3.png",
+        "image_page": 1,
+        "box_px": [
+          350,
+          690,
+          1700,
+          748
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-64266-550-recorded-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          1660,
+          330,
+          2300,
+          450
+        ]
+      }
+    ],
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-64266-550-book_page-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          1660,
+          330,
+          2300,
+          450
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-64266-550-cites-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          350,
+          1435,
+          2230,
+          1650
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-64266-550-cites-2-r3.png",
+        "image_page": 2,
+        "box_px": [
+          250,
+          1880,
+          2100,
+          1990
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-64266-550-premises-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          350,
+          965,
+          2210,
+          1145
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-64266-550-premises-2-r3.png",
+        "image_page": 2,
+        "box_px": [
+          250,
+          600,
+          2100,
+          1790
+        ]
+      }
+    ]
+  },
+  "reader": "e-cambridge-land-ownership-history-nxd-2",
+  "note": "Title: deed from Gladys P. Gifford, Trustee of 15 Hilliard Street Realty Trust, dated May 24, 2002, Book 35561 Page 174 (also named in Exhibit A). Exhibit A cites no plan."
+}

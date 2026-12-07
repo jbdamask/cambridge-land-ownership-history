@@ -1,0 +1,134 @@
+{
+  "deed": "rec-59725-265",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "59725",
+  "page": "265",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-59725-265/p01.tif",
+      "sha256": "238accd28ac3f32bf77adb45a10835af4f0d6914080cc9c2107d674722ae70d6",
+      "image_page": 1
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-59725-265/p02.tif",
+      "sha256": "16657c319d936d39d6cfa58b15aa5bcde5926726560f5c60c78bcf20627baf5c",
+      "image_page": 2
+    }
+  ],
+  "reading": 2,
+  "grantors": [
+    "Hillel Stavis",
+    "Donna Friedman"
+  ],
+  "grantees": [
+    "David Brenninkmeyer",
+    "Anri Brenninkmeyer"
+  ],
+  "recorded": "2012-08-09",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "15758",
+      "page": "308",
+      "certificate": null
+    }
+  ],
+  "premises": "same",
+  "plans": [
+    {
+      "sheet": "plan-1983-36",
+      "as_written": "Plan No. 36 of 1983, in Book 14857, Page End"
+    }
+  ],
+  "crops": {
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-59725-265-grantors-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          320,
+          488,
+          1100,
+          548
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-59725-265-grantees-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          320,
+          740,
+          1700,
+          850
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-59725-265-recorded-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          320,
+          300,
+          830,
+          400
+        ]
+      }
+    ],
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-59725-265-book_page-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          320,
+          300,
+          830,
+          400
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-59725-265-cites-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          320,
+          1885,
+          1900,
+          2005
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-59725-265-premises-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          320,
+          955,
+          1700,
+          1760
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "path": "data/deeds/crops/rec-59725-265-plans-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          320,
+          1030,
+          1700,
+          1165
+        ]
+      }
+    ]
+  },
+  "reader": "e-cambridge-land-ownership-history-nxd-2",
+  "note": "Lot 1 on the 1983 subdivision plan; title reference: deed from Linda I, dated August 28, 1984, Book 15758 Page 308."
+}

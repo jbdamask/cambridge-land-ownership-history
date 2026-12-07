@@ -1,0 +1,182 @@
+{
+  "deed": "rec-82212-120",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "82212",
+  "page": "120",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-82212-120/p01.tif",
+      "sha256": "2b95a2ec16444767335a1b1e20ee6d287b5124eadea89fc31eb568904446e6d6",
+      "image_page": 1
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-82212-120/p02.tif",
+      "sha256": "0d44d16a1a70131f31eecf82154a55c6c90e4cfc8df288c8b917a6ad307d496f",
+      "image_page": 2
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-82212-120/p03.tif",
+      "sha256": "b55bfd90d75a8ab3ba2e48d73bf313b7cfd672856bcc8c7a12a15d0499899516",
+      "image_page": 3
+    }
+  ],
+  "reading": 2,
+  "grantors": [
+    "WILLA C. BODMAN, Trustee of the WILLA C. BODMAN TRUST"
+  ],
+  "grantees": [
+    "ROBERT T. MORRIS",
+    "INGRID V. BASSETT"
+  ],
+  "recorded": "2023-11-15",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "56182",
+      "page": "102",
+      "certificate": null
+    }
+  ],
+  "premises": "same",
+  "plans": [
+    {
+      "sheet": "plan-151-10",
+      "as_written": "Plan Book 151, Plan 10"
+    },
+    {
+      "sheet": "plan-5471-157",
+      "as_written": "Book 5471 at Page 157"
+    }
+  ],
+  "crops": {
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-82212-120-grantors-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          300,
+          722,
+          1440,
+          768
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-82212-120-grantees-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          925,
+          900,
+          1450,
+          944
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-82212-120-grantees-2-r2.png",
+        "image_page": 1,
+        "box_px": [
+          240,
+          947,
+          1450,
+          994
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-82212-120-grantees-3-r2.png",
+        "image_page": 1,
+        "box_px": [
+          240,
+          994,
+          460,
+          1036
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-82212-120-recorded-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          1080,
+          170,
+          1500,
+          265
+        ]
+      }
+    ],
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-82212-120-book_page-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          1080,
+          170,
+          1500,
+          265
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-82212-120-cites-1-r2.png",
+        "image_page": 2,
+        "box_px": [
+          200,
+          825,
+          1500,
+          960
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-82212-120-premises-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          240,
+          1160,
+          1460,
+          1990
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-82212-120-premises-2-r2.png",
+        "image_page": 2,
+        "box_px": [
+          200,
+          240,
+          1500,
+          620
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "path": "data/deeds/crops/rec-82212-120-plans-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          240,
+          1605,
+          1460,
+          1710
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-82212-120-plans-2-r2.png",
+        "image_page": 1,
+        "box_px": [
+          240,
+          1810,
+          1460,
+          1905
+        ]
+      }
+    ]
+  },
+  "reader": "e-cambridge-land-ownership-history-nxd-2",
+  "note": "Two parcels: one on the 1904 W.A. Mason & Son plan (Plan Book 151, Plan 10), and Lot B on a 1930 plan recorded in Book 5471 Page 157, the premises conveyed Wamboldt to Mower in Book 5471 Page 156. Meaning the premises of the deed dated December 20, 2010, Book 56182 Page 102."
+}

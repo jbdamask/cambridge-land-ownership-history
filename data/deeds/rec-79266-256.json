@@ -1,0 +1,208 @@
+{
+  "deed": "rec-79266-256",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "79266",
+  "page": "256",
+  "document": "1900731",
+  "certificate": "278068",
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-79266-256/p01.tif",
+      "sha256": "4805d8ee4e495df7f7ec77d3672708e832ea3ddc80ecbb718f7e250d9c0cb15c",
+      "image_page": 1
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-79266-256/p02.tif",
+      "sha256": "2c35c7bc6086d56c9a03fbb3dc618f98c5135ca5e50e27d2cb50650431566bd5",
+      "image_page": 2
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-79266-256/p03.tif",
+      "sha256": "c4491d97d0cb3a4729b3f48da9e533b6540c2ef52f85fc48a7b585373db903b5",
+      "image_page": 3
+    }
+  ],
+  "reading": 2,
+  "grantors": [
+    "ELIZABETH GOODFELLOW ZAGOROFF"
+  ],
+  "grantees": [
+    "RICHARD R. ANDERSON",
+    "FERNANDA SAKAMOTO"
+  ],
+  "recorded": "2021-12-01",
+  "cites": [
+    {
+      "office": "registered",
+      "book": null,
+      "page": null,
+      "certificate": "212184"
+    },
+    {
+      "office": "recorded",
+      "book": "28869",
+      "page": "207",
+      "certificate": null
+    }
+  ],
+  "premises": "same",
+  "plans": [
+    {
+      "sheet": "plan-26320-A",
+      "as_written": "Plan No. 26320A"
+    },
+    {
+      "sheet": "plan-1985-1065",
+      "as_written": "Plan No. 1065 of 1985"
+    }
+  ],
+  "crops": {
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-79266-256-grantors-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          185,
+          668,
+          990,
+          720
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-79266-256-grantees-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          570,
+          758,
+          1520,
+          808
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-79266-256-grantees-2-r2.png",
+        "image_page": 1,
+        "box_px": [
+          185,
+          806,
+          815,
+          850
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-79266-256-recorded-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          1195,
+          140,
+          1690,
+          250
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-79266-256-recorded-2-r2.png",
+        "image_page": 1,
+        "box_px": [
+          1195,
+          440,
+          1690,
+          530
+        ]
+      }
+    ],
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-79266-256-book_page-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          1195,
+          140,
+          1690,
+          250
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-79266-256-book_page-2-r2.png",
+        "image_page": 1,
+        "box_px": [
+          1195,
+          440,
+          1690,
+          530
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-79266-256-cites-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          185,
+          1945,
+          1540,
+          2025
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-79266-256-cites-2-r2.png",
+        "image_page": 2,
+        "box_px": [
+          180,
+          1070,
+          1600,
+          1160
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-79266-256-premises-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          185,
+          1045,
+          1540,
+          1815
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-79266-256-premises-2-r2.png",
+        "image_page": 2,
+        "box_px": [
+          180,
+          240,
+          1600,
+          1060
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "path": "data/deeds/crops/rec-79266-256-plans-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          185,
+          1640,
+          1540,
+          1790
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-79266-256-plans-2-r2.png",
+        "image_page": 2,
+        "box_px": [
+          180,
+          930,
+          1600,
+          1040
+        ]
+      }
+    ]
+  },
+  "reader": "e-cambridge-land-ownership-history-nxd-2",
+  "note": "Recorded both ways: registered land stamp Bk 1582 Pg 98 Cert# 278068 Doc 01900731, 12/01/2021 03:08 PM, and recorded land stamp Bk 79266 Pg 256, 12/01/2021 03:39 PM. Parcel One is registered land (Unnumbered Lot on Land Court Plan No. 26320A; title: Document No. 1073424, Certificate of Title No. 212184, dated July 20, 1998). Parcel Two is recorded land (Lot B2 on Plan No. 1065 of 1985; title: Book 28869 Page 207, dated July 20, 1998)."
+}
