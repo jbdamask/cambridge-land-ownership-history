@@ -125,7 +125,7 @@ function entriesOf(feature, era, data, share) {
   }
   if (f.shade === "condo") {
     const s = srcs[f.source] || null;
-    const units = (s && s.units) || [];
+    const units = ((s && s.units) || []).map((u) => ({...u, links: (srcs[u.source] && srcs[u.source].links) || []}));
     return [{...base, shade: "condo", s, units, note: f.note ? notes[f.note] : null,
       item: f.note && !units.length ? {era: era.era, note: f.note, feature: f} : {era: era.era, source: f.source, feature: f}}];
   }
@@ -204,6 +204,16 @@ function entryNode(e, era) {
     const line = el("p", "card-source-line", sourceLine(e.s, era));
     line.append(" ", sourceButton(e.item));
     node.append(line);
+    for (const link of (e.s && e.s.kind === "city" && e.s.links) || []) {
+      // the link's source: this row and the other year's row, naming the same owner by the same deed
+      const same = el("p", "card-same-deed", `${sources.sameDeedText(era.era, link)}.`);
+      same.dataset.era = link.era;
+      // opens the other year's row (and moves the map to that era), so it is not one of this row's Source buttons
+      const other = sourceButton({era: link.era, source: link.source}, `${sources.eraOf(link.era).label} row`);
+      other.className = "card-same-deed-open";
+      same.append(" ", other);
+      node.append(same);
+    }
   } else if (e.shade === "condo") {
     node.append(el("p", "card-owner", "Condominium, many owners"));
     if (e.units.length) {
@@ -214,6 +224,11 @@ function entryNode(e, era) {
         li.append(el("span", "card-unit-unit", `Unit ${u.unit}: `),
           el("span", "card-unit-name", u.name === null ? "No owner named" : u.name));
         if (u.co_owner) li.append(el("span", "card-unit-co", `; ${u.co_owner}`));
+        for (const link of u.links) {
+          const same = el("span", "card-same-deed", ` ${sources.sameDeedText(era.era, link)}.`);
+          same.dataset.era = link.era;
+          li.append(same);
+        }
         ul.append(li);
       }
       node.append(ul);
@@ -262,7 +277,7 @@ function rowNode(row) {
   for (const e of row.entries) body.append(entryNode(e, era));
   li.append(body);
   li.addEventListener("click", (event) => {
-    if (event.target.closest("a, .card-source")) return;
+    if (event.target.closest("a, .card-source, .card-same-deed-open")) return;
     toEra(era.era);
   });
   return li;
@@ -628,8 +643,10 @@ const STYLE = `
 #owner-card .card-lot, #owner-card .card-rule8 { font-size: 13px; color: var(--ink-soft); }
 #owner-card .card-crop { display: block; max-width: 100%; max-height: 64px; margin: 3px 0;
   border: 1px solid var(--ink-soft); background: var(--highlight); }
-#owner-card .card-source-line { font-size: 13px; color: var(--ink-soft); }
+#owner-card .card-source-line, #owner-card .card-same-deed { font-size: 13px; color: var(--ink-soft); }
 #owner-card .card-source { font: inherit; font-size: 13px; color: var(--ink); background: var(--highlight);
+  border: 1px solid var(--ink-soft); cursor: pointer; padding: 0 6px; }
+#owner-card .card-same-deed-open { font: inherit; font-size: 13px; color: var(--ink); background: var(--highlight);
   border: 1px solid var(--ink-soft); cursor: pointer; padding: 0 6px; }
 #owner-card .card-units, #owner-card .card-searched { margin: 2px 0; padding-left: 18px; font-size: 14px; }
 #owner-card .card-fog, #owner-card .card-nyt, #owner-card .card-nothing { font-style: italic; }

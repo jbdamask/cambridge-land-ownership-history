@@ -248,3 +248,23 @@ def test_a_link_not_yet_read_holds_every_era_it_might_be_in_force_in(deeds_data_
     for era in ("1940", "1960"):
         p = _by_chain(out, era)["168-47"][0]
         assert p["shade"] == "not_yet_transcribed" and p["registry"]["deed"] == "rec-24000-100", era
+
+
+def test_a_deed_whose_pages_are_derived_names_the_served_document_as_its_saved_copy(tmp_path):
+    """docs/DATA.md "Source store": a page derived from a multi-page document is not a saved copy, so a deed's
+    source names the document the registry served; its page images stay the derived pages."""
+    doc = {"url": "https://registry.example.org/D/DownloadWizard.aspx", "fetched_at": "2026-12-07T16:35:00Z",
+           "sha256": "d" * 64, "bytes": 9, "store_path": "registry/registry-recorded/rec-1-2/document.tif",
+           "dataset": "registry-recorded", "sheet": None, "title": "Book 1 Page 2", "via": "chrome",
+           "deed": "rec-1-2", "image_page": None, "query": None, "pages": 1, "derived_from": None}
+    page = doc | {"sha256": "e" * 64, "store_path": "registry/registry-recorded/rec-1-2/p01.tif", "image_page": 1,
+                  "title": "Book 1 Page 2: image page 1 of 1, derived", "pages": None,
+                  "derived_from": doc["store_path"]}
+    (tmp_path / "manifest").mkdir()
+    (tmp_path / "manifest" / "registry-1-1.jsonl").write_text(
+        "".join(json.dumps(r) + "\n" for r in (doc, page)), encoding="utf-8")
+    reg = deeds._Registry(tmp_path)
+    deed = {"deed": "rec-1-2", "images": [{"store_path": page["store_path"], "sha256": page["sha256"],
+                                           "image_page": 1}]}
+    assert reg.first_row(deed) == doc
+    assert reg.image_row("rec-1-2", deed["images"][0]) == page

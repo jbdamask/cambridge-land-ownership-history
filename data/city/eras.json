@@ -1,4 +1,6 @@
 {
+  "no_deed": ["", "/", "NULL", "None"],
+  "no_deed_note": "Book and page texts that name no deed (spec 'Yearly city eras' item 4), compared once spaces are removed; a copy's own no_value texts also name none. A row citing one links nothing (landmap.build.city_links). property.book_page names each copy's book and page header: null for the FY2015 portal copy, which has none, so the 2014 era links to no later era.",
   "eras": [
     {
       "era": "2014",
@@ -23,6 +25,7 @@
         "property_class": "Building Type",
         "owner": "Owner Name",
         "co_owner": "Owner's Name2",
+        "book_page": null,
         "no_value": []
       },
       "condo_building_classes": [],
@@ -101,6 +104,7 @@
         "property_class": "PropertyClass",
         "owner": "Owner_Name",
         "co_owner": "Owner_CoOwnerName",
+        "book_page": "Book/Page",
         "no_value": [
           "None"
         ]

@@ -206,9 +206,9 @@ def test_neighbors_get_different_colors_while_the_palette_allows():
     owners = {f"e:{i}": {"name": f"n{i}"} for i in range(5)}
     ring = {f"e:{i}": {f"e:{(i + 1) % 5}", f"e:{(i - 1) % 5}"} for i in range(5)}
     full = {o: set(owners) - {o} for o in owners}
-    got = colors.assign(owners, ring, 3, {}, {}, {})
+    got = colors.assign(owners, ring, 3, {}, {})
     assert all(got[a] != got[b] for a in ring for b in ring[a])
-    got = colors.assign(owners, full, 3, {}, {}, {})  # five owners all touching, three colors: some must share
+    got = colors.assign(owners, full, 3, {}, {})  # five owners all touching, three colors: some must share
     assert set(got.values()) == {0, 1, 2}
 
 
@@ -225,16 +225,21 @@ def test_a_spelling_in_two_eras_gets_two_colors_unless_a_source_links_them(tmp_p
     for era in _eras(out):
         for rec in _load(out / "eras" / era / "owners.json").values():
             by_name.setdefault(rec["name"], []).append(rec)
-    # records a saved source links (build/links.json, such as one deed in force across deed eras) may share
-    linked = {frozenset(x["owners"]) for x in (_load(out / "links.json")["links"] if (out / "links.json").is_file()
-                                                else [])}
-    shared = [recs for recs in by_name.values() if len({r["era"] for r in recs}) > 1
-              and not any({r["id"] for r in recs} <= link for link in linked)]
-    assert shared, "the fixture holds one spelling in two eras"
-    for recs in shared:
-        assert len({r["color_index"] for r in recs}) == len(recs)
-    # a saved source linking the two records lets them share a color
+    # records a saved source links (build/links.json: one deed in force across deed eras, or two city years'
+    # rows naming the same owner by the same deed) are one linked owner, with one color where neighbors allow
+    links = _load(out / "links.json")["links"] if (out / "links.json").is_file() else []
+    group = colors.groups([r["id"] for recs in by_name.values() for r in recs], links)
+    for recs in by_name.values():
+        apart = {}
+        for r in recs:
+            apart.setdefault(group[r["id"]], r)
+        if len(apart) > 1:  # one spelling, records no source links: no shared color
+            assert len({r["color_index"] for r in apart.values()}) == len(apart), recs
+    shared = [recs for recs in by_name.values() if len({group[r["id"]] for r in recs}) > 1]
+    assert shared, "the fixture holds one spelling in two eras that no source links"
+    # a saved source linking the two records makes them one owner, with one color
     recs = shared[0]
-    linked = {recs[1]["id"]: {recs[0]["id"]}}
-    got = colors.assign({recs[1]["id"]: recs[1]}, {}, 24, {recs[0]["id"]: 7}, linked, {recs[1]["name"]: {7}})
-    assert got[recs[1]["id"]] == 7
+    one = colors.groups([r["id"] for r in recs], [{"owners": [r["id"] for r in recs]}])
+    owners = {one[r["id"]]: r for r in recs}
+    got = colors.assign(owners, {}, 24, {}, {})
+    assert len(owners) == 1 and len(set(got.values())) == 1

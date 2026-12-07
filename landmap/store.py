@@ -22,15 +22,19 @@ is never asked twice) and fetch() raises; `upload` sends it later.
 Registry copies (docs/DATA.md "Source store") are saved through Chrome under session URLs, so they are named
 and looked up by what they hold: a page image by its deed (or plan sheet) id and image page, a search page
 by the search form's fields as submitted. Their rows carry `deed`, `image_page` and `query`, and go in
-data/manifest/registry-<today's lot id>.jsonl.
+data/manifest/registry-<today's lot id>.jsonl. A document the registry serves as one multi-page file (a TIFF
+in its TIF download) is saved whole, as served (`add --document`); the tools read one image per page, so one
+TIFF per page is derived from it, pixel for pixel. A derived page is not a saved copy: its row names the
+document's store path in `derived_from`, and the document's row gives its number of `pages`.
 
 CLI:
   .venv/bin/python -m landmap.store add <file> <url> <group> --dataset <id> --title <title> [--sheet <id>]
   .venv/bin/python -m landmap.store add <file> <url> registry-<lot> --dataset <id> --title <title>
-                                        (--deed <deed or plan sheet id> --image-page <n> | --query '<json>')
+                                        (--deed <deed or plan sheet id> (--image-page <n> | --document)
+                                         | --query '<json>')
   .venv/bin/python -m landmap.store get <url>
   .venv/bin/python -m landmap.store where [<url>]
-  .venv/bin/python -m landmap.store where (--deed <id> --image-page <n> | --query '<json>')
+  .venv/bin/python -m landmap.store where (--deed <id> (--image-page <n> | --document) | --query '<json>')
   .venv/bin/python -m landmap.store upload
   .venv/bin/python -m landmap.store verify [--download | --local]
   .venv/bin/python -m landmap.store evict (--older-than DAYS | --all | --to-cap [--cap-gb GB])
@@ -62,6 +66,8 @@ LEDGER_NAME = "ledger.jsonl"
 USER_AGENT = "cambridge-land-ownership-history harvest (one request every 5 s; each URL fetched once)"
 ROW_FIELDS = ("url", "fetched_at", "sha256", "bytes", "store_path", "dataset", "sheet", "title", "via")
 REGISTRY_FIELDS = ("deed", "image_page", "query")  # registry copies only (docs/DATA.md "Manifest")
+DOCUMENT_FIELDS = ("pages", "derived_from")  # a registry document saved whole, and the pages derived from it
+DOCUMENT_STEM = "document"  # registry/<dataset>/<deed id>/document.<extension as served>
 REGISTRY_GROUP = "registry-"  # registry-<today's lot id>: the copies saved while walking that lot's chain
 SEARCH_DATASET = "registry-search"
 # The dataset a page image belongs in, by the prefix of its deed id (or plan sheet id): docs/DATA.md "Ids".
@@ -205,7 +211,8 @@ class Store:
     def lookup_registry(self, deed: str | None = None, image_page: int | None = None,
                         query: dict | None = None) -> dict | None:
         """A registry copy by what it holds, as the site's session URLs cannot find it: a page image by deed
-        (or plan sheet) id and image page, a search page by its query. Newest manifest row, else ledger row."""
+        (or plan sheet) id and image page, a document saved whole by its deed id with no image page, a search
+        page by its query. Newest manifest row, else ledger row."""
         if (query is None) == (deed is None):
             raise ValueError("look a registry copy up by deed and image page, or by query")
 
@@ -349,6 +356,9 @@ class Store:
             if image_page is not None:
                 image_page = int(image_page)
             rel_want = self.registry_path(group, dataset, path.name, deed, image_page, query)
+            if image_page is not None and _frames(path) > 1:
+                raise ValueError(f"{path.name} holds {_frames(path)} pages: save the document whole with --document, "
+                                 f"and its pages are derived from it")
             hit = self.lookup_registry(deed=deed, image_page=image_page, query=query)
             if hit is not None:
                 what = f"{deed} image page {image_page}" if query is None else f"the search {json.dumps(query)}"
@@ -383,6 +393,97 @@ class Store:
         self._record(group, row)
         self._send(row)
         return Result(self.root / rel, row, requested=False)
+
+    def add_document(self, path: Path, url: str, group: str, dataset: str, title: str, deed: str,
+                     fetched_at: str | None = None) -> list[dict]:
+        """Register a document the registry served as one multi-page file (a TIFF from its TIF download), saved
+        through the Claude in Chrome extension: the saved copy is that file whole, as served, at
+        registry/<dataset>/<deed id>/document.<extension>, its row carrying `pages`. The tools read one image
+        per page, so page n is derived from frame n at p<nn>.tif (LZW TIFF, the frame's mode and dpi), reloaded
+        and compared pixel for pixel, its row carrying `derived_from`, the document's store path. A page
+        already listed for the deed (split before this rule) keeps its file when its pixels are frame n's, and
+        its row is rewritten as derived in place. Refused, with nothing written, when the document is already
+        saved or a listed page's pixels differ. Returns the document's row, then the page rows in page order."""
+        from PIL import Image
+
+        path = Path(path).resolve()
+        page_one = self.registry_path(group, dataset, path.name, deed, 1, None)  # checks group, deed, dataset
+        rel = f"{page_one.rsplit('/', 1)[0]}/{DOCUMENT_STEM}{Path(path.name).suffix}"
+        hit = self.lookup_registry(deed=deed, image_page=None)
+        if hit is not None:
+            raise ValueError(f"already saved: {deed}'s document -> {hit['store_path']}")
+        body = path.read_bytes()
+        frames = []
+        with Image.open(path) as im:
+            for i in range(getattr(im, "n_frames", 1)):
+                im.seek(i)
+                frames.append((im.copy(), im.info.get("dpi")))
+        pages = len(frames)
+        listed = {int(r["image_page"]): r for r in self.all_rows()
+                  if r.get("deed") == deed and r.get("image_page") is not None}
+        extra = sorted(n for n in listed if n > pages)
+        if extra:
+            raise ValueError(f"{deed} has listed image pages {extra}, but the document has {pages} pages")
+        for n, row in listed.items():
+            if row.get("derived_from") not in (None, rel):
+                raise ValueError(f"{row['store_path']} is derived from {row['derived_from']}, not {rel}")
+            with Image.open(self.path(row)) as old:
+                old.load()
+                if not _same_pixels(old, frames[n - 1][0]):
+                    raise ValueError(f"{row['store_path']} does not hold the pixels of frame {n} of {path.name}; "
+                                     f"nothing written")
+        dest = self.root / rel
+        if dest.exists() and _sha256_file(dest) != _sha256(body):
+            raise ValueError(f"{dest} already holds other bytes that no row lists; the store is never "
+                             f"overwritten, so look at that file first")
+        if not dest.exists():
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            tmp = dest.with_name(dest.name + ".part")
+            shutil.copyfile(path, tmp)
+            tmp.rename(dest)
+        when = fetched_at or _utc(path.stat().st_mtime)
+        doc = _row(url, when, body, rel, dataset, None, title, "chrome") | {
+            "deed": deed, "image_page": None, "query": None, "pages": pages, "derived_from": None}
+        self._record(group, doc)
+        self._send(doc)
+        out = [doc]
+        for n, (frame, dpi) in enumerate(frames, start=1):
+            page_title = f"{title}: image page {n} of {pages}, derived from frame {n} of {rel} (not a saved copy)"
+            old = listed.get(n)
+            if old is not None:
+                new = old | {"fetched_at": when, "title": page_title, "pages": None, "derived_from": rel}
+                if new != old:
+                    self._rewrite(old, new)
+                out.append(new)
+                continue
+            prel = self.registry_path(group, dataset, "p.tif", deed, n, None)
+            pdest = self.root / prel
+            if pdest.exists():
+                raise ValueError(f"{pdest} already exists and no row lists it; the store is never overwritten")
+            tmp = pdest.with_name(pdest.name + ".part")
+            frame.save(tmp, format="TIFF", compression="tiff_lzw", **({"dpi": dpi} if dpi else {}))
+            with Image.open(tmp) as back:
+                back.load()
+                if not _same_pixels(back, frame):
+                    tmp.unlink()
+                    raise StoreError(f"{prel}: the derived page's pixels differ from frame {n}")
+            tmp.rename(pdest)
+            row = _row(url, when, pdest.read_bytes(), prel, dataset, None, page_title, "chrome") | {
+                "deed": deed, "image_page": n, "query": None, "pages": None, "derived_from": rel}
+            self._record(group, row)
+            self._send(row)
+            out.append(row)
+        return out
+
+    def _rewrite(self, old: dict, new: dict) -> None:
+        """Replace a row, wherever it is listed (every manifest and the ledger), by its new form."""
+        files = sorted(self.manifest_dir.glob("*.jsonl")) if self.manifest_dir.is_dir() else []
+        for p in files + [self.root / LEDGER_NAME]:
+            rows = _read_jsonl(p)
+            if any(r == old for r in rows):
+                tmp = p.with_name(p.name + ".part")
+                tmp.write_text("".join(_jsonl_line(new if r == old else r) for r in rows), encoding="utf-8")
+                tmp.rename(p)
 
     def _free_path(self, group: str, dataset: str, name: str, body: bytes) -> str:
         """<group>/<dataset>/<name>; a different file already at that path keeps it, and this one
@@ -739,9 +840,31 @@ def _read_jsonl(p: Path) -> list[dict]:
 def _append_jsonl(p: Path, row: dict) -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
     with open(p, "a", encoding="utf-8") as f:
-        # a registry row carries deed, image_page and query too; other rows keep the fields they always had
+        # a registry row carries deed, image_page and query too, and a registry document and its derived pages
+        # pages and derived_from; other rows keep the fields they always had
         keys = ROW_FIELDS + (REGISTRY_FIELDS if any(k in row for k in REGISTRY_FIELDS) else ())
-        f.write(json.dumps({k: row.get(k) for k in keys}, ensure_ascii=False) + "\n")
+        keys += DOCUMENT_FIELDS if any(k in row for k in DOCUMENT_FIELDS) else ()
+        f.write(_jsonl_line({k: row.get(k) for k in keys}))
+
+
+def _jsonl_line(row: dict) -> str:
+    return json.dumps(row, ensure_ascii=False) + "\n"
+
+
+def _frames(path: Path) -> int:
+    """The number of images in a file (a multi-page TIFF's pages); 1 for anything PIL cannot open."""
+    from PIL import Image, UnidentifiedImageError
+
+    try:
+        with Image.open(path) as im:
+            return getattr(im, "n_frames", 1)
+    except (UnidentifiedImageError, OSError):
+        return 1
+
+
+def _same_pixels(a, b) -> bool:
+    """Two PIL images with the same size, mode and pixels."""
+    return a.size == b.size and a.mode == b.mode and a.tobytes() == b.tobytes()
 
 
 def _query(text: str) -> dict:
@@ -775,6 +898,9 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--image-page", dest="image_page", type=int, help="registry page image: its page, from 1")
         p.add_argument("--query", type=_query, help="registry search page: the form's fields as submitted, "
                                                     "a JSON object keyed by their labels on the page")
+        p.add_argument("--document", action="store_true",
+                       help="with --deed: the whole document as the registry served it (a multi-page TIFF), "
+                            "from which one TIFF per page is derived")
 
     registry_args(a)
     g = sub.add_parser("get", help="print the saved copy of a URL on disk, restoring it from the bucket if needed")
@@ -800,6 +926,21 @@ def main(argv: list[str] | None = None) -> int:
     store = Store()
 
     try:
+        if args.cmd == "add" and args.document:
+            if args.deed is None or args.image_page is not None or args.query is not None or args.sheet:
+                print("--document goes with --deed only: the whole document, whose pages are derived from it",
+                      file=sys.stderr)
+                return 2
+            try:
+                rows = store.add_document(Path(args.file), args.url, args.group, args.dataset, args.title, args.deed)
+            except ValueError as err:
+                print(str(err), file=sys.stderr)
+                return 1
+            n = rows[0]["pages"]
+            print(f"added {rows[0]['store_path']} sha256 {rows[0]['sha256']} ({n} {'page' if n == 1 else 'pages'})")
+            for r in rows[1:]:
+                print(f"  page {r['image_page']}: {r['store_path']} sha256 {r['sha256']}, derived")
+            return 0
         if args.cmd == "add":
             try:
                 res = store.add(Path(args.file), args.url, args.group, args.dataset, args.title, args.sheet,
@@ -866,11 +1007,14 @@ def main(argv: list[str] | None = None) -> int:
         print(str(err), file=sys.stderr)
         return 1
     if args.cmd == "where":
-        if args.deed is not None or args.image_page is not None or args.query is not None:
+        if args.deed is not None or args.image_page is not None or args.query is not None or args.document:
             if args.url:
                 print("give a URL, or --deed and --image-page, or --query; not both", file=sys.stderr)
                 return 2
-            if args.query is None and (args.deed is None or args.image_page is None):
+            if args.document and (args.deed is None or args.image_page is not None or args.query is not None):
+                print("a registry document is looked up by --deed and --document together", file=sys.stderr)
+                return 2
+            if args.query is None and not args.document and (args.deed is None or args.image_page is None):
                 print("a registry page image is looked up by --deed and --image-page together", file=sys.stderr)
                 return 2
             try:

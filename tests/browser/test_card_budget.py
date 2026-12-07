@@ -69,8 +69,9 @@ def test_a_lot_click_fetches_one_small_cell_file_never_an_eras_whole_files(app, 
     assert sum(n for _, n in got) <= BUDGET, (SEED, got)
 
     # stepping the era and opening a source with the card open fetch no era's sources, notes or details
-    page.locator("#owner-card .card-row .card-source").first.click()
+    page.locator("#owner-card .card-row[data-era='today'] .card-source").first.click()
     page.wait_for_function("!document.getElementById('source-panel').hidden")
+    assert page.evaluate("window.lotByLot.state.get().era") == "today"
     for _ in range(3):
         page.click("#era-previous")
         page.wait_for_function("document.querySelector('#owner-card .card-lot-section').dataset.ready === 'true'")
