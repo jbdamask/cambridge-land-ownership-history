@@ -163,16 +163,21 @@ def test_every_unit_of_a_condominium_is_listed(built, e):
     assert condos
     assert {lot for lot, p in shown.items() if p["shade"] == "condo"} == condos
     cls = e["property"]["property_class"]
+    key = lambda t: tuple("" if x is None else x for x in t)
     for lot in condos:
-        expected = sorted((_unit(e, r), _shown(e, r, "owner"), _shown(e, r, "co_owner")) for r in by_lot[lot]
-                          if _unit(e, r) and r[cls] not in e["condo_building_classes"] and _shown(e, r, "owner"))
+        expected = sorted(((_unit(e, r), _shown(e, r, "owner"), _shown(e, r, "co_owner")) for r in by_lot[lot]
+                           if _unit(e, r) and r[cls] not in e["condo_building_classes"]), key=key)
         units = b["sources"][shown[lot]["source"]]["units"]
-        assert sorted((u["unit"], u["name"], u["co_owner"]) for u in units) == expected, lot
+        assert sorted(((u["unit"], u["name"], u["co_owner"]) for u in units), key=key) == expected, lot
         assert len({u["source"] for u in units}) == len(units), f"{lot}: two units share a source id"
         for u in units:
             src = b["sources"][u["source"]]
             assert (src["unit"], src["name"], src["co_owner"]) == (u["unit"], u["name"], u["co_owner"])
-            assert [lot, u["unit"]] in b["owners"][f"{e['era']}:{u['name']}"]["units"]
+            if u["name"] is None:
+                assert b["notes"][u["note"]]["reason"] == today.NO_UNIT_NAME and u["note"] == u["source"]
+            else:
+                assert u["note"] is None
+                assert [lot, u["unit"]] in b["owners"][f"{e['era']}:{u['name']}"]["units"]
 
 
 def test_a_repeated_unit_id_takes_the_building_number(built):
@@ -248,8 +253,9 @@ def test_no_value_text_and_mailing_contacts_are_never_shown(built, e):
     assert not [v for v in texts if _is_mailing(v)]
 
 
-def test_a_unit_row_naming_no_owner_is_not_listed(built):
-    """A unit whose owner cell holds the copy's no-value text names no owner, so no owner is listed for it."""
+def test_a_unit_row_naming_no_owner_is_listed_with_no_owner_and_a_note(built):
+    """A unit whose owner cell holds the copy's no-value text names no owner: it is listed with name null and
+    a note, never with the text as its owner."""
     e = next(x for x in ERAS if x["property"]["no_value"])
     b = built["eras"][e["era"]]
     p = e["property"]
@@ -258,8 +264,10 @@ def test_a_unit_row_naming_no_owner_is_not_listed(built):
     shown = {f["properties"]["lot"]: f["properties"] for f in b["lots"]}
     for r in empty:
         lot = shown[r[p["lot_id"]]]
-        listed = [u["unit"] for u in b["sources"][lot["source"]]["units"]]
-        assert _unit(e, r) not in listed
+        [u] = [u for u in b["sources"][lot["source"]]["units"] if u["unit"] == _unit(e, r)]
+        assert u["name"] is None and u["note"] in b["notes"]
+        assert b["notes"][u["note"]]["reason"] == today.NO_UNIT_NAME
+        assert b["notes"][u["note"]]["searched"][0]["result"] == REASONS[today.NO_UNIT_NAME]
 
 
 def test_owners_come_from_the_owner_copy_never_the_address_file(built):

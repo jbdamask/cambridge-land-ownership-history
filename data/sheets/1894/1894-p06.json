@@ -1,0 +1,170 @@
+{
+  "sheet": "1894-p06",
+  "era": "1894",
+  "image": {
+    "width": 8151,
+    "height": 5190,
+    "sha256": "80962813952c9be8af9669c6471737013e3bb49279596b3aa85e87de2453c884"
+  },
+  "control_points": [
+    {
+      "px": 5956,
+      "py": 1918,
+      "x": 233714.829,
+      "y": 902514.806,
+      "intersection": "Harding St & Cambridge St",
+      "residual_m": 4.396
+    },
+    {
+      "px": 2772,
+      "py": 1680,
+      "x": 233328.256,
+      "y": 902580.521,
+      "intersection": "Elm St & Cambridge St",
+      "residual_m": 2.361
+    },
+    {
+      "px": 2900,
+      "py": 3100,
+      "x": 233329.247,
+      "y": 902401.585,
+      "intersection": "Columbia St & Lincoln St",
+      "residual_m": 3.791
+    },
+    {
+      "px": 3680,
+      "py": 4675,
+      "x": 233403.075,
+      "y": 902205.726,
+      "intersection": "Windsor St & Seckel St",
+      "residual_m": 4.624
+    },
+    {
+      "px": 913,
+      "py": 1510,
+      "x": 233097.955,
+      "y": 902619.712,
+      "intersection": "Prospect St & Cambridge St",
+      "residual_m": 0.965
+    },
+    {
+      "px": 453,
+      "py": 2625,
+      "x": 233029.765,
+      "y": 902488.578,
+      "intersection": "Prospect St & Hampshire St",
+      "residual_m": 0.586
+    },
+    {
+      "px": 6004,
+      "py": 3540,
+      "x": 233714.335,
+      "y": 902321.816,
+      "intersection": "Berkshire St & Marney St",
+      "residual_m": 7.136
+    },
+    {
+      "px": 7523,
+      "py": 2071,
+      "x": 233910.986,
+      "y": 902481.65,
+      "intersection": "Warren St & Cambridge St",
+      "residual_m": 0.438
+    },
+    {
+      "px": 2190,
+      "py": 1610,
+      "x": 233254.622,
+      "y": 902593.091,
+      "intersection": "Norfolk St & Cambridge St",
+      "residual_m": 0.718
+    },
+    {
+      "px": 5152,
+      "py": 1870,
+      "x": 233618.829,
+      "y": 902531.134,
+      "intersection": "Willow St & Cambridge St",
+      "residual_m": 0.88
+    },
+    {
+      "px": 1584,
+      "py": 1556,
+      "x": 233181.187,
+      "y": 902605.759,
+      "intersection": "Tremont St & Cambridge St #1",
+      "residual_m": 0.594
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.12393717993070412,
+      -0.010529719694825823,
+      233000.83643449727,
+      -0.010420387741690136,
+      -0.12141266716863856,
+      902811.6040746334
+    ],
+    "to_pixel": [
+      8.00909210763002,
+      -0.696385923916463,
+      -1237419.9584596814,
+      -0.6869362513644515,
+      -8.174991039221602,
+      7540533.8394164145
+    ]
+  },
+  "residual_m": 3.229,
+  "neatline_px": [
+    [
+      596,
+      345
+    ],
+    [
+      7586,
+      345
+    ],
+    [
+      7586,
+      4828
+    ],
+    [
+      596,
+      4828
+    ],
+    [
+      596,
+      345
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.0984577,
+          42.3746753
+        ],
+        [
+          -71.0990619,
+          42.3697772
+        ],
+        [
+          -71.0885485,
+          42.3690843
+        ],
+        [
+          -71.0879435,
+          42.3739824
+        ],
+        [
+          -71.0984577,
+          42.3746753
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-btu",
+  "placed_at": "2026-12-07"
+}

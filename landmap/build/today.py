@@ -8,8 +8,10 @@ of its rows has a PropertyClass listed in condo-classes.json; the owner field ne
 condominium building's own row (whose owner field holds the city's placeholder text) is never shown.
 An owner or co-owner value that starts with a prefix in data/city/mailing-contacts.json is a mailing contact,
 not an owner, and is read as empty (`mailing_contact`; every city era's build uses it).
+Every unit row of a condominium is listed on its card. A unit whose owner field is empty or a mailing contact
+is listed with name null and a note saying what its row holds, under the note id that is its source id.
 
-Each note (a fog lot, or a condominium with no unit owners) carries the reason code that says why, and its one
+Each note (a fog lot, a condominium with no unit rows, or a unit with no owner named) carries the reason code that says why, and its one
 searched entry, the property database, carries as its result that reason's sentence in data/gaps/reasons.json
 (docs/DATA.md "Gap log"): codes and wording are data, never code.
 
@@ -51,6 +53,7 @@ MAILING_CONTACTS = "city/mailing-contacts.json"
 AREAS = "areas/areas.geojson"
 REASONS = "gaps/reasons.json"
 NO_ROW, NO_NAME, NO_UNIT = "no_city_row", "no_name_on_city_row", "no_unit_row"  # codes in REASONS
+NO_UNIT_NAME = "no_name_on_unit_row"
 PROPERTY = re.compile(r"^city-property-fy(\d{4})$")
 PARCELS = re.compile(r"^city-parcels-fy(\d{4})$")
 BOUNDARY = "city-boundary"
@@ -227,8 +230,8 @@ class _Era:
         rec["sources"].append(sid)
         return oid
 
-    def _note(self, lot: str, text: str, reason: str) -> str:
-        nid = f"{self.era}:{lot}"
+    def _note(self, lot: str, text: str, reason: str, nid: str | None = None) -> str:
+        nid = nid or f"{self.era}:{lot}"
         self.notes[nid] = {"id": nid, "era": self.era, "text": text, "reason": reason, "searched": [{
             "dataset": self.prop["dataset"], "sheet": None, "query": None,
             "title": self.prop["title"], "url": self.prop["url"], "store_path": self.prop["store_path"],
@@ -258,14 +261,22 @@ class _Era:
             units = []
             for r in rows:
                 unit = self._unit(r)
-                name = self._owner_of(r)
-                if unit is None or r[cls] in condo_classes or name is None:
+                if unit is None or r[cls] in condo_classes:
                     continue
+                name = self._owner_of(r)
                 co = self._co_owner_of(r)
                 usid = self._unique(f"{sid}:{unit}", r)
                 self._source(usid, r, unit, name, co, self._address(r))
-                self._owner(name, co, usid, lot, unit)
-                units.append({"unit": unit, "name": name, "co_owner": co, "source": usid})
+                note = None
+                if name is None:
+                    # Listed with no owner named, never dropped; its note id is its source id.
+                    what = ("names only a mailing contact, not an owner" if _blank(self._cell(r, self.cols.owner))
+                            else "is empty")
+                    note = self._note(lot, f"No owner named: {label} has a row for unit {unit} of map-lot ID "
+                                           f"{lot}, and its owner field {what}.", NO_UNIT_NAME, nid=usid)
+                else:
+                    self._owner(name, co, usid, lot, unit)
+                units.append({"unit": unit, "name": name, "co_owner": co, "source": usid, "note": note})
             src["units"] = units
             base.update(shade="condo", source=sid, address=address)
             if not units:
@@ -313,7 +324,7 @@ def _reasons(data_dir: Path) -> dict[str, str]:
     if not p.is_file():
         raise SystemExit(f"{p} is missing: the today era's notes take their reasons from it")
     reasons = json.loads(p.read_text(encoding="utf-8"))["reasons"]
-    missing = [c for c in (NO_ROW, NO_NAME, NO_UNIT) if not (reasons.get(c) or "").strip()]
+    missing = [c for c in (NO_ROW, NO_NAME, NO_UNIT, NO_UNIT_NAME) if not (reasons.get(c) or "").strip()]
     if missing:
         raise SystemExit(f"{p} gives no sentence for {', '.join(missing)}")
     return reasons
@@ -418,6 +429,8 @@ def report(data_dir: Path, out_dir: Path, era: str = ERA) -> dict:
         "condominiums": shades.count("condo"),
         "fog": shades.count("fog"),
         "units": sum(len(sources[f"{era}:{lot}"].get("units", [])) for lot in condo_lots),
+        "units_with_no_owner_named": sum(1 for lot in condo_lots for u in sources[f"{era}:{lot}"].get("units", [])
+                                         if u["name"] is None),
         "owner_records": len(owners),
         "parcels_with_several_owners": sum(1 for f in lots if len(f["properties"]["owners"]) > 1),
         "condominiums_with_no_unit_rows": sum(1 for f in lots if f["properties"]["shade"] == "condo"
@@ -442,7 +455,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"owners: {r['owners']} (owner records: {r['owner_records']}; "
               f"parcels listing more than one owner: {r['parcels_with_several_owners']})")
         print(f"condominiums: {r['condominiums']} (with no unit rows: {r['condominiums_with_no_unit_rows']})")
-        print(f"units: {r['units']}")
+        print(f"units: {r['units']} (with no owner named: {r['units_with_no_owner_named']})")
         print(f"fog: {r['fog']}")
         total = r["owners"] + r["condominiums"] + r["fog"]
         print(f"owners + condominiums + fog = {total} ({'equals' if total == r['parcels'] else 'DIFFERS FROM'} parcels)")

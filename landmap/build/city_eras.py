@@ -158,7 +158,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  owners: {r['owners']} (owner records: {r['owner_records']}; "
                   f"parcels listing more than one owner: {r['parcels_with_several_owners']})")
             print(f"  condominiums: {r['condominiums']} (with no unit rows: {r['condominiums_with_no_unit_rows']})")
-            print(f"  units: {r['units']}")
+            print(f"  units: {r['units']} (with no owner named: {r['units_with_no_owner_named']})")
             print(f"  fog: {r['fog']}")
             print(f"  owners + condominiums + fog = {total} "
                   f"({'equals' if total == r['parcels'] else 'DIFFERS FROM'} parcels)")
