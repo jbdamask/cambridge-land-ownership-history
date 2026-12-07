@@ -150,7 +150,8 @@ class _Era:
     def _note(self, lot: str, text: str) -> str:
         nid = f"{ERA}:{lot}"
         self.notes[nid] = {"id": nid, "era": ERA, "text": text, "searched": [{
-            "dataset": self.prop["dataset"], "sheet": None, "title": self.prop["title"], "url": self.prop["url"]}]}
+            "dataset": self.prop["dataset"], "sheet": None, "query": None,
+            "title": self.prop["title"], "url": self.prop["url"], "store_path": self.prop["store_path"]}]}
         return nid
 
     def lot(self, lot: str, rows: list[dict], condo_classes: set[str]) -> dict:
@@ -222,8 +223,9 @@ def _areas(data_dir: Path) -> list[tuple[str, object]]:
 
 
 def _write_json(p: Path, obj) -> None:
+    """Built files are written compact (docs/DATA.md "Built files"): the browser downloads them, nobody diffs them."""
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    p.write_text(json.dumps(obj, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def build(data_dir: Path, store_dir: Path, out_dir: Path) -> None:
