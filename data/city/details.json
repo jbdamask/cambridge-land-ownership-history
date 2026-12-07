@@ -1,0 +1,62 @@
+{
+  "eras": [
+    {
+      "era": "today",
+      "file": null,
+      "lot_id": "GISID",
+      "pid": "PID",
+      "unit": "Unit",
+      "address": "Address",
+      "property_class": "PropertyClass",
+      "land_area": "LandArea",
+      "sale_date": "SaleDate",
+      "sale_date_format": "%Y-%m-%d %H:%M:%S.%f",
+      "book_page": "BookPage",
+      "fiscal_year": "YearOfAssessment",
+      "no_value": [
+        "NULL",
+        "/",
+        "1900-01-01 00:00:00.000"
+      ]
+    },
+    {
+      "era": "2020",
+      "file": null,
+      "lot_id": "GISID",
+      "pid": "PID",
+      "unit": "Unit",
+      "address": null,
+      "property_class": "PropertyClass",
+      "land_area": "LandArea",
+      "sale_date": "SaleDate",
+      "sale_date_format": "%m/%d/%Y",
+      "book_page": "Book/Page",
+      "fiscal_year": "YearOfAssessment",
+      "no_value": [
+        "None",
+        "/",
+        "01/01/1900"
+      ]
+    },
+    {
+      "era": "2014",
+      "file": "ASSESSING_PropertyDatabase_FY2015.csv",
+      "lot_id": "GISID",
+      "pid": "PID",
+      "unit": "Unit",
+      "address": "Address",
+      "property_class": "PropertyClass",
+      "land_area": "LandArea",
+      "sale_date": "SaleDate",
+      "sale_date_format": "%m/%d/%Y",
+      "book_page": "Book/Page",
+      "fiscal_year": "YearOfAssessment",
+      "no_value": [
+        "/",
+        "0/ 0",
+        "1/1/1900"
+      ]
+    }
+  ],
+  "note": "The lot's own details on the owner card (bead cambridge-land-ownership-history-arm.39; John, 2026-12-07: 'you would expect that I could click on a plot and get drill-down information like its address, when it was purchased, lot size, whatever.'). One entry per city era; each header is spelled as that era's saved copy spells it. file null is the era's own property copy (the one its owners come from); 2014 names the City GIS repository's FY2015 copy, the same dataset and assessment year as the portal copy, because the portal copy has no sale date or book and page column. A lot's details come from its rows (joined by lot_id only) that are not condominium units (unit blank or a no_value text): a building row, or a condominium's building row; a lot that is not a condominium and has only unit rows (townhouses sold one by one) gives every row's values. address null: the copy has no address column (the 2020 portal copy), and the card shows the lot's built address. LandArea is in square feet (the saved data dictionaries: 'Land area in square feet'); SaleDate is the 'Date of last deed transaction'. no_value lists the texts read as no value in every column read (cells are read with runs of spaces collapsed): NULL and / (no book and page; every CONDO-BLDG row of FY2027 holds NULL), 0/ 0 (7 FY2015 GIS rows, 6 of them condominium buildings), and the 1 January 1900 date the copies write where no sale date is known (668 FY2027 rows, 731 FY2021, 1,418 FY2015 GIS rows on 2026-12-07); None is the FY2021 portal copy's no-value text. Built on 2026-12-07 from the saved copies: today 12,853 lots, 12,809 with a land area and 9,865 with a sale; 2020 12,913, 12,868 and 10,108; 2014 13,004, 12,947 and about 12,090. No other column is read: never SalePrice, a value, a tax or an owner's mailing address."
+}
