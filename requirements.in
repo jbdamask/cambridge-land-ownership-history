@@ -1,0 +1,16 @@
+# Top-level packages. Compile requirements.txt from this file with:
+#   uv pip compile --python-version 3.15 requirements.in -o requirements.txt
+# Tests and the browser test (check 6)
+pytest
+playwright
+# Geometry, projections (EPSG:26986, the city's EPSG:2249) and hex tiles
+shapely
+pyproj
+numpy
+# Atlas sheets: line extraction, georeferencing, crops, downscaled copies
+opencv-python-headless
+Pillow
+# Harvest of saved copies (landmap.store)
+requests
+# Reading the city's shapefile downloads where no GeoJSON is offered
+pyshp

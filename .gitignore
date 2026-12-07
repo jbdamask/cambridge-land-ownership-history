@@ -5,3 +5,10 @@
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+
+# Python environment and built files, anchored to the repo root
+# (a bare build/ would also ignore the code folder landmap/build/)
+/.venv/
+/build/
+__pycache__/
+.pytest_cache/
