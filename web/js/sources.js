@@ -1,0 +1,392 @@
+// The source panel (rule 5) and the built files the owner card reads (docs/DATA.md "Built files").
+//
+// A source opens in the panel beside the map (app.el.sourcePanel, #source-panel), never in a new tab or
+// window. The panel shows the saved copy's link (served under app.store, "/store/") and the original URL.
+// It shows nothing about today's owners beyond the name (and unit) the city's row gives, the dataset and
+// the date.
+//
+//   init(app)        called once by card.js
+//   files(era)       resolves to that era's {sources, notes, owners} (sources.json, notes.json, owners.json),
+//                    each {} when the build has none; fetched once per era
+//   overlap()        resolves to build/overlap.json (rule 8 rows), {} when absent
+//   show(item)       opens the panel on an item. An item is a plain object:
+//                      {era, source: <source id>, unit: <unit or null>, feature: <lot properties or null>}
+//                                                       an owner's source (atlas, city or deed)
+//                      {era, note: <note id>, feature}  a fog note: every source searched, with what it found
+//                      {era, feature}                   ground with no source of its own: "not yet transcribed"
+//                                                       (the sheets, or the registry) or nothing on the ground
+//                    Resolves once the panel is drawn. The panel's data-era is the item's era.
+//   close()          hides the panel
+//   current()        the item on show, or null
+//   crop(path)       the URL of a crop (a repo path, served under "/")
+//   eraOf(id)        the era record of build/eras.json for an era id
+
+let app = null;
+let item = null;
+let token = 0;
+const cache = new Map(); // era -> Promise of {sources, notes, owners}
+let overlapPromise = null;
+
+async function fetchJSON(path) {
+  try {
+    const r = await fetch(path);
+    return r.ok ? r.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+export function files(era) {
+  if (!cache.has(era)) {
+    const base = `${app.build}eras/${encodeURIComponent(era)}/`;
+    cache.set(era, Promise.all(["sources", "notes", "owners"].map((n) => fetchJSON(`${base}${n}.json`)))
+      .then(([sources, notes, owners]) => ({sources: sources || {}, notes: notes || {}, owners: owners || {}})));
+  }
+  return cache.get(era);
+}
+
+export function overlap() {
+  if (!overlapPromise) overlapPromise = fetchJSON(`${app.build}overlap.json`).then((o) => o || {});
+  return overlapPromise;
+}
+
+export function crop(path) {
+  return path ? `/${String(path).replace(/^\/+/, "")}` : null;
+}
+
+export function eraOf(id) {
+  return app.eras.find((e) => e.era === id) || {era: id, label: id, kind: "", title: ""};
+}
+
+function storeUrl(storePath) {
+  return storePath ? `${app.store}${String(storePath).split("/").map(encodeURIComponent).join("/")}` : null;
+}
+
+function day(iso) {
+  return iso ? String(iso).slice(0, 10) : null;
+}
+
+// ---------- DOM ----------
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = text;
+  return node;
+}
+
+function fact(list, label, value) {
+  if (value === undefined || value === null || value === "") return;
+  list.append(el("dt", null, label), el("dd", null, String(value)));
+}
+
+function link(className, label, href, shown) {
+  // a link the user may follow on purpose; opening a source never follows it
+  const p = el("p", className);
+  p.append(el("span", "source-link-label", `${label}: `));
+  const a = el("a", null, shown || href);
+  a.href = href;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  p.append(a);
+  return p;
+}
+
+function links(box, {store_path: storePath, url, fetched_at: fetchedAt}) {
+  const saved = storeUrl(storePath);
+  if (saved) {
+    const p = link("source-saved", "Saved copy", saved, storePath);
+    if (fetchedAt) p.append(el("span", "source-fetched", ` (saved ${day(fetchedAt)})`));
+    box.append(p);
+  }
+  if (url) box.append(link("source-original", "Original", url));
+}
+
+function cropFigure(path, caption) {
+  const fig = el("figure", "source-crop");
+  const img = el("img");
+  img.src = crop(path);
+  img.alt = caption;
+  fig.append(img, el("figcaption", null, caption));
+  return fig;
+}
+
+async function imageSize(url) {
+  const img = new Image();
+  img.src = url;
+  try {
+    await img.decode();
+    return [img.naturalWidth, img.naturalHeight];
+  } catch {
+    return null;
+  }
+}
+
+const SVG = "http://www.w3.org/2000/svg";
+
+function svg(tag, attrs) {
+  const node = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+  return node;
+}
+
+// the sheet's web copy around the lot, with the traced lot outlined (or the name point marked)
+async function sheetView(s) {
+  if (!s.sheet_image) return null;
+  const url = `${app.build}${s.sheet_image}`;
+  const size = await imageSize(url);
+  if (!size) return null;
+  const scale = s.sheet_scale || 1;
+  const ring = (s.outline_px || []).map(([x, y]) => [x * scale, y * scale]);
+  const point = s.point_px ? [s.point_px[0] * scale, s.point_px[1] * scale] : null;
+  const pts = ring.length ? ring : point ? [point] : [];
+  let box = [0, 0, size[0], size[1]];
+  if (pts.length) {
+    const xs = pts.map((p) => p[0]);
+    const ys = pts.map((p) => p[1]);
+    const w = Math.max(...xs) - Math.min(...xs);
+    const h = Math.max(...ys) - Math.min(...ys);
+    const pad = Math.max(120, 0.6 * Math.max(w, h));
+    box = [Math.min(...xs) - pad, Math.min(...ys) - pad, w + 2 * pad, h + 2 * pad];
+  }
+  const view = svg("svg", {viewBox: box.join(" "), class: "source-sheet-view", role: "img",
+    "aria-label": `Sheet ${s.sheet}, with the lot outlined`});
+  view.append(svg("image", {href: url, x: 0, y: 0, width: size[0], height: size[1]}));
+  const stroke = Math.max(2, box[2] / 150);
+  if (ring.length) {
+    view.append(svg("polygon", {points: ring.map((p) => p.join(",")).join(" "), class: "source-outline",
+      "stroke-width": stroke}));
+  } else if (point) {
+    view.append(svg("circle", {cx: point[0], cy: point[1], r: stroke * 5, class: "source-outline",
+      "stroke-width": stroke}));
+  }
+  const fig = el("figure", "source-sheet");
+  fig.append(view, el("figcaption", null, ring.length ? "The traced lot, outlined on the sheet"
+    : point ? "Where the sheet writes the name" : "The sheet"));
+  return fig;
+}
+
+// ---------- what each kind of source shows ----------
+
+async function atlasSource(box, s) {
+  const dl = el("dl", "source-facts");
+  fact(dl, "Atlas", s.title);
+  fact(dl, "Sheet", s.sheet);
+  fact(dl, "Plate", s.plate);
+  box.append(dl);
+  const view = await sheetView(s);
+  if (view) box.append(view);
+  if (s.key) {
+    box.append(cropFigure(s.key.crop, "The name, on the atlas's key page"));
+    if (s.crop) box.append(cropFigure(s.crop, "The lot's printed number, on the plate"));
+  } else if (s.crop) {
+    box.append(cropFigure(s.crop, "The name, as the sheet writes it"));
+  }
+  box.append(el("h4", "source-copies", "The sheet"));
+  links(box, s);
+  if (s.key) {
+    box.append(el("h4", "source-copies", `The key page: ${s.key.title || s.key.sheet}`));
+    links(box, s.key);
+  }
+}
+
+function cityRow(dl, s, lot, unit) {
+  fact(dl, "Map-lot", s.map_lot || lot);
+  if (unit) {
+    fact(dl, "Unit", unit.unit);
+    fact(dl, "Owner", unit.name === null ? "No owner named" : unit.name);
+    fact(dl, "Co-owner", unit.co_owner);
+  } else if (!s.units) {
+    fact(dl, "Unit", s.unit);
+    fact(dl, "Owner", s.name);
+    fact(dl, "Co-owner", s.co_owner);
+  }
+}
+
+function citySource(box, s, it) {
+  const era = eraOf(s.era);
+  const dl = el("dl", "source-facts");
+  fact(dl, "Dataset", s.title);
+  fact(dl, "Fiscal year", s.fiscal_year);
+  fact(dl, "Owners as of", era.as_of);
+  const lot = it.feature ? it.feature.lot : null;
+  const unit = it.unit && s.units ? s.units.find((u) => u.unit === it.unit) : null;
+  cityRow(dl, s, lot, unit);
+  box.append(dl);
+  if (s.units && !unit) {
+    box.append(el("h4", null, "Every unit, as the city designates it"));
+    const ul = el("ul", "source-units");
+    for (const u of s.units) {
+      const li = el("li", "source-unit");
+      li.dataset.unit = u.unit;
+      li.append(el("span", "source-unit-unit", `Unit ${u.unit}: `),
+        el("span", "source-unit-name", u.name === null ? "No owner named" : u.name));
+      if (u.co_owner) li.append(el("span", "source-unit-co", `, ${u.co_owner}`));
+      ul.append(li);
+    }
+    box.append(ul);
+  }
+  links(box, s);
+}
+
+function lineText(line) {
+  if (!line) return null;
+  const by = line.deeds && line.deeds.length ? `, the same premises by ${line.deeds.join(", ")}` : "";
+  if (line.kind === "city") return `The ${line.era} city parcel ${line.lot}${by}`;
+  if (line.kind === "atlas") return `The traced ${line.era} atlas lot ${line.lot}${by}`;
+  if (line.kind === "plan") return `The traced lot ${line.lot} on the recorded plan ${line.sheet}${by}`;
+  return null;
+}
+
+function deedSource(box, s, it) {
+  const dl = el("dl", "source-facts");
+  fact(dl, "Registry", s.title);
+  if (s.book || s.page) fact(dl, "Book and page", `Book ${s.book}, page ${s.page}`);
+  fact(dl, "Certificate", s.certificate);
+  fact(dl, "Recorded", s.recorded);
+  fact(dl, "Grantor", (s.grantors || []).join("; "));
+  fact(dl, "Grantee", (s.grantees || []).join("; "));
+  fact(dl, "Lot line", lineText(it.feature && it.feature.line));
+  box.append(dl);
+  const crops = s.crops || {};
+  for (const [field, caption] of [["grantees", "The grantee, as the deed spells it"], ["grantors", "The grantor"],
+    ["recorded", "The recording date"], ["book_page", "The book and page"]]) {
+    for (const path of crops[field] || []) box.append(cropFigure(path, caption));
+  }
+  for (const [i, image] of (s.images || []).entries()) {
+    const fig = el("figure", "source-page");
+    const img = el("img");
+    img.src = `${app.build}${image}`;
+    img.alt = `Page ${i + 1} of the deed`;
+    fig.append(img, el("figcaption", null, `Page ${i + 1}`));
+    box.append(fig);
+  }
+  links(box, s);
+}
+
+function noteBody(box, note) {
+  box.append(el("p", "source-note-text", note.text));
+  box.append(el("h4", null, "Sources searched"));
+  const ol = el("ol", "source-searched");
+  for (const s of note.searched || []) {
+    const li = el("li");
+    li.append(el("p", "source-searched-title", s.title));
+    if (s.result) li.append(el("p", "source-searched-result", s.result));
+    links(li, s);
+    ol.append(li);
+  }
+  box.append(ol);
+}
+
+function groundBody(box, it, era) {
+  const f = it.feature;
+  if (f && f.shade === "not_yet_transcribed") {
+    if (f.registry) {
+      box.append(el("p", null, `Not yet transcribed: ${era.title} holds the deeds for this ground; nobody has read them yet.`));
+      const dl = el("dl", "source-facts");
+      fact(dl, "Today's lot", f.chain);
+      fact(dl, "Last deed, as the city gives it", f.registry.book_page || "none given");
+      fact(dl, "Waiting on deed", f.registry.deed);
+      box.append(dl);
+    } else {
+      box.append(el("p", null, `Not yet transcribed: ${sheetsCover(f.sheets)} this ground (${era.title}); nobody has read the names on it yet.`));
+    }
+  } else {
+    box.append(el("p", null, `Nothing in the ${era.label} era is drawn on this ground.`));
+  }
+}
+
+// "sheet 1873-p01 covers" or "sheets ... cover": the sheets named, with the verb that agrees
+export function sheetsCover(sheets) {
+  const list = sheets || [];
+  if (!list.length) return "placed sheets cover";
+  return list.length === 1 ? `sheet ${list[0]} covers` : `sheets ${list.join(", ")} cover`;
+}
+
+// ---------- the panel ----------
+
+export async function show(it) {
+  item = it;
+  const mine = ++token;
+  const panel = app.el.sourcePanel;
+  const era = eraOf(it.era);
+  const {sources, notes} = await files(it.era);
+  if (mine !== token) return;
+  const box = el("div", "source-body");
+  const head = el("header", "source-head");
+  const close = el("button", "source-close", "Close");
+  close.type = "button";
+  close.setAttribute("aria-label", "Close the source");
+  close.addEventListener("click", () => closePanel());
+  head.append(el("h3", "source-title", `Source, ${era.label}`), close);
+
+  const s = it.source ? sources[it.source] : null;
+  if (s) {
+    if (s.kind === "atlas") await atlasSource(box, s);
+    else if (s.kind === "deed") deedSource(box, s, it);
+    else citySource(box, s, it);
+  } else if (it.note && notes[it.note]) {
+    noteBody(box, notes[it.note]);
+  } else {
+    groundBody(box, it, era);
+  }
+  if (mine !== token) return;
+  panel.replaceChildren(head, box);
+  panel.dataset.era = it.era;
+  panel.dataset.source = it.source || "";
+  panel.dataset.note = it.note || "";
+  panel.hidden = false;
+  panel.scrollTop = 0;
+}
+
+function closePanel() {
+  item = null;
+  token++;
+  app.el.sourcePanel.hidden = true;
+  app.el.sourcePanel.replaceChildren();
+}
+
+export function close() {
+  closePanel();
+}
+
+export function current() {
+  return item;
+}
+
+const STYLE = `
+#source-panel { flex: 1 1 45%; min-height: 120px; }
+#source-panel .source-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+#source-panel .source-title { margin: 0 0 6px; font-size: 18px; }
+#source-panel .source-close, #owner-card .card-close { font: inherit; font-size: 14px; color: var(--ink);
+  background: var(--highlight); border: 1px solid var(--ink-soft); cursor: pointer; padding: 1px 8px; }
+#source-panel .source-facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 0 0 8px; }
+#source-panel .source-facts dt { font-weight: 700; color: var(--ink-soft); }
+#source-panel .source-facts dd { margin: 0; overflow-wrap: anywhere; }
+#source-panel figure { margin: 6px 0; }
+#source-panel figcaption { font-size: 13px; color: var(--ink-soft); }
+#source-panel .source-sheet-view { display: block; width: 100%; height: auto; max-height: 320px;
+  background: var(--highlight); border: 1px solid var(--ink-soft); }
+#source-panel .source-outline { fill: none; stroke: var(--owner-0); }
+#source-panel .source-crop img, #source-panel .source-page img { display: block; max-width: 100%;
+  border: 1px solid var(--ink-soft); background: var(--highlight); }
+#source-panel h4 { margin: 8px 0 2px; font-size: 14px; }
+#source-panel p { margin: 2px 0; }
+#source-panel a { color: var(--ink); overflow-wrap: anywhere; }
+#source-panel .source-link-label { font-weight: 700; }
+#source-panel .source-fetched { font-size: 13px; color: var(--ink-soft); }
+#source-panel .source-searched { padding-left: 18px; }
+#source-panel .source-searched li { margin-bottom: 6px; }
+#source-panel .source-searched-title { font-weight: 700; }
+#source-panel .source-units { padding-left: 18px; margin: 2px 0 8px; }
+`;
+
+export function init(a) {
+  app = a;
+  if (!document.getElementById("sources-style")) {
+    const style = el("style");
+    style.id = "sources-style";
+    style.textContent = STYLE;
+    document.head.append(style);
+  }
+}
