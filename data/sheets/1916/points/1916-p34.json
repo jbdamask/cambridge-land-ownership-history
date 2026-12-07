@@ -1,0 +1,89 @@
+{
+  "sheet": "1916-p34",
+  "era": "1916",
+  "image": {
+    "width": 8527,
+    "height": 5410,
+    "sha256": "f53d41bfd3311724eb1bd821b2ec7e10d89e97b0619871e2a5b5ee039548f59f"
+  },
+  "control_points": [
+    {
+      "px": 6400,
+      "py": 1485,
+      "x": 229672.532,
+      "y": 902777.767,
+      "intersection": "Coolidge Ave & Mt Auburn St",
+      "residual_m": 3.74
+    },
+    {
+      "px": 6335,
+      "py": 2150,
+      "x": 229807.925,
+      "y": 902758.369,
+      "intersection": "Mt Auburn St & Fresh Pond Pkwy",
+      "residual_m": 0.744
+    },
+    {
+      "px": 7070,
+      "py": 1020,
+      "x": 229586.53,
+      "y": 902912.166,
+      "intersection": "Brattle St & Fresh Pond Pkwy",
+      "residual_m": 1.313
+    },
+    {
+      "px": 7212,
+      "py": 1427,
+      "x": 229669.167,
+      "y": 902933.742,
+      "intersection": "Brattle St & Lexington Ave",
+      "residual_m": 2.608
+    },
+    {
+      "px": 7364,
+      "py": 1961,
+      "x": 229773.284,
+      "y": 902961.455,
+      "intersection": "Brattle St & Lakeview Ave",
+      "residual_m": 0.893
+    },
+    {
+      "px": 7503,
+      "py": 2447,
+      "x": 229870.372,
+      "y": 902987.086,
+      "intersection": "Brattle St & Elmwood Ave",
+      "residual_m": 1.271
+    },
+    {
+      "px": 6385,
+      "py": 1645,
+      "x": 229709.846,
+      "y": 902770.939,
+      "intersection": "Coolidge Hill Rd & Mt Auburn St #1",
+      "residual_m": 2.597
+    }
+  ],
+  "neatline_px": [
+    [
+      1022,
+      400
+    ],
+    [
+      7934,
+      396
+    ],
+    [
+      7927,
+      5035
+    ],
+    [
+      1025,
+      5025
+    ],
+    [
+      1022,
+      400
+    ]
+  ]
+}

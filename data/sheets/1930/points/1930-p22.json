@@ -1,0 +1,145 @@
+{
+  "sheet": "1930-p22",
+  "era": "1930",
+  "image": {
+    "width": 8792,
+    "height": 5406,
+    "sha256": "b672f473d951150dbb0f564959921048256f077691618c0b897c2ad469ab5cd2"
+  },
+  "control_points": [
+    {
+      "px": 3832,
+      "py": 1160,
+      "x": 230830.869,
+      "y": 902926.321,
+      "intersection": "Brattle St & Hawthorn St",
+      "residual_m": 2.218
+    },
+    {
+      "px": 2037,
+      "py": 1617,
+      "x": 230607.395,
+      "y": 903032.513,
+      "intersection": "Brattle St & Brown St",
+      "residual_m": 1.148
+    },
+    {
+      "px": 2470,
+      "py": 2818,
+      "x": 230554.744,
+      "y": 902876.736,
+      "intersection": "Brown St & Foster St",
+      "residual_m": 2.684
+    },
+    {
+      "px": 4603,
+      "py": 893,
+      "x": 230928.354,
+      "y": 902893.759,
+      "intersection": "Brattle St & Ash St",
+      "residual_m": 4.182
+    },
+    {
+      "px": 6154,
+      "py": 761,
+      "x": 231103.626,
+      "y": 902774.6,
+      "intersection": "Brattle St & Hilliard St",
+      "residual_m": 1.951
+    },
+    {
+      "px": 6725,
+      "py": 905,
+      "x": 231151.132,
+      "y": 902710.964,
+      "intersection": "Brattle St & Story St",
+      "residual_m": 3.279
+    },
+    {
+      "px": 4410,
+      "py": 2673,
+      "x": 230768.22,
+      "y": 902725.807,
+      "intersection": "Mt Auburn St & Hawthorn St",
+      "residual_m": 3.726
+    },
+    {
+      "px": 4970,
+      "py": 2367,
+      "x": 230845.021,
+      "y": 902710.863,
+      "intersection": "Mt Auburn St & Ash St",
+      "residual_m": 2.484
+    },
+    {
+      "px": 5868,
+      "py": 2163,
+      "x": 230954.283,
+      "y": 902657.221,
+      "intersection": "Mt Auburn St & Hilliard St",
+      "residual_m": 2.224
+    },
+    {
+      "px": 6400,
+      "py": 2041,
+      "x": 231018.514,
+      "y": 902625.751,
+      "intersection": "Mt Auburn St & Story St",
+      "residual_m": 2.79
+    },
+    {
+      "px": 6666,
+      "py": 1990,
+      "x": 231053.749,
+      "y": 902608.529,
+      "intersection": "Mt Auburn St & University Rd",
+      "residual_m": 1.24
+    },
+    {
+      "px": 2572,
+      "py": 1596,
+      "x": 230665.887,
+      "y": 902989.759,
+      "intersection": "Brattle St & Willard St",
+      "residual_m": 0.827
+    },
+    {
+      "px": 2959,
+      "py": 2625,
+      "x": 230620.063,
+      "y": 902855.061,
+      "intersection": "Foster St & Willard St",
+      "residual_m": 2.06
+    },
+    {
+      "px": 1600,
+      "py": 3110,
+      "x": 230440.039,
+      "y": 902914.046,
+      "intersection": "Sparks St & Foster St",
+      "residual_m": 3.313
+    }
+  ],
+  "neatline_px": [
+    [
+      1074,
+      341
+    ],
+    [
+      7976,
+      348
+    ],
+    [
+      7975,
+      5003
+    ],
+    [
+      1072,
+      4975
+    ],
+    [
+      1074,
+      341
+    ]
+  ]
+}
