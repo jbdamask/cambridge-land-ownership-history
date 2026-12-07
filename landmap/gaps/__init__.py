@@ -358,7 +358,11 @@ def check(gaps_dir: Path = GAPS_DIR, build_dir: Path = paths.BUILD_DIR) -> list[
         for nid in sorted(gaps[era]):
             what = gaps[era][nid]
             row = by_id.get(nid)
-            if row is None or status(row) != "open" or props(row).get("scope") not in NOTE_SCOPES:
+            # A partial era's fog outside its map has one note, gap-<era>-outside-map, and one area row
+            # (docs/DATA.md "Partial eras"); every other note has a lot or ground row.
+            scopes = ("area",) if nid.startswith("gap-") else NOTE_SCOPES
+            if row is None or status(row) != "open" or props(row).get("scope") not in scopes \
+                    or props(row).get("era") != era:
                 problems.append(f"{nid}: {what} in era {era} has no open row in the gap log")
                 continue
             note = notes.get(nid)
