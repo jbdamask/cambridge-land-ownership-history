@@ -98,6 +98,45 @@ def test_every_parcel_shows_an_owner_the_condominium_shade_or_fog_with_a_note(bu
             assert all(s["dataset"] and s["url"] for s in note["searched"])
 
 
+def test_every_note_carries_a_listed_reason_and_its_sentence_as_result(built):
+    """docs/DATA.md notes.json and "Gap log": the reason is a code in data/gaps/reasons.json, and the one
+    searched entry's result is that code's sentence, read from data."""
+    reasons = json.loads((DATA / "gaps" / "reasons.json").read_text(encoding="utf-8"))["reasons"]
+    rows = _csv_rows()
+    by_lot = {f["properties"]["lot"]: f["properties"] for f in built["lots"]}
+    assert built["notes"]
+    for nid, note in built["notes"].items():
+        assert note["reason"] in reasons, nid
+        assert [s["result"] for s in note["searched"]] == [reasons[note["reason"]]], nid
+        p = by_lot[nid.split(":", 1)[1]]
+        lot_rows = [r for r in rows if r["GISID"] == p["lot"]]
+        if p["shade"] == "condo":
+            assert note["reason"] == today.NO_UNIT, nid
+        elif not lot_rows:
+            assert note["reason"] == today.NO_ROW, nid
+        else:
+            assert note["reason"] == today.NO_NAME, nid
+    assert any(n["reason"] == today.NO_ROW for n in built["notes"].values()), "the fixture holds a lot with no row"
+
+
+def test_fixture_reasons_match_the_gap_log(built):
+    """The fixture's sentences are the gap log's own, so the fixture build writes what make build writes."""
+    real = json.loads((FIX.parent.parent / "data" / "gaps" / "reasons.json").read_text(encoding="utf-8"))["reasons"]
+    fixture = json.loads((DATA / "gaps" / "reasons.json").read_text(encoding="utf-8"))["reasons"]
+    for code in (today.NO_ROW, today.NO_NAME, today.NO_UNIT):
+        assert fixture[code] == real[code], code
+
+
+def test_build_stops_without_reasons_json(tmp_path):
+    data = tmp_path / "data"
+    for name in ("manifest", "city", "areas"):
+        (data / name).mkdir(parents=True)
+        for p in (DATA / name).iterdir():
+            (data / name / p.name).write_bytes(p.read_bytes())
+    with pytest.raises(SystemExit, match="reasons.json"):
+        today.build(data, STORE, tmp_path / "out")
+
+
 def test_every_owner_record_has_its_sources(built):
     for oid, rec in built["owners"].items():
         assert oid == f"today:{rec['name']}" and rec["era"] == "today"

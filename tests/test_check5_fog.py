@@ -56,10 +56,8 @@ def test_every_fog_lot_and_fog_ground_has_a_note_listing_the_sources_searched(bu
                 assert s["dataset"] and s["url"] and s["title"], (p["note"], s)
                 if e["kind"] == "deed":
                     assert s.get("deed") or s.get("query"), (p["note"], s)
-            # the today era's notes gain `reason` and `result` in bead cambridge-land-ownership-history-gs2
-            if e["era"] != today.ERA:
-                assert note["reason"], p["note"]
-                assert all(s["result"].strip() for s in note["searched"]), p["note"]
+            assert note["reason"], p["note"]
+            assert all(s["result"].strip() for s in note["searched"]), p["note"]
     assert fog["lot"] >= 2 and fog["ground"] >= 2, "the fixture holds fog lots and fog ground"
 
 

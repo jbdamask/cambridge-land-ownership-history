@@ -7,6 +7,10 @@ Parcels join to property rows by map-lot ID (parcels `ML`, rows `GISID`). A parc
 of its rows has a PropertyClass listed in condo-classes.json; the owner field never decides it, and a
 condominium building's own row (whose owner field holds the city's placeholder text) is never shown.
 
+Each note (a fog lot, or a condominium with no unit owners) carries the reason code that says why, and its one
+searched entry, the property database, carries as its result that reason's sentence in data/gaps/reasons.json
+(docs/DATA.md "Gap log"): codes and wording are data, never code.
+
 Writes (docs/DATA.md "Built files"): city.geojson, eras/today/lots.geojson, owners.json, sources.json,
 notes.json. Each owner keeps only its name and co-owner as the city spells them, with the dataset, fiscal
 year and fetch date as its source: no mailing address, value, sale price or deed (spec DECIDED on living
@@ -38,6 +42,8 @@ ERA = "today"
 MANIFEST = "manifest/city.jsonl"
 CONDO_CLASSES = "city/condo-classes.json"
 AREAS = "areas/areas.geojson"
+REASONS = "gaps/reasons.json"
+NO_ROW, NO_NAME, NO_UNIT = "no_city_row", "no_name_on_city_row", "no_unit_row"  # codes in REASONS
 PROPERTY = re.compile(r"^city-property-fy(\d{4})$")
 PARCELS = re.compile(r"^city-parcels-fy(\d{4})$")
 BOUNDARY = "city-boundary"
@@ -102,9 +108,10 @@ def _blank(v: str | None) -> str | None:
 
 # ---- building --------------------------------------------------------------
 class _Era:
-    def __init__(self, prop: dict, year: int):
+    def __init__(self, prop: dict, year: int, reasons: dict[str, str]):
         self.prop = prop  # the property database's manifest row
         self.year = year
+        self.reasons = reasons  # reason code -> sentence, from data/gaps/reasons.json
         self.owners: dict[str, dict] = {}
         self.sources: dict[str, dict] = {}
         self.notes: dict[str, dict] = {}
@@ -147,11 +154,12 @@ class _Era:
         rec["sources"].append(sid)
         return oid
 
-    def _note(self, lot: str, text: str) -> str:
+    def _note(self, lot: str, text: str, reason: str) -> str:
         nid = f"{ERA}:{lot}"
-        self.notes[nid] = {"id": nid, "era": ERA, "text": text, "searched": [{
+        self.notes[nid] = {"id": nid, "era": ERA, "text": text, "reason": reason, "searched": [{
             "dataset": self.prop["dataset"], "sheet": None, "query": None,
-            "title": self.prop["title"], "url": self.prop["url"], "store_path": self.prop["store_path"]}]}
+            "title": self.prop["title"], "url": self.prop["url"], "store_path": self.prop["store_path"],
+            "result": self.reasons[reason]}]}
         return nid
 
     def lot(self, lot: str, rows: list[dict], condo_classes: set[str]) -> dict:
@@ -179,13 +187,13 @@ class _Era:
             base.update(shade="condo", source=sid, address=_blank(bldg["Address"]))
             if not units:
                 base["note"] = self._note(lot, f"No unit owners found: {label} marks map-lot ID {lot} as a "
-                                               f"condominium building but has no unit row for it.")
+                                               f"condominium building but has no unit row for it.", NO_UNIT)
             return base
 
         named = [r for r in rows if _blank(r["Owner_Name"])]
         if not named:
-            why = "has no row for" if not rows else "names no owner on any row for"
-            base.update(shade="fog", note=self._note(lot, f"No owner found: {label} {why} map-lot ID {lot}."))
+            why, reason = ("has no row for", NO_ROW) if not rows else ("names no owner on any row for", NO_NAME)
+            base.update(shade="fog", note=self._note(lot, f"No owner found: {label} {why} map-lot ID {lot}.", reason))
             return base
 
         named.sort(key=lambda r: 1 if _blank(r["Unit"]) else 0)  # stable: rows without a unit first
@@ -208,6 +216,18 @@ class _Era:
         for oid, rec in self.owners.items():
             cos = self._co[oid]
             rec["co_owner"] = next(iter(cos)) if len(cos) == 1 else None
+
+
+def _reasons(data_dir: Path) -> dict[str, str]:
+    """data/gaps/reasons.json's sentences; the build stops when it is missing or lacks a code this module writes."""
+    p = data_dir / REASONS
+    if not p.is_file():
+        raise SystemExit(f"{p} is missing: the today era's notes take their reasons from it")
+    reasons = json.loads(p.read_text(encoding="utf-8"))["reasons"]
+    missing = [c for c in (NO_ROW, NO_NAME, NO_UNIT) if not (reasons.get(c) or "").strip()]
+    if missing:
+        raise SystemExit(f"{p} gives no sentence for {', '.join(missing)}")
+    return reasons
 
 
 def _areas(data_dir: Path) -> list[tuple[str, object]]:
@@ -245,7 +265,7 @@ def build(data_dir: Path, store_dir: Path, out_dir: Path) -> None:
     if areas and feats:
         points = [g.representative_point() for g in _to_map([shape(f["geometry"]) for f in feats])]
 
-    era = _Era(prop, year)
+    era = _Era(prop, year, _reasons(data_dir))
     done: dict[str, dict] = {}
     out_feats = []
     for i, f in enumerate(feats):
