@@ -102,7 +102,7 @@ def test_each_lot_in_a_transcribed_area_shows_its_checked_owner_or_fog(built):
     areas = _areas()
     done = shapely.union_all([areas[a] for a in _checks(era)["areas_done"]])
     want = {f["properties"]["lot"]: f["properties"] for f in _trans(era)
-            if done.contains(shape(f["geometry"]).representative_point())}
+            if f["properties"]["kind"] == "lot" and done.contains(shape(f["geometry"]).representative_point())}
     assert len(want) >= 4
     got = {f["properties"]["lot"]: f["properties"] for f in built[era]["lots"] if f["properties"]["kind"] == "lot"}
     assert set(got) == set(want)
@@ -159,16 +159,37 @@ def test_points_on_the_ground_show_the_right_shade(built):
     area = shapely.union_all([_areas()[a] for a in _checks(era)["areas_done"]])
     foot = shapely.union_all(list(_footprints(era).values()))
     city = shape(_load(built["dir"] / "city.geojson")["features"][0]["geometry"])
-    lots = shapely.union_all([shape(f["geometry"]) for f in _trans(era)])
+    lots = shapely.union_all([shape(f["geometry"]) for f in _trans(era) if f["properties"]["kind"] == "lot"])
+    named = [shape(f["geometry"]) for f in _name_points(era)]
     # a point under the sheet, outside the area; a point in the city that no sheet covers; a point in the
     # area that no lot covers
     beyond = foot.difference(area.buffer(1e-4)).representative_point()
     uncovered = city.difference(foot.buffer(1e-4)).representative_point()
-    bare = area.difference(lots.buffer(1e-5)).representative_point()
+    bare = area.difference(lots.buffer(1e-5)).difference(shapely.union_all(named).buffer(1e-5)).representative_point()
     assert [p["shade"] for p in _at(feats, beyond)] == ["not_yet_transcribed"]
     assert [p["shade"] for p in _at(feats, uncovered)] == ["fog"]
     assert [p["shade"] for p in _at(feats, bare)] == ["fog"]
-    assert built[era]["notes"][_at(feats, bare)[0]["note"]]["reason"] == "no_name_on_sheet"
+    ground = next(shape(f["geometry"]) for f in feats if f["properties"]["note"] == _at(feats, bare)[0]["note"])
+    written = any(ground.intersects(n) for n in named)  # a name with no lot line on the same piece of ground
+    assert built[era]["notes"][_at(feats, bare)[0]["note"]]["reason"] == \
+        ("no_lot_line_on_sheet" if written else "no_name_on_sheet")
+
+
+def test_ground_with_no_lot_and_no_name_says_so(tmp_path):
+    era = _done_era()
+    d = _copy_data(tmp_path)
+    tp = d / "transcription" / era / "lots.geojson"
+    fc = _load(tp)
+    fc["features"] = [f for f in fc["features"] if f["properties"]["kind"] == "lot"]
+    tp.write_text(json.dumps(fc), encoding="utf-8")
+    again = _build(d, tmp_path / "build")
+    fog_in = [f["properties"] for f in again[era]["lots"]
+              if f["properties"]["kind"] == "ground" and f["properties"]["shade"] == "fog" and f["properties"]["area"]]
+    assert fog_in
+    for p in fog_in:
+        note = again[era]["notes"][p["note"]]
+        assert note["reason"] == "no_name_on_sheet" and "no lot or name is drawn" in note["text"]
+        assert {s["result"] for s in note["searched"]} == {eras.NO_LOT_ON_GROUND}
 
 
 def test_a_checked_lot_outside_every_done_area_is_not_shown(built):
@@ -182,6 +203,65 @@ def test_a_checked_lot_outside_every_done_area_is_not_shown(built):
         hits = _at(feats, shape(f["geometry"]).representative_point())
         assert [h["shade"] for h in hits] == ["not_yet_transcribed"]
         assert hits[0]["sheets"] == [f["properties"]["sheet"]]
+
+
+def _name_points(era):
+    return [f for f in _trans(era) if f["properties"]["kind"] == "name_point"]
+
+
+def test_a_checked_name_point_shows_its_owner_with_a_source_over_fog(built):
+    era = _done_era()
+    b = built[era]
+    want = _name_points(era)
+    assert want, "the fixture holds a name point in a done area"
+    got = {f["properties"]["lot"]: f for f in b["lots"] if f["properties"]["kind"] == "name_point"}
+    assert set(got) == {f["properties"]["id"] for f in want}
+    for t in want:
+        tp, pt = t["properties"], shape(t["geometry"])
+        f = got[tp["id"]]
+        p = f["properties"]
+        # drawn where the sheet writes the name, as a point: no lot line is made up around it
+        assert f["geometry"]["type"] == "Point" and shape(f["geometry"]).equals_exact(pt, 1e-9)
+        assert p["shade"] == "owner" and p["owner"] == f"{era}:{tp['name']}" and p["owners"] == [p["owner"]]
+        assert p["area"] in _checks(era)["areas_done"] and p["note"] is None
+        rec = b["owners"][p["owner"]]
+        assert rec["name"] == tp["name"] and tp["id"] in rec["lots"] and p["source"] in rec["sources"]
+        src = b["sources"][p["source"]]
+        assert src["kind"] == "atlas" and src["sheet"] == tp["sheet"] and src["plate"]
+        assert src["crop"] == tp["crop"] and (DATA.parent / src["crop"]).is_file()
+        assert src["point_px"] == tp["point_px"] and src["outline_px"] is None
+        assert (built["dir"] / src["sheet_image"]).is_file() and 0 < src["sheet_scale"] <= 1
+        # the ground under it stays fog, and its note says the sheet writes the name there with no lot line
+        under = [q for q in _at(b["lots"], pt) if q["kind"] != "name_point"]
+        assert [(q["kind"], q["shade"]) for q in under] == [("ground", "fog")]
+        note = b["notes"][under[0]["note"]]
+        assert note["reason"] == "no_lot_line_on_sheet" and tp["name"] in note["text"]
+        mine = [s for s in note["searched"] if s["sheet"] == tp["sheet"]]
+        assert len(mine) == 1 and tp["name"] in mine[0]["result"]
+
+
+@pytest.mark.parametrize("why", ["failed", "area_not_done"])
+def test_a_name_point_not_passed_or_outside_done_areas_is_not_shown(tmp_path, why):
+    era = _done_era()
+    d = _copy_data(tmp_path)
+    cp = d / "checks" / f"{era}.json"
+    checks = _load(cp)
+    for t in _name_points(era):
+        tp = t["properties"]
+        if why == "failed":
+            checks["verdicts"].append({"lot": tp["id"], "reading": tp["reading"], "name": "fail", "line": None,
+                                       "checker": "test", "date": "2026-12-07", "note": "Test verdict."})
+        else:
+            checks["areas_done"] = []
+    cp.write_text(json.dumps(checks), encoding="utf-8")
+    again = _build(d, tmp_path / "build")
+    feats = again[era]["lots"]
+    assert not [f for f in feats if f["properties"]["kind"] == "name_point"]
+    for t in _name_points(era):
+        assert f"{era}:{t['properties']['name']}" not in again[era]["owners"]
+        hits = _at(feats, shape(t["geometry"]))
+        assert [(h["kind"], h["shade"]) for h in hits] == [("ground", "not_yet_transcribed")]
+        assert t["properties"]["sheet"] in hits[0]["sheets"]
 
 
 def test_areas_say_which_eras_they_are_done_in(built):

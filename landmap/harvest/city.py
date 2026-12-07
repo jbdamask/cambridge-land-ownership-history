@@ -66,6 +66,29 @@ FILES = [
      f"{GIS}/Address/Address_Points/ADDRESS_AddressPoints.geojson"),
     ("city-address-points", "Address Points README",
      f"{GIS}/Address/Address_Points/README.md"),
+    # The 2014 and 2020 eras (docs/DATA.md "Past city eras"), and today's neighborhoods for the gap log.
+    # Checked on 2026-12-07: the GIS repository lists Assessing/FY2015/FY2015_Parcels and
+    # Assessing/FY2021/FY2021_Parcels, and Boundary/CDD_Neighborhoods.
+    ("city-property-fy2015", "Cambridge Property Database FY2015 (CSV export, crnm-mw9n)",
+     f"{PORTAL}/api/views/crnm-mw9n/rows.csv?accessType=DOWNLOAD"),
+    ("city-property-fy2015", "Cambridge Property Database FY2015 (portal metadata, crnm-mw9n)",
+     f"{PORTAL}/api/views/crnm-mw9n.json"),
+    ("city-parcels-fy2015", "Assessing Parcels FY2015 (GeoJSON)",
+     f"{GIS}/Assessing/FY2015/FY2015_Parcels/ASSESSING_ParcelsFY2015.geojson"),
+    ("city-parcels-fy2015", "Assessing Parcels FY2015 data dictionary",
+     f"{GIS}/Assessing/FY2015/FY2015_Parcels/ASSESSING_ParcelsFY2015.md"),
+    ("city-property-fy2021", "Cambridge Property Database FY2021 (CSV export, k3sc-zkk7)",
+     f"{PORTAL}/api/views/k3sc-zkk7/rows.csv?accessType=DOWNLOAD"),
+    ("city-property-fy2021", "Cambridge Property Database FY2021 (portal metadata, k3sc-zkk7)",
+     f"{PORTAL}/api/views/k3sc-zkk7.json"),
+    ("city-parcels-fy2021", "Assessing Parcels FY2021 (GeoJSON)",
+     f"{GIS}/Assessing/FY2021/FY2021_Parcels/ASSESSING_ParcelsFY2021.geojson"),
+    ("city-parcels-fy2021", "Assessing Parcels FY2021 data dictionary",
+     f"{GIS}/Assessing/FY2021/FY2021_Parcels/ASSESSING_ParcelsFY2021.md"),
+    ("city-neighborhoods", "CDD Neighborhoods (GeoJSON)",
+     f"{GIS}/Boundary/CDD_Neighborhoods/BOUNDARY_CDDNeighborhoods.geojson"),
+    ("city-neighborhoods", "CDD Neighborhoods README",
+     f"{GIS}/Boundary/CDD_Neighborhoods/README.md"),
 ]
 
 
