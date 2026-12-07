@@ -3,13 +3,18 @@
 // A source opens in the panel beside the map (app.el.sourcePanel, #source-panel), never in a new tab or
 // window. The panel shows the saved copy's link (served under app.store, "/store/") and the original URL.
 // It shows nothing about today's owners beyond the name (and unit) the city's row gives, the dataset and
-// the date.
+// the date; and of a city lot, only the details its own rows give (address, property class, land area,
+// last deed date and book and page: docs/DATA.md "Lot details"), never a sale price, a value or a mailing
+// address.
 //
 //   init(app)        called once by card.js
 //   files(era)       resolves to that era's {sources, notes, owners} (sources.json, notes.json, owners.json),
 //                    each {} when the build has none; fetched once per era
 //   owners(era)      resolves to that era's owners.json alone ({} when absent), the same copy files(era) holds
-//   forget()         a new build landed (live.js): the next files(), owners(), overlap() and chains() fetch again
+//   details(era)     resolves to a city era's details.json (the lot details: docs/DATA.md "Lot details"), or
+//                    null when the era has none; fetched only when asked, once per era
+//   forget()         a new build landed (live.js): the next files(), owners(), details(), overlap() and
+//                    chains() fetch again
 //   overlap()        resolves to build/overlap.json (rule 8 rows), {} when absent
 //   show(item)       opens the panel on an item. An item is a plain object:
 //                      {era, source: <source id>, unit: <unit or null>, feature: <lot properties or null>}
@@ -17,12 +22,14 @@
 //                      {era, note: <note id>, feature}  a fog note: every source searched, with what it found
 //                      {era, feature}                   ground with no source of its own: "not yet transcribed"
 //                                                       (the sheets, or the registry) or nothing on the ground
+//                      {era, details: <lot id>, feature}  a city lot's details: the city row each value is
+//                                                       read from, and the parcels its drawn area is measured on
 //                      {era, chain: <today's lot id>, deed: <a deed of chains.json>, pending: <bool>}
 //                                                       a deed of a chain of title: its page images, the
 //                                                       original URL and, when a deed era shows it, its crops
 //                                                       and saved copy; never a price, mortgage or other party
 //                    Resolves once the panel is drawn. The panel's data-era is the item's era; data-deed is
-//                    the chain deed's id (empty for any other item).
+//                    the chain deed's id and data-details the lot id of a details item (empty for any other).
 //   close()          hides the panel
 //   current()        the item on show, or null
 //   crop(path)       the URL of a crop (a repo path, served under "/")
@@ -31,12 +38,14 @@
 //   deedPlace(d)     "Book 24000, page 100" or "Certificate 41200" for a deed record
 //   deedName(all, id)  deedPlace of a deed id looked up in chains.json, else "deed <id>"
 //   FOUND_BY         how a chain link was found, in words
+//   landArea(v), drawnArea(m2), saleText(s)  a lot detail in words
 
 let app = null;
 let item = null;
 let token = 0;
 const cache = new Map(); // era -> Promise of {sources, notes, owners}
 const ownersCache = new Map(); // era -> Promise of owners.json, which the legend reads without the rest
+const detailsCache = new Map(); // era -> Promise of details.json or null
 let overlapPromise = null;
 let chainsPromise = null;
 
@@ -65,9 +74,39 @@ export function owners(era) {
   return ownersCache.get(era);
 }
 
+export function details(era) {
+  if (!detailsCache.has(era)) {
+    detailsCache.set(era, fetchJSON(`${app.build}eras/${encodeURIComponent(era)}/details.json`));
+  }
+  return detailsCache.get(era);
+}
+
+const SQ_FT_PER_M2 = 10.7639;
+
+function whole(n) {
+  return Math.round(n).toLocaleString("en-US");
+}
+
+// the land area as the city's row writes it, in square feet (the city's data dictionary)
+export function landArea(v) {
+  const n = Number(v);
+  return v !== null && v !== "" && Number.isFinite(n) ? `${whole(n)} square feet` : String(v);
+}
+
+// the area of the lot as drawn on the map, measured on the city's parcels
+export function drawnArea(m2) {
+  return m2 ? `about ${whole(m2 * SQ_FT_PER_M2)} square feet (${whole(m2)} square meters)` : null;
+}
+
+export function saleText(s) {
+  const when = s.date || "no date given";
+  return `${when}, ${s.book_page ? `book and page ${s.book_page}` : "no book and page given"}`;
+}
+
 export function forget() {
   cache.clear();
   ownersCache.clear();
+  detailsCache.clear();
   overlapPromise = null;
   chainsPromise = null;
 }
@@ -328,6 +367,46 @@ function citySource(box, s, it, sources) {
   links(box, s);
 }
 
+const DETAIL_WORDS = {pid: "Row (PID)", address: "Address", property_class: "Property class",
+  land_area: "Land area", sale_date: "Last deed date", book_page: "Book and page"};
+
+// a city lot's details (details.json): each value with the column of the city row it is read from
+async function detailsBody(box, it) {
+  const d = await details(it.era);
+  const rec = d && d.lots ? d.lots[it.details] : null;
+  if (!rec) {
+    box.append(el("p", null, `The build holds no details for lot ${it.details} in this era.`));
+    return;
+  }
+  const s = d.source;
+  box.append(el("p", "source-details-why", "The lot's details, as the city's own rows for this lot give them "
+    + "(rows for condominium units are not read here). Each value is read from the column named below."));
+  const dl = el("dl", "source-facts");
+  fact(dl, "Dataset", s.title);
+  fact(dl, "Fiscal year", s.fiscal_year);
+  fact(dl, "Map-lot", it.details);
+  fact(dl, DETAIL_WORDS.pid, rec.pids.join("; "));
+  fact(dl, DETAIL_WORDS.address, rec.addresses.join("; "));
+  fact(dl, DETAIL_WORDS.property_class, rec.classes.join("; "));
+  fact(dl, DETAIL_WORDS.land_area, rec.land_area.map(landArea).join("; "));
+  fact(dl, DETAIL_WORDS.sale_date, rec.sales.map((x) => x.date || "none given").join("; "));
+  fact(dl, DETAIL_WORDS.book_page, rec.sales.map((x) => x.book_page || "none given").join("; "));
+  box.append(dl);
+  const cols = Object.entries(s.headers || {}).filter(([k]) => DETAIL_WORDS[k])
+    .map(([k, h]) => `${DETAIL_WORDS[k]}: ${h}`).join("; ");
+  if (cols) box.append(el("p", "source-details-columns", `Columns read: ${cols}.`));
+  links(box, s);
+  if (rec.drawn_m2 && d.parcels) {
+    box.append(el("h4", "source-copies", `The lot line: ${d.parcels.title}`));
+    const pl = el("dl", "source-facts");
+    fact(pl, "Area as drawn", drawnArea(rec.drawn_m2));
+    box.append(pl);
+    box.append(el("p", "source-details-drawn", "Measured on the city's parcel polygons for this map-lot. "
+      + "The city's own land area, above, comes from its deeds and plans and can differ."));
+    links(box, d.parcels);
+  }
+}
+
 function lineText(line, all) {
   if (!line) return null;
   const by = line.deeds && line.deeds.length
@@ -456,12 +535,15 @@ export async function show(it) {
   close.type = "button";
   close.setAttribute("aria-label", "Close the source");
   close.addEventListener("click", () => closePanel());
-  const title = it.deed ? `Deed in the chain of title of today's lot ${it.chain}` : `Source, ${era.label}`;
+  const title = it.deed ? `Deed in the chain of title of today's lot ${it.chain}`
+    : it.details ? `Lot ${it.details}, ${era.label}: where its details come from` : `Source, ${era.label}`;
   head.append(el("h3", "source-title", title), close);
 
   const s = it.source ? sources[it.source] : null;
   if (it.deed) {
     await chainDeedBody(box, it, all);
+  } else if (it.details) {
+    await detailsBody(box, it);
   } else if (s) {
     if (s.kind === "atlas") await atlasSource(box, s);
     else if (s.kind === "deed") deedSource(box, s, it, all);
@@ -477,6 +559,7 @@ export async function show(it) {
   panel.dataset.source = it.deed ? "" : it.source || "";
   panel.dataset.note = it.deed ? "" : it.note || "";
   panel.dataset.deed = it.deed ? it.deed.deed : "";
+  panel.dataset.details = it.details || "";
   panel.hidden = false;
   panel.scrollTop = 0;
 }
