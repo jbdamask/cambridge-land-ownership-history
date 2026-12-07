@@ -1,0 +1,10 @@
+{
+  "prefixes": [
+    "C/O",
+    "C /O",
+    "ATTN",
+    "ATT:",
+    "%"
+  ],
+  "note": "A city owner or co-owner value that starts with one of these prefixes (leading spaces ignored, letter case ignored) is a mailing contact ('care of', 'attention'), not an owner: every city era's build treats the field as empty, so the value is in no built file. Counts from the copies saved 2026-12-07, co-owner field: FY2027 Owner_CoOwnerName 1,540 values (1,536 C/O, ATTN or %, 3 'C /O', 1 'ATT:'); FY2021 Owner_CoOwnerName 1,864 (1,859 C/O, ATTN or %, 3 'C /O', 2 'ATT:'); FY2015 Owner's Name2 1,881 (1,876 C/O, ATTN or % in any case, 3 'C /O', 2 'ATT:'). Owner field: 1 row in each copy (a condominium unit whose owner field starts 'C/O'). A value with C/O or ATTN later in the text (such as a trust name followed by C/O) is not matched and is kept as the city spells it."
+}

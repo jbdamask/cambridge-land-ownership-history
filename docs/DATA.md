@@ -104,7 +104,7 @@ A parcel has one row per building (`BldgNum`) and one row per condominium unit w
 | `Address` | Today's address, for search and the owner card heading |
 | `PropertyClass` | Finds condominium buildings and units |
 | `Owner_Name` | The owner as the city spells it |
-| `Owner_CoOwnerName` | A co-owner as the city spells it, shown beside the owner when present |
+| `Owner_CoOwnerName` | A co-owner as the city spells it, shown beside the owner when present and not a mailing contact (below) |
 | `YearOfAssessment` | The fiscal year in the source record |
 | `Latitude`, `Longitude` | Address point for search, when the parcel polygon is missing |
 | `BookPage` | The book and page of the parcel's last deed, kept as the city wrote it: the start of its chain of title, and what a deed era's "not yet transcribed" names (below) |
@@ -112,6 +112,8 @@ A parcel has one row per building (`BldgNum`) and one row per condominium unit w
 The FY2026 copy, `Cambridge_Property_Database_FY2026.csv` (portal id `waa7-ibdu`, the portal's CSV export), spells some of the same fields differently: `Map/Lot` for `MapLot`, `Book/Page` for `BookPage`, and adds `Coordinates`. Code reads a CSV by the header names its saved copy spells, never by the portal API's field names (`gisid`, `map_lot`, `owner_name`), which neither saved CSV uses.
 
 A parcel is a condominium building when any of its rows has a `PropertyClass` value listed in `data/city/condo-classes.json` (`{"building_classes": [...], "note": "..."}`; on 2026-12-07 the building rows carried `CONDO-BLDG`: 3,157 rows in FY2027). Its unit owners are its rows with `Unit` set. The build never reads the owner field to decide this, and never shows the city's placeholder owner text.
+
+**Mailing contacts are not owners.** An owner or co-owner value that starts with a prefix listed in `data/city/mailing-contacts.json` (`{"prefixes": [...], "note": "..."}`: `C/O`, `C /O`, `ATTN`, `ATT:` and `%`; leading spaces and letter case ignored) is a "care of" or "attention" line for mail, not an owner. Every city era's build (`today` and the past city eras below) reads such a field as empty, so the value is in no built file: no `co_owner`, no owner record, no unit and no source record holds it. The rule lives in `landmap.build.today.mailing_prefixes` and `mailing_contact`. A lot whose only owner values are mailing contacts is fog, its note saying the rows name only a mailing contact; a condominium unit whose owner value is one is not listed. In the 2026-12-07 copies the co-owner field matches on 1,540 FY2027 rows, 1,864 FY2021 rows and 1,881 FY2015 rows, and the owner field on 1 row of each (a condominium unit at map-lot ID `117-74`). A value with `C/O` or `ATTN` later in the text, such as a trust name followed by `C/O`, is not matched and is shown as the city spells it.
 
 The build keeps no other owner field: not `Owner_Address`, `Owner_Address2`, `Owner_City`, `Owner_State`, `Owner_Zip`, any value or tax amount, `SalePrice` or `SaleDate` (spec DECIDED on living owners). It keeps `BookPage` from the newest property database only, and only as the chain of title's start and the "not yet transcribed" pointer in the deed eras; it is never shown as a detail of today's owner, and no other year's `BookPage` is kept.
 
@@ -181,6 +183,7 @@ The 2014 and 2020 eras, one entry each, so the era list and every header name co
 - Each `property` key names the column that plays that part, as the saved copy spells its header; null when the copy has no such column. The roles are those of the FY2027 table above. The portal API's field names (such as `owner_s_name` and `gis_id` for FY2015) are used only when the saved copy's header is spelled that way.
 - `condo_building_classes` lists the property class values that mark a condominium building in that copy; the `today` era keeps `data/city/condo-classes.json`.
 - The build keeps from these copies only the fields their `property` keys name: no owner address, value, tax, sale price, sale date or book and page.
+- An `owner` or `co_owner` value that is a mailing contact (`data/city/mailing-contacts.json`, "Mailing contacts are not owners" above) is read as empty, as in the `today` era.
 - If a copy lacks a column a rule needs (no `unit` column, so no unit owners to list), the saving bead creates a bead `discovered-from` itself to settle that era's rule; the build never fills a value in.
 
 What the saved copies hold (counts from the 2026-12-07 copies; `data/city/eras.json` gives each era's full note):
