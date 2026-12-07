@@ -1,0 +1,129 @@
+{
+  "sheet": "1886-p24",
+  "era": "1886",
+  "image": {
+    "width": 8740,
+    "height": 5466,
+    "sha256": "ef25d15b3f14d2cfeb4d96dd7b1400ab5784f61097c26a2dd2d811875c4df0c2"
+  },
+  "control_points": [
+    {
+      "px": 5356,
+      "py": 1426,
+      "x": 234230.856,
+      "y": 901798.665,
+      "intersection": "Fifth St & Binney St",
+      "residual_m": 6.885
+    },
+    {
+      "px": 5356,
+      "py": 1907,
+      "x": 234218.547,
+      "y": 901729.27,
+      "intersection": "Fifth St & Munroe St",
+      "residual_m": 4.842
+    },
+    {
+      "px": 5340,
+      "py": 985,
+      "x": 234244.612,
+      "y": 901880.019,
+      "intersection": "Fifth St & Rogers St",
+      "residual_m": 2.731
+    },
+    {
+      "px": 6452,
+      "py": 941,
+      "x": 234430.97,
+      "y": 901849.536,
+      "intersection": "Third St & Rogers St",
+      "residual_m": 5.519
+    },
+    {
+      "px": 6364,
+      "py": 1383,
+      "x": 234398.015,
+      "y": 901770.459,
+      "intersection": "Third St & Binney St",
+      "residual_m": 5.605
+    },
+    {
+      "px": 1381,
+      "py": 882,
+      "x": 233595.274,
+      "y": 902036.19,
+      "intersection": "Berkshire St & Bristol St",
+      "residual_m": 1.526
+    },
+    {
+      "px": 1755,
+      "py": 2410,
+      "x": 233601.906,
+      "y": 901779.267,
+      "intersection": "Broadway & Portland St",
+      "residual_m": 2.093
+    },
+    {
+      "px": 1670,
+      "py": 3095,
+      "x": 233558.064,
+      "y": 901673.965,
+      "intersection": "Harvard St & Portland St",
+      "residual_m": 5.813
+    },
+    {
+      "px": 1410,
+      "py": 4392,
+      "x": 233474.533,
+      "y": 901465.634,
+      "intersection": "Main St & Portland St",
+      "residual_m": 4.994
+    },
+    {
+      "px": 5903,
+      "py": 3593,
+      "x": 234241.542,
+      "y": 901435.251,
+      "intersection": "Third St & Broadway",
+      "residual_m": 0.917
+    },
+    {
+      "px": 5554,
+      "py": 3910,
+      "x": 234171.868,
+      "y": 901399.425,
+      "intersection": "Hayward St & Main St",
+      "residual_m": 2.682
+    }
+  ],
+  "neatline_px": [
+    [
+      585,
+      360
+    ],
+    [
+      8410,
+      360
+    ],
+    [
+      8410,
+      4660
+    ],
+    [
+      7380,
+      4660
+    ],
+    [
+      7380,
+      5120
+    ],
+    [
+      585,
+      5120
+    ],
+    [
+      585,
+      360
+    ]
+  ]
+}
