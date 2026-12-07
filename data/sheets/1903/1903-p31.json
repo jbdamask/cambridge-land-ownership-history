@@ -1,0 +1,162 @@
+{
+  "sheet": "1903-p31",
+  "era": "1903",
+  "image": {
+    "width": 8950,
+    "height": 5775,
+    "sha256": "c2f3727007d81a1011b7a59cb42b28df14883c0c09c9c2f4e1be8b4374825825"
+  },
+  "control_points": [
+    {
+      "px": 887,
+      "py": 2168,
+      "x": 229669.167,
+      "y": 902933.742,
+      "intersection": "Lexington Ave & Brattle St",
+      "residual_m": 1.053
+    },
+    {
+      "px": 887,
+      "py": 3812,
+      "x": 229870.372,
+      "y": 902987.086,
+      "intersection": "Fayerweather St & Brattle St",
+      "residual_m": 2.2
+    },
+    {
+      "px": 4946,
+      "py": 2150,
+      "x": 229541.3,
+      "y": 903415.029,
+      "intersection": "Huron Ave & Lexington Ave",
+      "residual_m": 0.114
+    },
+    {
+      "px": 4946,
+      "py": 3000,
+      "x": 229645.317,
+      "y": 903442.741,
+      "intersection": "Huron Ave & Lakeview Ave",
+      "residual_m": 0.935
+    },
+    {
+      "px": 4952,
+      "py": 3867,
+      "x": 229747.056,
+      "y": 903469.661,
+      "intersection": "Huron Ave & Standish St",
+      "residual_m": 3.054
+    },
+    {
+      "px": 4952,
+      "py": 4274,
+      "x": 229801.887,
+      "y": 903478.47,
+      "intersection": "Huron Ave & Chilton St",
+      "residual_m": 5.059
+    },
+    {
+      "px": 7196,
+      "py": 2146,
+      "x": 229470.239,
+      "y": 903682.839,
+      "intersection": "Lexington Ave & Worthington St",
+      "residual_m": 0.537
+    },
+    {
+      "px": 8101,
+      "py": 3043,
+      "x": 229552.782,
+      "y": 903821.002,
+      "intersection": "Lakeview Ave & Vassal Ln",
+      "residual_m": 2.625
+    },
+    {
+      "px": 7650,
+      "py": 2146,
+      "x": 229455.298,
+      "y": 903738.066,
+      "intersection": "Lexington Ave & Fresh Pond Pkwy",
+      "residual_m": 1.945
+    },
+    {
+      "px": 4959,
+      "py": 638,
+      "x": 229358.009,
+      "y": 903366.236,
+      "intersection": "Huron Ave & Larch Rd",
+      "residual_m": 2.905
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      -0.03114099664111509,
+      0.12171253294636003,
+      229433.62227022246,
+      0.11893317145066261,
+      0.031607093028333484,
+      902758.9430766843
+    ],
+    "to_pixel": [
+      -2.0443156203039425,
+      7.872353763082212,
+      -6637802.767035957,
+      7.692273368955351,
+      2.0140956603552795,
+      -3583108.7441957737
+    ]
+  },
+  "residual_m": 2.473,
+  "neatline_px": [
+    [
+      978,
+      395
+    ],
+    [
+      8412,
+      395
+    ],
+    [
+      8412,
+      5361
+    ],
+    [
+      978,
+      5361
+    ],
+    [
+      978,
+      395
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1424021,
+          42.3759388
+        ],
+        [
+          -71.1350551,
+          42.3773288
+        ],
+        [
+          -71.1378204,
+          42.3852974
+        ],
+        [
+          -71.1451683,
+          42.3839072
+        ],
+        [
+          -71.1424021,
+          42.3759388
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-8ev",
+  "placed_at": "2026-12-07"
+}

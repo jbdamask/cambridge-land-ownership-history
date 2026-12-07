@@ -1,0 +1,162 @@
+{
+  "sheet": "1903-p35",
+  "era": "1903",
+  "image": {
+    "width": 9050,
+    "height": 5927,
+    "sha256": "3c97ce563246d4d7c32046c192b6f308d0b61b3bc79dfa949e172a198ed11c6b"
+  },
+  "control_points": [
+    {
+      "px": 1824,
+      "py": 4226,
+      "x": 228226.199,
+      "y": 904546.543,
+      "intersection": "Concord Ave & Blanchard Rd",
+      "residual_m": 5.378
+    },
+    {
+      "px": 3290,
+      "py": 4094,
+      "x": 228764.492,
+      "y": 904459.352,
+      "intersection": "Concord Ave & Smith Pl",
+      "residual_m": 4.203
+    },
+    {
+      "px": 6176,
+      "py": 4589,
+      "x": 229737.26,
+      "y": 904001.52,
+      "intersection": "Concord Ave & Fern St",
+      "residual_m": 3.423
+    },
+    {
+      "px": 6765,
+      "py": 4759,
+      "x": 229930.449,
+      "y": 903887.211,
+      "intersection": "Concord Ave & Chilton St",
+      "residual_m": 5.993
+    },
+    {
+      "px": 6031,
+      "py": 2160,
+      "x": 229951.33,
+      "y": 904862.947,
+      "intersection": "Rindge Ave & Clifton St",
+      "residual_m": 15.376
+    },
+    {
+      "px": 5745,
+      "py": 1090,
+      "x": 229937.474,
+      "y": 905289.306,
+      "intersection": "Clifton St & Harvey St",
+      "residual_m": 15.098
+    },
+    {
+      "px": 7085,
+      "py": 2942,
+      "x": 230242.991,
+      "y": 904483.202,
+      "intersection": "Sherman St & Bolton St",
+      "residual_m": 13.427
+    },
+    {
+      "px": 6571,
+      "py": 4725,
+      "x": 229868.69,
+      "y": 903923.732,
+      "intersection": "Concord Ave & Alpine St",
+      "residual_m": 11.74
+    },
+    {
+      "px": 6612,
+      "py": 5223,
+      "x": 229825.737,
+      "y": 903723.911,
+      "intersection": "Chilton St & Vassal Ln #1",
+      "residual_m": 9.024
+    },
+    {
+      "px": 7334,
+      "py": 2935,
+      "x": 230314.052,
+      "y": 904467.17,
+      "intersection": "Bolton St & Blair Pl",
+      "residual_m": 9.304
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.3560965288408127,
+      -0.10329478538122526,
+      228014.23423583474,
+      -0.09756147863933382,
+      -0.35352767758264864,
+      906223.780986011
+    ],
+    "to_pixel": [
+      2.5997628242863007,
+      -0.7592411551507219,
+      95260.85885582166,
+      -0.7175757817337218,
+      -2.6183370293249717,
+      2536418.0410006433
+    ]
+  },
+  "residual_m": 10.221,
+  "neatline_px": [
+    [
+      983,
+      440
+    ],
+    [
+      8340,
+      440
+    ],
+    [
+      8340,
+      5462
+    ],
+    [
+      983,
+      5462
+    ],
+    [
+      983,
+      440
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1560007,
+          42.4037501
+        ],
+        [
+          -71.1623874,
+          42.3877854
+        ],
+        [
+          -71.1306099,
+          42.3812259
+        ],
+        [
+          -71.1242158,
+          42.3971889
+        ],
+        [
+          -71.1560007,
+          42.4037501
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-8ev",
+  "placed_at": "2026-12-07"
+}
