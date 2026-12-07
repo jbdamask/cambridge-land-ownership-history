@@ -1,5 +1,8 @@
 """The gap log's commands (docs/DATA.md "Gap log", "Commands"). Run from the repo root:
 
+  .venv/bin/python -m landmap.gaps sync [--build DIR] [--data DIR] [--store DIR] [--by NAME]
+      Opens, refreshes and closes the lot and ground rows from the built eras, with today's lots, addresses
+      and neighborhoods (the saved city-neighborhoods copy in the source store). Writes gaps.jsonl only.
   .venv/bin/python -m landmap.gaps check [--build DIR]
       Fails when the log and the built eras disagree, or a row breaks the contract. Reads build/ and data/gaps/.
   .venv/bin/python -m landmap.gaps add <row file> [--by NAME]
@@ -28,6 +31,13 @@ def _parser() -> argparse.ArgumentParser:
     common.add_argument("--gaps", type=Path, default=G.GAPS_DIR, help="the gap log folder (default data/gaps/)")
     ap = argparse.ArgumentParser(prog="python -m landmap.gaps", description="The gap log, data/gaps/.")
     sub = ap.add_subparsers(dest="command", required=True)
+
+    s = sub.add_parser("sync", parents=[common], help="open, refresh and close lot and ground rows from the build")
+    s.add_argument("--build", type=Path, default=paths.BUILD_DIR, help="the build folder (default build/)")
+    s.add_argument("--data", type=Path, default=paths.DATA_DIR,
+                   help="the data folder whose manifests name the saved copies (default data/)")
+    s.add_argument("--store", type=Path, default=None, help="the source store (default config/paths.json's)")
+    s.add_argument("--by", help="agent name (default BEADS_ACTOR)")
 
     c = sub.add_parser("check", parents=[common], help="check the log against the built eras")
     c.add_argument("--build", type=Path, default=paths.BUILD_DIR, help="the build folder (default build/)")
@@ -61,6 +71,13 @@ def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     gaps_dir: Path = args.gaps
     try:
+        if args.command == "sync":
+            from landmap.gaps.sync import summary, sync
+            done, problems = sync(gaps_dir, args.build, args.data, args.store, by=args.by)
+            print(summary(done))
+            if problems:
+                return _fail(problems, "gap log sync left problems")
+            return 0
         if args.command == "check":
             problems = G.check(gaps_dir, args.build)
             if problems:
