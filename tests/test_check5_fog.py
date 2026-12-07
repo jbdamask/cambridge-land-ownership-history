@@ -56,16 +56,17 @@ def test_every_fog_lot_and_fog_ground_has_a_note_listing_the_sources_searched(bu
                 assert s["dataset"] and s["url"] and s["title"], (p["note"], s)
                 if e["kind"] == "deed":
                     assert s.get("deed") or s.get("query"), (p["note"], s)
-            # the today era's notes gain `reason` and `result` in bead cambridge-land-ownership-history-gs2
-            if e["era"] != today.ERA:
-                assert note["reason"], p["note"]
-                assert all(s["result"].strip() for s in note["searched"]), p["note"]
+            assert note["reason"], p["note"]
+            assert all(s["result"].strip() for s in note["searched"]), p["note"]
     assert fog["lot"] >= 2 and fog["ground"] >= 2, "the fixture holds fog lots and fog ground"
 
 
-def test_every_note_belongs_to_something_under_fog_or_a_condominium_with_no_units(built):
+def test_every_note_belongs_to_fog_a_condominium_with_no_units_or_a_unit_with_no_owner_named(built):
     for e, feats, notes in _eras(built):
         used = {f["properties"]["note"] for f in feats if f["properties"]["note"]}
+        srcs = _load(built / "eras" / e["era"] / "sources.json")
+        used |= {u["note"] for f in feats if f["properties"]["shade"] == "condo"
+                 for u in srcs[f["properties"]["source"]]["units"] if u["note"]}
         assert set(notes) == used, e["era"]
 
 
@@ -73,7 +74,7 @@ def test_a_fog_lot_on_an_atlas_sheet_names_its_sheet(built):
     trans = {}
     for p in sorted((DATA / "transcription").glob("*/lots.geojson")):
         for f in _load(p)["features"]:
-            trans[(p.parent.name, f["properties"]["lot"])] = f["properties"]
+            trans[(p.parent.name, f["properties"].get("lot") or f["properties"]["id"])] = f["properties"]
     named = 0
     for e, feats, notes in _eras(built):
         if e["kind"] != "atlas":

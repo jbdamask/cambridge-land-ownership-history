@@ -1,0 +1,6 @@
+MapLibre GL JS 6.21.0, the latest release on npm on 2026-12-07. Licence: BSD-3-Clause (LICENSE.txt here).
+Source: https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-6.21.0.tgz
+  sha512 (npm integrity): mjMFzw99R1kvuWo3xj6XKcFFbVpwTPhO7g2TeyJyT5DdM1E6zKIC/uWG17WpXO6dnRFZ/3un9k44+KtDNjD2Hw==
+  sha256: 31c731c0098e9d7c9b15c1459b399c09a4524275c8f45466ff240120990756ee
+Files copied unchanged from the package: dist/maplibre-gl.mjs, dist/maplibre-gl-worker.mjs, dist/maplibre-gl.css,
+LICENSE.txt. web/js/map.js imports maplibre-gl.mjs as an ES module; it loads maplibre-gl-worker.mjs from this folder.

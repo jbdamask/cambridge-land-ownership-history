@@ -48,12 +48,14 @@ def sheet_row(rows: list[dict], sheet: dict, sha256: str | None = None) -> dict 
 
 
 def atlas_source(era: str, lot: dict, row: dict, sheet: dict, scale: float | None) -> dict:
-    """The source record of one traced lot's owner. `lot` is the lot's properties in
-    data/transcription/<era>/lots.geojson, `row` its sheet's manifest row, `sheet` the sheet's entry in
-    editions.json. The edition is the era's entry in eras.json (same `dataset`)."""
+    """The source record of one traced lot's owner, or of a name point's. `lot` is the lot's (or name
+    point's) properties in data/transcription/<era>/lots.geojson, `row` its sheet's manifest row, `sheet` the
+    sheet's entry in editions.json. The edition is the era's entry in eras.json (same `dataset`). A lot has
+    its ring in `outline_px` and `point_px` null; a name point has `outline_px` null and its place in
+    `point_px`."""
     sid = sheet["sheet"]
     return {
-        "id": f"{era}:{lot['lot']}",
+        "id": f"{era}:{lot.get('lot') or lot['id']}",
         "kind": "atlas",
         "era": era,
         "dataset": row["dataset"],
@@ -67,6 +69,7 @@ def atlas_source(era: str, lot: dict, row: dict, sheet: dict, scale: float | Non
         "sheet_image": f"sheets/{sid}.jpg",
         "sheet_scale": scale,
         "outline_px": lot.get("polygon_px"),
+        "point_px": lot.get("point_px"),
     }
 
 
@@ -102,12 +105,92 @@ def edition_searched(edition: dict, result: str) -> dict:
     }
 
 
+def deed_source(era: str, lot: str, deed: dict, row: dict, images: list[str], crop_fields: tuple[str, ...]) -> dict:
+    """The source record of a deed era owner (docs/DATA.md "eras/<era>/sources.json", kind `deed`): the deed
+    in force on the era's date in today's lot's chain of title. `row` is the manifest row of the deed's first
+    page image, `images` the web copies of its pages in page order (build-relative), `crop_fields` the fields
+    whose crops are kept. Nothing else from the deed file is copied: no consideration, mortgage or address
+    (spec "Owners after 1930" step 9; acceptance 28)."""
+    crops = deed.get("crops") or {}
+    return {
+        "id": f"{era}:{lot}",
+        "kind": "deed",
+        "era": era,
+        "dataset": row["dataset"],
+        "title": row["title"],
+        "url": row["url"],
+        "store_path": row["store_path"],
+        "fetched_at": row["fetched_at"],
+        "deed": deed["deed"],
+        "office": deed.get("office"),
+        "book": deed.get("book"),
+        "page": deed.get("page"),
+        "certificate": deed.get("certificate"),
+        "recorded": deed.get("recorded"),
+        "grantors": list(deed.get("grantors") or []),
+        "grantees": list(deed.get("grantees") or []),
+        "cites": [cite(c) for c in deed.get("cites") or []],
+        "crops": {f: [c["path"] for c in crops.get(f) or []] for f in crop_fields if crops.get(f)},
+        "images": images,
+        "chain": lot,
+    }
+
+
+def cite(c: dict) -> dict:
+    """One cited deed or certificate, with only the keys docs/DATA.md gives it."""
+    return {"office": c.get("office"), "book": c.get("book"), "page": c.get("page"),
+            "certificate": c.get("certificate")}
+
+
+def deed_searched(deed: dict, row: dict | None, result: str) -> dict:
+    """One entry of a deed era fog note's `searched`: a deed opened in the chain and what it showed."""
+    return {
+        "dataset": (row or {}).get("dataset"),
+        "sheet": None,
+        "deed": deed["deed"],
+        "book": deed.get("book"),
+        "page": deed.get("page"),
+        "query": None,
+        "title": (row or {}).get("title"),
+        "url": (row or {}).get("url"),
+        "store_path": (row or {}).get("store_path"),
+        "result": result,
+    }
+
+
+def search_searched(row: dict, result: str) -> dict:
+    """One entry of a deed era fog note's `searched`: a saved registry search page and what it found."""
+    return {
+        "dataset": row["dataset"],
+        "sheet": None,
+        "deed": None,
+        "book": None,
+        "page": None,
+        "query": row.get("query"),
+        "title": row["title"],
+        "url": row["url"],
+        "store_path": row["store_path"],
+        "result": result,
+    }
+
+
+def page_web_copy(store_dir: Path, store_path: str, out_dir: Path, rel: str) -> str:
+    """Write the web copy of one saved page image (a deed's page or a recorded plan) to build/<rel>, a JPEG
+    whose longest side is at most WEB_MAX_SIDE pixels. Returns `rel`."""
+    web_copy(Path(store_dir) / store_path, Path(out_dir) / rel)
+    return rel
+
+
 def sheet_web_copy(store_dir: Path, row: dict, out_dir: Path) -> float:
     """Write build/sheets/<sheet id>.jpg from the saved copy, longest side at most WEB_MAX_SIDE pixels.
     Returns web copy pixels per sheet pixel."""
-    dest = Path(out_dir) / "sheets" / f"{row['sheet']}.jpg"
+    return web_copy(Path(store_dir) / row["store_path"], Path(out_dir) / "sheets" / f"{row['sheet']}.jpg")
+
+
+def web_copy(src: Path, dest: Path) -> float:
+    """Write a downscaled JPEG of the image at src to dest. Returns web copy pixels per source pixel."""
     dest.parent.mkdir(parents=True, exist_ok=True)
-    with Image.open(Path(store_dir) / row["store_path"]) as im:
+    with Image.open(src) as im:
         w, h = im.size
         scale = min(1.0, WEB_MAX_SIDE / max(w, h))
         size = (max(1, round(w * scale)), max(1, round(h * scale)))
