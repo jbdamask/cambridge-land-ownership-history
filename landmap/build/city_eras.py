@@ -4,9 +4,10 @@ every unit owner, or fog with a note.
 
 Reads (docs/DATA.md "Past city eras"): for each era in data/city/eras.json, the parcels and property database
 copies it names (their manifest rows in data/manifest/city.jsonl), and, when `address_file` is set, the
-addresses of that other copy joined by `address_join`; data/city/mailing-contacts.json, data/gaps/reasons.json
-and data/areas/areas.geojson. Rows join to parcels by the era's `lot_id` header only: never by an account
-number or an address.
+addresses of that other copy joined by `address_join`; data/city/mailing-contacts.json, data/city/not-lots.json,
+data/gaps/reasons.json and data/areas/areas.geojson. Rows join to parcels by the era's `lot_id` header only:
+never by an account number or an address. A parcel polygon whose id is in not-lots.json (2014's street
+polygon) is left out, as in the today era.
 
 Keeps only the columns the era's `property` keys name, with `no_value` texts read as empty: no owner address,
 value, tax, sale price, sale date or book and page (spec DECIDED on living owners). Each source record keeps its
@@ -108,14 +109,15 @@ def _unjoined_hint(era: T._Era, lot: str, by_lot: dict[str, list[dict]], parcel_
 
 
 def build_era(e: dict, data_dir: Path, store_dir: Path, out_dir: Path, manifest: list[dict],
-              reasons: dict[str, str], mailing: tuple[str, ...], areas: list) -> None:
+              reasons: dict[str, str], mailing: tuple[str, ...], areas: list,
+              skip: frozenset[str] = frozenset()) -> None:
     cols = columns(e)
     prop, by_lot = _read_rows(store_dir, manifest, e)
     parcels_row = _row_for(manifest, e["parcels"]["dataset"], e["parcels"]["file"])
     parcels = T._read_geojson_wgs84(store_dir / parcels_row["store_path"])
     era = T._Era(prop, int(e["fiscal_year"]), reasons, mailing, era=e["era"], cols=cols, row_address=True)
     feats = T.lot_features(era, parcels, by_lot, set(e["condo_building_classes"]), areas,
-                           lot_id=e["parcels"]["lot_id"])
+                           lot_id=e["parcels"]["lot_id"], skip=skip)
     parcel_lots = {f["properties"]["lot"] for f in feats}
     for note in era.notes.values():
         if note["reason"] != T.NO_ROW:
@@ -136,8 +138,9 @@ def build(data_dir: Path, store_dir: Path, out_dir: Path) -> None:
     reasons = T._reasons(data_dir)
     mailing = T.mailing_prefixes(data_dir)
     areas = T._areas(data_dir)
+    skip = T.not_lots(data_dir)
     for e in eras:
-        build_era(e, data_dir, store_dir, out_dir, manifest, reasons, mailing, areas)
+        build_era(e, data_dir, store_dir, out_dir, manifest, reasons, mailing, areas, skip)
 
 
 def main(argv: list[str] | None = None) -> int:

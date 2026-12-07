@@ -1,0 +1,129 @@
+{
+  "sheet": "1894-p27",
+  "era": "1894",
+  "image": {
+    "width": 8160,
+    "height": 5225,
+    "sha256": "ff50f988806aea3cf1cac519a12559cce29f30dddcbd0ca072b1620560562ef1"
+  },
+  "control_points": [
+    {
+      "px": 6771,
+      "py": 4555,
+      "x": 230968.734,
+      "y": 904651.647,
+      "intersection": "Massachusetts Ave & Russell St",
+      "residual_m": 3.118
+    },
+    {
+      "px": 2742,
+      "py": 2860,
+      "x": 230419.157,
+      "y": 904604.242,
+      "intersection": "Middlesex St & Van Norden St",
+      "residual_m": 2.842
+    },
+    {
+      "px": 3052,
+      "py": 1840,
+      "x": 230395.998,
+      "y": 904736.266,
+      "intersection": "Middlesex St & Wilson Ave",
+      "residual_m": 3.025
+    },
+    {
+      "px": 6448,
+      "py": 3116,
+      "x": 230849.971,
+      "y": 904790.106,
+      "intersection": "Massachusetts Ave & Chester St",
+      "residual_m": 1.96
+    },
+    {
+      "px": 1810,
+      "py": 2693,
+      "x": 230309.203,
+      "y": 904570.494,
+      "intersection": "Pemberton St & Sargent St",
+      "residual_m": 1.731
+    },
+    {
+      "px": 4837,
+      "py": 4593,
+      "x": 230750.21,
+      "y": 904533.677,
+      "intersection": "Fairfield St & Pemberton St",
+      "residual_m": 2.981
+    },
+    {
+      "px": 1449,
+      "py": 3422,
+      "x": 230314.052,
+      "y": 904467.17,
+      "intersection": "Bolton St & Blair Pl",
+      "residual_m": 3.869
+    },
+    {
+      "px": 3272,
+      "py": 1080,
+      "x": 230379.274,
+      "y": 904829.297,
+      "intersection": "Rindge Ave & Middlesex St",
+      "residual_m": 2.111
+    },
+    {
+      "px": 6566,
+      "py": 3584,
+      "x": 230886.687,
+      "y": 904746.264,
+      "intersection": "Rindge Ave & Massachusetts Ave",
+      "residual_m": 1.168
+    },
+    {
+      "px": 5900,
+      "py": 755,
+      "x": 230657.773,
+      "y": 905019.121,
+      "intersection": "Meacham Rd & Massachusetts Ave",
+      "residual_m": 4.246
+    },
+    {
+      "px": 6070,
+      "py": 1399,
+      "x": 230709.729,
+      "y": 904957.564,
+      "intersection": "Massachusetts Ave & Dover St",
+      "residual_m": 1.097
+    },
+    {
+      "px": 7530,
+      "py": 1832,
+      "x": 230891.832,
+      "y": 904997.051,
+      "intersection": "Day St & Orchard St",
+      "residual_m": 4.246
+    }
+  ],
+  "neatline_px": [
+    [
+      788,
+      398
+    ],
+    [
+      7704,
+      378
+    ],
+    [
+      7728,
+      4788
+    ],
+    [
+      819,
+      4826
+    ],
+    [
+      788,
+      398
+    ]
+  ]
+}

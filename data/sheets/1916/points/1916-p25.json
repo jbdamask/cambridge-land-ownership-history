@@ -1,0 +1,137 @@
+{
+  "sheet": "1916-p25",
+  "era": "1916",
+  "image": {
+    "width": 8511,
+    "height": 5423,
+    "sha256": "7ecc4c4b65c2ba3954cef5d9e2be3d8fd9c9eca3a27fe86b2fc3d8849509cac8"
+  },
+  "control_points": [
+    {
+      "px": 2690,
+      "py": 2860,
+      "x": 230132.147,
+      "y": 903767.457,
+      "intersection": "Walden St & Concord Ave",
+      "residual_m": 2.925
+    },
+    {
+      "px": 3871,
+      "py": 2708,
+      "x": 230237.846,
+      "y": 903897.799,
+      "intersection": "Walden St & Fayerweather St",
+      "residual_m": 7.289
+    },
+    {
+      "px": 4446,
+      "py": 2579,
+      "x": 230285.45,
+      "y": 903955.894,
+      "intersection": "Walden St & Garden St",
+      "residual_m": 4.192
+    },
+    {
+      "px": 5380,
+      "py": 2718,
+      "x": 230387.29,
+      "y": 904027.647,
+      "intersection": "Walden St & Sherman St",
+      "residual_m": 2.03
+    },
+    {
+      "px": 7632,
+      "py": 3425,
+      "x": 230668.56,
+      "y": 904165.612,
+      "intersection": "Walden St & Raymond St",
+      "residual_m": 1.27
+    },
+    {
+      "px": 3249,
+      "py": 5057,
+      "x": 230387.488,
+      "y": 903609.9,
+      "intersection": "Huron Ave & Concord Ave",
+      "residual_m": 1.666
+    },
+    {
+      "px": 1386,
+      "py": 4255,
+      "x": 230132.147,
+      "y": 903510.733,
+      "intersection": "Huron Ave & Appleton St",
+      "residual_m": 5.348
+    },
+    {
+      "px": 1715,
+      "py": 4768,
+      "x": 230218.15,
+      "y": 903500.044,
+      "intersection": "Royal Ave & Huron Ave",
+      "residual_m": 6.458
+    },
+    {
+      "px": 4854,
+      "py": 4869,
+      "x": 230525.547,
+      "y": 903772.407,
+      "intersection": "Garden St & Huron Ave",
+      "residual_m": 3.543
+    },
+    {
+      "px": 7323,
+      "py": 4301,
+      "x": 230719.428,
+      "y": 904049.819,
+      "intersection": "Raymond St & Upland Rd",
+      "residual_m": 3.382
+    },
+    {
+      "px": 2208,
+      "py": 1184,
+      "x": 229930.449,
+      "y": 903887.211,
+      "intersection": "Concord Ave & Chilton St",
+      "residual_m": 5.899
+    },
+    {
+      "px": 2334,
+      "py": 1658,
+      "x": 229991.512,
+      "y": 903851.089,
+      "intersection": "Concord Ave & Fayerweather St",
+      "residual_m": 0.497
+    },
+    {
+      "px": 2059,
+      "py": 581,
+      "x": 229868.69,
+      "y": 903923.732,
+      "intersection": "Concord Ave & Alpine St",
+      "residual_m": 5.503
+    }
+  ],
+  "neatline_px": [
+    [
+      936,
+      428
+    ],
+    [
+      7842,
+      436
+    ],
+    [
+      7853,
+      5055
+    ],
+    [
+      955,
+      5097
+    ],
+    [
+      936,
+      428
+    ]
+  ]
+}
