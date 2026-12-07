@@ -36,6 +36,9 @@
 // title from build/chains.json, newest deed first (recording date, book and page, grantor, grantee), each
 // deed opening its page images in the source panel; deeds a search found that are not yet checked are
 // listed under the chain, never in it.
+// Everything above (each era's lots, owners, sources and notes, the lot details, rule 8's rows and the chains)
+// is read from the one lookup file of the grid cell the point lies in (sources.cell, build/card/<cell>.json),
+// a few hundred kilobytes; the card never fetches an era's whole files (spec item 7, acceptance 34).
 // Rule 3: a click at city zoom jumps to lot zoom centered on the spot with the card open; at lot zoom a
 // click opens the card. Rule 4: clicking a row moves the map to its era (a jump, so Back undoes it); the
 // row of the era on show is marked (aria-current), and an open source panel shows that era's source.
@@ -122,7 +125,7 @@ function entriesOf(feature, era, data, share) {
   }
   if (f.shade === "condo") {
     const s = srcs[f.source] || null;
-    const units = (s && s.units) || [];
+    const units = ((s && s.units) || []).map((u) => ({...u, links: (srcs[u.source] && srcs[u.source].links) || []}));
     return [{...base, shade: "condo", s, units, note: f.note ? notes[f.note] : null,
       item: f.note && !units.length ? {era: era.era, note: f.note, feature: f} : {era: era.era, source: f.source, feature: f}}];
   }
@@ -132,8 +135,13 @@ function entriesOf(feature, era, data, share) {
   return [{...base, shade: f.shade, f, item: {era: era.era, feature: f}}];
 }
 
-async function rowFor(era, p, ov) {
-  const [fc, data] = await Promise.all([app.map.lotsOf(era.era), sources.files(era.era)]);
+const NOTHING = {lots: {type: "FeatureCollection", features: []}, owners: {}, sources: {}, notes: {}, details: null,
+  details_head: null};
+
+function rowFor(era, p, ov, cell) {
+  // cell: the point's cell (sources.cell), which holds every feature and record of each era a point in it needs
+  const data = cell.eras[era.era] || NOTHING;
+  const fc = data.lots;
   let picked = [];
   if (ov && era.era !== p.era && ov[era.era] && ov[era.era].length) {
     // rule 8: every lot that overlaps today's lot enough in this era
@@ -196,6 +204,16 @@ function entryNode(e, era) {
     const line = el("p", "card-source-line", sourceLine(e.s, era));
     line.append(" ", sourceButton(e.item));
     node.append(line);
+    for (const link of (e.s && e.s.kind === "city" && e.s.links) || []) {
+      // the link's source: this row and the other year's row, naming the same owner by the same deed
+      const same = el("p", "card-same-deed", `${sources.sameDeedText(era.era, link)}.`);
+      same.dataset.era = link.era;
+      // opens the other year's row (and moves the map to that era), so it is not one of this row's Source buttons
+      const other = sourceButton({era: link.era, source: link.source}, `${sources.eraOf(link.era).label} row`);
+      other.className = "card-same-deed-open";
+      same.append(" ", other);
+      node.append(same);
+    }
   } else if (e.shade === "condo") {
     node.append(el("p", "card-owner", "Condominium, many owners"));
     if (e.units.length) {
@@ -206,6 +224,11 @@ function entryNode(e, era) {
         li.append(el("span", "card-unit-unit", `Unit ${u.unit}: `),
           el("span", "card-unit-name", u.name === null ? "No owner named" : u.name));
         if (u.co_owner) li.append(el("span", "card-unit-co", `; ${u.co_owner}`));
+        for (const link of u.links) {
+          const same = el("span", "card-same-deed", ` ${sources.sameDeedText(era.era, link)}.`);
+          same.dataset.era = link.era;
+          li.append(same);
+        }
         ul.append(li);
       }
       node.append(ul);
@@ -254,7 +277,7 @@ function rowNode(row) {
   for (const e of row.entries) body.append(entryNode(e, era));
   li.append(body);
   li.addEventListener("click", (event) => {
-    if (event.target.closest("a, .card-source")) return;
+    if (event.target.closest("a, .card-source, .card-same-deed-open")) return;
     toEra(era.era);
   });
   return li;
@@ -387,7 +410,8 @@ function sheetOf(lot) {
 
 async function cityLot(row, f) {
   const era = row.era;
-  const d = await sources.details(era.era);
+  const {details: lots, details_head: head} = row.data;
+  const d = lots ? {source: head.source, parcels: head.parcels, lots} : null;
   const rec = d && d.lots ? d.lots[f.lot] : null;
   const parts = [];
   const pairs = [["Map-lot", f.lot, "lot"]];
@@ -516,11 +540,12 @@ async function render(p, mine) {
   const card = app.el.card;
   card.dataset.ready = "false";
   card.hidden = false;
-  const ov = p.via === "search" && p.lot ? (await sources.overlap())[p.lot] || {} : null;
-  const built = await Promise.all(app.eras.map((era) => rowFor(era, p, ov)));
-  const todayFc = await app.map.lotsOf("today");
-  const todayLot = p.point ? under(todayFc, p.point) : null;
-  const all = await sources.chains();
+  // one small file for the point's cell, never every era's files (spec item 7: at most 2 MB a click)
+  const cell = await sources.cell(p.point);
+  const ov = p.via === "search" && p.lot ? cell.overlap[p.lot] || {} : null;
+  const built = app.eras.map((era) => rowFor(era, p, ov, cell));
+  const todayLot = p.point ? under((cell.eras.today || NOTHING).lots, p.point) : null;
+  const all = cell.chains;
   if (mine !== token) return;
   rows = built;
   chainData = all;
@@ -618,8 +643,10 @@ const STYLE = `
 #owner-card .card-lot, #owner-card .card-rule8 { font-size: 13px; color: var(--ink-soft); }
 #owner-card .card-crop { display: block; max-width: 100%; max-height: 64px; margin: 3px 0;
   border: 1px solid var(--ink-soft); background: var(--highlight); }
-#owner-card .card-source-line { font-size: 13px; color: var(--ink-soft); }
+#owner-card .card-source-line, #owner-card .card-same-deed { font-size: 13px; color: var(--ink-soft); }
 #owner-card .card-source { font: inherit; font-size: 13px; color: var(--ink); background: var(--highlight);
+  border: 1px solid var(--ink-soft); cursor: pointer; padding: 0 6px; }
+#owner-card .card-same-deed-open { font: inherit; font-size: 13px; color: var(--ink); background: var(--highlight);
   border: 1px solid var(--ink-soft); cursor: pointer; padding: 0 6px; }
 #owner-card .card-units, #owner-card .card-searched { margin: 2px 0; padding-left: 18px; font-size: 14px; }
 #owner-card .card-fog, #owner-card .card-nyt, #owner-card .card-nothing { font-style: italic; }

@@ -410,6 +410,97 @@ def test_where_finds_a_registry_copy_by_deed_and_page(env, monkeypatch, capsys):
     assert store_mod.main(["where", "--deed", "cert-9", "--image-page", "2"]) == 1
 
 
+def _tiff(path, pages, size=(40, 30)):
+    """A bilevel multi-page TIFF like the registry's TIF download: page i has a black bar i pixels wide."""
+    from PIL import Image
+
+    ims = []
+    for i in range(1, pages + 1):
+        im = Image.new("1", size, 1)
+        for x in range(i):
+            for y in range(size[1]):
+                im.putpixel((x, y), 0)
+        ims.append(im)
+    ims[0].save(path, format="TIFF", compression="tiff_lzw", dpi=(200, 200), save_all=True, append_images=ims[1:])
+    return ims
+
+
+def test_a_multi_page_document_is_saved_whole_and_its_pages_derived(env, monkeypatch, capsys):
+    """docs/DATA.md "Source store": the saved copy is the TIFF as served, at registry/<dataset>/<deed id>/document.tif,
+    its row giving its pages; each page p<nn>.tif is derived from its frame, pixel for pixel, its row naming the
+    document in derived_from. A multi-page file is never saved as one page image."""
+    from PIL import Image
+
+    s, fetcher, _, _, tmp = env
+    served = tmp / "26340685.tif"
+    ims = _tiff(served, 3)
+    url = "https://registry.example.org/D/DownloadWizard.aspx"
+    with pytest.raises(ValueError, match="holds 3 pages: save the document whole with --document"):
+        s.add(served, url, "registry-14-1038", "registry-recorded", "x", deed="rec-1-2", image_page=1)
+    rows = s.add_document(served, url, "registry-14-1038", "registry-recorded", "Book 1 Page 2", "rec-1-2")
+    doc, pages = rows[0], rows[1:]
+    assert doc["store_path"] == "registry/registry-recorded/rec-1-2/document.tif"
+    assert (s.root / doc["store_path"]).read_bytes() == served.read_bytes()
+    assert (doc["deed"], doc["image_page"], doc["pages"], doc["derived_from"]) == ("rec-1-2", None, 3, None)
+    assert [p["store_path"] for p in pages] == [f"registry/registry-recorded/rec-1-2/p0{n}.tif" for n in (1, 2, 3)]
+    for n, p in enumerate(pages, start=1):
+        assert (p["image_page"], p["derived_from"], p["pages"]) == (n, doc["store_path"], None)
+        assert "derived from frame" in p["title"] and "not a saved copy" in p["title"]
+        with Image.open(s.root / p["store_path"]) as im:
+            assert im.mode == "1" and im.tobytes() == ims[n - 1].tobytes()
+        assert s.in_bucket(p)
+    assert s.in_bucket(doc)
+    assert s.lookup_registry(deed="rec-1-2", image_page=None) == doc
+    assert s.lookup_registry(deed="rec-1-2", image_page=2) == pages[1]
+    lines = [json.loads(x) for x in (s.data_dir / "manifest" / "registry-14-1038.jsonl").read_text().splitlines()]
+    assert lines == rows
+    assert tuple(lines[0]) == store_mod.ROW_FIELDS + store_mod.REGISTRY_FIELDS + store_mod.DOCUMENT_FIELDS
+    with pytest.raises(ValueError, match="already saved: rec-1-2's document"):
+        s.add_document(served, url, "registry-14-1038", "registry-recorded", "again", "rec-1-2")
+    with pytest.raises(ValueError, match="already saved: rec-1-2 image page 1"):
+        one = tmp / "one.png"
+        Image.new("1", (4, 4)).save(one)
+        s.add(one, url, "registry-14-1038", "registry-recorded", "x", deed="rec-1-2", image_page=1)
+    monkeypatch.setattr(store_mod.paths, "source_store", lambda: s.root)
+    monkeypatch.setattr(store_mod.paths, "DATA_DIR", s.data_dir)
+    assert store_mod.main(["where", "--deed", "rec-1-2", "--document"]) == 0
+    assert capsys.readouterr().out.strip() == str(s.root / doc["store_path"])
+    assert fetcher.calls == []
+
+
+def test_pages_split_before_the_document_was_saved_become_derived_from_it(env):
+    """Pages split by hand and saved one by one (before the rule) keep their files and sha256; saving the
+    document rewrites their rows, in the manifest and the ledger, as derived. A page whose pixels are not its
+    frame's stops the save before anything is written."""
+    from PIL import Image
+
+    s, _, _, _, tmp = env
+    served = tmp / "served.tif"
+    ims = _tiff(served, 2)
+    url = "https://registry.example.org/D/DownloadWizard.aspx"
+    old = []
+    for n, im in enumerate(ims, start=1):
+        f = tmp / f"p{n:02d}.tif"
+        im.save(f, format="TIFF")  # no compression: other bytes, the same pixels
+        old.append(s.add(f, url, "registry-14-1038", "registry-recorded", f"frame {n}", deed="rec-1-2",
+                         image_page=n).row)
+    bad = tmp / "bad.tif"
+    _tiff(bad, 2, size=(41, 30))
+    with pytest.raises(ValueError, match="does not hold the pixels of frame 1"):
+        s.add_document(bad, url, "registry-14-1038", "registry-recorded", "Book 1 Page 2", "rec-1-2")
+    assert not (s.root / "registry/registry-recorded/rec-1-2/document.tif").exists()
+    rows = s.add_document(served, url, "registry-14-1038", "registry-recorded", "Book 1 Page 2", "rec-1-2")
+    for o, p in zip(old, rows[1:]):
+        assert (p["store_path"], p["sha256"]) == (o["store_path"], o["sha256"])
+        assert p["derived_from"] == rows[0]["store_path"]
+    manifest = [json.loads(x) for x in (s.data_dir / "manifest" / "registry-14-1038.jsonl").read_text().splitlines()]
+    assert manifest == rows[1:] + rows[:1]
+    ledger = [json.loads(x) for x in (s.root / store_mod.LEDGER_NAME).read_text().splitlines()]
+    assert ledger == manifest
+    with Image.open(s.root / old[0]["store_path"]) as im:
+        assert im.tobytes() == ims[0].tobytes()
+
+
 def _sheets_env(env):
     """Four atlas sheets of 100 bytes each, used one day apart (1873-pA longest ago), and a city file."""
     s, _, clock, _, tmp = env

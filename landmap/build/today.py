@@ -157,6 +157,7 @@ class Columns:
     no_value: frozenset = frozenset()  # cell texts read as empty in every column kept
     unit_classes: frozenset | None = None  # condo_units.classes: a row of one of these classes is a unit row
     unit_from: str | None = None  # condo_units.unit: the header holding a unit row's unit
+    book_page: str | None = "BookPage"  # the deed the row cites; read only by landmap.build.city_links
 
 
 class _Era:

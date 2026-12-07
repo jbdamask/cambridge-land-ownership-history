@@ -125,7 +125,8 @@ def columns(e: dict) -> T.Columns:
     return T.Columns(lot_id=p["lot_id"], pid=p["pid"], unit=p["unit"], address=p["address"],
                      property_class=p["property_class"], owner=p["owner"], co_owner=p["co_owner"],
                      map_lot=None, fiscal_year=None, repeat=repeat, no_value=frozenset(p["no_value"]),
-                     unit_classes=frozenset(units["classes"]) if units else None, unit_from=unit_from)
+                     unit_classes=frozenset(units["classes"]) if units else None, unit_from=unit_from,
+                     book_page=p.get("book_page"))
 
 
 def _read_rows(store: Store, manifest: list[dict], e: dict) -> tuple[dict, dict[str, list[dict]]]:

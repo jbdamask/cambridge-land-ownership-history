@@ -1,4 +1,6 @@
 {
+  "no_deed": ["", "/", "NULL", "None"],
+  "no_deed_note": "As data/city/eras.json.",
   "eras": [
     {
       "era": "2014",
@@ -23,9 +25,21 @@
         "property_class": "Building Type",
         "owner": "Owner Name",
         "co_owner": "Owner's Name2",
+        "book_page": null,
         "no_value": []
       },
       "condo_building_classes": [],
+      "deeds": {
+        "dataset": "city-property-fy2015",
+        "file": "ASSESSING_PropertyDatabase_FY2015.csv",
+        "map_lot": "Map/Lot",
+        "pid": "PID",
+        "book_page": "Book/Page",
+        "no_value": [
+          "0/ 0"
+        ],
+        "note": "As data/city/eras.json."
+      },
       "condo_units": {
         "classes": [
           "CondoUnit",
@@ -101,6 +115,7 @@
         "property_class": "PropertyClass",
         "owner": "Owner_Name",
         "co_owner": "Owner_CoOwnerName",
+        "book_page": "Book/Page",
         "no_value": [
           "None"
         ]
