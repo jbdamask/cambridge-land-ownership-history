@@ -1,0 +1,116 @@
+{
+  "deed": "rec-12624-407",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "12624",
+  "page": "407",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-12624-407/p01.tif",
+      "sha256": "142c55abe4d70e3bf75075c3fa0effad9a392f55ce2b0fd9390e9e3fa5999b10",
+      "image_page": 1
+    }
+  ],
+  "reading": 2,
+  "grantors": [
+    "Barbara L. O'Brien, formerly Barbara L. Gleichman"
+  ],
+  "grantees": [
+    "Robert B. Straus"
+  ],
+  "recorded": "1974-05-02",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "9908",
+      "page": "454",
+      "certificate": null
+    },
+    {
+      "office": "recorded",
+      "book": "11486",
+      "page": "386",
+      "certificate": null
+    }
+  ],
+  "premises": "same",
+  "plans": [],
+  "crops": {
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-12624-407-grantors-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          160,
+          232,
+          1120,
+          290
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-12624-407-grantees-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          255,
+          422,
+          850,
+          478
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-12624-407-recorded-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          60,
+          330,
+          190,
+          640
+        ]
+      }
+    ],
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-12624-407-book_page-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          1310,
+          70,
+          1780,
+          160
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-12624-407-cites-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          160,
+          1700,
+          1800,
+          2000
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-12624-407-premises-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          160,
+          820,
+          1800,
+          1660
+        ]
+      }
+    ]
+  },
+  "reader": "e-cambridge-land-ownership-history-nxd-2",
+  "note": "6 Hilliard Place. Recording date from the register stamp in the left margin (MAY-2-74 PM 3:45), read rotated. Same premises conveyed to Theodore K. Gleichman and Barbara L. Gleichman, deed dated October 9, 1961, Book 9908 Page 454; see also deed Theodore K. Gleichman to Barbara L. Gleichman, now O'Brien, dated August 25, 1966, Book 11486 Page 386."
+}

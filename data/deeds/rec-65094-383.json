@@ -1,0 +1,115 @@
+{
+  "deed": "rec-65094-383",
+  "office": "recorded",
+  "instrument": "other",
+  "book": "65094",
+  "page": "383",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-65094-383/p01.tif",
+      "sha256": "db2df32e3da8a65960600b0ddd7ea2d0399c699ceddd9208c53d697db71599ce",
+      "image_page": 1
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-65094-383/p02.tif",
+      "sha256": "037a3e5f035fa84a473bc514331999b95311be64ddf99a45bed1ff43a70b9f4b",
+      "image_page": 2
+    }
+  ],
+  "reading": 2,
+  "grantors": [
+    "HILLIARD PLACE NOMINEE TRUST"
+  ],
+  "grantees": [
+    "Amy B. Naughton"
+  ],
+  "recorded": "2015-03-23",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "49490",
+      "page": "394",
+      "certificate": null
+    }
+  ],
+  "premises": "unclear",
+  "plans": [],
+  "crops": {
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-65094-383-grantors-1-r2.png",
+        "image_page": 2,
+        "box_px": [
+          530,
+          455,
+          1140,
+          515
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-65094-383-grantees-1-r2.png",
+        "image_page": 2,
+        "box_px": [
+          180,
+          570,
+          545,
+          625
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-65094-383-recorded-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          480,
+          640,
+          1450,
+          880
+        ]
+      }
+    ],
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-65094-383-book_page-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          480,
+          640,
+          1450,
+          880
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-65094-383-cites-1-r2.png",
+        "image_page": 2,
+        "box_px": [
+          180,
+          610,
+          1650,
+          700
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-65094-383-premises-1-r2.png",
+        "image_page": 2,
+        "box_px": [
+          180,
+          570,
+          1650,
+          700
+        ]
+      }
+    ]
+  },
+  "reader": "e-cambridge-land-ownership-history-nxd-2",
+  "note": "Not a deed: an Acceptance of Appointment as Trustee (registry type ACC). Amy B. Naughton accepts appointment as Trustee of the Hilliard Place Nominee Trust, established under Declaration of Trust dated May 18, 2007, Book 49490 Page 394. It conveys nothing and describes no premises; the trust is written as grantor and the new trustee as grantee so that the walk goes on by a name search for the trust as grantee. Image page 1 is the registry cover sheet (recorded March 23, 2015, Book 65094 Page 383)."
+}

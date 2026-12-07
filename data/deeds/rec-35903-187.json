@@ -1,0 +1,129 @@
+{
+  "deed": "rec-35903-187",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "35903",
+  "page": "187",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-35903-187/p01.tif",
+      "sha256": "66e574819fd319ef788d8a4ce6e8e65506fcdc9bc4e8d8359af18bee814e7498",
+      "image_page": 1
+    }
+  ],
+  "reading": 1,
+  "grantors": [
+    "JAS. MURRAY HOWE"
+  ],
+  "grantees": [
+    "JOHN B. HOWE",
+    "PETER J. HOWE"
+  ],
+  "recorded": "2002-07-17",
+  "cites": [],
+  "premises": "unclear",
+  "plans": [
+    {
+      "sheet": "plan-1881-24",
+      "as_written": "plan no. 24 of 1881 recorded with Middlesex County Southern District Registry of Deeds in Book 1567, Page 453"
+    }
+  ],
+  "crops": {
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-35903-187-grantors-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          260,
+          222,
+          700,
+          275
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-35903-187-grantees-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          1170,
+          268,
+          1520,
+          312
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-35903-187-grantees-2-r1.png",
+        "image_page": 1,
+        "box_px": [
+          150,
+          306,
+          1200,
+          350
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-35903-187-grantees-3-r1.png",
+        "image_page": 1,
+        "box_px": [
+          150,
+          345,
+          1520,
+          390
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-35903-187-recorded-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          1160,
+          165,
+          1520,
+          240
+        ]
+      }
+    ],
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-35903-187-book_page-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          1160,
+          165,
+          1520,
+          240
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-35903-187-premises-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          250,
+          455,
+          1600,
+          1350
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "path": "data/deeds/crops/rec-35903-187-plans-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          250,
+          1260,
+          1600,
+          1350
+        ]
+      }
+    ]
+  },
+  "reader": "e-cambridge-land-ownership-history-nxd-2",
+  "note": "Grantees \"as TRUSTEES OF 92 BRATTLE STREET, CAMBRIDGE TRUST\". 92 Brattle Street. The deed names no earlier deed for the grantor title, so premises is unclear and the next link needs a name search for JAS. MURRAY HOWE as grantee or the grantor index."
+}

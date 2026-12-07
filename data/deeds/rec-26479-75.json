@@ -1,0 +1,188 @@
+{
+  "deed": "rec-26479-75",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "26479",
+  "page": "75",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-26479-75/p01.tif",
+      "sha256": "1b87cdb13c472e5224ea7a404518664be61b16b9c17a6acbd3ab4545aa5893e6",
+      "image_page": 1
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-26479-75/p02.tif",
+      "sha256": "7ab8827c5310c5ba843b9f45413aa4dc831a8cfbaef2f4c94bc5d3fbea902668",
+      "image_page": 2
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-26479-75/p03.tif",
+      "sha256": "272566c05de2576b03f66e57eefa70d11c1607c45fd73256fd887ff2228a1683",
+      "image_page": 3
+    }
+  ],
+  "reading": 3,
+  "grantors": [
+    "STEPHEN A. SOHN"
+  ],
+  "grantees": [
+    "GODFREY W. AMPHLETT",
+    "JANET AMPHLETT"
+  ],
+  "recorded": "1996-07-09",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "16068",
+      "page": "271",
+      "certificate": null
+    },
+    {
+      "office": "recorded",
+      "book": "16449",
+      "page": "330",
+      "certificate": null
+    }
+  ],
+  "premises": "same",
+  "plans": [
+    {
+      "sheet": "plan-1980-301",
+      "as_written": "Plan No. 301 of 1980 in Book 13924, Page 291"
+    },
+    {
+      "sheet": "plan-1985-1065",
+      "as_written": "Plan No. 1065 of 1985 in Book 16354, Page End"
+    }
+  ],
+  "crops": {
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-26479-75-grantors-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          210,
+          380,
+          1420,
+          428
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-26479-75-grantees-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          345,
+          466,
+          1440,
+          506
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-26479-75-grantees-2-r3.png",
+        "image_page": 1,
+        "box_px": [
+          210,
+          508,
+          505,
+          548
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-26479-75-recorded-1-r3.png",
+        "image_page": 2,
+        "box_px": [
+          270,
+          1640,
+          480,
+          1900
+        ]
+      }
+    ],
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-26479-75-book_page-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          660,
+          45,
+          1010,
+          135
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-26479-75-cites-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          210,
+          1775,
+          1560,
+          1860
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-26479-75-cites-2-r3.png",
+        "image_page": 2,
+        "box_px": [
+          210,
+          1355,
+          1420,
+          1445
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-26479-75-premises-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          210,
+          620,
+          1420,
+          1445
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-26479-75-premises-2-r3.png",
+        "image_page": 2,
+        "box_px": [
+          210,
+          375,
+          1420,
+          1200
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "path": "data/deeds/crops/rec-26479-75-plans-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          210,
+          690,
+          1420,
+          820
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-26479-75-plans-2-r3.png",
+        "image_page": 2,
+        "box_px": [
+          210,
+          470,
+          1420,
+          590
+        ]
+      }
+    ]
+  },
+  "reader": "e-cambridge-land-ownership-history-nxd-2",
+  "note": "Two parcels: Parcel I (Lot B, 1980 plan) cites Book 16068 Page 271; Parcel II (Lot B3, 1985 plan) cites Book 16449 Page 330. Recording date from the register stamp on image page 2 (07/09/96); the margin stamp on page 1 agrees but is overwritten by hand."
+}

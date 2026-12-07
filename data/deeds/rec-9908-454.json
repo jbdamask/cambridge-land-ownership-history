@@ -1,0 +1,126 @@
+{
+  "deed": "rec-9908-454",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "9908",
+  "page": "454",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-9908-454/p01.tif",
+      "sha256": "42ab5b2ce9b8ffb316f94b7d8fccd5016f3d7b210905269edaad35d3508b46b7",
+      "image_page": 1
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-9908-454/p02.tif",
+      "sha256": "70ed426271fb44497e96f8211c07b331ff2cdb2b198e8f318060ba18a9988138",
+      "image_page": 2
+    }
+  ],
+  "reading": 1,
+  "grantors": [
+    "Barbara L. Gleichman, married to Theodore K. Gleichman"
+  ],
+  "grantees": [
+    "Theodore K. Gleichman",
+    "Barbara L. Gleichman"
+  ],
+  "recorded": "1961-10-11",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "9330",
+      "page": "32",
+      "certificate": null
+    }
+  ],
+  "premises": "same",
+  "plans": [],
+  "crops": {
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-9908-454-grantors-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          360,
+          515,
+          1550,
+          580
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-9908-454-grantees-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          855,
+          728,
+          1910,
+          795
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-9908-454-grantees-2-r1.png",
+        "image_page": 1,
+        "box_px": [
+          360,
+          818,
+          1735,
+          882
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-9908-454-recorded-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          1580,
+          290,
+          2210,
+          360
+        ]
+      }
+    ],
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-9908-454-book_page-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          180,
+          250,
+          660,
+          335
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-9908-454-cites-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          300,
+          2610,
+          2350,
+          2950
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-9908-454-premises-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          300,
+          1340,
+          2350,
+          2550
+        ]
+      }
+    ]
+  },
+  "reader": "e-cambridge-land-ownership-history-nxd-2",
+  "note": "Grantees \"husband and wife, as tenants by the entirety\". 6 Hilliard Place. The index writes the book 09908. Recording date from the register stamp (OCT 11-61 PM 03:24). Same premises conveyed to Christine A. Duff and Barbara L. Gleichman as joint tenants by Christine A. Duff, deed dated February 19, 1959, Book 9330 Page 32; Christine A. Duff died April 21, 1961."
+}

@@ -1,0 +1,148 @@
+{
+  "deed": "rec-62812-248",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "62812",
+  "page": "248",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-62812-248/p01.tif",
+      "sha256": "7f98fe5fc64538703a44cd4c1b71311091756daedbbb1aaca1fd7ae9c8adb587",
+      "image_page": 1
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-62812-248/p02.tif",
+      "sha256": "038182d1a71c89611d5696624e65eec71dbd13cdc70de66bd3337f1f737358b7",
+      "image_page": 2
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-62812-248/p03.tif",
+      "sha256": "0d3f79b40504e953e60a209aa6ba90a6d4f52bc3611ef98d485803b748fe2cc0",
+      "image_page": 3
+    }
+  ],
+  "reading": 2,
+  "grantors": [
+    "John B. Howe",
+    "Peter J. Howe"
+  ],
+  "grantees": [
+    "Conifer, LLC"
+  ],
+  "recorded": "2013-10-21",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "35903",
+      "page": "187",
+      "certificate": null
+    }
+  ],
+  "premises": "same",
+  "plans": [
+    {
+      "sheet": "plan-1881-24",
+      "as_written": "plan no. 24 of 1881 recorded with Middlesex County Southern District Registry of Deeds in Book 1567, Page 453"
+    }
+  ],
+  "crops": {
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-62812-248-grantors-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          190,
+          828,
+          1510,
+          872
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-62812-248-grantors-2-r2.png",
+        "image_page": 1,
+        "box_px": [
+          190,
+          874,
+          470,
+          916
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-62812-248-grantees-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          880,
+          916,
+          1140,
+          958
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-62812-248-recorded-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          1120,
+          230,
+          1530,
+          310
+        ]
+      }
+    ],
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-62812-248-book_page-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          1120,
+          230,
+          1530,
+          310
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-62812-248-cites-1-r2.png",
+        "image_page": 2,
+        "box_px": [
+          250,
+          300,
+          1530,
+          385
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-62812-248-premises-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          190,
+          1180,
+          1530,
+          1950
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "path": "data/deeds/crops/rec-62812-248-plans-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          190,
+          1868,
+          1530,
+          1952
+        ]
+      }
+    ]
+  },
+  "reader": "e-cambridge-land-ownership-history-nxd-2",
+  "note": "The grantors convey \"in our capacity as the Trustees of 92 Brattle Street, Cambridge Trust\". 92 Brattle Street. Title: deed of Jas. Murray Howe to us dated June 26, 2002, Book 35903 Page 187."
+}

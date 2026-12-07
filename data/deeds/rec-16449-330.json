@@ -1,0 +1,133 @@
+{
+  "deed": "rec-16449-330",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "16449",
+  "page": "330",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-16449-330/p01.tif",
+      "sha256": "d14bb84cbf5c534499c1846afa87b6fc8fcf909ec94ec3ae0eb00b949181c5fc",
+      "image_page": 1
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-16449-330/p02.tif",
+      "sha256": "3bb7cf4e72409fcd09bf5368ac5575c1c62ec30740f313d5bdcb252ab6bd0730",
+      "image_page": 2
+    }
+  ],
+  "reading": 2,
+  "grantors": [
+    "Edwin T. Green",
+    "Jean P. Green"
+  ],
+  "grantees": [
+    "Stephen A. Sohn"
+  ],
+  "recorded": "1985-09-23",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "7765",
+      "page": "84",
+      "certificate": null
+    }
+  ],
+  "premises": "changed",
+  "plans": [
+    {
+      "sheet": "plan-1985-1065",
+      "as_written": "Plan No. 1065 of 1985 in Book 16354, Page End"
+    }
+  ],
+  "crops": {
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-16449-330-grantors-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          390,
+          660,
+          1420,
+          712
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-16449-330-grantees-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          390,
+          995,
+          905,
+          1048
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-16449-330-recorded-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          310,
+          330,
+          400,
+          960
+        ]
+      }
+    ],
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-16449-330-book_page-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          900,
+          335,
+          1310,
+          410
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-16449-330-cites-1-r2.png",
+        "image_page": 2,
+        "box_px": [
+          420,
+          595,
+          1700,
+          715
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-16449-330-premises-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          480,
+          1300,
+          1800,
+          2195
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "path": "data/deeds/crops/rec-16449-330-plans-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          480,
+          1365,
+          1800,
+          1510
+        ]
+      }
+    ]
+  },
+  "reader": "e-cambridge-land-ownership-history-nxd-2",
+  "note": "Lot B3 on the 1985 subdivision plan, off the southeasterly side of Ash Street: a part of the grantors land (the deed names the adjoining land of the Grantors), so premises changed. Recording date from the margin register stamp (09/23/85 11:01), read rotated. Title: deed from Louis Stanley Hall, Jr. and Charles Bewick Hall dated July 2, 1951, Book 7765 Page 84."
+}

@@ -1,0 +1,128 @@
+{
+  "deed": "rec-15758-308",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "15758",
+  "page": "308",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-15758-308/p01.tif",
+      "sha256": "2ad4fc11d47dc8f68f613d94ccff1fbf1974b0b7dc7534c32f22ce0ce88ea1da",
+      "image_page": 1
+    }
+  ],
+  "reading": 1,
+  "grantors": [
+    "Linda I"
+  ],
+  "grantees": [
+    "Hillel Stavis",
+    "Donna Friedman"
+  ],
+  "recorded": "1984-08-29",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "14300",
+      "page": "152",
+      "certificate": null
+    }
+  ],
+  "premises": "same",
+  "plans": [
+    {
+      "sheet": "plan-1983-36",
+      "as_written": "Plan No. 36 of 1983, in Book 14857, Page End"
+    }
+  ],
+  "crops": {
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-15758-308-grantors-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          340,
+          280,
+          700,
+          335
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-15758-308-grantees-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          480,
+          445,
+          1520,
+          535
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-15758-308-recorded-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          330,
+          200,
+          410,
+          800
+        ]
+      }
+    ],
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-15758-308-book_page-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          460,
+          165,
+          840,
+          235
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-15758-308-cites-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          420,
+          1365,
+          1540,
+          1450
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-15758-308-premises-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          420,
+          775,
+          1540,
+          1290
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "path": "data/deeds/crops/rec-15758-308-plans-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          420,
+          815,
+          1540,
+          935
+        ]
+      }
+    ]
+  },
+  "reader": "e-cambridge-land-ownership-history-nxd-2",
+  "note": "Grantees as Husband and Wife, as Joint Tenants with right of survivorship. Lot 1 on the 1983 plan, 1 Fuller Place. Recording date from the margin register stamp (08/29/84), read rotated. Title: deed from Elizabeth G. Groves, dated May 21, 1981, Book 14300 Page 152."
+}

@@ -1,0 +1,144 @@
+{
+  "deed": "rec-48848-227",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "48848",
+  "page": "227",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-48848-227/p01.tif",
+      "sha256": "e46d9fd4793d3644f935d2bb0856404886cb2e0c07b2c3c1d788090fed121999",
+      "image_page": 1
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-48848-227/p02.tif",
+      "sha256": "876cba0f7159075b5d4f2d11efe143cca0a21d504513af9d171fed258fb393bc",
+      "image_page": 2
+    }
+  ],
+  "reading": 2,
+  "grantors": [
+    "Richard F. Tuck",
+    "Anne O. Malcolm"
+  ],
+  "grantees": [
+    "Peter Schur",
+    "Jean Fechheimer"
+  ],
+  "recorded": "2007-01-17",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "26760",
+      "page": "393",
+      "certificate": null
+    }
+  ],
+  "premises": "same",
+  "plans": [
+    {
+      "sheet": "plan-7757-215",
+      "as_written": "plan by Everett M. Brooks Co., Civil Engineers, dated June 13, 1951, and duly recorded with Middlesex South District Registry of Deeds, in Book 7757, Page 215"
+    }
+  ],
+  "crops": {
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-48848-227-grantors-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          170,
+          568,
+          860,
+          622
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-48848-227-grantees-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          445,
+          686,
+          1530,
+          737
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-48848-227-grantees-2-r2.png",
+        "image_page": 1,
+        "box_px": [
+          170,
+          747,
+          580,
+          800
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-48848-227-recorded-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          860,
+          225,
+          1320,
+          330
+        ]
+      }
+    ],
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-48848-227-book_page-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          860,
+          225,
+          1320,
+          330
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-48848-227-cites-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          170,
+          1835,
+          1560,
+          1915
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-48848-227-premises-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          170,
+          995,
+          1560,
+          1760
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "path": "data/deeds/crops/rec-48848-227-plans-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          170,
+          1035,
+          1560,
+          1130
+        ]
+      }
+    ]
+  },
+  "reader": "e-cambridge-land-ownership-history-nxd-2",
+  "note": "The grantees take \"as Trustees of the HILLIARD STREET REALTY TRUST dated January 16, 2007\". 17 Hilliard Street. Title: deed dated October 21, 1996, Book 26760 Page 393."
+}

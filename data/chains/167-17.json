@@ -1,0 +1,40 @@
+{
+  "lot": "167-17",
+  "start": {
+    "dataset": "city-property-fy2027",
+    "pids": [
+      "13083"
+    ],
+    "book_page": [
+      "64266/550"
+    ],
+    "unit_deed": null
+  },
+  "links": [
+    {
+      "deed": "rec-64266-550",
+      "found_by": "city_book_page",
+      "from": null,
+      "searched": [],
+      "note": null
+    },
+    {
+      "deed": "rec-35561-174",
+      "found_by": "cited",
+      "from": "rec-64266-550",
+      "searched": [],
+      "note": null
+    }
+  ],
+  "end": {
+    "reason": null,
+    "note": null,
+    "searched": []
+  },
+  "line_2014": null,
+  "line_1930": null,
+  "plan_lots": {},
+  "walker": "e-cambridge-land-ownership-history-nxd-2",
+  "lines_by": null,
+  "date": "2026-12-07"
+}

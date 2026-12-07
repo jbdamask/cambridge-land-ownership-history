@@ -1,0 +1,115 @@
+{
+  "deed": "rec-11486-386",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "11486",
+  "page": "386",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-11486-386/p01.tif",
+      "sha256": "3fbc228a0b35231b616c8ba1eece496f48420910f39efcd599ad31c705607dfc",
+      "image_page": 1
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-11486-386/p02.tif",
+      "sha256": "8daf1e8640b74dd09db049f76a81fa928d46976e36fb3e4665f648481ed80aba",
+      "image_page": 2
+    }
+  ],
+  "reading": 3,
+  "grantors": [
+    "THEODORE K. GLEICHMAN"
+  ],
+  "grantees": [
+    "BARBARA L. GLEICHMAN"
+  ],
+  "recorded": "1968-04-03",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "9908",
+      "page": "454",
+      "certificate": null
+    }
+  ],
+  "premises": "same",
+  "plans": [],
+  "crops": {
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-11486-386-grantors-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          370,
+          338,
+          890,
+          390
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-11486-386-grantees-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          640,
+          445,
+          1125,
+          484
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-11486-386-recorded-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          200,
+          60,
+          262,
+          540
+        ]
+      }
+    ],
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-11486-386-book_page-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          220,
+          50,
+          720,
+          140
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-11486-386-cites-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          250,
+          1490,
+          1700,
+          1600
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-11486-386-premises-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          250,
+          830,
+          1700,
+          1580
+        ]
+      }
+    ]
+  },
+  "reader": "e-cambridge-land-ownership-history-nxd-2",
+  "note": "6 Hilliard Place. Deed dated August 25, 1966. Recording date: the margin register stamp shows -68 PM 3:26 (the month and day are faint); the registry index File Date is 4/3/1968. Title of said grantor: deed from said grantee to said grantor and said grantee, as tenants by the entirety, Book 9908 Page 454."
+}

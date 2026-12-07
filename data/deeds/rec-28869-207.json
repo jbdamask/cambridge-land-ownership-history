@@ -1,0 +1,128 @@
+{
+  "deed": "rec-28869-207",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "28869",
+  "page": "207",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-28869-207/p01.tif",
+      "sha256": "351428ae2ed228638cb46e81db7da46dd6726816cd5f55b14bfee9aed188d0e7",
+      "image_page": 1
+    }
+  ],
+  "reading": 2,
+  "grantors": [
+    "DIMITER S. ZAGOROFF",
+    "ELIZABETH G. ZAGOROFF"
+  ],
+  "grantees": [
+    "ELIZABETH GOODFELLOW ZAGOROFF"
+  ],
+  "recorded": "1998-07-23",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "21291",
+      "page": "305",
+      "certificate": null
+    }
+  ],
+  "premises": "same",
+  "plans": [
+    {
+      "sheet": "plan-1985-1065",
+      "as_written": "Plan No. 1065 of 1985"
+    }
+  ],
+  "crops": {
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-28869-207-grantors-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          185,
+          130,
+          755,
+          168
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-28869-207-grantees-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          185,
+          234,
+          660,
+          272
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-28869-207-recorded-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          70,
+          1420,
+          130,
+          1790
+        ]
+      }
+    ],
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-28869-207-book_page-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          430,
+          5,
+          710,
+          60
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-28869-207-cites-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          170,
+          795,
+          1150,
+          845
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-28869-207-premises-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          170,
+          320,
+          1200,
+          850
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "path": "data/deeds/crops/rec-28869-207-plans-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          170,
+          725,
+          1200,
+          800
+        ]
+      }
+    ]
+  },
+  "reader": "e-cambridge-land-ownership-history-nxd-2",
+  "note": "Lot B2 on the 1985 subdivision plan, 10 Hilliard Place (parcel two of Book 79266 Page 256). Recording date from the margin register stamp (07/23/98), read rotated. Title: Book 21291 Page 305."
+}

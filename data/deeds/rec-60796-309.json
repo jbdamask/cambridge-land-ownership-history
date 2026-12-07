@@ -1,0 +1,153 @@
+{
+  "deed": "rec-60796-309",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "60796",
+  "page": "309",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-60796-309/p01.tif",
+      "sha256": "92bc5bc8ac284da1cedbdfb3eefefa29120b3ae003fb5071290dfcd46160815b",
+      "image_page": 1
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-60796-309/p02.tif",
+      "sha256": "ad6f51ccfa024721b34f3e825c741571344af449c2675c708e6a38047a0e7091",
+      "image_page": 2
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-60796-309/p03.tif",
+      "sha256": "b8e5f8fa74d178eb7201b2e92eb1ef8e741e0439a2a818f2c1cdba748fd33871",
+      "image_page": 3
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-60796-309/p04.tif",
+      "sha256": "6c91b0cd6b3b6faf920d499af010b620fee65ca1e9892055501fb46c1c97f902",
+      "image_page": 4
+    }
+  ],
+  "reading": 2,
+  "grantors": [
+    "Grenelle Bauer-Scott, a/k/a Grenelle H. Scott",
+    "Bruce Scott"
+  ],
+  "grantees": [
+    "Elizabeth Vaughn Foote"
+  ],
+  "recorded": "2012-12-21",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "20607",
+      "page": "181",
+      "certificate": null
+    }
+  ],
+  "premises": "same",
+  "plans": [
+    {
+      "sheet": "plan-1980-301",
+      "as_written": "plan entitled \"Plan of Land in Cambridge, MA.\" dated January 17, 1980, recorded with the Middlesex South District Registry of Deeds in Book 13924, Page 291"
+    }
+  ],
+  "crops": {
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-60796-309-grantors-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          150,
+          890,
+          1500,
+          975
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-60796-309-grantees-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          150,
+          1105,
+          825,
+          1150
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-60796-309-recorded-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          975,
+          120,
+          1390,
+          290
+        ]
+      }
+    ],
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-60796-309-book_page-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          975,
+          120,
+          1390,
+          290
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-60796-309-cites-1-r2.png",
+        "image_page": 2,
+        "box_px": [
+          150,
+          1370,
+          1530,
+          1460
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-60796-309-premises-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          150,
+          1240,
+          1560,
+          1420
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-60796-309-premises-2-r2.png",
+        "image_page": 2,
+        "box_px": [
+          150,
+          160,
+          1520,
+          385
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "path": "data/deeds/crops/rec-60796-309-plans-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          150,
+          1280,
+          1560,
+          1400
+        ]
+      }
+    ]
+  },
+  "reader": "e-cambridge-land-ownership-history-nxd-2",
+  "note": "Lot A on the 1980 plan (the plan recorded as Plan No. 301 of 1980, Book 13924 Page 291, per Book 69197 Page 132). Title: deed dated June 15, 1990, Book 20607 Page 181. Also recites the 1920 deed Tindle to Kemble, Book 4408 Page 590, less the portion conveyed in Book 13924 Page 291."
+}

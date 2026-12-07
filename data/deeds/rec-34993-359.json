@@ -1,0 +1,152 @@
+{
+  "deed": "rec-34993-359",
+  "office": "recorded",
+  "instrument": "unit_deed",
+  "book": "34993",
+  "page": "359",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-34993-359/p01.tif",
+      "sha256": "859a33146136903ab415d798369760402d3ebffaeaa3d0d89326149201c6e70d",
+      "image_page": 1
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-34993-359/p02.tif",
+      "sha256": "6957a85a2fefa75da41b55e13458b7ce83d89e587fd7d2e1da3fcf5f72242e3d",
+      "image_page": 2
+    }
+  ],
+  "reading": 3,
+  "grantors": [
+    "Raine M. Figueroa",
+    "Sherman H. Starr, Jr."
+  ],
+  "grantees": [
+    "Raine M. Figueroa"
+  ],
+  "recorded": "2002-03-07",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "15641",
+      "page": "546",
+      "certificate": null
+    },
+    {
+      "office": "recorded",
+      "book": "31961",
+      "page": "204",
+      "certificate": null
+    }
+  ],
+  "premises": "same",
+  "plans": [],
+  "crops": {
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-34993-359-grantors-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          200,
+          410,
+          1080,
+          470
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-34993-359-grantees-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          200,
+          505,
+          735,
+          558
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-34993-359-recorded-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          470,
+          40,
+          860,
+          110
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-34993-359-recorded-2-r3.png",
+        "image_page": 2,
+        "box_px": [
+          290,
+          235,
+          1130,
+          300
+        ]
+      }
+    ],
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-34993-359-book_page-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          470,
+          40,
+          860,
+          110
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-34993-359-cites-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          200,
+          632,
+          1640,
+          715
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-34993-359-cites-2-r3.png",
+        "image_page": 1,
+        "box_px": [
+          200,
+          1535,
+          1640,
+          1612
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-34993-359-premises-1-r3.png",
+        "image_page": 1,
+        "box_px": [
+          200,
+          540,
+          1640,
+          715
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-34993-359-premises-2-r3.png",
+        "image_page": 1,
+        "box_px": [
+          200,
+          1535,
+          1640,
+          1612
+        ]
+      }
+    ]
+  },
+  "reader": "e-cambridge-land-ownership-history-nxd-2",
+  "note": "Units A and B of the 9 Hilliard Street Condominium, created by Master Deed dated June 22, 1984, Book 15641 Page 546; same premises as the deed dated October 23, 2000, Book 31961 Page 204. The images carry no recording stamp: the recording date 2002-03-07 is the registry index File Date of Book 34993 Page 359 (book search, 2026-12-07); the deed itself is signed in March 2002. The plan of the units is cited only as recorded with the Master Deed, no book or number, so no plan sheet is named."
+}

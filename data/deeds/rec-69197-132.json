@@ -1,0 +1,188 @@
+{
+  "deed": "rec-69197-132",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "69197",
+  "page": "132",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-69197-132/p01.tif",
+      "sha256": "3081f00cc4fe0f07c3b241133d16fb8cf270707a1bfa3af5bfdc04d6f8ed7d0f",
+      "image_page": 1
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-69197-132/p02.tif",
+      "sha256": "4310ae60b068cf6e767fd6b603bc99a1605ea1e4f8c959ff4167d8d241b7b101",
+      "image_page": 2
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-69197-132/p03.tif",
+      "sha256": "2120d58782dd7134acf077a4f00a8b99561b807a4143028cef361eb22041d13b",
+      "image_page": 3
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-69197-132/p04.tif",
+      "sha256": "ff75476b97af739814f9366e4f0b2bbeae50e2bc9aeda7022c96957fca65371a",
+      "image_page": 4
+    }
+  ],
+  "reading": 1,
+  "grantors": [
+    "GODFREY W. AMPHLETT",
+    "JANET AMPHLETT"
+  ],
+  "grantees": [
+    "GODFREY W. AMPHLETT",
+    "JANET AMPHLETT"
+  ],
+  "recorded": "2017-04-27",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "26479",
+      "page": "75",
+      "certificate": null
+    }
+  ],
+  "premises": "same",
+  "plans": [
+    {
+      "sheet": "plan-1980-301",
+      "as_written": "Plan No. 301 of 1980 in Book 13924, Page 291"
+    },
+    {
+      "sheet": "plan-1985-1065",
+      "as_written": "Plan No. 1065 of 1985 in Book 16354, Page End"
+    }
+  ],
+  "crops": {
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-69197-132-grantors-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          285,
+          580,
+          1420,
+          640
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-69197-132-grantees-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          515,
+          728,
+          1420,
+          780
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-69197-132-grantees-2-r1.png",
+        "image_page": 1,
+        "box_px": [
+          285,
+          776,
+          1420,
+          825
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-69197-132-recorded-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          1170,
+          190,
+          1600,
+          275
+        ]
+      }
+    ],
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-69197-132-book_page-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          1170,
+          190,
+          1600,
+          275
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-69197-132-cites-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          285,
+          1270,
+          1420,
+          1385
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-69197-132-premises-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          285,
+          865,
+          1420,
+          1105
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-69197-132-premises-2-r1.png",
+        "image_page": 3,
+        "box_px": [
+          200,
+          480,
+          1560,
+          1200
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-69197-132-premises-3-r1.png",
+        "image_page": 4,
+        "box_px": [
+          200,
+          330,
+          1560,
+          1240
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "path": "data/deeds/crops/rec-69197-132-plans-1-r1.png",
+        "image_page": 3,
+        "box_px": [
+          200,
+          520,
+          1560,
+          700
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-69197-132-plans-2-r1.png",
+        "image_page": 4,
+        "box_px": [
+          200,
+          540,
+          1560,
+          720
+        ]
+      }
+    ]
+  },
+  "reader": "e-cambridge-land-ownership-history-nxd-2",
+  "note": "Grantors to themselves, as tenants in common. Exhibit A (image pages 3 and 4) describes Parcel I (Lot B) and Parcel II (Lot B3) as in Book 26479 Page 75."
+}
