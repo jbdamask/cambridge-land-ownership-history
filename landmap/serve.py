@@ -1,11 +1,13 @@
 """Serve the map: the page in web/, the built files in build/ and the saved copies in the source store.
 
-  .venv/bin/python -m landmap.serve [--port N] [--open] [--build DIR] [--store DIR] [--web DIR]
+  .venv/bin/python -m landmap.serve [--port N] [--open] [--build DIR] [--store DIR] [--data DIR] [--web DIR]
 
 URL paths:
   /           web/ (index.html, js/, theme.css, art/, fonts/, vendor/)
   /build/     the built files (docs/DATA.md "Built files"), default build/
   /store/     the source store (config/paths.json), so a source opens its saved copy
+  /data/      the committed data, default data/, so a built source's crop (a repo path such as
+              data/transcription/<era>/crops/<file>.png) is served at "/" + that path
 
 It listens on 127.0.0.1 only, on --port (default 8765); when that port is taken it takes the next free
 one of the 20 after it, else any free port. --port 0 takes a free port. The first line printed on stdout
@@ -92,8 +94,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             super().log_message(format, *args)
 
 
-def make_server(port: int, web: Path, build: Path, store: Path, quiet: bool = True) -> http.server.ThreadingHTTPServer:
-    roots = {"": web.resolve(), "build": build.resolve(), "store": store.expanduser().resolve()}
+def make_server(port: int, web: Path, build: Path, store: Path, quiet: bool = True,
+                data: Path | None = None) -> http.server.ThreadingHTTPServer:
+    roots = {"": web.resolve(), "build": build.resolve(), "store": store.expanduser().resolve(),
+             "data": (data or paths.DATA_DIR).resolve()}
     handler = functools.partial(Handler, roots=roots, quiet=quiet)
     return http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
 
@@ -105,6 +109,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--web", type=Path, default=WEB_DIR)
     ap.add_argument("--build", type=Path, default=paths.BUILD_DIR)
     ap.add_argument("--store", type=Path, default=None, help="source store (default: config/paths.json)")
+    ap.add_argument("--data", type=Path, default=paths.DATA_DIR, help="committed data, for crops (default data/)")
     ap.add_argument("--verbose", action="store_true", help="log every request")
     args = ap.parse_args(argv)
     store = args.store or paths.source_store()
@@ -112,7 +117,7 @@ def main(argv: list[str] | None = None) -> int:
     # the port asked for, else the next free one of the 20 after it, else any free port
     for port in ([args.port] if args.port == 0 else [*range(args.port, args.port + 21), 0]):
         try:
-            server = make_server(port, args.web, args.build, store, quiet=not args.verbose)
+            server = make_server(port, args.web, args.build, store, quiet=not args.verbose, data=args.data)
             break
         except OSError as err:
             if err.errno != errno.EADDRINUSE:
