@@ -11,6 +11,7 @@
 //               nearest holds the three nearest spellings in the data when count is 0, else [].
 //   run(text)   searches and shows the result: the list, a jump, or the no-match message. Resolves to
 //               what find gave.
+//   reload()    reads the index again, after a new build lands (live.js)
 //
 // What a search shows:
 //   - matches of any kind are grouped under Addresses, Streets and Owners; under Owners each spelling heads
@@ -117,6 +118,12 @@ function prepare(raw) {
     }
   }
   return {addresses, streets, owners, spellings};
+}
+
+// A new build landed (live.js): the next search reads the new index
+export function reload() {
+  loading = null;
+  return load();
 }
 
 function load() {

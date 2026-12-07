@@ -1,0 +1,137 @@
+{
+  "sheet": "1903-p20",
+  "era": "1903",
+  "image": {
+    "width": 8981,
+    "height": 5706,
+    "sha256": "87a0d545cbe522b1c8195a38a0ab9af34da51a5b4ca5d74d31ce5d3526c2b75b"
+  },
+  "control_points": [
+    {
+      "px": 2110,
+      "py": 3115,
+      "x": 231300.18,
+      "y": 903345.851,
+      "intersection": "Massachusetts Ave & Everett St",
+      "residual_m": 8.945
+    },
+    {
+      "px": 2670,
+      "py": 2541,
+      "x": 231307.9,
+      "y": 903442.345,
+      "intersection": "Massachusetts Ave & Mellen St",
+      "residual_m": 2.335
+    },
+    {
+      "px": 3600,
+      "py": 1286,
+      "x": 231322.348,
+      "y": 903633.949,
+      "intersection": "Massachusetts Ave & Sacramento St",
+      "residual_m": 2.527
+    },
+    {
+      "px": 6120,
+      "py": 1780,
+      "x": 231614.109,
+      "y": 903750.931,
+      "intersection": "Oxford St & Garfield St",
+      "residual_m": 4.054
+    },
+    {
+      "px": 5655,
+      "py": 4512,
+      "x": 231745.838,
+      "y": 903434.822,
+      "intersection": "Hammond St & Gorham St",
+      "residual_m": 5.47
+    },
+    {
+      "px": 7225,
+      "py": 4512,
+      "x": 231915.767,
+      "y": 903548.242,
+      "intersection": "Hammond St & Carver St",
+      "residual_m": 5.749
+    },
+    {
+      "px": 5725,
+      "py": 3625,
+      "x": 231700.115,
+      "y": 903539.235,
+      "intersection": "Wendell St & Gorham St",
+      "residual_m": 4.762
+    },
+    {
+      "px": 7212,
+      "py": 3962,
+      "x": 231869.55,
+      "y": 903601.783,
+      "intersection": "Wendell St & Carver St",
+      "residual_m": 3.725
+    },
+    {
+      "px": 960,
+      "py": 1336,
+      "x": 231050.481,
+      "y": 903454.122,
+      "intersection": "Shepard St & Walker St",
+      "residual_m": 3.267
+    },
+    {
+      "px": 1744,
+      "py": 470,
+      "x": 231072.451,
+      "y": 903592.779,
+      "intersection": "Avon St & Martin St",
+      "residual_m": 3.395
+    },
+    {
+      "px": 3076,
+      "py": 470,
+      "x": 231213.284,
+      "y": 903686.6,
+      "intersection": "Bowdoin St & Martin St",
+      "residual_m": 2.057
+    },
+    {
+      "px": 2536,
+      "py": 1270,
+      "x": 231207.844,
+      "y": 903567.74,
+      "intersection": "Wright St & Hudson St",
+      "residual_m": 3.325
+    },
+    {
+      "px": 4069,
+      "py": 4472,
+      "x": 231582.044,
+      "y": 903328.331,
+      "intersection": "Oxford St & Everett St",
+      "residual_m": 6.805
+    }
+  ],
+  "neatline_px": [
+    [
+      737,
+      370
+    ],
+    [
+      8175,
+      370
+    ],
+    [
+      8175,
+      5330
+    ],
+    [
+      737,
+      5330
+    ],
+    [
+      737,
+      370
+    ]
+  ]
+}
