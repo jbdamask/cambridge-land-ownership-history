@@ -10,7 +10,7 @@ A bead that finds this contract wrong creates a bead `discovered-from` itself to
 - **Sheet pixels.** A pixel position on an atlas sheet is `[x, y]` in the full-resolution saved copy named by its manifest row (matched by sha256): origin at the top-left corner, x to the right, y down.
 - **Times and dates.** `fetched_at` and other times are ISO 8601 in UTC, such as `2026-12-07T13:05:00Z`. Dates are `YYYY-MM-DD`.
 - **Text.** Files are UTF-8. Committed JSON and GeoJSON files are indented with 2 spaces and end with a newline, so diffs stay readable. Built files under `build/` are written compact (no indentation, separators `,` and `:`) and end with a newline: they are git-ignored, never diffed, and the browser downloads them (the today era's `lots.geojson` is 19.8 MB at indent 2 and 9.3 MB compact). A `.jsonl` file holds one JSON object per line.
-- **Names as spelled.** An owner's name is stored exactly as the source spells it, abbreviations and punctuation included. On an atlas sheet, each letter that cannot be read is written `[?]`. A lot with no name on the sheet has `name: null`; nothing is filled in.
+- **Names as spelled.** An owner's name is stored exactly as the source spells it, abbreviations and punctuation included. On an atlas sheet, each letter that cannot be read is written `[?]`, and raised letters, spacing and names that cross a line follow "Names as printed" (Transcription, below). A lot with no name on the sheet has `name: null`; nothing is filled in.
 - **Paths.** Paths inside committed files are relative: `store_path` to the source store root, every other path to the repo root. Paths inside built files are relative to `build/`.
 - **No case in code.** Editions, plates, areas, control points, owners, addresses and the city's class values live in these data files, never in code (spec "Checks every feature passes", check 1).
 
@@ -338,6 +338,15 @@ A **lot** feature has a WGS84 Polygon geometry and these properties:
 | `tracer`, `reader` | string or null | Agent names, from `BEADS_ACTOR` |
 
 A **name point** (a name the sheet writes with no drawn boundary around it) has a WGS84 Point geometry and properties `kind` (`name_point`), `id` (name point id), `sheet`, `point_px` (`[x, y]`), `reading`, `name`, `crop`, `crop_box_px` and `reader`.
+
+**Names as printed.** A reader writes `name` by one rule in every atlas era, so the same owner is spelled the same way on the 1873 and 1886 sheets:
+
+- **Letters and punctuation** are written as the sheet prints them: no abbreviation is expanded and no missing period is added. The sheet prints `Mrs Lucia Ela` (1886-p01-0008) and `Wm Saunders Est.` (1873-pA-0018), so those are the names.
+- **One space follows each period or colon** inside a name, whatever spacing the engraver left. The sheet prints `T.E. Colburn` and `Jas.Greenleaf`; the names are `T. E. Colburn` (1873-pA-0010) and `Est. of Jas. Greenleaf` (1886-p01-0036).
+- **A raised (superscript) letter** is written inline where it stands, followed by the mark printed beneath it: a dot becomes `.`, a colon becomes `:`, and no mark adds nothing. `Sam` with a raised `l` over a dot is `Saml.` (1886-p01-0003); `W` with a raised `m` over a dot is `Wm.` (1886-p01-0034); `Soc` with a raised `y` over a colon is `Socy:` (1873-pA-0020).
+- **A letter that cannot be read** is `[?]`, one per letter, and the marks around it are still written. A raised letter that could be `l` or `v`, over a dot, gives `Sam[?]. Hutchings` (1873-pA-0006); a letter hidden under a house gives `A[?]el Willard` (1873-pA-0029).
+- **A name lettered across a drawn line** is the name of every lot it crosses, each with the whole name and the same `crop_box_px`. `Mrs. Jas. Greenleaf` crosses a dashed line between 1873-pA-0011 and 1873-pA-0012; `Est. of Saml. Batchelder` crosses the line between 1886-p01-0029 and 1886-p01-0031.
+- **A name written up or down the page** is read on a copy of its crop turned until the letters stand upright. The crop file stays as cut, unturned, so `crops --check` still matches it. Read unturned, 1886-p01-0026 `Mrs P. A. Walus` looked like `Wellus`.
 
 A feature's `name`, `crop`, `crop_box_px` and `reader` are its latest reading's. Every reading, earlier ones included, is kept in `readings.jsonl` (below).
 
