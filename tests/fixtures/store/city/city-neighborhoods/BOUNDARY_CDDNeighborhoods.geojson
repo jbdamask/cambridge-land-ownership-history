@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "BOUNDARY_CDDNeighborhoods",
+"features": [
+{ "type": "Feature", "properties": { "NAME": "North Fixture", "N_HOOD": 1, "Webpage": "https://example.org/north", "GlobalID": "{00000000-0000-0000-0000-000000000001}" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -71.17, 42.3704 ], [ -71.1, 42.3704 ], [ -71.0995, 42.3704 ], [ -71.099, 42.3704 ], [ -71.098, 42.3704 ], [ -71.05, 42.3704 ], [ -71.05, 42.41 ], [ -71.17, 42.41 ], [ -71.17, 42.3704 ] ] ] } },
+{ "type": "Feature", "properties": { "NAME": "South Fixture", "N_HOOD": 2, "Webpage": "https://example.org/south", "GlobalID": "{00000000-0000-0000-0000-000000000002}" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -71.17, 42.35 ], [ -71.05, 42.35 ], [ -71.05, 42.3704 ], [ -71.098, 42.3704 ], [ -71.099, 42.3704 ], [ -71.0995, 42.3704 ], [ -71.1, 42.3704 ], [ -71.17, 42.3704 ], [ -71.17, 42.35 ] ] ] } }
+]
+}

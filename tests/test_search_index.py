@@ -142,6 +142,64 @@ def test_a_past_owner_returns_its_era_lots_and_today_s_addresses(idx, out):
         assert rows[0]["today_addresses"], (era, item)
 
 
+def _eras_of(out, kind):
+    return [e for e in _load(out / "eras.json")["eras"] if e["kind"] == kind and e["era"] != "today"]
+
+
+def _listed(out, era, lot):
+    return [t for t, eras in _load(out / "overlap.json").items() if lot in {x["lot"] for x in eras.get(era, [])}]
+
+
+def test_a_deed_era_owner_returns_its_era_lots_and_today_s_addresses(idx, out):
+    """A deed era's owner is the first grantee of the deed in force, as the deed spells it (data/deeds/)."""
+    found = []
+    for e in _eras_of(out, "deed"):
+        sources = _load(out / "eras" / e["era"] / "sources.json")
+        for f in _load(out / "eras" / e["era"] / "lots.geojson")["features"]:
+            p = f["properties"]
+            if p["kind"] == "lot" and p["shade"] == "owner":
+                deed = _load(DATA / "deeds" / f"{sources[p['source']]['deed']}.json")
+                found.append((e["era"], deed["grantees"][0], p["lot"]))
+    assert len({era for era, *_ in found}) >= 2, "the fixture shows owners in two deed eras"
+    for era, name, lot in found:
+        hits = search.lookup(idx, name.upper())["owners"]
+        assert len(hits) == 1 and hits[0]["spelling"] == name
+        rows = [r for r in hits[0]["rows"] if r["era"] == era]
+        assert len(rows) == 1 and lot in rows[0]["lots"], (era, name)
+        assert _listed(out, era, lot) and rows[0]["today_addresses"], (era, lot)
+
+
+def test_a_2014_or_2020_owner_returns_its_era_lots_and_today_s_addresses(idx, out):
+    """Owners of the 2014 and 2020 eras, drawn from those years' property files in the fixture store."""
+    mailing = tuple(p.casefold() for p in _load(DATA / "city" / "mailing-contacts.json")["prefixes"])
+    config = {e["era"]: e for e in _load(DATA / "city" / "eras.json")["eras"]}
+    manifest = [json.loads(l) for l in (DATA / "manifest" / "city.jsonl").read_text(encoding="utf-8").splitlines() if l]
+    eras = [e["era"] for e in _eras_of(out, "city")]
+    assert {"2014", "2020"} <= set(eras)
+    for era in eras:
+        prop = config[era]["property"]
+        row = next(r for r in manifest if r["dataset"] == prop["dataset"] and r["store_path"].endswith(prop["file"]))
+        shown = {f["properties"]["lot"] for f in _load(out / "eras" / era / "lots.geojson")["features"]
+                 if f["properties"]["shade"] == "owner"}
+        want = {}
+        with open(STORE / row["store_path"], encoding="utf-8-sig", newline="") as fh:
+            for r in csv.DictReader(fh):
+                name, lot = r[prop["owner"]], r[prop["lot_id"]]
+                if (not name.strip() or name in prop["no_value"] or lot not in shown
+                        or name.lstrip().casefold().startswith(mailing)):
+                    continue
+                want.setdefault(name, set()).add(lot)
+        assert len(want) >= 5, era
+        for name in _draw(want):
+            hits = search.lookup(idx, name.lower())["owners"]
+            assert len(hits) == 1, (era, name)
+            rows = [r for r in hits[0]["rows"] if r["era"] == era]
+            assert len(rows) == 1, (era, name)
+            assert want[name] <= set(rows[0]["lots"]), (era, name)
+            if any(_listed(out, era, lot) for lot in want[name]):
+                assert rows[0]["today_addresses"], (era, name)
+
+
 def test_one_spelling_in_two_eras_is_flagged_same_name_not_confirmed(idx, tmp_path):
     assert not any(o["same_name_not_confirmed"] for o in idx["owners"] if len({r["era"] for r in o["rows"]}) < 2)
     data = tmp_path / "data"

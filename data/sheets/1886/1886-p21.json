@@ -1,0 +1,170 @@
+{
+  "sheet": "1886-p21",
+  "era": "1886",
+  "image": {
+    "width": 8761,
+    "height": 5469,
+    "sha256": "0cfa59f2dfc03d0d535a207766a1fde37bcfe3703e3079d68f60a967ef380cfd"
+  },
+  "control_points": [
+    {
+      "px": 6707,
+      "py": 5099,
+      "x": 233297.279,
+      "y": 901821.824,
+      "intersection": "Harvard St & Windsor St",
+      "residual_m": 1.116
+    },
+    {
+      "px": 1612,
+      "py": 3710,
+      "x": 232862.707,
+      "y": 902167.324,
+      "intersection": "Broadway & Prospect St",
+      "residual_m": 1.93
+    },
+    {
+      "px": 2600,
+      "py": 3776,
+      "x": 232950.986,
+      "y": 902120.809,
+      "intersection": "Broadway & Tremont St",
+      "residual_m": 3.029
+    },
+    {
+      "px": 4833,
+      "py": 3938,
+      "x": 233165.057,
+      "y": 902008.084,
+      "intersection": "Broadway & Columbia St",
+      "residual_m": 3.593
+    },
+    {
+      "px": 1545,
+      "py": 4935,
+      "x": 232803.819,
+      "y": 902054.204,
+      "intersection": "Harvard St & Prospect St",
+      "residual_m": 0.592
+    },
+    {
+      "px": 880,
+      "py": 2060,
+      "x": 232859.835,
+      "y": 902358.632,
+      "intersection": "Amory St & St Mary Rd",
+      "residual_m": 1.597
+    },
+    {
+      "px": 6560,
+      "py": 4110,
+      "x": 233325.583,
+      "y": 901924.06,
+      "intersection": "Broadway & Windsor St",
+      "residual_m": 2.777
+    },
+    {
+      "px": 7848,
+      "py": 3450,
+      "x": 233470.375,
+      "y": 901932.372,
+      "intersection": "Clark St & Crossland St",
+      "residual_m": 5.535
+    },
+    {
+      "px": 1790,
+      "py": 1833,
+      "x": 232954.052,
+      "y": 902342.896,
+      "intersection": "Gardner Rd & Prospect St",
+      "residual_m": 3.734
+    },
+    {
+      "px": 2682,
+      "py": 1880,
+      "x": 233041.838,
+      "y": 902296.282,
+      "intersection": "Gardner Rd & Tremont St",
+      "residual_m": 2.402
+    },
+    {
+      "px": 6140,
+      "py": 1325,
+      "x": 233403.075,
+      "y": 902205.726,
+      "intersection": "Seckel St & Windsor St",
+      "residual_m": 3.672
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.09682726284809144,
+      -0.041907975513577,
+      232860.50065185444,
+      -0.042002252817348644,
+      -0.0957278362672468,
+      902591.262804507
+    ],
+    "to_pixel": [
+      8.678155584792208,
+      -3.7998035832786794,
+      1408870.1154041772,
+      -3.807593151921223,
+      -8.778027764993885,
+      8809609.568236867
+    ]
+  },
+  "residual_m": 3.038,
+  "neatline_px": [
+    [
+      604,
+      390
+    ],
+    [
+      8430,
+      390
+    ],
+    [
+      8430,
+      5100
+    ],
+    [
+      604,
+      5100
+    ],
+    [
+      604,
+      390
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1005161,
+          42.3725673
+        ],
+        [
+          -71.1029381,
+          42.3685165
+        ],
+        [
+          -71.0937574,
+          42.3655251
+        ],
+        [
+          -71.091335,
+          42.3695757
+        ],
+        [
+          -71.1005161,
+          42.3725673
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-j0u",
+  "placed_at": "2026-12-07"
+}
