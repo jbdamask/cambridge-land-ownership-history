@@ -1,0 +1,61 @@
+{
+  "eras": [
+    {
+      "era": "today",
+      "file": null,
+      "lot_id": "GISID",
+      "pid": "PID",
+      "unit": "Unit",
+      "address": "Address",
+      "property_class": "PropertyClass",
+      "land_area": null,
+      "sale_date": "SaleDate",
+      "sale_date_format": "%Y-%m-%d %H:%M:%S.%f",
+      "book_page": "BookPage",
+      "fiscal_year": "YearOfAssessment",
+      "no_value": [
+        "NULL",
+        "/",
+        "1900-01-01 00:00:00.000"
+      ]
+    },
+    {
+      "era": "2020",
+      "file": null,
+      "lot_id": "GISID",
+      "pid": "PID",
+      "unit": "Unit",
+      "address": null,
+      "property_class": "PropertyClass",
+      "land_area": null,
+      "sale_date": "SaleDate",
+      "sale_date_format": "%m/%d/%Y",
+      "book_page": "Book/Page",
+      "fiscal_year": "YearOfAssessment",
+      "no_value": [
+        "None",
+        "/",
+        "01/01/1900"
+      ]
+    },
+    {
+      "era": "2014",
+      "file": "ASSESSING_PropertyDatabase_FY2015.csv",
+      "lot_id": "GISID",
+      "pid": "PID",
+      "unit": "Unit",
+      "address": "Address",
+      "property_class": "PropertyClass",
+      "land_area": "LandArea",
+      "sale_date": "SaleDate",
+      "sale_date_format": "%m/%d/%Y",
+      "book_page": "Book/Page",
+      "fiscal_year": "YearOfAssessment",
+      "no_value": [
+        "/",
+        "1/1/1900"
+      ]
+    }
+  ],
+  "note": "As data/city/details.json, with land_area null for today and 2020: the fixture's FY2027 and FY2021 copies keep no LandArea column."
+}
