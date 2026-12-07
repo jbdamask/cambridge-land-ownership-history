@@ -171,10 +171,17 @@ def _log(out: Path, gaps_dir: Path) -> None:
         if not d.is_dir():
             continue
         feats, notes = _era(out, e["era"])
-        fog = {}
+        srcs = _load(d / "sources.json") if (d / "sources.json").exists() else {}
+        fog, unit_lot = {}, {}
         for f in feats:
             if f["properties"]["shade"] == "fog":
                 fog.setdefault(f["properties"]["note"], []).append(shape(f["geometry"]))
+            elif f["properties"]["shade"] == "condo":  # condominium notes take lot rows too (bead xro, arm.7)
+                units = srcs[f["properties"]["source"]]["units"]
+                for nid in [f["properties"]["note"]] + [u["note"] for u in units]:
+                    if nid:
+                        fog.setdefault(nid, []).append(shape(f["geometry"]))
+                        unit_lot[nid] = f["properties"]["lot"]
         for nid, geoms in sorted(fog.items()):
             note = notes[nid]
             p = {"id": nid, "era": e["era"], "years": [e["year"], e["year"]], "today_lots": [], "addresses": [],
@@ -187,7 +194,7 @@ def _log(out: Path, gaps_dir: Path) -> None:
                 G.add({"type": "Feature", "geometry": geom, "properties": p}, gaps_dir, by=BY)
                 continue
             scope = _scope(nid)
-            p.update(scope=scope, lot=nid.split(":", 1)[1] if scope == "lot" else None,
+            p.update(scope=scope, lot=unit_lot.get(nid, nid.split(":", 1)[1]) if scope == "lot" else None,
                      history=[{"date": "2026-12-07", "status": "open", "by": BY, "how": None, "sources": []}])
             rows.append({"type": "Feature", "geometry": geom, "properties": p})
     G.write_rows(gaps_dir / G.LOG, G.read_rows(gaps_dir / G.LOG)[0] + rows)

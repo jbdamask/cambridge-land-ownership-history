@@ -1,0 +1,121 @@
+{
+  "sheet": "1886-p14",
+  "era": "1886",
+  "image": {
+    "width": 8778,
+    "height": 5498,
+    "sha256": "01bace5697acddd601d2df2a8cffd359e07b520b8a6455203d26b951dcff5ba4"
+  },
+  "control_points": [
+    {
+      "px": 905,
+      "py": 614,
+      "x": 231415.678,
+      "y": 902455.425,
+      "intersection": "Mt Auburn St & Holyoke St",
+      "residual_m": 3.035
+    },
+    {
+      "px": 3757,
+      "py": 576,
+      "x": 231695.662,
+      "y": 902320.627,
+      "intersection": "Mt Auburn St & Athens St",
+      "residual_m": 2.595
+    },
+    {
+      "px": 5677,
+      "py": 1289,
+      "x": 231838.772,
+      "y": 902157.824,
+      "intersection": "Putnam Ave & Green St",
+      "residual_m": 1.753
+    },
+    {
+      "px": 5924,
+      "py": 1892,
+      "x": 231834.02,
+      "y": 902080.036,
+      "intersection": "Putnam Ave & Franklin St",
+      "residual_m": 6.601
+    },
+    {
+      "px": 6253,
+      "py": 2523,
+      "x": 231833.425,
+      "y": 902009.864,
+      "intersection": "Putnam Ave & Kinnaird St",
+      "residual_m": 5.215
+    },
+    {
+      "px": 8009,
+      "py": 1892,
+      "x": 232033.64,
+      "y": 901990.269,
+      "intersection": "Bay St & Franklin St",
+      "residual_m": 3.982
+    },
+    {
+      "px": 8009,
+      "py": 1273,
+      "x": 232062.934,
+      "y": 902051.433,
+      "intersection": "Bay St & Green St",
+      "residual_m": 2.336
+    },
+    {
+      "px": 3017,
+      "py": 592,
+      "x": 231618.367,
+      "y": 902357.148,
+      "intersection": "Mt Auburn St & DeWolfe St",
+      "residual_m": 3.969
+    },
+    {
+      "px": 7049,
+      "py": 3785,
+      "x": 231831.447,
+      "y": 901837.759,
+      "intersection": "Putnam Ave & Magee St",
+      "residual_m": 7.529
+    },
+    {
+      "px": 3045,
+      "py": 1835,
+      "x": 231560.964,
+      "y": 902225.52,
+      "intersection": "Grant St & DeWolfe St",
+      "residual_m": 4.162
+    },
+    {
+      "px": 3127,
+      "py": 2523,
+      "x": 231533.45,
+      "y": 902160.792,
+      "intersection": "DeWolfe St & Cowperthwaite St",
+      "residual_m": 6.665
+    }
+  ],
+  "neatline_px": [
+    [
+      640,
+      400
+    ],
+    [
+      8250,
+      400
+    ],
+    [
+      8250,
+      5070
+    ],
+    [
+      640,
+      5070
+    ],
+    [
+      640,
+      400
+    ]
+  ]
+}

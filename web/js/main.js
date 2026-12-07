@@ -1,6 +1,6 @@
 // Starts the page: reads the era list, draws the map on today at city zoom over the whole city outline,
-// sets up the era stepper and the era banner, then hands the page to the search, card and history
-// modules. The cursor starts in the search box.
+// sets up the era stepper (each era with fill.js's meter of how much of it is filled in) and the era
+// banner, then hands the page to the search, card and history modules. The cursor starts in the search box.
 //
 // window.lotByLot is the app object every module gets from init(app):
 //   state    state.js store: era, zoom, selection, eras
@@ -15,6 +15,7 @@ import * as nav from "./nav.js";
 import * as search from "./search.js";
 import * as card from "./card.js";
 import * as history from "./history.js";
+import * as fill from "./fill.js";
 
 const BUILD = "/build/";
 const STORE = "/store/";
@@ -35,6 +36,7 @@ function elements() {
     bannerKind: $("era-banner-kind"),
     bannerSource: $("era-banner-source"),
     eraList: $("era-list"),
+    fillNote: $("era-fill-note"),
     previous: $("era-previous"),
     next: $("era-next"),
     animatedHistory: $("animated-history"),
@@ -60,17 +62,17 @@ function setupStepper(app) {
     button.className = `era-list-item era-list-item--${era.kind}`;
     button.dataset.era = era.era;
     button.dataset.kind = era.kind;
-    button.title = `${era.label}: ${kindWord(era)}, from ${era.title}`;
     const label = document.createElement("span");
     label.className = "era-list-label";
     label.textContent = era.label;
     const kind = document.createElement("span");
     kind.className = "era-list-kind";
     kind.textContent = kindWord(era);
-    button.append(label, kind);
+    button.append(label, kind, fill.meter(era));
     button.addEventListener("click", () => app.map.setEra(era.era));
     li.append(button);
     el.eraList.append(li);
+    fill.attach(button, era, el.fillNote, `${kindWord(era)}, from ${era.title}`);
   }
   el.previous.addEventListener("click", () => step(app, -1));
   el.next.addEventListener("click", () => step(app, 1));

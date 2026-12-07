@@ -1,0 +1,98 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1850-map-0001",
+        "sheet": "1850-map",
+        "status": "traced",
+        "polygon_px": [
+          [
+            3240,
+            1561
+          ],
+          [
+            3735,
+            1696
+          ],
+          [
+            3639,
+            2211
+          ],
+          [
+            3470,
+            2368
+          ],
+          [
+            3378,
+            2331
+          ],
+          [
+            2978,
+            2333
+          ],
+          [
+            3176,
+            1754
+          ],
+          [
+            3240,
+            1561
+          ]
+        ],
+        "reading": 2,
+        "name": "S. Batchelder",
+        "crop": "data/transcription/1850/crops/1850-map-0001-r2.png",
+        "crop_box_px": [
+          3452,
+          1688,
+          3720,
+          1800
+        ],
+        "tracer": "e-cambridge-land-ownership-history-arm-8",
+        "reader": "e-cambridge-land-ownership-history-arm-8"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1260276,
+              42.3762486
+            ],
+            [
+              -71.1262816,
+              42.3758257
+            ],
+            [
+              -71.1270624,
+              42.3745582
+            ],
+            [
+              -71.1258123,
+              42.3744882
+            ],
+            [
+              -71.1255353,
+              42.3743877
+            ],
+            [
+              -71.1249633,
+              42.3747099
+            ],
+            [
+              -71.124519,
+              42.3758523
+            ],
+            [
+              -71.1260276,
+              42.3762486
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

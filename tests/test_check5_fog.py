@@ -61,9 +61,12 @@ def test_every_fog_lot_and_fog_ground_has_a_note_listing_the_sources_searched(bu
     assert fog["lot"] >= 2 and fog["ground"] >= 2, "the fixture holds fog lots and fog ground"
 
 
-def test_every_note_belongs_to_something_under_fog_or_a_condominium_with_no_units(built):
+def test_every_note_belongs_to_fog_a_condominium_with_no_units_or_a_unit_with_no_owner_named(built):
     for e, feats, notes in _eras(built):
         used = {f["properties"]["note"] for f in feats if f["properties"]["note"]}
+        srcs = _load(built / "eras" / e["era"] / "sources.json")
+        used |= {u["note"] for f in feats if f["properties"]["shade"] == "condo"
+                 for u in srcs[f["properties"]["source"]]["units"] if u["note"]}
         assert set(notes) == used, e["era"]
 
 

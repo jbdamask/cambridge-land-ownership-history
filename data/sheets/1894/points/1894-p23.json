@@ -1,0 +1,137 @@
+{
+  "sheet": "1894-p23",
+  "era": "1894",
+  "image": {
+    "width": 8193,
+    "height": 5221,
+    "sha256": "9f1770684f5b234887dc20fc0cdf06955fe1f406a21b7cc82b6ce09cefcd3b04"
+  },
+  "control_points": [
+    {
+      "px": 1355,
+      "py": 545,
+      "x": 230987.043,
+      "y": 903727.474,
+      "intersection": "Linnaean St & Avon St",
+      "residual_m": 1.239
+    },
+    {
+      "px": 1472,
+      "py": 2760,
+      "x": 231132.823,
+      "y": 903497.172,
+      "intersection": "Avon St & Shepard St",
+      "residual_m": 1.643
+    },
+    {
+      "px": 5655,
+      "py": 1020,
+      "x": 231492.972,
+      "y": 903932.736,
+      "intersection": "Forest St & Frost St",
+      "residual_m": 3.534
+    },
+    {
+      "px": 6480,
+      "py": 1560,
+      "x": 231609.458,
+      "y": 903923.433,
+      "intersection": "Forest St & Oxford St",
+      "residual_m": 2.364
+    },
+    {
+      "px": 4860,
+      "py": 4310,
+      "x": 231596.495,
+      "y": 903522.114,
+      "intersection": "Wendell St & Oxford St",
+      "residual_m": 0.483
+    },
+    {
+      "px": 7137,
+      "py": 4375,
+      "x": 231851.735,
+      "y": 903651.17,
+      "intersection": "Sacramento St & Carver St",
+      "residual_m": 3.404
+    },
+    {
+      "px": 7135,
+      "py": 4770,
+      "x": 231869.55,
+      "y": 903601.783,
+      "intersection": "Wendell St & Carver St",
+      "residual_m": 2.456
+    },
+    {
+      "px": 3700,
+      "py": 1905,
+      "x": 231328.685,
+      "y": 903718.766,
+      "intersection": "Massachusetts Ave & Martin St",
+      "residual_m": 2.383
+    },
+    {
+      "px": 1837,
+      "py": 3560,
+      "x": 231216.622,
+      "y": 903428.437,
+      "intersection": "Langdon St & Rutland St",
+      "residual_m": 1.289
+    },
+    {
+      "px": 5815,
+      "py": 2780,
+      "x": 231614.109,
+      "y": 903750.931,
+      "intersection": "Garfield St & Oxford St",
+      "residual_m": 1.221
+    },
+    {
+      "px": 2740,
+      "py": 1715,
+      "x": 231213.284,
+      "y": 903686.6,
+      "intersection": "Bowdoin St & Martin St",
+      "residual_m": 2.0
+    },
+    {
+      "px": 2055,
+      "py": 505,
+      "x": 231061.567,
+      "y": 903775.178,
+      "intersection": "Linnaean St & Gray St",
+      "residual_m": 1.637
+    },
+    {
+      "px": 6140,
+      "py": 2225,
+      "x": 231613.518,
+      "y": 903828.719,
+      "intersection": "Prentiss St & Oxford St",
+      "residual_m": 2.663
+    }
+  ],
+  "neatline_px": [
+    [
+      729,
+      388
+    ],
+    [
+      7627,
+      375
+    ],
+    [
+      7627,
+      4805
+    ],
+    [
+      730,
+      4793
+    ],
+    [
+      729,
+      388
+    ]
+  ]
+}
