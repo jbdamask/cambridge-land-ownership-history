@@ -1,0 +1,194 @@
+{
+  "sheet": "1873-pM",
+  "era": "1873",
+  "image": {
+    "width": 8343,
+    "height": 5079,
+    "sha256": "beb77ce37f7bfb84990ff6933a6e0b45f2d4dff50151d54360fafd6b14b23cca"
+  },
+  "control_points": [
+    {
+      "px": 2157,
+      "py": 3292,
+      "x": 231804.924,
+      "y": 901625.666,
+      "intersection": "Western Ave & Putnam Ave",
+      "residual_m": 8.167
+    },
+    {
+      "px": 1335,
+      "py": 1020,
+      "x": 231838.772,
+      "y": 902157.824,
+      "intersection": "Putnam Ave & Green St",
+      "residual_m": 1.731
+    },
+    {
+      "px": 5890,
+      "py": 1690,
+      "x": 232688.025,
+      "y": 901593.799,
+      "intersection": "Green St & Pearl St",
+      "residual_m": 8.585
+    },
+    {
+      "px": 5350,
+      "py": 3852,
+      "x": 232391.314,
+      "y": 901226.03,
+      "intersection": "Pearl St & Valentine St",
+      "residual_m": 3.829
+    },
+    {
+      "px": 6062,
+      "py": 3972,
+      "x": 232516.414,
+      "y": 901126.665,
+      "intersection": "Brookline St & Valentine St",
+      "residual_m": 7.737
+    },
+    {
+      "px": 4580,
+      "py": 4212,
+      "x": 232201.591,
+      "y": 901230.977,
+      "intersection": "Magazine St & Erie St",
+      "residual_m": 7.576
+    },
+    {
+      "px": 5562,
+      "py": 3142,
+      "x": 232492.56,
+      "y": 901351.919,
+      "intersection": "Pearl St & Lopez St",
+      "residual_m": 7.704
+    },
+    {
+      "px": 6230,
+      "py": 3266,
+      "x": 232614.885,
+      "y": 901253.544,
+      "intersection": "Brookline St & Lopez St",
+      "residual_m": 4.792
+    },
+    {
+      "px": 1476,
+      "py": 1361,
+      "x": 231834.02,
+      "y": 902080.036,
+      "intersection": "Putnam Ave & Franklin St",
+      "residual_m": 2.26
+    },
+    {
+      "px": 1593,
+      "py": 1647,
+      "x": 231833.425,
+      "y": 902009.864,
+      "intersection": "Putnam Ave & Kinnaird St",
+      "residual_m": 0.679
+    },
+    {
+      "px": 5223,
+      "py": 1597,
+      "x": 232571.339,
+      "y": 901687.821,
+      "intersection": "Green St & Magazine St",
+      "residual_m": 8.46
+    },
+    {
+      "px": 5092,
+      "py": 2229,
+      "x": 232479.1,
+      "y": 901573.512,
+      "intersection": "Magazine St & Auburn St",
+      "residual_m": 4.973
+    },
+    {
+      "px": 1935,
+      "py": 3474,
+      "x": 231728.617,
+      "y": 901616.464,
+      "intersection": "Western Ave & Blackstone St",
+      "residual_m": 9.857
+    },
+    {
+      "px": 4440,
+      "py": 4511,
+      "x": 232155.767,
+      "y": 901174.366,
+      "intersection": "Magazine St & Hamilton St",
+      "residual_m": 8.65
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.20028196125547634,
+      -0.08930255838848604,
+      231661.154807904,
+      -0.09303194330610601,
+      -0.19849925837746307,
+      902485.6002680637
+    ],
+    "to_pixel": [
+      4.12913643821067,
+      -1.8580503092139793,
+      720303.5226250499,
+      -1.9342761477028325,
+      -4.165301005240484,
+      4207221.67163339
+    ]
+  },
+  "residual_m": 6.716,
+  "neatline_px": [
+    [
+      809,
+      418
+    ],
+    [
+      8040,
+      418
+    ],
+    [
+      8040,
+      4815
+    ],
+    [
+      809,
+      4815
+    ],
+    [
+      809,
+      418
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1140863,
+          42.3708023
+        ],
+        [
+          -71.1189009,
+          42.3629606
+        ],
+        [
+          -71.1013584,
+          42.3568448
+        ],
+        [
+          -71.096542,
+          42.3646857
+        ],
+        [
+          -71.1140863,
+          42.3708023
+        ]
+      ]
+    ]
+  },
+  "placed_by": "unknown",
+  "placed_at": "2026-12-07"
+}
