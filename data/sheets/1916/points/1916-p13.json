@@ -1,0 +1,153 @@
+{
+  "sheet": "1916-p13",
+  "era": "1916",
+  "image": {
+    "width": 8509,
+    "height": 5417,
+    "sha256": "3a6ccd93117a509581f75c191cf0e89dc069150d83f4d4d2047bfd4e4cf1b038"
+  },
+  "control_points": [
+    {
+      "px": 976,
+      "py": 1455,
+      "x": 232901.005,
+      "y": 902653.164,
+      "intersection": "Cambridge St & Springfield St",
+      "residual_m": 3.255
+    },
+    {
+      "px": 2490,
+      "py": 1526,
+      "x": 233097.955,
+      "y": 902619.712,
+      "intersection": "Cambridge St & Prospect St",
+      "residual_m": 2.573
+    },
+    {
+      "px": 7155,
+      "py": 1880,
+      "x": 233714.829,
+      "y": 902514.806,
+      "intersection": "Cambridge St & Harding St",
+      "residual_m": 1.177
+    },
+    {
+      "px": 4895,
+      "py": 5206,
+      "x": 233377.247,
+      "y": 902111.902,
+      "intersection": "Windsor St & Plymouth St",
+      "residual_m": 2.175
+    },
+    {
+      "px": 2072,
+      "py": 2602,
+      "x": 233029.765,
+      "y": 902488.578,
+      "intersection": "Hampshire St & Prospect St",
+      "residual_m": 1.634
+    },
+    {
+      "px": 6930,
+      "py": 4514,
+      "x": 233655.746,
+      "y": 902181.181,
+      "intersection": "Berkshire St & York St",
+      "residual_m": 4.547
+    },
+    {
+      "px": 7709,
+      "py": 1922,
+      "x": 233789.55,
+      "y": 902502.139,
+      "intersection": "Cambridge St & Berkshire St",
+      "residual_m": 0.6
+    },
+    {
+      "px": 6429,
+      "py": 1848,
+      "x": 233618.829,
+      "y": 902531.134,
+      "intersection": "Cambridge St & Willow St",
+      "residual_m": 2.5
+    },
+    {
+      "px": 4245,
+      "py": 1667,
+      "x": 233328.256,
+      "y": 902580.521,
+      "intersection": "Cambridge St & Elm St",
+      "residual_m": 3.082
+    },
+    {
+      "px": 4731,
+      "py": 1667,
+      "x": 233396.94,
+      "y": 902569.14,
+      "intersection": "Cambridge St & Columbia St",
+      "residual_m": 5.281
+    },
+    {
+      "px": 3511,
+      "py": 3916,
+      "x": 233203.257,
+      "y": 902298.163,
+      "intersection": "Hampshire St & Elm St",
+      "residual_m": 3.768
+    },
+    {
+      "px": 3825,
+      "py": 2845,
+      "x": 233261.55,
+      "y": 902429.892,
+      "intersection": "Lincoln St & Elm St",
+      "residual_m": 3.541
+    },
+    {
+      "px": 4323,
+      "py": 3040,
+      "x": 233329.247,
+      "y": 902401.585,
+      "intersection": "Columbia St & Lincoln St",
+      "residual_m": 3.838
+    },
+    {
+      "px": 2790,
+      "py": 681,
+      "x": 233154.27,
+      "y": 902727.688,
+      "intersection": "Houghton St & Prospect St",
+      "residual_m": 4.802
+    },
+    {
+      "px": 2670,
+      "py": 1139,
+      "x": 233125.271,
+      "y": 902673.059,
+      "intersection": "Clary St & Prospect St",
+      "residual_m": 4.485
+    }
+  ],
+  "neatline_px": [
+    [
+      794,
+      370
+    ],
+    [
+      7779,
+      372
+    ],
+    [
+      7787,
+      5062
+    ],
+    [
+      807,
+      5092
+    ],
+    [
+      794,
+      370
+    ]
+  ]
+}

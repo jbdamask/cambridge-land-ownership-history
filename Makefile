@@ -5,7 +5,7 @@
 PY := .venv/bin/python
 STAMP := .venv/.requirements.stamp
 
-.PHONY: venv test test-land build run live crops crops-check
+.PHONY: venv test test-land build run live crops crops-check deed-crops deed-crops-check
 
 venv: $(STAMP)
 
@@ -48,3 +48,11 @@ crops: venv
 
 crops-check: venv
 	$(PY) -m landmap.trace crops --check
+
+# Deed crops in data/deeds/crops/ are cut from the saved registry page images (infinite-source/GENERATED.json).
+# deed-crops-check exits 1 when one differs from a fresh cut, and skips when the store is absent.
+deed-crops: venv
+	$(PY) -m landmap.deeds crops
+
+deed-crops-check: venv
+	$(PY) -m landmap.deeds crops --check

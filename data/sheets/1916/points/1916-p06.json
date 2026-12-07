@@ -1,0 +1,153 @@
+{
+  "sheet": "1916-p06",
+  "era": "1916",
+  "image": {
+    "width": 8443,
+    "height": 5445,
+    "sha256": "3ca35d1c40a086538f9cfc77ca357286fc85bc14bfcf08f6478f2c0545a6c780"
+  },
+  "control_points": [
+    {
+      "px": 2281,
+      "py": 1317,
+      "x": 232571.339,
+      "y": 901687.821,
+      "intersection": "Magazine St & Green St",
+      "residual_m": 0.293
+    },
+    {
+      "px": 5800,
+      "py": 1341,
+      "x": 232934.655,
+      "y": 901397.544,
+      "intersection": "Sidney St & Green St",
+      "residual_m": 0.109
+    },
+    {
+      "px": 4527,
+      "py": 4171,
+      "x": 232580.742,
+      "y": 901209.601,
+      "intersection": "Brookline St & Tudor St",
+      "residual_m": 2.223
+    },
+    {
+      "px": 995,
+      "py": 4280,
+      "x": 232195.16,
+      "y": 901486.516,
+      "intersection": "Pleasant St & Upton St",
+      "residual_m": 1.197
+    },
+    {
+      "px": 3414,
+      "py": 1325,
+      "x": 232688.025,
+      "y": 901593.799,
+      "intersection": "Pearl St & Green St",
+      "residual_m": 0.434
+    },
+    {
+      "px": 2280,
+      "py": 1852,
+      "x": 232525.021,
+      "y": 901630.516,
+      "intersection": "Magazine St & Franklin St",
+      "residual_m": 1.313
+    },
+    {
+      "px": 5795,
+      "py": 1901,
+      "x": 232889.032,
+      "y": 901339.943,
+      "intersection": "Sidney St & Franklin St",
+      "residual_m": 1.294
+    },
+    {
+      "px": 5695,
+      "py": 3590,
+      "x": 232747.306,
+      "y": 901171.894,
+      "intersection": "Sidney St & Pacific St",
+      "residual_m": 3.234
+    },
+    {
+      "px": 6926,
+      "py": 3609,
+      "x": 232870.82,
+      "y": 901075.102,
+      "intersection": "Waverly St & Pacific St",
+      "residual_m": 3.228
+    },
+    {
+      "px": 7576,
+      "py": 3609,
+      "x": 232941.187,
+      "y": 901019.183,
+      "intersection": "Albany St & Pacific St",
+      "residual_m": 1.143
+    },
+    {
+      "px": 4527,
+      "py": 4731,
+      "x": 232537.789,
+      "y": 901154.179,
+      "intersection": "Brookline St & Emily St",
+      "residual_m": 0.612
+    },
+    {
+      "px": 1247,
+      "py": 2900,
+      "x": 232333.716,
+      "y": 901608.546,
+      "intersection": "River St & William St",
+      "residual_m": 2.834
+    },
+    {
+      "px": 2266,
+      "py": 2902,
+      "x": 232438.424,
+      "y": 901523.927,
+      "intersection": "Magazine St & William St",
+      "residual_m": 0.448
+    },
+    {
+      "px": 3405,
+      "py": 2910,
+      "x": 232555.407,
+      "y": 901429.707,
+      "intersection": "Pearl St & William St",
+      "residual_m": 1.549
+    },
+    {
+      "px": 3405,
+      "py": 3430,
+      "x": 232513.344,
+      "y": 901377.65,
+      "intersection": "Pearl St & Cottage St",
+      "residual_m": 3.029
+    }
+  ],
+  "neatline_px": [
+    [
+      765,
+      427
+    ],
+    [
+      7705,
+      432
+    ],
+    [
+      7697,
+      5104
+    ],
+    [
+      760,
+      5072
+    ],
+    [
+      765,
+      427
+    ]
+  ]
+}

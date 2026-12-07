@@ -1624,12 +1624,18 @@
             529
           ]
         ],
-        "reading": 1,
-        "name": null,
-        "crop": null,
-        "crop_box_px": null,
+        "reading": 2,
+        "name": "James Greenleaf Hrs.",
+        "crop": "data/transcription/1894/crops/1894-p19-0011-r2.png",
+        "crop_box_px": [
+          1320,
+          590,
+          2170,
+          840
+        ],
         "tracer": "e-cambridge-land-ownership-history-74g",
-        "reader": "e-cambridge-land-ownership-history-74g"
+        "reader": "e-cambridge-land-ownership-history-arm-26",
+        "held_with": "1894-p19-0001"
       },
       "geometry": {
         "type": "Polygon",

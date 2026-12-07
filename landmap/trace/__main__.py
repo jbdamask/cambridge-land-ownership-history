@@ -26,7 +26,10 @@ Reading
                                         an atlas that prints owners in a key list (1900): the name as the
                                         key page's row spells it; --box is the lot's printed house number
                                         and area on the plate, --key-box the matching row on the key page
-  no-name <lot>                         the sheet writes no name on this lot
+  no-name <lot> [--possible-tie <lot>]  the sheet writes no name on this lot (with --possible-tie: a mark
+                                        that may tie it to that lot is drawn, but its check failed)
+  tie <lot> --with <named lot> --box x0 y0 x1 y1   a tie mark (a Z or a two-way arrow across the line)
+                                        holds this lot with a named lot: it takes that lot's name
   name-point <sheet> <px,py> '<as spelled>' --box x0 y0 x1 y1   a name with no drawn boundary
 Checking
   check <lot> --name pass|fail [--line pass|fail] --note '...'   a verdict on the lot's latest reading
@@ -38,8 +41,8 @@ Checking
   re-place <era> [--sheet S] [--check]  after a sheet is placed again (georef fit, panels): every lot's
                                         and name point's map geometry from its sheet pixels again
 
-The tracer and reader are BEADS_ACTOR on keep, the vertex commands, add, name, no-name and
-name-point; the checker is BEADS_ACTOR on check, and is refused when it is the lot's tracer or reader.
+The tracer and reader are BEADS_ACTOR on keep, the vertex commands, add, name, no-name, tie
+and name-point; the checker is BEADS_ACTOR on check, and is refused when it is the lot's tracer or reader.
 Every command takes --data DIR (default data/) and --store DIR (default the source store); pictures go
 to --out DIR (default the agent's scratch folder).
 """
@@ -66,8 +69,8 @@ from landmap.trace import page as P
 
 PASS_FAIL = ("pass", "fail")
 PLANS = "plans"  # the era of every recorded plan (docs/DATA.md "Recorded plans")
-LOT_PROPS = ("kind", "lot", "sheet", "status", "polygon_px", "reading", "name", "crop", "crop_box_px", "tracer",
-             "reader")
+LOT_PROPS = ("kind", "lot", "sheet", "status", "polygon_px", "reading", "name", "crop", "crop_box_px", "held_with",
+             "tracer", "reader")
 POINT_PROPS = ("kind", "id", "sheet", "point_px", "reading", "name", "crop", "crop_box_px", "reader")
 RE_PLACE_TOL_M = 0.05  # re-place: a vertex this far from where the placement puts it has moved (WGS84 rounding is ~1 cm)
 SAME_LOT_IOU = 0.5  # extract --again skips a candidate overlapping a lot already there this much
@@ -98,6 +101,8 @@ class Ctx(GeorefCtx):
         "Readings"): lots.geojson holds only the latest."""
         row = {"lot": item, "sheet": p["sheet"], "reading": p["reading"], "name": p["name"], "crop": p["crop"],
                "crop_box_px": p["crop_box_px"], "reader": p["reader"], "date": today()}
+        if p.get("kind") == "lot":  # a name point is never tied: it has no line for a mark to cross
+            row["held_with"] = p.get("held_with")
         if p.get("key"):  # a name read from the key list: its row's crop on the key page
             row["key"] = p["key"]
         path = self.readings_path(era)
@@ -237,7 +242,8 @@ def check_box(ctx: Ctx, sheet: str, box: list[int]) -> list[int]:
 
 def lot_feature(ctx: Ctx, sheet: str, lot: str, ring: list, status: str, tracer: str | None) -> dict:
     props = {"kind": "lot", "lot": lot, "sheet": sheet, "status": status, "polygon_px": ring, "reading": 0,
-             "name": None, "crop": None, "crop_box_px": None, "tracer": tracer, "reader": None}
+             "name": None, "crop": None, "crop_box_px": None, "held_with": None, "tracer": tracer,
+             "reader": None}
     return {"type": "Feature", "properties": props, "geometry": X.ring_px_to_wgs84(ctx.fit(sheet), ring)}
 
 
@@ -566,6 +572,8 @@ def cmd_name(ctx: Ctx, a) -> int:
     p["reading"] = int(p.get("reading") or 0) + 1
     p["name"] = _spelled(a.spelled)
     p["crop_box_px"] = box
+    if p["kind"] == "lot":
+        p["held_with"] = None
     p["crop"] = write_crop(ctx, sheets, era, p["sheet"], a.lot, p["reading"], box)
     p["reader"] = who
     p.pop("key", None)
@@ -588,12 +596,66 @@ def cmd_no_name(ctx: Ctx, a) -> int:
         raise SystemExit(f"{a.lot} is a name point: it exists because a name is written there")
     if p["status"] != "traced":
         raise SystemExit(f"{a.lot} is still a candidate; keep or correct it first")
+    tie = a.possible_tie
+    if tie:
+        other = neighbor(ctx, p, a.lot, tie, "--possible-tie")
+        if other.get("held_with"):
+            raise SystemExit(f"--possible-tie {tie} takes its name from a tie mark to {other['held_with']}; name "
+                             f"the lot whose name is written")
     p["reading"] = int(p.get("reading") or 0) + 1
-    p["name"], p["crop"], p["crop_box_px"], p["reader"] = None, None, None, who
+    p["name"], p["crop"], p["crop_box_px"], p["held_with"], p["reader"] = None, None, None, tie, who
     p.pop("key", None)
     ctx.append_reading(era, p, a.lot)
     ctx.save_lots(era, fc)
-    print(f"{a.lot} reading {p['reading']}: no name on the sheet, read by {who}")
+    print(f"{a.lot} reading {p['reading']}: no name on the sheet, read by {who}"
+          + (f"; a mark that may tie it to {tie} is noted, not confirmed" if tie else ""))
+    return 0
+
+
+def neighbor(ctx: Ctx, p: dict, lot: str, other: str, flag: str) -> dict:
+    """The properties of the lot a tie mark joins `lot` to: another lot of the same sheet."""
+    if other == lot:
+        raise SystemExit(f"{flag} names the other lot, the one whose name is written")
+    _, _, g = find(ctx, other)
+    q = g["properties"]
+    if q["kind"] != "lot" or q["sheet"] != p["sheet"]:
+        raise SystemExit(f"{flag} {other}: not a lot on {p['sheet']}; a tie mark joins two lots of one sheet")
+    return q
+
+
+def cmd_tie(ctx: Ctx, a) -> int:
+    """A tie mark (a Z across a lot line, or a two-way arrow across it) prints that two lots are held
+    together: the lot takes its named neighbor's name as spelled, with a crop that shows the mark and the
+    name (docs/DATA.md "Tie marks")."""
+    who = actor("reader")
+    era, fc, f = find(ctx, a.lot)
+    refuse_plan_reading(era, a.lot)
+    p = f["properties"]
+    if p["kind"] != "lot":
+        raise SystemExit(f"{a.lot} is a name point: it has no line for a tie mark to cross")
+    if p["status"] != "traced":
+        raise SystemExit(f"{a.lot} is still a candidate; keep or correct it first")
+    q = neighbor(ctx, p, a.lot, a.held_with, "--with")
+    if q.get("name") is None:
+        raise SystemExit(f"--with {a.held_with} has no name read: read its name first")
+    if q.get("held_with"):
+        raise SystemExit(f"--with {a.held_with} takes its name from a tie mark to {q['held_with']}; tie {a.lot} "
+                         f"to the lot whose name is written")
+    box = check_box(ctx, p["sheet"], a.box)
+    x0, y0, x1, y1 = box
+    frame = Polygon([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
+    for lot, ring in ((a.lot, p["polygon_px"]), (a.held_with, q["polygon_px"])):
+        if not frame.intersects(Polygon(ring)):
+            raise SystemExit(f"--box misses {lot}: the crop must show the mark and the named lot's name")
+    p["reading"] = int(p.get("reading") or 0) + 1
+    p["name"], p["held_with"], p["crop_box_px"] = q["name"], a.held_with, box
+    p["crop"] = write_crop(ctx, Sheets(ctx), era, p["sheet"], a.lot, p["reading"], box)
+    p["reader"] = who
+    p.pop("key", None)  # the name comes through the mark, from the crop that shows it, not from a key row
+    ctx.append_reading(era, p, a.lot)
+    ctx.save_lots(era, fc)
+    print(f"{a.lot} reading {p['reading']}: held with {a.held_with}, {p['name']!r} (tie mark on the sheet), "
+          f"read by {who}; crop {p['crop']}")
     return 0
 
 
@@ -808,7 +870,7 @@ def cmd_crops(ctx: Ctx, a) -> int:
             r = kept.get((P.item_id(f), p["reading"]))
             if r is None:
                 bad.append(f"{P.item_id(f)} reading {p['reading']}: not in {ctx.readings_path(era)}")
-            elif any(r.get(k) != p.get(k) for k in ("name", "crop", "crop_box_px", "reader", "key")):
+            elif any(r.get(k) != p.get(k) for k in ("name", "crop", "crop_box_px", "held_with", "reader", "key")):
                 bad.append(f"{P.item_id(f)} reading {p['reading']}: lots.geojson and readings.jsonl disagree")
         for rel, (sheet, box) in sorted(boxes.items()):
             try:
@@ -904,6 +966,13 @@ def build_parser() -> argparse.ArgumentParser:
                    help="the box of that row on the key page; --box is then the lot's printed number on the plate")
     s = cmd("no-name", cmd_no_name, "the sheet writes no name on this lot")
     s.add_argument("lot")
+    s.add_argument("--possible-tie", metavar="LOT", help="a mark that may tie this lot to LOT is drawn, but its "
+                   "check could not confirm it: the lot stays fog and its note says so")
+    s = cmd("tie", cmd_tie, "a tie mark holds this lot with a named lot: it takes that lot's name")
+    s.add_argument("lot")
+    s.add_argument("--with", dest="held_with", required=True, metavar="LOT", help="the named lot")
+    s.add_argument("--box", type=int, nargs=4, required=True, metavar=("X0", "Y0", "X1", "Y1"),
+                   help="a box of the sheet showing the mark and the named lot's name")
     s = cmd("name-point", cmd_name_point, "a name with no drawn boundary")
     s.add_argument("sheet")
     s.add_argument("point", metavar="PX,PY")
