@@ -8,6 +8,12 @@ of its rows has a PropertyClass listed in condo-classes.json; the owner field ne
 condominium building's own row (whose owner field holds the city's placeholder text) is never shown.
 An owner or co-owner value that starts with a prefix in data/city/mailing-contacts.json is a mailing contact,
 not an owner, and is read as empty (`mailing_contact`; every city era's build uses it).
+Every unit row of a condominium is listed on its card. A unit whose owner field is empty or a mailing contact
+is listed with name null and a note saying what its row holds, under the note id that is its source id.
+
+Each note (a fog lot, a condominium with no unit rows, or a unit with no owner named) carries the reason code that says why, and its one
+searched entry, the property database, carries as its result that reason's sentence in data/gaps/reasons.json
+(docs/DATA.md "Gap log"): codes and wording are data, never code.
 
 Writes (docs/DATA.md "Built files"): city.geojson, eras/today/lots.geojson, owners.json, sources.json,
 notes.json. Each owner keeps only its name and co-owner as the city spells them, with the dataset, fiscal
@@ -41,6 +47,9 @@ MANIFEST = "manifest/city.jsonl"
 CONDO_CLASSES = "city/condo-classes.json"
 MAILING_CONTACTS = "city/mailing-contacts.json"
 AREAS = "areas/areas.geojson"
+REASONS = "gaps/reasons.json"
+NO_ROW, NO_NAME, NO_UNIT = "no_city_row", "no_name_on_city_row", "no_unit_row"  # codes in REASONS
+NO_UNIT_NAME = "no_name_on_unit_row"
 PROPERTY = re.compile(r"^city-property-fy(\d{4})$")
 PARCELS = re.compile(r"^city-parcels-fy(\d{4})$")
 BOUNDARY = "city-boundary"
@@ -116,9 +125,10 @@ def mailing_contact(v: str | None, prefixes: tuple[str, ...]) -> bool:
 
 # ---- building --------------------------------------------------------------
 class _Era:
-    def __init__(self, prop: dict, year: int, mailing: tuple[str, ...] = ()):
+    def __init__(self, prop: dict, year: int, reasons: dict[str, str], mailing: tuple[str, ...] = ()):
         self.prop = prop  # the property database's manifest row
         self.year = year
+        self.reasons = reasons  # reason code -> sentence, from data/gaps/reasons.json
         self.mailing = mailing  # mailing-contact prefixes (mailing_prefixes)
         self.owners: dict[str, dict] = {}
         self.sources: dict[str, dict] = {}
@@ -166,11 +176,12 @@ class _Era:
         rec["sources"].append(sid)
         return oid
 
-    def _note(self, lot: str, text: str) -> str:
-        nid = f"{ERA}:{lot}"
-        self.notes[nid] = {"id": nid, "era": ERA, "text": text, "searched": [{
+    def _note(self, lot: str, text: str, reason: str, nid: str | None = None) -> str:
+        nid = nid or f"{ERA}:{lot}"
+        self.notes[nid] = {"id": nid, "era": ERA, "text": text, "reason": reason, "searched": [{
             "dataset": self.prop["dataset"], "sheet": None, "query": None,
-            "title": self.prop["title"], "url": self.prop["url"], "store_path": self.prop["store_path"]}]}
+            "title": self.prop["title"], "url": self.prop["url"], "store_path": self.prop["store_path"],
+            "result": self.reasons[reason]}]}
         return nid
 
     def lot(self, lot: str, rows: list[dict], condo_classes: set[str]) -> dict:
@@ -186,30 +197,38 @@ class _Era:
             units = []
             for r in rows:
                 unit = _blank(r["Unit"])
-                name = self._person(r["Owner_Name"])
-                if unit is None or r["PropertyClass"] in condo_classes or name is None:
+                if unit is None or r["PropertyClass"] in condo_classes:
                     continue
+                name = self._person(r["Owner_Name"])
                 co = self._person(r["Owner_CoOwnerName"])
                 usid = self._unique(f"{sid}:{unit}", r)
                 self._source(usid, r, unit, name, co)
-                self._owner(name, co, usid, lot, unit)
-                units.append({"unit": unit, "name": name, "co_owner": co, "source": usid})
+                note = None
+                if name is None:
+                    # Listed with no owner named, never dropped; its note id is its source id.
+                    what = ("names only a mailing contact, not an owner" if _blank(r["Owner_Name"])
+                            else "is empty")
+                    note = self._note(lot, f"No owner named: {label} has a row for unit {unit} of map-lot ID "
+                                           f"{lot}, and its owner field {what}.", NO_UNIT_NAME, nid=usid)
+                else:
+                    self._owner(name, co, usid, lot, unit)
+                units.append({"unit": unit, "name": name, "co_owner": co, "source": usid, "note": note})
             src["units"] = units
             base.update(shade="condo", source=sid, address=_blank(bldg["Address"]))
             if not units:
                 base["note"] = self._note(lot, f"No unit owners found: {label} marks map-lot ID {lot} as a "
-                                               f"condominium building but has no unit row for it.")
+                                               f"condominium building but has no unit row for it.", NO_UNIT)
             return base
 
         named = [r for r in rows if self._person(r["Owner_Name"])]
         if not named:
             if not rows:
-                why = "has no row for"
+                why, reason = "has no row for", NO_ROW
             elif any(_blank(r["Owner_Name"]) for r in rows):
-                why = "names only a mailing contact, not an owner, on its rows for"
+                why, reason = "names only a mailing contact, not an owner, on its rows for", NO_NAME
             else:
-                why = "names no owner on any row for"
-            base.update(shade="fog", note=self._note(lot, f"No owner found: {label} {why} map-lot ID {lot}."))
+                why, reason = "names no owner on any row for", NO_NAME
+            base.update(shade="fog", note=self._note(lot, f"No owner found: {label} {why} map-lot ID {lot}.", reason))
             return base
 
         named.sort(key=lambda r: 1 if _blank(r["Unit"]) else 0)  # stable: rows without a unit first
@@ -232,6 +251,18 @@ class _Era:
         for oid, rec in self.owners.items():
             cos = self._co[oid]
             rec["co_owner"] = next(iter(cos)) if len(cos) == 1 else None
+
+
+def _reasons(data_dir: Path) -> dict[str, str]:
+    """data/gaps/reasons.json's sentences; the build stops when it is missing or lacks a code this module writes."""
+    p = data_dir / REASONS
+    if not p.is_file():
+        raise SystemExit(f"{p} is missing: the today era's notes take their reasons from it")
+    reasons = json.loads(p.read_text(encoding="utf-8"))["reasons"]
+    missing = [c for c in (NO_ROW, NO_NAME, NO_UNIT, NO_UNIT_NAME) if not (reasons.get(c) or "").strip()]
+    if missing:
+        raise SystemExit(f"{p} gives no sentence for {', '.join(missing)}")
+    return reasons
 
 
 def _areas(data_dir: Path) -> list[tuple[str, object]]:
@@ -269,7 +300,7 @@ def build(data_dir: Path, store_dir: Path, out_dir: Path) -> None:
     if areas and feats:
         points = [g.representative_point() for g in _to_map([shape(f["geometry"]) for f in feats])]
 
-    era = _Era(prop, year, mailing_prefixes(data_dir))
+    era = _Era(prop, year, _reasons(data_dir), mailing_prefixes(data_dir))
     done: dict[str, dict] = {}
     out_feats = []
     for i, f in enumerate(feats):
@@ -323,6 +354,8 @@ def report(data_dir: Path, out_dir: Path) -> dict:
         "condominiums": shades.count("condo"),
         "fog": shades.count("fog"),
         "units": sum(len(sources[f"{ERA}:{lot}"].get("units", [])) for lot in condo_lots),
+        "units_with_no_owner_named": sum(1 for lot in condo_lots for u in sources[f"{ERA}:{lot}"].get("units", [])
+                                         if u["name"] is None),
         "owner_records": len(owners),
         "parcels_with_several_owners": sum(1 for f in lots if len(f["properties"]["owners"]) > 1),
         "condominiums_with_no_unit_rows": sum(1 for f in lots if f["properties"]["shade"] == "condo"
@@ -347,7 +380,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"owners: {r['owners']} (owner records: {r['owner_records']}; "
               f"parcels listing more than one owner: {r['parcels_with_several_owners']})")
         print(f"condominiums: {r['condominiums']} (with no unit rows: {r['condominiums_with_no_unit_rows']})")
-        print(f"units: {r['units']}")
+        print(f"units: {r['units']} (with no owner named: {r['units_with_no_owner_named']})")
         print(f"fog: {r['fog']}")
         total = r["owners"] + r["condominiums"] + r["fog"]
         print(f"owners + condominiums + fog = {total} ({'equals' if total == r['parcels'] else 'DIFFERS FROM'} parcels)")

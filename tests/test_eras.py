@@ -315,7 +315,7 @@ def test_fog_ground_keeps_the_id_of_its_open_gap_row(tmp_path, built):
     assert len(ground) >= 2
     kept, other = ground[0], ground[1]
     d = _copy_data(tmp_path)
-    (d / "gaps").mkdir()
+    (d / "gaps").mkdir(exist_ok=True)  # the fixture's gaps/ holds reasons.json and no log
     row = {"type": "Feature", "geometry": kept["geometry"], "properties": {
         "id": f"{era}:ground-0007", "scope": "ground", "era": era,
         "history": [{"date": "2026-12-07", "status": "open", "by": "test", "how": None, "sources": []}]}}
@@ -338,3 +338,23 @@ def test_sheet_web_copy_is_downscaled_with_its_scale(tmp_path, monkeypatch):
         assert web.format == "JPEG" and max(web.size) == 300
         assert abs(scale - web.size[0] / full.size[0]) < 1e-9 and scale < 1
     assert Image.MAX_IMAGE_PIXELS > 89_478_485, "the image size limit is raised for large sheets"
+
+
+# Four corners of a fog piece of the real 1854 build, in the map CRS, cut down to the part that fails: a seam
+# of almost no width runs out to the third corner and back. Valid here; projected to WGS84 it crosses
+# itself, and snapping it to the grid raised "unable to assign free hole to a shell".
+FOLDED_SEAM = [(235423.80139177336, 902443.4278987118), (235428.14103878124, 902496.4021472867),
+               (235339.67493689072, 902515.1471876579), (235462.2205358625, 902489.1810588137)]
+# A 100 m square with a hole whose corner is 2 mm from the shell: on the 1e-7 degree grid they touch.
+SQUARE = [(235400, 902400), (235500, 902400), (235500, 902500), (235400, 902500)]
+HOLE_AT_SHELL = [(235400.002, 902450), (235450, 902440), (235450, 902460)]
+
+
+@pytest.mark.parametrize("piece", [shapely.Polygon(FOLDED_SEAM), shapely.Polygon(SQUARE, [HOLE_AT_SHELL])],
+                         ids=["seam folds once projected", "hole touches shell on the grid"])
+def test_a_piece_that_folds_or_touches_on_the_grid_is_written(piece):
+    assert piece.is_valid
+    w = eras._to_wgs84(piece)
+    assert w.geom_type == "Polygon" and w.is_valid
+    assert shapely.set_precision(w, eras.WGS84_GRID, mode="pointwise").equals_exact(w, 0), "on the grid"
+    assert abs(eras._to_map(w).area - piece.area) < 1, "the ground keeps its area to within a square metre"
