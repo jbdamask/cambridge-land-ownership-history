@@ -43,7 +43,8 @@ def _expected(out, era):
     """(listed, slivers): the rows rule 8 lists, and the pairs over the share that the error removes."""
     frac = geo.config()["rule8_min_share"]
     sheet_of = {f["properties"]["lot"]: f["properties"]["sheet"]
-                for f in _load(DATA / "transcription" / era / "lots.geojson")["features"]}
+                for f in _load(DATA / "transcription" / era / "lots.geojson")["features"]
+                if f["properties"]["kind"] == "lot"}  # a name point has no area and is never listed
     err = {s: _load(DATA / "sheets" / era / f"{s}.json")["residual_m"] for s in set(sheet_of.values())}
     listed, slivers = {}, []
     for t, (_, tg) in _lots(out, "today").items():

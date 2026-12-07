@@ -13,7 +13,8 @@ rule 1, acceptance 7).
 - **Owners** are grouped by spelling, exactly as each source spells it. Each row is one era's owner record
   (owner records never span eras), with its lots and units and today's addresses at them: in the today era
   the addresses of its lots (a unit's own address when the city gives one); in a past era the addresses of
-  the today's lots that list its lots under rule 8 (landmap.build.overlap). A spelling found in more than
+  the today's lots that list its lots under rule 8 (landmap.build.overlap), and for a name point, which
+  has no area, of the today's lots it lies in. A spelling found in more than
   one era is flagged `same_name_not_confirmed`, which the screen shows as "same name, not confirmed the
   same person".
 
@@ -141,6 +142,19 @@ def _owners(out_dir: Path, data_dir: Path, today_feats, by_lot) -> list[dict]:
         for era, rows in eras.items():
             for row in rows:
                 listed.setdefault(era, {}).setdefault(row["lot"], []).append(t)
+    # a name point has no area for rule 8: it takes the today's lots it lies in
+    t_lots = [f["properties"]["lot"] for f in today_feats if f["properties"].get("kind") == "lot"]
+    if t_lots:
+        tree = shapely.STRtree(np.array([shape(f["geometry"]) for f in today_feats
+                                         if f["properties"].get("kind") == "lot"], dtype=object))
+        for e in geo.era_list(out_dir):
+            if e["era"] == T.ERA:
+                continue
+            for f in geo.features(out_dir, e["era"]):
+                p = f["properties"]
+                if p.get("kind") == "name_point" and p.get("lot"):
+                    hits = tree.query(shape(f["geometry"]), predicate="intersects")
+                    listed.setdefault(e["era"], {})[p["lot"]] = sorted({t_lots[i] for i in hits})
 
     groups: dict[str, dict] = {}
     for e in geo.era_list(out_dir):

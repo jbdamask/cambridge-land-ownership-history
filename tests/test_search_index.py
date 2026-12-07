@@ -110,7 +110,7 @@ def test_a_today_owner_returns_its_lots_and_units(idx):
 
 
 def _shown_names(out):
-    """(era, name, lot) for every traced lot whose owner the build shows."""
+    """(era, name, lot or name point id, kind) for every traced lot and name point whose owner is shown."""
     found = []
     for e in _load(out / "eras.json")["eras"]:
         if e["kind"] != "atlas":
@@ -119,22 +119,24 @@ def _shown_names(out):
                  if f["properties"]["shade"] == "owner"}
         for f in _load(DATA / "transcription" / e["era"] / "lots.geojson")["features"]:
             p = f["properties"]
-            if p["name"] and p["lot"] in shown:
-                found.append((e["era"], p["name"], p["lot"]))
+            item = p["lot"] if p["kind"] == "lot" else p["id"]
+            if p["name"] and item in shown:
+                found.append((e["era"], p["name"], item, p["kind"]))
     return found
 
 
 def test_a_past_owner_returns_its_era_lots_and_today_s_addresses(idx, out):
     found = _shown_names(out)
-    assert found
+    assert {k for *_, k in found} == {"lot", "name_point"}, "the fixture shows a traced lot and a name point"
     overlap = _load(out / "overlap.json")
-    for era, name, lot in found:
+    for era, name, item, kind in found:
         hits = search.lookup(idx, name.lower())["owners"]
         assert len(hits) == 1
         rows = [r for r in hits[0]["rows"] if r["era"] == era]
-        assert rows and lot in rows[0]["lots"]
-        today = [t for t, eras in overlap.items() if lot in {x["lot"] for x in eras.get(era, [])}]
-        assert today and rows[0]["today_addresses"], (era, lot)
+        assert rows and item in rows[0]["lots"]
+        if kind == "lot":
+            assert [t for t, eras in overlap.items() if item in {x["lot"] for x in eras.get(era, [])}]
+        assert rows[0]["today_addresses"], (era, item)
 
 
 def test_one_spelling_in_two_eras_is_flagged_same_name_not_confirmed(idx, tmp_path):
