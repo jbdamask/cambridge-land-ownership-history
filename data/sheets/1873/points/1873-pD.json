@@ -1,0 +1,137 @@
+{
+  "sheet": "1873-pD",
+  "era": "1873",
+  "image": {
+    "width": 8314,
+    "height": 5085,
+    "sha256": "e70ba91b3e387214651316664ae5fd4a7d45a6536806bf65a6b6eaabb8706fcd"
+  },
+  "control_points": [
+    {
+      "px": 4902,
+      "py": 430,
+      "x": 230132.147,
+      "y": 903767.457,
+      "intersection": "Concord Ave & Walden St",
+      "residual_m": 5.07
+    },
+    {
+      "px": 5382,
+      "py": 430,
+      "x": 230219.735,
+      "y": 903714.114,
+      "intersection": "Concord Ave & Appleton St",
+      "residual_m": 4.92
+    },
+    {
+      "px": 7282,
+      "py": 595,
+      "x": 230567.61,
+      "y": 903466.891,
+      "intersection": "Concord Ave & Buckingham St",
+      "residual_m": 4.634
+    },
+    {
+      "px": 4213,
+      "py": 1305,
+      "x": 229900.953,
+      "y": 903697.289,
+      "intersection": "Vassal Ln & Fayerweather St",
+      "residual_m": 7.68
+    },
+    {
+      "px": 5768,
+      "py": 4112,
+      "x": 229870.372,
+      "y": 902987.086,
+      "intersection": "Brattle St & Elmwood Ave",
+      "residual_m": 4.603
+    },
+    {
+      "px": 6701,
+      "py": 3189,
+      "x": 230165.203,
+      "y": 903051.219,
+      "intersection": "Brattle St & Lowell St",
+      "residual_m": 9.229
+    },
+    {
+      "px": 3457,
+      "py": 3215,
+      "x": 229541.3,
+      "y": 903415.029,
+      "intersection": "Lexington Ave & Huron Ave",
+      "residual_m": 7.07
+    },
+    {
+      "px": 3793,
+      "py": 2879,
+      "x": 229645.317,
+      "y": 903442.741,
+      "intersection": "Lakeview Ave & Huron Ave",
+      "residual_m": 4.036
+    },
+    {
+      "px": 2569,
+      "py": 1655,
+      "x": 229552.782,
+      "y": 903821.002,
+      "intersection": "Vassal Ln & Lakeview Ave",
+      "residual_m": 4.53
+    },
+    {
+      "px": 6798,
+      "py": 3020,
+      "x": 230193.607,
+      "y": 903056.266,
+      "intersection": "Brattle St & Appleton St",
+      "residual_m": 11.512
+    },
+    {
+      "px": 6886,
+      "py": 4488,
+      "x": 230040.799,
+      "y": 902784.695,
+      "intersection": "Mount Auburn St & Channing St",
+      "residual_m": 1.96
+    },
+    {
+      "px": 6148,
+      "py": 3741,
+      "x": 229985.179,
+      "y": 903013.314,
+      "intersection": "Brattle St & Channing St",
+      "residual_m": 5.349
+    },
+    {
+      "px": 5440,
+      "py": 4450,
+      "x": 229773.284,
+      "y": 902961.455,
+      "intersection": "Brattle St & Lakeview Ave",
+      "residual_m": 1.596
+    }
+  ],
+  "neatline_px": [
+    [
+      845,
+      355
+    ],
+    [
+      7650,
+      355
+    ],
+    [
+      7650,
+      4834
+    ],
+    [
+      845,
+      4834
+    ],
+    [
+      845,
+      355
+    ]
+  ]
+}
