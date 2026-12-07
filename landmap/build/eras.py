@@ -12,6 +12,10 @@ An atlas era, for each edition (spec "Eras", "How a name gets onto the map" step
   on its latest reading passes both name and line shows its owner, as spelled, with a source record
   (landmap.build.sources); a passed lot with no name is fog with a note naming its sheet. A lot not yet
   passed is "not yet transcribed". A lot counts as inside an area when its representative point is.
+- A lot named through a tie mark (`held_with`, docs/DATA.md "Tie marks") shows the owner of the lot it is
+  held with, its source naming that lot, only while that lot has passed with the same name; until then it
+  is "not yet transcribed". A no-name lot with `held_with` set (a possible tie mark the check could not
+  confirm) is fog, and its note says the mark is there.
 - Ground inside a transcribed area with no lot shown is fog, with a note naming the sheets searched.
 - A name point (a name the sheet writes with no lot line around it) inside a transcribed area whose latest
   verdict on its latest reading passes the name shows its owner as a Point feature, kind `name_point`, with
@@ -64,7 +68,9 @@ SLIVER_M = 0.05  # ground narrower than this everywhere is a seam between traced
 WGS84_GRID = 1e-7  # degrees, about 1 cm: the precision ground is written at
 
 NO_NAME_ON_LOT = "The sheet covers the lot and writes no name on it."
-NO_LOT_ON_GROUND = "The sheet covers this ground and draws no lot or name on it."
+POSSIBLE_TIE = ("A mark that may tie it to lot {lot} is drawn across its line, but the check against the image "
+                "could not confirm it, so that lot's owner is not shown here.")
+NO_LOT_ON_GROUND ="The sheet covers this ground and draws no lot or name on it."
 NO_SHEET = "No placed sheet of this edition covers this ground."
 OUTSIDE_MAP_TEXT = "No owner found: no map of this year covers this ground."  # docs/DATA.md "Partial eras"
 
@@ -224,6 +230,18 @@ def _passes(verdicts: list[dict], lot: str, reading: int, line: bool = True) -> 
     return bool(mine) and mine[-1].get("name") == "pass" and (not line or mine[-1].get("line") == "pass")
 
 
+def _tie_holds(p: dict, by_lot: dict[str, dict], verdicts: list[dict]) -> bool:
+    """A lot named through a tie mark (docs/DATA.md "Tie marks") shows its owner only while the lot it is
+    held with is traced, has passed, and still carries the same name as spelled; a lot with no tie, or a
+    no-name lot that notes a possible tie, is not held back here."""
+    other = p.get("held_with")
+    if not other or p.get("name") is None:
+        return True
+    q = by_lot.get(other)
+    return bool(q) and q.get("status") == "traced" and not q.get("held_with") and q.get("name") == p["name"] \
+        and _passes(verdicts, other, q.get("reading", 0))
+
+
 class _AtlasEra:
     def __init__(self, ed: dict, data_dir: Path, store_dir: Path, out_dir: Path, rows: list[dict],
                  city, areas: list[tuple[str, object]], gap_rows: list[dict]):
@@ -276,6 +294,7 @@ class _AtlasEra:
         done = [g for aid, g in self.areas if aid in set(checks.get("areas_done", []))]
         done_union = _union(done)
         trans = (_json(self.data_dir / "transcription" / self.era / "lots.geojson") or {}).get("features", [])
+        by_lot = {f["properties"]["lot"]: f["properties"] for f in trans if f["properties"].get("kind") == "lot"}
 
         shown, pending = [], []
         points = []  # name points shown: (feature, map point, manifest row)
@@ -298,7 +317,8 @@ class _AtlasEra:
                 else:
                     points.append((f, g, row))
                 continue
-            if p.get("status") != "traced" or not _passes(verdicts, p["lot"], p.get("reading", 0)) or row is None:
+            if p.get("status") != "traced" or not _passes(verdicts, p["lot"], p.get("reading", 0)) or row is None \
+                    or not _tie_holds(p, by_lot, verdicts):
                 pending.append(g)
                 self.pending += 1
                 continue
@@ -405,9 +425,14 @@ class _AtlasEra:
         lot, era = p["lot"], self.era
         props = self._props(lot=lot, area=self._area_of(g))
         if p.get("name") is None:
-            nid = self._note(f"{era}:{lot}", f"No owner found: {self._sheet_names([p['sheet']])} of the "
-                                             f"{self.ed['title']} covers this lot and writes no name on it.",
-                             "no_name_on_sheet", [S.sheet_searched(row, self._sheet(p["sheet"]), NO_NAME_ON_LOT)])
+            text = (f"No owner found: {self._sheet_names([p['sheet']])} of the {self.ed['title']} covers this lot "
+                    f"and writes no name on it.")
+            result = NO_NAME_ON_LOT
+            if p.get("held_with"):
+                tie = POSSIBLE_TIE.format(lot=p["held_with"])
+                text, result = f"{text} {tie}", f"{result} {tie}"
+            nid = self._note(f"{era}:{lot}", text, "no_name_on_sheet",
+                             [S.sheet_searched(row, self._sheet(p["sheet"]), result)])
             props.update(shade="fog", note=nid)
         else:
             oid, sid = self._owner(p, lot, row)

@@ -119,6 +119,9 @@ def describe(feature: dict, verdict: dict | None) -> str:
     words = [item_id(feature), p.get("status") or p.get("kind"), f"reading {p.get('reading', 0)}"]
     if p.get("reading"):
         words.append(f"name {name!r}" if name is not None else "no name on the sheet")
+        if p.get("held_with"):
+            words.append(f"held with {p['held_with']}: tie mark on the sheet" if name is not None
+                         else f"a possible tie mark to {p['held_with']}, not confirmed")
     if verdict:
         said = [f"{k} {verdict[k]}" for k in ("name", "line") if verdict.get(k) is not None]
         words.append("checked: " + ", ".join(said))

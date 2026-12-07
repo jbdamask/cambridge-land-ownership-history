@@ -335,11 +335,21 @@ A **lot** feature has a WGS84 Polygon geometry and these properties:
 | `name` | string or null | The owner as spelled, with `[?]` for each letter that cannot be read; null when the sheet writes no name on the lot |
 | `crop` | string or null | Path of the name crop, `data/transcription/<era>/crops/<lot id>-r<reading>.png` |
 | `crop_box_px` | list or null | `[x0, y0, x1, y1]` on the sheet the crop was cut from |
+| `held_with` | string or null | Lot id of the named lot a tie mark holds this lot with ("Tie marks", below). With a `name`, the lot takes that lot's owner; with `name` null, a possible tie mark the check could not confirm. Null on every other lot; a missing key reads as null |
 | `tracer`, `reader` | string or null | Agent names, from `BEADS_ACTOR` |
 
 A **name point** (a name the sheet writes with no drawn boundary around it) has a WGS84 Point geometry and properties `kind` (`name_point`), `id` (name point id), `sheet`, `point_px` (`[x, y]`), `reading`, `name`, `crop`, `crop_box_px` and `reader`.
 
-A feature's `name`, `crop`, `crop_box_px` and `reader` are its latest reading's. Every reading, earlier ones included, is kept in `readings.jsonl` (below).
+A feature's `name`, `crop`, `crop_box_px`, `held_with` and `reader` are its latest reading's. Every reading, earlier ones included, is kept in `readings.jsonl` (below).
+
+#### Tie marks
+
+DECIDED (lead, bead cambridge-land-ownership-history-pkn, 2026-12-07): a tie mark carries the neighbor's name. An atlas draws a tie mark, a Z across a lot line or a two-way arrow across it, to print that the two lots are held together. A lot with no name of its own and a tie mark to a named lot is therefore named by the saved sheet, not by us, so it is not left under fog (spec acceptance 22):
+- The reader records it with `tie <lot> --with <named lot> --box x0 y0 x1 y1`. The lot takes the named lot's `name` exactly as spelled and `held_with` that lot's id; the box must take in the mark and the named lot's name, and the crop cut from it is the lot's source. The named lot must be on the same sheet, have a name read, and not itself take its name from a tie mark. A lot with no name and no mark is still read with `no-name`.
+- The mark is checked against the image like any name (spec acceptance 6): the checker passes the name only when the crop shows the mark across the line between the two lots and the named lot's name as spelled.
+- A mark the check cannot confirm: the checker fails the name, and the reader reads the lot again with `no-name <lot> --possible-tie <named lot>`. Once that passes, the lot is fog, and its note says that a mark that may tie it to that lot is drawn but was not confirmed.
+- The build shows a tied lot's owner only while the lot it is held with is traced, has passed, and carries the same name; otherwise the tied lot is "not yet transcribed". Its source record has `held_with`, and the owner card's row for it says "held with lot <lot id>: tie mark on the sheet".
+- Every era's readings follow this rule: a reader who meets a tie mark uses `tie`, and a no-name lot later found to carry a tie mark is read again with `tie`.
 
 **Readings** are kept in `data/transcription/<era>/readings.jsonl`, one line per reading of a lot or name point, appended by `name`, `no-name` and `name-point` and never edited, so a re-read lot or a deleted one keeps what each earlier reading saw:
 
@@ -347,7 +357,7 @@ A feature's `name`, `crop`, `crop_box_px` and `reader` are its latest reading's.
 {"lot": "1873-pG-0012", "sheet": "1873-pG", "reading": 1, "name": "J. Brown", "crop": "data/transcription/1873/crops/1873-pG-0012-r1.png", "crop_box_px": [140, 240, 260, 270], "reader": "<agent name>", "date": "2026-12-07"}
 ```
 
-`lot` is the lot id or the name point id; `name`, `crop` and `crop_box_px` are null for a no-name reading. A verdict in the checks file judges the reading with the same `lot` and `reading`, so the pair is one of check 3's stored cases: the name as read, the crop it was read from, and the checked answer. The feature in `lots.geojson` matches its latest line here.
+`lot` is the lot id or the name point id; `name`, `crop` and `crop_box_px` are null for a no-name reading. A lot's row also has `held_with` (null unless the reading is a `tie`, or a `no-name --possible-tie`); a name point's row has none. A verdict in the checks file judges the reading with the same `lot` and `reading`, so the pair is one of check 3's stored cases: the name as read, the crop it was read from, and the checked answer. The feature in `lots.geojson` matches its latest line here.
 
 **Crops** are PNGs in `data/transcription/<era>/crops/`, cut at full resolution with no scaling from the saved scan at `crop_box_px`. They are generated from the store, so a re-cut must match byte for byte. `crops --check` cuts again every crop that `readings.jsonl` names, earlier readings' included, and exits 1 on any difference, on a crop in `crops/` that no reading names, and on a feature that disagrees with its latest reading.
 
@@ -646,7 +656,7 @@ Two of today's lots whose chains borrow the same older lot in one era are both d
 
 **`eras/<era>/owners.json`**: `{"<owner record id>": {"id", "era", "name", "co_owner" (or null), "lots": [lot ids, and name point ids in an atlas era], "units": [[lot id, unit], ...], "sources": [source ids], "color_index"}}`. In a city era, `co_owner` is the co-owner when every row of that name gives the same one, else null (256 FY2027 owner records, whose rows give different co-owners); each source record keeps its own row's `co_owner`. In a deed era, `name` is the deed's first grantee as spelled and `co_owner` the other grantees joined by `; `, or null.
 
-**`eras/<era>/sources.json`**: `{"<source id>": {...}}` with `id`, `kind` (`atlas`, `city` or `deed`), `era`, `dataset`, `title`, `url`, `store_path`, `fetched_at`, and by kind: atlas: `sheet`, `plate`, `crop` (repo path), `sheet_image` (`sheets/<sheet id>.jpg`), `sheet_scale` (web copy pixels per sheet pixel), `outline_px` (the lot's ring in sheet pixels; null for a name point), `point_px` (a name point's `[x, y]` in sheet pixels; null for a lot); city: `fiscal_year`, `pid`, `map_lot`, `unit`, `name`, `co_owner`; deed: `deed`, `office`, `book`, `page`, `certificate`, `recorded`, `grantors`, `grantees`, `cites`, `crops` (field to list of repo paths), `images` (`deeds/<deed id>/p<nn>.jpg`, in page order) and `chain`. For a deed source, `url` and `store_path` are those of its first page image. A condominium's unit list is the source `<era>:<lot id>` with `units`: a list of `{"unit", "name", "co_owner", "source", "note"}`, one per unit row. `name` is null for a unit whose row names no owner, and `note` is then its note id; else `note` is null.
+**`eras/<era>/sources.json`**: `{"<source id>": {...}}` with `id`, `kind` (`atlas`, `city` or `deed`), `era`, `dataset`, `title`, `url`, `store_path`, `fetched_at`, and by kind: atlas: `sheet`, `plate`, `crop` (repo path), `sheet_image` (`sheets/<sheet id>.jpg`), `sheet_scale` (web copy pixels per sheet pixel), `outline_px` (the lot's ring in sheet pixels; null for a name point), `point_px` (a name point's `[x, y]` in sheet pixels; null for a lot), `held_with` (the lot id a tie mark holds this lot with, whose name it shows, or null; "Tie marks"); city: `fiscal_year`, `pid`, `map_lot`, `unit`, `name`, `co_owner`; deed: `deed`, `office`, `book`, `page`, `certificate`, `recorded`, `grantors`, `grantees`, `cites`, `crops` (field to list of repo paths), `images` (`deeds/<deed id>/p<nn>.jpg`, in page order) and `chain`. For a deed source, `url` and `store_path` are those of its first page image. A condominium's unit list is the source `<era>:<lot id>` with `units`: a list of `{"unit", "name", "co_owner", "source", "note"}`, one per unit row. `name` is null for a unit whose row names no owner, and `note` is then its note id; else `note` is null.
 
 A deed source holds exactly the keys listed above and nothing else; the acceptance 28 test fails on any other key in a deed era's `sources.json`, `lots.geojson` or `owners.json`, or in `chains.json`, beyond those this section lists.
 
