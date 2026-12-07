@@ -171,6 +171,7 @@ The 2014 and 2020 eras, one entry each, so the era list and every header name co
                    "unit": "<header or null>", "address": "<header>", "property_class": "<header>",
                    "owner": "<header>", "co_owner": "<header or null>"},
       "condo_building_classes": ["<class value as that copy spells it>"],
+      "condo_units": {"classes": ["<class value as that copy spells it>"], "unit": "<header>"},
       "note": "<what the saved copy showed, with counts>"
     }
   ]
@@ -180,6 +181,7 @@ The 2014 and 2020 eras, one entry each, so the era list and every header name co
 - `as_of` is the assessment date the dataset states; the owner shown is the owner on that date.
 - Each `property` key names the column that plays that part, as the saved copy spells its header; null when the copy has no such column. The roles are those of the FY2027 table above. The portal API's field names (such as `owner_s_name` and `gis_id` for FY2015) are used only when the saved copy's header is spelled that way.
 - `condo_building_classes` lists the property class values that mark a condominium building in that copy; the `today` era keeps `data/city/condo-classes.json`.
+- `condo_units` is present only for an era whose copy marks units but no condominium building (2014, below). With it, a unit row is a row whose `property_class` value is in `classes`, and its unit is the value of the `unit` header there, as written. Without it, the today era's rule holds: a parcel is a condominium when a row has a `condo_building_classes` value, and its unit owners are its rows with `unit` set.
 - The build keeps from these copies only the fields their `property` keys name: no owner address, value, tax, sale price, sale date or book and page.
 - If a copy lacks a column a rule needs (no `unit` column, so no unit owners to list), the saving bead creates a bead `discovered-from` itself to settle that era's rule; the build never fills a value in.
 
@@ -194,8 +196,17 @@ What the saved copies hold (counts from the 2026-12-07 copies; `data/city/eras.j
 
 Neither CSV starts with a byte order mark. What each era lacks:
 
-- **2014 (FY2015).** No unit column and no row that marks a condominium building: units are rows whose `Building Type` is `CondoUnit` (14,256) or `Comm Condo` (326), over 2,167 parcels, with the unit inside `Account Number` (`<GIS ID>-<unit>`) and after `#` in `Location`. So `unit` is null and `condo_building_classes` is empty, and the 2014 condominium rule, with what the `GIS ID` `0` rows show, is settled by bead cambridge-land-ownership-history-qi7. The owner is the CSV header `Owner Name`, which the portal API names `grantee`; the API's `owner_s_name` is the CSV's `Owner's Name2`, the co-owner line (1,876 of its 9,067 values start `C/O`, `ATTN` or `%`). `Account Number` plays the PID role.
+- **2014 (FY2015).** No unit column and no row that marks a condominium building: units are rows whose `Building Type` is `CondoUnit` (14,256) or `Comm Condo` (326), over 2,167 parcels, with the unit inside `Account Number` (`<GIS ID>-<unit>`) and after `#` in `Location`. So `unit` is null, `condo_building_classes` is empty, and `condo_units` gives the rule below. The owner is the CSV header `Owner Name`, which the portal API names `grantee`; the API's `owner_s_name` is the CSV's `Owner's Name2`, the co-owner line (1,876 of its 9,067 values start `C/O`, `ATTN` or `%`). `Account Number` plays the PID role.
 - **2020 (FY2021).** No address column, though the data dictionary saved beside the parcels lists `Address`; so `address` is null. The copy writes the text `None` for no value (`Unit` on 14,185 rows, `Owner_CoOwnerName` on 16,579, `Owner_Name` on 1). Both are settled by bead cambridge-land-ownership-history-i9u. `CONDO-BLDG` marks 2,827 rows over 2,377 parcels. No saved FY2021 copy states its assessment date; `as_of` `2020-01-01` is the spec's Eras table.
+
+**The 2014 condominium rule** (bead cambridge-land-ownership-history-qi7; counts from the 2026-12-07 FY2015 copy). Rows join to a lot by `GIS ID` only, as today's join by `GISID`.
+
+- **Unit row**: a row whose `Building Type` is `CondoUnit` or `Comm Condo` (`condo_units.classes`): 14,582 rows. `State Use` is not read: `CondoUnit` rows carry `102` (11,956), `1021` (2,174) and 15 other codes.
+- **Unit**: the row's `Account Number` as written, such as `80-53-3` (`condo_units.unit`). Every unit row has one. It is never parsed: taking what follows `<GIS ID>-` would fail on 46 unit rows, and `Location` has no `#` on 125 unit rows and a `#` part that differs from the `Account Number`'s on 39 (`34-24-2/1` is `2 EIGHTH ST #1`). `Location` is kept as written in the unit's source record, as the address.
+- **Condominium lot**: a lot that has rows, every one of them a unit row: 2,159 lots with 14,533 unit rows (326 of them `Comm Condo`). The lot takes the condominium shade, and its owner card lists every unit row as a unit owner: `Owner Name` as spelled, the unit, and the dataset and date as the source. With no building row, the lot's source record is its first unit row in file order, and its `address` is null: a unit row's `Location` is the unit's address (`956 CAMBRIDGE ST #3`), not the building's, and search reads today's addresses only.
+- **Lot with unit and non-unit rows**: 3 lots (`189-9`, `93-80`, `186-60`) each have one non-unit row, whose `Account Number` is the lot's own id, and unit rows whose `Account Number` begins with another lot's id (`189-8`, `93-100`, `186-80`; 5 rows in all). These are not condominium lots: each shows its non-unit row's owner, as any lot does, and lists the 5 unit rows as further owners, each source record keeping its unit. Taking the condominium shade would show 15 Brookford St, 502 Massachusetts Ave and 27 Richard Ave with no owner of their own.
+- **Same `Account Number` on two rows**: `14-1038-AP` is on two unit rows of lot `14-1038` (`Building No` `1` and `2`, the same owner). Both are listed; a unit's source id adds `Building No`, since `pid` is `Account Number` too.
+- **Rows that join no lot**: 25,545 rows join to 12,332 lots. The other 67 show on no lot, in no search result and on no owner card in the 2014 era: the 52 rows with `GIS ID` `0`, the fragment row (`Account Number` `,SC"`, every other field empty but the market area), and 14 rows on the 11 `GIS ID` values the FY2015 parcels lack (7 of them unit rows: `104-155` 3, `76-165` 2, `85-89-3` 1, `89-15-2` 1). The build never joins a row by its `Account Number` or `Location`. So lot `267E-269`, which the `Account Number` of 37 `GIS ID` `0` rows begins with, has no row and shows fog with the usual note, and lots `85-89` and `89-15` each list the 2 unit owners joined to them.
 
 ### Atlas editions: `data/atlas/editions.json`
 
