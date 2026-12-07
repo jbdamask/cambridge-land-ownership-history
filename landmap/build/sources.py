@@ -7,7 +7,8 @@ copy listed in the manifest (spec check 4).
 
 For each atlas sheet used, `sheet_web_copy` writes `build/sheets/<sheet id>.jpg`, a downscaled JPEG the
 source panel shows, and returns its scale (web copy pixels per sheet pixel); the lot's outline is kept in
-sheet pixels (`outline_px`) and the panel scales it.
+sheet pixels (`outline_px`) and the panel scales it. Saved copies are read through Store.path, so a copy
+evicted from the local cache comes back from the bucket.
 """
 from __future__ import annotations
 
@@ -15,6 +16,8 @@ import json
 from pathlib import Path
 
 from PIL import Image
+
+from landmap.store import Store
 
 # Atlas sheets are scans of tens of megapixels, larger than Pillow's default guard against
 # decompression bombs (about 89 million pixels). The store holds only copies listed in the manifest, so
@@ -193,17 +196,17 @@ def search_searched(row: dict, result: str) -> dict:
     }
 
 
-def page_web_copy(store_dir: Path, store_path: str, out_dir: Path, rel: str) -> str:
-    """Write the web copy of one saved page image (a deed's page or a recorded plan) to build/<rel>, a JPEG
-    whose longest side is at most WEB_MAX_SIDE pixels. Returns `rel`."""
-    web_copy(Path(store_dir) / store_path, Path(out_dir) / rel)
+def page_web_copy(store: Store, row: dict, out_dir: Path, rel: str) -> str:
+    """Write the web copy of one saved page image (a deed's page or a recorded plan), by its manifest row, to
+    build/<rel>, a JPEG whose longest side is at most WEB_MAX_SIDE pixels. Returns `rel`."""
+    web_copy(store.path(row), Path(out_dir) / rel)
     return rel
 
 
-def sheet_web_copy(store_dir: Path, row: dict, out_dir: Path) -> float:
+def sheet_web_copy(store: Store, row: dict, out_dir: Path) -> float:
     """Write build/sheets/<sheet id>.jpg from the saved copy, longest side at most WEB_MAX_SIDE pixels.
     Returns web copy pixels per sheet pixel."""
-    return web_copy(Path(store_dir) / row["store_path"], Path(out_dir) / "sheets" / f"{row['sheet']}.jpg")
+    return web_copy(store.path(row), Path(out_dir) / "sheets" / f"{row['sheet']}.jpg")
 
 
 def web_copy(src: Path, dest: Path) -> float:

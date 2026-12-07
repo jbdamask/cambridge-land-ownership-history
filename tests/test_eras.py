@@ -13,6 +13,7 @@ from PIL import Image
 from shapely.geometry import Point, shape
 
 from landmap.build import eras, sources, today
+from landmap.store import Store
 
 FIX = Path(__file__).parent / "fixtures"
 DATA = FIX / "data"
@@ -446,7 +447,7 @@ def test_sheet_web_copy_is_downscaled_with_its_scale(tmp_path, monkeypatch):
     rows = sources.manifest_rows(DATA)
     row = next(r for r in rows if r.get("sheet"))
     monkeypatch.setattr(sources, "WEB_MAX_SIDE", 300)
-    scale = sources.sheet_web_copy(STORE, row, tmp_path)
+    scale = sources.sheet_web_copy(Store(root=STORE, data_dir=DATA), row, tmp_path)
     with Image.open(STORE / row["store_path"]) as full, Image.open(tmp_path / "sheets" / f"{row['sheet']}.jpg") as web:
         assert web.format == "JPEG" and max(web.size) == 300
         assert abs(scale - web.size[0] / full.size[0]) < 1e-9 and scale < 1

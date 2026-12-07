@@ -59,6 +59,7 @@ from shapely.geometry import mapping, shape
 from landmap import paths
 from landmap.build import sources as S
 from landmap.build import today as T
+from landmap.store import Store
 
 EDITIONS = "atlas/editions.json"
 DEED_ERAS = "deeds/eras.json"
@@ -246,10 +247,10 @@ def _tie_holds(p: dict, by_lot: dict[str, dict], verdicts: list[dict]) -> bool:
 
 
 class _AtlasEra:
-    def __init__(self, ed: dict, data_dir: Path, store_dir: Path, out_dir: Path, rows: list[dict],
+    def __init__(self, ed: dict, data_dir: Path, store: Store, out_dir: Path, rows: list[dict],
                  city, areas: list[tuple[str, object]], gap_rows: list[dict]):
         self.ed, self.era = ed, ed["era"]
-        self.data_dir, self.store_dir, self.out_dir = data_dir, store_dir, out_dir
+        self.data_dir, self.store, self.out_dir = data_dir, store, out_dir
         self.rows, self.city, self.areas, self.gap_rows = rows, city, areas, gap_rows
         self.sheet_entries = {s["sheet"]: s for s in ed.get("sheets", [])}
         self.owners: dict[str, dict] = {}
@@ -413,7 +414,7 @@ class _AtlasEra:
         """The owner record and source record of a passed lot or name point with a name: (owner id, source id)."""
         era = self.era
         if p["sheet"] not in self.web:
-            self.web[p["sheet"]] = S.sheet_web_copy(self.store_dir, row, self.out_dir)
+            self.web[p["sheet"]] = S.sheet_web_copy(self.store, row, self.out_dir)
         src = S.atlas_source(era, p, row, self._sheet(p["sheet"]), self.web[p["sheet"]], self._key_row(p))
         self.sources[src["id"]] = src
         oid = f"{era}:{p['name']}"
@@ -457,10 +458,10 @@ class _AtlasEra:
         T._write_json(d / "notes.json", self.notes)
 
 
-def _city(data_dir: Path, store_dir: Path):
+def _city(data_dir: Path, store: Store):
     rows = T._read_jsonl(Path(data_dir) / T.MANIFEST)
     row = T._newest(rows, T.BOUNDARY, ".geojson")
-    fc = T._read_geojson_wgs84(Path(store_dir) / row["store_path"])
+    fc = T._read_geojson_wgs84(store.path(row))
     return _to_map(shapely.union_all([shape(f["geometry"]) for f in fc["features"] if f.get("geometry")]))
 
 
@@ -470,14 +471,15 @@ def build(data_dir: Path, store_dir: Path, out_dir: Path) -> None:
     T._write_json(out_dir / "eras.json", {"eras": eras})
 
     rows = S.manifest_rows(data_dir)
-    city = _city(data_dir, store_dir)
+    store = Store(root=store_dir, data_dir=data_dir)  # a copy evicted from the cache comes back from the bucket
+    city = _city(data_dir, store)
     area_fc = T._read_geojson_wgs84(data_dir / T.AREAS) if (data_dir / T.AREAS).is_file() else {"features": []}
     areas = [(f["properties"]["id"], _to_map(shape(f["geometry"]))) for f in area_fc["features"]]
     gap_rows = _read_jsonl(data_dir / GAPS)
 
     done_in: dict[str, list[str]] = {aid: [] for aid, _ in areas}
     for ed in editions(data_dir):
-        era = _AtlasEra(ed, data_dir, store_dir, out_dir, rows, city, areas, gap_rows)
+        era = _AtlasEra(ed, data_dir, store, out_dir, rows, city, areas, gap_rows)
         era.build()
         era.write()
         for aid in (_json(data_dir / "checks" / f"{ed['era']}.json") or {}).get("areas_done", []):
