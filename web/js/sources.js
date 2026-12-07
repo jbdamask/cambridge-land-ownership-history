@@ -15,17 +15,27 @@
 //                      {era, note: <note id>, feature}  a fog note: every source searched, with what it found
 //                      {era, feature}                   ground with no source of its own: "not yet transcribed"
 //                                                       (the sheets, or the registry) or nothing on the ground
-//                    Resolves once the panel is drawn. The panel's data-era is the item's era.
+//                      {era, chain: <today's lot id>, deed: <a deed of chains.json>, pending: <bool>}
+//                                                       a deed of a chain of title: its page images, the
+//                                                       original URL and, when a deed era shows it, its crops
+//                                                       and saved copy; never a price, mortgage or other party
+//                    Resolves once the panel is drawn. The panel's data-era is the item's era; data-deed is
+//                    the chain deed's id (empty for any other item).
 //   close()          hides the panel
 //   current()        the item on show, or null
 //   crop(path)       the URL of a crop (a repo path, served under "/")
 //   eraOf(id)        the era record of build/eras.json for an era id
+//   chains()         resolves to build/chains.json, {} when absent
+//   deedPlace(d)     "Book 24000, page 100" or "Certificate 41200" for a deed record
+//   deedName(all, id)  deedPlace of a deed id looked up in chains.json, else "deed <id>"
+//   FOUND_BY         how a chain link was found, in words
 
 let app = null;
 let item = null;
 let token = 0;
 const cache = new Map(); // era -> Promise of {sources, notes, owners}
 let overlapPromise = null;
+let chainsPromise = null;
 
 async function fetchJSON(path) {
   try {
@@ -49,6 +59,37 @@ export function overlap() {
   if (!overlapPromise) overlapPromise = fetchJSON(`${app.build}overlap.json`).then((o) => o || {});
   return overlapPromise;
 }
+
+export function chains() {
+  if (!chainsPromise) chainsPromise = fetchJSON(`${app.build}chains.json`).then((c) => c || {});
+  return chainsPromise;
+}
+
+export function deedPlace(d) {
+  if (!d) return null;
+  if (d.book || d.page) return `Book ${d.book}, page ${d.page}`;
+  if (d.certificate) return `Certificate ${d.certificate}`;
+  return null;
+}
+
+function findDeed(all, id) {
+  for (const c of Object.values(all || {})) {
+    for (const d of [...(c.deeds || []), ...(c.pending || [])]) if (d.deed === id) return d;
+  }
+  return null;
+}
+
+export function deedName(all, id) {
+  return deedPlace(findDeed(all, id)) || `deed ${id}`;
+}
+
+export const FOUND_BY = {
+  city_book_page: "the book and page the city's data gives",
+  cited: "the book and page the later deed cites",
+  name_search: "a name search",
+  grantor_index: "the grantor index",
+  certificate: "the certificate of title trail",
+};
 
 export function crop(path) {
   return path ? `/${String(path).replace(/^\/+/, "")}` : null;
@@ -229,25 +270,18 @@ function citySource(box, s, it) {
   links(box, s);
 }
 
-function lineText(line) {
+function lineText(line, all) {
   if (!line) return null;
-  const by = line.deeds && line.deeds.length ? `, the same premises by ${line.deeds.join(", ")}` : "";
+  const by = line.deeds && line.deeds.length
+    ? `, the same premises by ${line.deeds.map((d) => deedName(all, d)).join("; ")}` : "";
   if (line.kind === "city") return `The ${line.era} city parcel ${line.lot}${by}`;
   if (line.kind === "atlas") return `The traced ${line.era} atlas lot ${line.lot}${by}`;
   if (line.kind === "plan") return `The traced lot ${line.lot} on the recorded plan ${line.sheet}${by}`;
   return null;
 }
 
-function deedSource(box, s, it) {
-  const dl = el("dl", "source-facts");
-  fact(dl, "Registry", s.title);
-  if (s.book || s.page) fact(dl, "Book and page", `Book ${s.book}, page ${s.page}`);
-  fact(dl, "Certificate", s.certificate);
-  fact(dl, "Recorded", s.recorded);
-  fact(dl, "Grantor", (s.grantors || []).join("; "));
-  fact(dl, "Grantee", (s.grantees || []).join("; "));
-  fact(dl, "Lot line", lineText(it.feature && it.feature.line));
-  box.append(dl);
+// the deed's crops and page images; s is a deed source, or a chain deed with no source ({images, crops: {}})
+function deedImages(box, s) {
   const crops = s.crops || {};
   for (const [field, caption] of [["grantees", "The grantee, as the deed spells it"], ["grantors", "The grantor"],
     ["recorded", "The recording date"], ["book_page", "The book and page"]]) {
@@ -261,7 +295,49 @@ function deedSource(box, s, it) {
     fig.append(img, el("figcaption", null, `Page ${i + 1}`));
     box.append(fig);
   }
+}
+
+function deedSource(box, s, it, all) {
+  const dl = el("dl", "source-facts");
+  fact(dl, "Registry", s.title);
+  if (s.book || s.page) fact(dl, "Book and page", `Book ${s.book}, page ${s.page}`);
+  fact(dl, "Certificate", s.certificate);
+  fact(dl, "Recorded", s.recorded);
+  fact(dl, "Grantor", (s.grantors || []).join("; "));
+  fact(dl, "Grantee", (s.grantees || []).join("; "));
+  fact(dl, "Lot line", lineText(it.feature && it.feature.line, all));
+  box.append(dl);
+  deedImages(box, s);
   links(box, s);
+}
+
+// a deed of a chain of title (chains.json): what it says and how the walk reached it, never anything more
+async function chainDeedBody(box, it, all) {
+  const d = it.deed;
+  const dl = el("dl", "source-facts");
+  fact(dl, "Today's lot", it.chain);
+  if (d.book || d.page) fact(dl, "Book and page", `Book ${d.book}, page ${d.page}`);
+  fact(dl, "Certificate", d.certificate);
+  fact(dl, "Recorded", d.recorded);
+  fact(dl, "Grantor", (d.grantors || []).join("; "));
+  fact(dl, "Grantee", (d.grantees || []).join("; "));
+  const how = FOUND_BY[d.found_by] || d.found_by;
+  fact(dl, "Found by", d.from ? `${how}, from ${deedName(all, d.from)}` : how);
+  box.append(dl);
+  if (it.pending) {
+    box.append(el("p", "source-pending", "Not yet checked: a second agent has not yet confirmed that the search "
+      + "found this lot's deed rather than a deed of someone with the same name, so no era shows it."));
+  }
+  // a deed an era shows has a source record with its crops and saved copy; any other deed has its page images
+  const era = d.source ? String(d.source).split(":")[0] : null;
+  const s = era ? (await files(era)).sources[d.source] : null;
+  if (s && s.deed === d.deed) {
+    deedImages(box, s);
+    links(box, s);
+  } else {
+    deedImages(box, {images: d.images, crops: {}});
+    links(box, {url: d.url});
+  }
 }
 
 function noteBody(box, note) {
@@ -271,6 +347,10 @@ function noteBody(box, note) {
   for (const s of note.searched || []) {
     const li = el("li");
     li.append(el("p", "source-searched-title", s.title));
+    if (s.query && typeof s.query === "object") {
+      const asked = Object.entries(s.query).map(([k, v]) => `${k}: ${v}`).join("; ");
+      li.append(el("p", "source-searched-query", `Searched for ${asked}`));
+    }
     if (s.result) li.append(el("p", "source-searched-result", s.result));
     links(li, s);
     ol.append(li);
@@ -278,7 +358,7 @@ function noteBody(box, note) {
   box.append(ol);
 }
 
-function groundBody(box, it, era) {
+function groundBody(box, it, era, all) {
   const f = it.feature;
   if (f && f.shade === "not_yet_transcribed") {
     if (f.registry) {
@@ -286,7 +366,7 @@ function groundBody(box, it, era) {
       const dl = el("dl", "source-facts");
       fact(dl, "Today's lot", f.chain);
       fact(dl, "Last deed, as the city gives it", f.registry.book_page || "none given");
-      fact(dl, "Waiting on deed", f.registry.deed);
+      if (f.registry.deed) fact(dl, "Waiting on deed", deedName(all, f.registry.deed));
       box.append(dl);
     } else {
       box.append(el("p", null, `Not yet transcribed: ${sheetsCover(f.sheets)} this ground (${era.title}); nobody has read the names on it yet.`));
@@ -310,7 +390,7 @@ export async function show(it) {
   const mine = ++token;
   const panel = app.el.sourcePanel;
   const era = eraOf(it.era);
-  const {sources, notes} = await files(it.era);
+  const [{sources, notes}, all] = await Promise.all([files(it.era), chains()]);
   if (mine !== token) return;
   const box = el("div", "source-body");
   const head = el("header", "source-head");
@@ -318,23 +398,27 @@ export async function show(it) {
   close.type = "button";
   close.setAttribute("aria-label", "Close the source");
   close.addEventListener("click", () => closePanel());
-  head.append(el("h3", "source-title", `Source, ${era.label}`), close);
+  const title = it.deed ? `Deed in the chain of title of today's lot ${it.chain}` : `Source, ${era.label}`;
+  head.append(el("h3", "source-title", title), close);
 
   const s = it.source ? sources[it.source] : null;
-  if (s) {
+  if (it.deed) {
+    await chainDeedBody(box, it, all);
+  } else if (s) {
     if (s.kind === "atlas") await atlasSource(box, s);
-    else if (s.kind === "deed") deedSource(box, s, it);
+    else if (s.kind === "deed") deedSource(box, s, it, all);
     else citySource(box, s, it);
   } else if (it.note && notes[it.note]) {
     noteBody(box, notes[it.note]);
   } else {
-    groundBody(box, it, era);
+    groundBody(box, it, era, all);
   }
   if (mine !== token) return;
   panel.replaceChildren(head, box);
   panel.dataset.era = it.era;
-  panel.dataset.source = it.source || "";
-  panel.dataset.note = it.note || "";
+  panel.dataset.source = it.deed ? "" : it.source || "";
+  panel.dataset.note = it.deed ? "" : it.note || "";
+  panel.dataset.deed = it.deed ? it.deed.deed : "";
   panel.hidden = false;
   panel.scrollTop = 0;
 }
@@ -379,6 +463,8 @@ const STYLE = `
 #source-panel .source-searched li { margin-bottom: 6px; }
 #source-panel .source-searched-title { font-weight: 700; }
 #source-panel .source-units { padding-left: 18px; margin: 2px 0 8px; }
+#source-panel .source-searched-query { font-size: 13px; color: var(--ink-soft); }
+#source-panel .source-pending { font-style: italic; }
 `;
 
 export function init(a) {
