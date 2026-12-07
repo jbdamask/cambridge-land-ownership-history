@@ -15,6 +15,14 @@
 //   current()       the place the card is open on, or null; nav.js keeps it in each view
 //   ready()         resolves once the card on show is drawn (tests wait on it)
 //
+// At the top, under the heading, the lot section (.card-lot-section, data-era, data-lot): the lot picked or
+// under the point in the era on show, redrawn on each era step. A city era: the map-lot, its address(es),
+// property class, land area as the city gives it, its area as drawn, its last deed's date and book and page
+// as the city gives them (build/eras/<era>/details.json), and a condominium's unit count, with a Source
+// button for the city row and parcels they come from. An atlas era: the atlas, sheet and plate. A deed era:
+// the deed in force's date and book and page, or today's lot's last deed as the city gives it. Never a sale
+// price, a value or a mailing address.
+//
 // What the card shows, one row per era of build/eras.json, in order:
 //   - in the era the place was picked in, the lot picked (or the ground under the point)
 //   - in every other era, the lot or ground under the point; but when the user arrived by an address
@@ -136,7 +144,9 @@ async function rowFor(era, p, ov) {
     if (f) picked = [{f, share: null}];
   }
   const entries = picked.flatMap(({f, share}) => entriesOf(f, era, data, share));
-  return {era, entries, rule8: Boolean(ov && era.era !== p.era && ov[era.era] && ov[era.era].length)};
+  // the lot the lot section describes: the lot picked, or the lot or ground under the point
+  const here = (era.era === p.era && p.lot && byLot(fc, p.lot)) || (p.point ? under(fc, p.point) : null);
+  return {era, entries, here, data, rule8: Boolean(ov && era.era !== p.era && ov[era.era] && ov[era.era].length)};
 }
 
 // ---------- DOM ----------
@@ -148,8 +158,8 @@ function el(tag, className, text) {
   return node;
 }
 
-function sourceButton(item, label = "Source") {
-  const b = el("button", "card-source", label);
+function sourceButton(item, label = "Source", className = "card-source") {
+  const b = el("button", className, label);
   b.type = "button";
   b.addEventListener("click", (event) => {
     event.stopPropagation();
@@ -353,6 +363,121 @@ function chainNode(lot) {
   return box;
 }
 
+// ---------- the lot section, at the top: the lot's own details in the era on show ----------
+
+let lotBox = null;
+let lotToken = 0;
+
+function facts(pairs) {
+  const dl = el("dl", "card-lot-facts");
+  for (const [label, value, key] of pairs) {
+    if (value === undefined || value === null || value === "") continue;
+    const dt = el("dt", null, label);
+    const dd = el("dd", null, String(value));
+    if (key) dd.dataset.fact = key;
+    dl.append(dt, dd);
+  }
+  return dl;
+}
+
+function sheetOf(lot) {
+  // a past lot id is <sheet id>-<serial> (docs/DATA.md "Ids")
+  return lot ? String(lot).replace(/-\d{4}$/, "") : null;
+}
+
+async function cityLot(row, f) {
+  const era = row.era;
+  const d = await sources.details(era.era);
+  const rec = d && d.lots ? d.lots[f.lot] : null;
+  const parts = [];
+  const pairs = [["Map-lot", f.lot, "lot"]];
+  if (rec) {
+    pairs.push(["Address", (rec.addresses.length ? rec.addresses : [f.address].filter(Boolean)).join("; "), "address"],
+      ["Property class", rec.classes.join("; "), "class"],
+      ["Land area, as the city gives it", rec.land_area.map(sources.landArea).join("; "), "land_area"],
+      ["Area as drawn on the map", sources.drawnArea(rec.drawn_m2), "drawn"],
+      ["Last deed, as the city gives it", rec.sales.map(sources.saleText).join("; "), "sale"]);
+  } else {
+    pairs.push(["Address", f.address, "address"]);
+  }
+  if (f.shade === "condo") {
+    const s = row.data.sources[f.source];
+    const n = s && s.units ? s.units.length : 0;
+    pairs.push(["Condominium", n === 1 ? "1 unit" : `${n} units`, "units"]);
+  }
+  parts.push(facts(pairs));
+  if (rec) {
+    const line = el("p", "card-source-line", `${d.source.title}, fiscal year ${d.source.fiscal_year}`);
+    line.append(" ", sourceButton({era: era.era, details: f.lot, feature: f}, "Source", "card-lot-source"));
+    parts.push(line);
+  } else if (!d) {
+    parts.push(el("p", "card-lot-none", "This build holds no lot details for this era."));
+  }
+  return parts;
+}
+
+function atlasLot(row, f) {
+  const era = row.era;
+  const s = f.source ? row.data.sources[f.source] : null;
+  if (f.shade === "not_yet_transcribed") {
+    return [el("p", "card-lot-none", `Not yet transcribed: ${sources.sheetsCover(f.sheets)} this ground.`)];
+  }
+  const pairs = [["Lot", f.kind === "lot" ? f.lot : null, "lot"],
+    ["Atlas", era.title, "atlas"],
+    ["Sheet", s ? s.sheet : f.kind === "lot" ? sheetOf(f.lot) : null, "sheet"],
+    ["Plate", s ? s.plate : null, "plate"]];
+  const parts = [facts(pairs)];
+  if (f.kind === "lot") {
+    parts.push(el("p", "card-lot-none", "The lot area and street the sheet prints are not transcribed yet."));
+  }
+  return parts;
+}
+
+function deedLot(row, f) {
+  const s = f.source ? row.data.sources[f.source] : null;
+  if (s && s.kind === "deed") {
+    const where = s.book || s.page ? `Book ${s.book}, page ${s.page}` : `Certificate ${s.certificate}`;
+    return [facts([["Today's lot", f.chain, "lot"], ["Deed in force", `recorded ${s.recorded}, ${where}`, "deed"]])];
+  }
+  if (f.registry) {
+    return [facts([["Today's lot", f.chain, "lot"],
+      ["Last deed, as the city gives it", f.registry.book_page || "none given", "sale"],
+      ["Waiting on", f.registry.deed ? sources.deedName(chainData, f.registry.deed) : null, "deed"]])];
+  }
+  return [facts([["Today's lot", f.chain, "lot"]])];
+}
+
+async function lotParts(row) {
+  const f = row.here;
+  const title = el("h3", "card-lot-title", row.era.era === "today" ? "This lot today" : `This lot in ${row.era.label}`);
+  if (!f) return [title, el("p", "card-lot-none", "Nothing is drawn on this ground in this era.")];
+  let parts;
+  if (row.era.kind === "city" && f.kind === "lot") parts = await cityLot(row, f);
+  else if (row.era.kind === "atlas") parts = atlasLot(row, f);
+  else if (row.era.kind === "deed") parts = deedLot(row, f);
+  else parts = [facts([["Lot", f.lot, "lot"]])];
+  return [title, ...parts];
+}
+
+function drawLot(eraId) {
+  if (!lotBox) return Promise.resolve();
+  const box = lotBox;
+  const mine = ++lotToken;
+  const row = rows.find((r) => r.era.era === eraId);
+  box.dataset.ready = "false";
+  return (row ? lotParts(row) : Promise.resolve([])).then((parts) => {
+    if (mine !== lotToken || box !== lotBox) return;
+    box.replaceChildren(...parts);
+    box.dataset.era = eraId;
+    box.dataset.lot = row && row.here && row.here.lot ? row.here.lot : "";
+    box.dataset.ready = "true";
+  }).catch((error) => {
+    if (mine !== lotToken) return;
+    box.replaceChildren(el("p", "card-error", `The lot's details could not be drawn: ${error.message}`));
+    box.dataset.ready = "true";
+  });
+}
+
 // ---------- following the era ----------
 
 function primaryItem(era) {
@@ -375,6 +500,7 @@ function mark(era) {
 function follow(era) {
   if (!place) return;
   mark(era);
+  drawLot(era);
   const open = sources.current();
   if (open && open.era !== era) sources.show(primaryItem(era));
 }
@@ -400,7 +526,9 @@ async function render(p, mine) {
   chainData = all;
   const list = el("ol", "card-eras");
   for (const row of built) list.append(rowNode(row));
-  const parts = [heading(p, todayLot), list];
+  lotBox = el("section", "card-lot-section");
+  lotBox.setAttribute("aria-label", "This lot in the era on show");
+  const parts = [heading(p, todayLot), lotBox, list];
   const lots = chainLots(p, todayLot, built);
   if (lots.length) {
     const chainsBox = el("div", "card-chains");
@@ -410,6 +538,8 @@ async function render(p, mine) {
   card.replaceChildren(...parts);
   card.scrollTop = 0;
   mark(app.state.get().era);
+  await drawLot(app.state.get().era);
+  if (mine !== token) return;
   card.dataset.ready = "true";
   const open = sources.current();
   if (open) sources.show(primaryItem(app.state.get().era));
@@ -429,6 +559,7 @@ function closeCard() {
   place = null;
   token++;
   rows = [];
+  lotBox = null;
   app.el.card.hidden = true;
   app.el.card.replaceChildren();
   app.el.card.dataset.ready = "true";
@@ -462,6 +593,16 @@ const STYLE = `
 #owner-card .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 #owner-card .card-title { margin: 0; font-size: 20px; line-height: 24px; }
 #owner-card .card-subtitle { margin: 0; font-size: 13px; color: var(--ink-soft); }
+#owner-card .card-lot-section { margin: 8px 0 0; padding: 6px 8px; border: 1px solid var(--ink-soft);
+  background: rgba(255, 246, 220, 0.6); }
+#owner-card .card-lot-title { margin: 0 0 4px; font-size: 15px; }
+#owner-card .card-lot-facts { display: grid; grid-template-columns: max-content 1fr; gap: 1px 10px; margin: 0;
+  font-size: 14px; }
+#owner-card .card-lot-facts dt { color: var(--ink-soft); }
+#owner-card .card-lot-facts dd { margin: 0; overflow-wrap: anywhere; }
+#owner-card .card-lot-none { font-size: 13px; font-style: italic; color: var(--ink-soft); }
+#owner-card .card-lot-source { font: inherit; font-size: 13px; color: var(--ink); background: var(--highlight);
+  border: 1px solid var(--ink-soft); cursor: pointer; padding: 0 6px; }
 #owner-card .card-eras { list-style: none; margin: 8px 0 0; padding: 0; }
 #owner-card .card-row { display: grid; grid-template-columns: 64px 1fr; gap: 8px; padding: 5px 4px;
   border-top: 1px solid var(--ink-soft); cursor: pointer; }

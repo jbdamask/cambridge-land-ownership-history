@@ -3176,17 +3176,18 @@
             2098
           ]
         ],
-        "reading": 1,
-        "name": "Geo. E. Hen[?][?][?]",
-        "crop": "data/transcription/1916/crops/1916-p22-0074-r1.png",
+        "reading": 2,
+        "name": "Geo. E. Hen[...]an",
+        "crop": "data/transcription/1916/crops/1916-p22-0074-r2.png",
         "crop_box_px": [
           5512,
-          2085,
+          2055,
           5585,
           2275
         ],
         "tracer": "e-cambridge-land-ownership-history-9an",
-        "reader": "e-cambridge-land-ownership-history-9an"
+        "reader": "e-cambridge-land-ownership-history-arm-33-2",
+        "held_with": null
       },
       "geometry": {
         "type": "Polygon",
