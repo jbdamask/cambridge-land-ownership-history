@@ -5,6 +5,7 @@
     "no_city_row": "No row of the city's property database for that year can be joined to the lot by its map-lot ID.",
     "no_citywide_list": "The search found no public record that lists every Cambridge owner for these years.",
     "no_name_on_city_row": "The city's property database for that year has rows for the lot's map-lot ID, and none of them names an owner.",
+    "no_name_on_unit_row": "The city's property database for that year has a row for the condominium unit, and its owner field names no owner.",
     "no_name_on_sheet": "The atlas sheet covers the lot and writes no owner's name on it.",
     "no_sheet_covers": "The era's placed atlas sheets do not cover this ground.",
     "no_unit_row": "The city's property database for that year marks the lot a condominium building and names no owner of any unit in it.",

@@ -211,8 +211,9 @@ def row_problems(row: dict, reasons: dict[str, str]) -> list[str]:
                 bad(f"a {scope} row names no era")
             elif not p["id"].startswith(era + ":"):
                 bad(f"id does not start with its era {era}:")
-            elif scope == "lot" and p["id"] != f"{era}:{lot}":
-                bad(f"id is not <era>:<lot> ({era}:{lot})")
+            elif scope == "lot" and not (p["id"] == f"{era}:{lot}" or (
+                    _is_str(lot) and p["id"].startswith(f"{era}:{lot}:") and len(p["id"]) > len(f"{era}:{lot}:"))):
+                bad(f"id is not <era>:<lot> ({era}:{lot}), or <era>:<lot>:<unit> for a condominium unit")
             elif scope == "lot" and GROUND_SERIAL_RE.match(lot or ""):
                 bad("a lot row's id is a ground id")
             elif scope == "ground" and not GROUND_SERIAL_RE.match(p["id"][len(era) + 1:]):
@@ -306,8 +307,9 @@ def _searched_key(entry: dict) -> tuple:
 
 def check(gaps_dir: Path = GAPS_DIR, build_dir: Path = paths.BUILD_DIR) -> list[str]:
     """Every failure of the gap log against the built eras (docs/DATA.md "Commands", check): a fog lot or
-    fog ground with no open row under its note id; an open lot or ground row with no fog under its id in
-    its era; a row whose searched differs from its fog note's in dataset, sheet, book, page or url; a
+    fog ground, a condominium with no unit rows or a condominium unit with no owner named with no open row
+    under its note id; an open lot or ground row with none of these under its id in its era; a row whose
+    searched differs from its note's in dataset, sheet, book, page or url; a
     closed row naming no source; a missing field, a field of the wrong type, an unknown reason; two rows
     with one id. An empty list means it passes."""
     rows, problems = read_rows(gaps_dir / LOG)
@@ -325,46 +327,57 @@ def check(gaps_dir: Path = GAPS_DIR, build_dir: Path = paths.BUILD_DIR) -> list[
         return problems
     eras = [e["era"] for e in json.loads(eras_file.read_text(encoding="utf-8"))["eras"]]
 
-    fog: dict[str, dict[str, dict]] = {}  # era -> note id -> the fog feature's properties
+    # era -> note id -> what it is a gap in, for messages: fog (a lot or ground), or a condominium's note (one
+    # with no unit rows, on its lot; one per unit whose row names no owner, on the unit in sources.json).
+    gaps: dict[str, dict[str, str]] = {}
     for era in eras:
         lots_p = build_dir / "eras" / era / "lots.geojson"
         notes_p = build_dir / "eras" / era / "notes.json"
+        sources_p = build_dir / "eras" / era / "sources.json"
         if not lots_p.exists():
             problems.append(f"{lots_p} is missing")
             continue
         notes = json.loads(notes_p.read_text(encoding="utf-8")) if notes_p.exists() else {}
-        fog[era] = {}
+        srcs = json.loads(sources_p.read_text(encoding="utf-8")) if sources_p.exists() else {}
+        gaps[era] = {}
         for f in json.loads(lots_p.read_text(encoding="utf-8"))["features"]:
             fp = f.get("properties") or {}
-            if fp.get("shade") != "fog":
-                continue
             nid = fp.get("note")
-            if not nid:
-                problems.append(f"era {era}: fog {fp.get('kind')} {fp.get('lot')} has no note id")
-                continue
-            fog[era][nid] = fp
-        for nid in sorted(fog[era]):
-            # A deed era's fog lot is a ground feature named after today's lot, so the kind is only for messages.
-            kind = fog[era][nid].get("kind")
+            if fp.get("shade") == "fog":
+                if not nid:
+                    problems.append(f"era {era}: fog {fp.get('kind')} {fp.get('lot')} has no note id")
+                    continue
+                # A deed era's fog lot is a ground feature named after today's lot, so the kind is for messages.
+                gaps[era][nid] = f"fog {fp.get('kind')}"
+            elif fp.get("shade") == "condo":
+                if nid:
+                    gaps[era][nid] = "condominium with no unit rows"
+                for u in (srcs.get(fp.get("source")) or {}).get("units") or []:
+                    if u.get("note"):
+                        gaps[era][u["note"]] = f"condominium unit {u.get('unit')} with no owner named"
+        for nid in sorted(gaps[era]):
+            what = gaps[era][nid]
             row = by_id.get(nid)
             if row is None or status(row) != "open" or props(row).get("scope") not in NOTE_SCOPES:
-                problems.append(f"{nid}: fog {kind} in era {era} has no open row in the gap log")
+                problems.append(f"{nid}: {what} in era {era} has no open row in the gap log")
                 continue
             note = notes.get(nid)
             if note is None:
-                problems.append(f"{nid}: fog {kind} in era {era} has no note in {notes_p}")
+                problems.append(f"{nid}: {what} in era {era} has no note in {notes_p}")
                 continue
             got = [_searched_key(e) for e in props(row).get("searched") or [] if isinstance(e, dict)]
             want = [_searched_key(e) for e in note.get("searched") or []]
             if got != want:
-                problems.append(f"{nid}: searched differs from its fog note's in dataset, sheet, book, page or url"
+                kind = "fog note's" if what.startswith("fog") else "note's"
+                problems.append(f"{nid}: searched differs from its {kind} in dataset, sheet, book, page or url"
                                 f" (row {got}, note {want})")
 
     for r in rows:
         p = props(r)
         if p.get("scope") in NOTE_SCOPES and status(r) == "open":
-            if p.get("id") not in fog.get(p.get("era"), {}):
-                problems.append(f"{p.get('id')}: open {p.get('scope')} row has no fog under its id in era {p.get('era')}")
+            if p.get("id") not in gaps.get(p.get("era"), {}):
+                problems.append(f"{p.get('id')}: open {p.get('scope')} row has no fog under its id in era "
+                                f"{p.get('era')}, nor a condominium note")
     return problems
 
 
