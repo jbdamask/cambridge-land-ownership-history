@@ -1,0 +1,34 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "area-1",
+        "label": "Brattle, Hilliard, Mount Auburn and Hawthorn Streets",
+        "note": "Today's city map block 167 (FY2027 parcels): the union of its parcels, widened 8 m and narrowed 4 m to close the private ways inside it. Chosen for Decide 1 (around Harvard Square and Brattle Street) by e-cambridge-land-ownership-history-66u, 2026-12-07."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-71.1263895, 42.3744791],
+            [-71.1256438, 42.3761867],
+            [-71.1248808, 42.3760144],
+            [-71.1245661, 42.3759096],
+            [-71.1245082, 42.3758318],
+            [-71.1244337, 42.3758573],
+            [-71.1243859, 42.3758531],
+            [-71.1232732, 42.3754602],
+            [-71.1230098, 42.3753125],
+            [-71.122411, 42.3748304],
+            [-71.1234202, 42.3743081],
+            [-71.1241209, 42.373846],
+            [-71.125684, 42.3744217],
+            [-71.1263895, 42.3744791]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Parchment grain, tiles seamlessly: background of panels, the owner card and the search box</title>
+  <defs>
+    <filter id="grain" x="0" y="0" width="256" height="256" filterUnits="userSpaceOnUse">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0390625 0.046875" numOctaves="3" seed="3" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.33  0 0 0 0 0.17  0.7 0 0 0 -0.25"/>
+    </filter>
+    <filter id="fibre" x="0" y="0" width="256" height="256" filterUnits="userSpaceOnUse">
+      <feTurbulence type="fractalNoise" baseFrequency="0.5 0.0625" numOctaves="2" seed="9" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.26  0 0 0 0 0.14  0.35 0 0 0 -0.12"/>
+    </filter>
+  </defs>
+  <rect width="256" height="256" fill="#efe2bf"/>
+  <rect width="256" height="256" filter="url(#grain)"/>
+  <rect width="256" height="256" filter="url(#fibre)"/>
+</svg>

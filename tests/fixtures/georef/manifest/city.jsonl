@@ -1,0 +1,1 @@
+{"url": "https://example.org/streets.geojson", "fetched_at": "2026-12-07T12:00:00Z", "sha256": "251ce46b8ba80ec1f446cc9450ae7dc4da83eb1040554577fe9984ad2e12d066", "bytes": 6265, "store_path": "city/city-streets/streets.geojson", "dataset": "city-streets", "sheet": null, "title": "Test street centerlines", "via": "curl"}

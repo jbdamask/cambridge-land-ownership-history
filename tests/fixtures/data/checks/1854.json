@@ -1,0 +1,15 @@
+{
+  "era": "1854",
+  "verdicts": [
+    {
+      "lot": "1854-p01-0001",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "fixture-checker",
+      "date": "2026-12-07",
+      "note": "Fixture verdict."
+    }
+  ],
+  "areas_done": []
+}

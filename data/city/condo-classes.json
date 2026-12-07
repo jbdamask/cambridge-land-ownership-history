@@ -1,0 +1,6 @@
+{
+  "building_classes": [
+    "CONDO-BLDG"
+  ],
+  "note": "PropertyClass values that mark a condominium building's own row in the Cambridge Property Database. On 2026-12-07 the FY2027 copy (city-property-fy2027) carried CONDO-BLDG on 3,157 rows over 2,633 parcels. A parcel with any such row is a condominium; its unit owners are its rows with Unit set, whatever their class (CONDOMINIUM, OFFICE-CONDO, CONDO-PKG-SP and others)."
+}

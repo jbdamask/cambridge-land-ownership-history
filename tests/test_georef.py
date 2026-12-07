@@ -1,0 +1,288 @@
+"""The georeferencing tool on tests/fixtures/georef/: a synthetic sheet drawn through a known transform
+and a tiny made-up street set (see make_fixture.py there)."""
+import json
+import math
+import shutil
+from pathlib import Path
+
+import numpy as np
+import pytest
+from shapely.geometry import Polygon, shape
+
+from landmap.georef import fit as F
+from landmap.georef.__main__ import Ctx, Streets, main, norm_name
+
+FIX = Path(__file__).parent / "fixtures" / "georef"
+KNOWN = json.loads((FIX / "known.json").read_text())
+SHEET = "1901-p01"
+
+
+def known_to_map(px, py):
+    a, b, c, d, e, f = KNOWN["to_map"]
+    return a * px + b * py + c, d * px + e * py + f
+
+
+def known_to_pixel(x, y):
+    a, b, c, d, e, f = KNOWN["to_map"]
+    det = a * e - b * d
+    dx, dy = x - c, y - f
+    return (e * dx - b * dy) / det, (-d * dx + a * dy) / det
+
+
+def sheet_grid(n=9):
+    xs, ys = np.meshgrid(np.linspace(0, KNOWN["width"], n), np.linspace(0, KNOWN["height"], n))
+    return xs.ravel(), ys.ravel()
+
+
+def max_error_m(fitted):
+    gx, gy = sheet_grid()
+    X, Y = fitted.pixel_to_map(gx, gy)
+    kX, kY = known_to_map(gx, gy)
+    return float(np.hypot(X - kX, Y - kY).max())
+
+
+@pytest.fixture
+def tree(tmp_path, monkeypatch):
+    """A writable copy of the fixture's data, with the fixture store and an output folder."""
+    data = tmp_path / "data"
+    shutil.copytree(FIX, data, ignore=shutil.ignore_patterns("store", "*.py", "__pycache__"))
+    shutil.rmtree(data / "sheets")
+    monkeypatch.setenv("BEADS_ACTOR", "test-agent")
+
+    def run(*args):
+        return main([*args, "--data", str(data), "--store", str(FIX / "store"), "--out", str(tmp_path / "out")])
+
+    return data, run
+
+
+@pytest.fixture(scope="module")
+def streets():
+    return Streets(FIX / "store" / "city" / "city-streets" / "streets.geojson")
+
+
+INTERSECTIONS = [(a, b) for a in ("Alpha St", "Beta St", "Gamma St", "Delta St")
+                 for b in ("Kappa Ave", "Lambda Ave", "Sigma Ave", "Tau Ave")]
+
+
+def test_tool_recovers_known_transform_within_half_a_meter(tree, streets):
+    data, run = tree
+    for a, b in INTERSECTIONS[::3] + [("Beta St", "Lambda Ave")]:
+        (x, y), = streets.meet(a, b)
+        px, py = known_to_pixel(x, y)
+        assert run("add-point", SHEET, f"{px:.2f}", f"{py:.2f}", "--intersection", f"{a} & {b}") == 0
+    assert run("neatline", SHEET, *[f"{x},{y}" for x, y in KNOWN["neatline_px"][:-1]]) == 0
+    assert run("fit", SHEET) == 0
+
+    placed = json.loads((data / "sheets" / "1901" / f"{SHEET}.json").read_text())
+    fitted = F.from_json(placed)
+    assert placed["transform"]["kind"] in ("affine", "poly2")
+    assert max_error_m(fitted) < 0.5
+    assert placed["residual_m"] < 0.5
+    assert placed["placed_by"] == "test-agent"
+    assert placed["image"] == {"width": 800, "height": 600,
+                               "sha256": json.loads((FIX / "manifest" / "atlas-1901.jsonl").read_text()
+                                                    .splitlines()[0])["sha256"]}
+    assert all(set(p) == {"px", "py", "x", "y", "intersection", "residual_m"} for p in placed["control_points"])
+
+    # to_pixel brings a map point back to its pixel
+    gx, gy = sheet_grid()
+    bx, by = fitted.map_to_pixel(*fitted.pixel_to_map(gx, gy))
+    assert np.hypot(bx - gx, by - gy).max() < 0.01
+
+    # the footprint is the neatline's known place, in WGS84
+    foot = shape(placed["footprint"])
+    want = Polygon([F.to_wgs84(*known_to_map(x, y)) for x, y in KNOWN["neatline_px"]])
+    assert foot.is_valid and foot.symmetric_difference(want).area / want.area < 1e-4
+    assert Polygon(placed["footprint"]["coordinates"][0]).exterior.is_ccw
+
+
+def test_whole_pixel_picks_still_place_within_half_a_meter(streets):
+    pts = []
+    for a, b in INTERSECTIONS:
+        (x, y), = streets.meet(a, b)
+        px, py = known_to_pixel(x, y)
+        pts.append({"px": round(px), "py": round(py), "x": x, "y": y})
+    fitted = F.fit(pts)
+    assert fitted.kind == "affine"
+    assert max_error_m(fitted) < 0.5
+
+
+def test_stored_coefficients_follow_the_data_contract(streets):
+    pts = []
+    for a, b in INTERSECTIONS:
+        (x, y), = streets.meet(a, b)
+        px, py = known_to_pixel(x, y)
+        pts.append({"px": px, "py": py, "x": x, "y": y})
+    a, b, c, d, e, f = F.fit(pts, "affine").to_map
+    for p in pts:
+        assert math.hypot(a * p["px"] + b * p["py"] + c - p["x"], d * p["px"] + e * p["py"] + f - p["y"]) < 0.01
+
+
+def curved(px, py):
+    """A sheet whose paper stretched unevenly: the known affine plus second-order terms."""
+    x, y = known_to_map(px, py)
+    return x + 4e-5 * px * px + 2e-5 * px * py, y - 3e-5 * py * py + 1e-5 * px * py
+
+
+def curved_points(n_side):
+    gx, gy = np.meshgrid(np.linspace(60, 740, n_side), np.linspace(60, 540, n_side))
+    return [{"px": float(px), "py": float(py), "x": curved(px, py)[0], "y": curved(px, py)[1]}
+            for px, py in zip(gx.ravel(), gy.ravel())]
+
+
+def test_poly2_is_chosen_when_it_lowers_the_held_out_error():
+    pts = curved_points(3)  # 9 points
+    fitted = F.fit(pts)
+    assert fitted.kind == "poly2"
+    assert fitted.held_out_m["poly2"] < fitted.held_out_m["affine"]
+    gx, gy = sheet_grid()
+    X, Y = fitted.pixel_to_map(gx, gy)
+    kX, kY = curved(gx, gy)
+    assert np.hypot(X - kX, Y - kY).max() < 0.5
+    assert len(fitted.to_map) == 12 and len(fitted.to_pixel) == 12
+    # poly2 coefficients over 1, px, py, px^2, px*py, py^2
+    c = fitted.to_map
+    p = pts[4]
+    t = [1, p["px"], p["py"], p["px"] ** 2, p["px"] * p["py"], p["py"] ** 2]
+    assert abs(sum(k * v for k, v in zip(c[:6], t)) - p["x"]) < 0.01
+
+
+def test_affine_is_kept_when_the_sheet_is_flat(streets):
+    rng = np.random.default_rng(7)
+    pts = []
+    for a, b in INTERSECTIONS:
+        (x, y), = streets.meet(a, b)
+        px, py = known_to_pixel(x, y)
+        pts.append({"px": px + rng.normal(0, 1), "py": py + rng.normal(0, 1), "x": x, "y": y})
+    fitted = F.fit(pts)
+    assert fitted.kind == "affine"
+    assert fitted.held_out_m["affine"] < fitted.held_out_m["poly2"]
+    assert max_error_m(fitted) < 2.0  # 1 px of picking noise is 0.8 m; the corners lie outside the points
+
+
+def test_six_points_never_pick_an_exact_poly2():
+    pts = curved_points(3)[:6]
+    fitted = F.fit(pts)
+    assert fitted.kind == "affine"  # poly2 would fit 6 points exactly and claim 0 m error
+    assert fitted.held_out_m.get("poly2") is None
+
+
+def test_too_few_or_collinear_points_are_refused():
+    with pytest.raises(ValueError):
+        F.fit([{"px": 0, "py": 0, "x": 0, "y": 0}, {"px": 1, "py": 0, "x": 1, "y": 0}])
+    with pytest.raises(ValueError):
+        F.fit([{"px": i, "py": 2 * i, "x": i, "y": i} for i in range(5)])
+
+
+def test_fit_needs_four_points_and_a_neatline(tree, streets, capsys):
+    data, run = tree
+    for a, b in INTERSECTIONS[:3]:
+        (x, y), = streets.meet(a, b)
+        run("add-point", SHEET, *map(str, known_to_pixel(x, y)), "--intersection", f"{a} & {b}")
+    with pytest.raises(SystemExit, match="at least 4"):
+        run("fit", SHEET)
+    (x, y), = streets.meet(*INTERSECTIONS[-1])
+    run("add-point", SHEET, *map(str, known_to_pixel(x, y)), "--intersection", " & ".join(INTERSECTIONS[-1]))
+    with pytest.raises(SystemExit, match="neatline"):
+        run("fit", SHEET)
+
+
+def test_street_names_match_either_way_of_writing_them(streets):
+    assert norm_name("alpha street") == norm_name("Alpha St.")
+    assert len(streets.meet("alpha street", "KAPPA AVENUE")) == 1
+    with pytest.raises(SystemExit, match="close: Alpha St"):
+        streets.find("Alpah St")
+
+
+def test_streets_meeting_twice_need_a_pick(tree, capsys):
+    data, run = tree
+    assert run("add-point", SHEET, "500", "100", "--intersection", "Alpha St & Zeta Ct") == 2
+    assert "meet at 2 places" in capsys.readouterr().err
+    assert not (data / "sheets" / "1901" / "points" / f"{SHEET}.json").exists()
+    assert run("add-point", SHEET, "640", "120", "--intersection", "Alpha St & Zeta Ct", "--pick", "2") == 0
+    pts = json.loads((data / "sheets" / "1901" / "points" / f"{SHEET}.json").read_text())
+    p = pts["control_points"][0]
+    assert p["intersection"] == "Alpha St & Zeta Ct #2"
+    assert math.hypot(*np.subtract(known_to_pixel(p["x"], p["y"]), (640, 120))) < 0.01
+    assert run("drop-point", SHEET, "1") == 0
+    pts = json.loads((data / "sheets" / "1901" / "points" / f"{SHEET}.json").read_text())
+    assert pts["control_points"] == []
+
+
+def with_jpeg_row(data, where):
+    """Give SHEET a second, earlier JPEG manifest row (docs/DATA.md "Atlas editions"), saved as a different
+    file, before or after its PNG master row."""
+    man = data / "manifest" / "atlas-1901.jsonl"
+    rows = [json.loads(line) for line in man.read_text().splitlines()]
+    master = next(r for r in rows if r["sheet"] == SHEET)
+    other = next(r for r in rows if r["sheet"] == "1901-title")
+    jpeg = dict(other, url="https://example.org/1901-p01.jpg", sheet=SHEET, title="Test plate 1, JPEG")
+    rows = [jpeg, *rows] if where == "first" else [*rows, jpeg]
+    man.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    return master, jpeg
+
+
+@pytest.mark.parametrize("where", ["first", "last"])
+def test_the_master_row_is_the_one_whose_url_is_the_image_url(tree, where):
+    data, run = tree
+    master, jpeg = with_jpeg_row(data, where)
+    assert master["sha256"] != jpeg["sha256"]
+    assert run("add-point", SHEET, "100", "100", "--intersection", "Alpha St & Kappa Ave") == 0
+    pts = json.loads((data / "sheets" / "1901" / "points" / f"{SHEET}.json").read_text())
+    assert pts["image"] == {"width": 800, "height": 600, "sha256": master["sha256"]}
+
+
+def test_a_sheet_with_no_master_row_has_no_saved_copy(tree, capsys):
+    data, run = tree
+    with_jpeg_row(data, "last")
+    man = data / "manifest" / "atlas-1901.jsonl"
+    rows = [json.loads(line) for line in man.read_text().splitlines()]
+    man.write_text("".join(json.dumps(r) + "\n" for r in rows if r["url"] != "https://example.org/1901-p01.png"))
+    with pytest.raises(SystemExit, match="no saved master copy of sheet 1901-p01"):
+        run("add-point", SHEET, "100", "100", "--intersection", "Alpha St & Kappa Ave")
+    assert run("status", "--edition", "1901") == 0
+    assert capsys.readouterr().out.splitlines()[0].startswith("1901: listed 3, saved 0,")
+
+
+def test_era_of_a_sheet_missing_from_editions_comes_from_its_id(tmp_path):
+    ctx = Ctx(data=tmp_path, store=tmp_path, out=tmp_path)
+    assert ctx.era_of("1873-title-2") == "1873"
+    assert ctx.era_of("1873-pA") == "1873"
+    assert ctx.era_of("1886b-p07") == "1886b"
+    assert ctx.era_of("plan-123-45") == "plans"
+    assert Ctx(data=FIX, store=FIX / "store", out=tmp_path).era_of(SHEET) == "1901"
+
+
+def test_views_render_pngs(tree, capsys):
+    data, run = tree
+    assert run("sheet-view", SHEET) == 0
+    assert run("sheet-view", SHEET, "--box", "50", "50", "250", "200") == 0
+    assert run("street-view", "--near", "Alpha St", "Kappa Ave") == 0
+    out = capsys.readouterr().out
+    assert "1: Alpha St & Kappa Ave" in out
+    pngs = sorted(p.name for p in (data.parent / "out").glob("*.png"))
+    assert pngs == [f"{SHEET}.png", f"{SHEET}_50_50_250_200.png", "streets_Alpha-St_Kappa-Ave.png"]
+    from PIL import Image
+
+    with Image.open(data.parent / "out" / f"{SHEET}_50_50_250_200.png") as im:
+        assert im.size == (1600, 1200)  # 200 x 150 sheet pixels at 8x
+
+
+def test_status_counts_map_sheets_per_edition(capsys):
+    assert main(["status", "--data", str(FIX)]) == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert lines == [
+        "1901: listed 3, saved 1, placed 1, not saved 2, not placed 2",
+        "1902: listed 1, saved 0, placed 0, not saved 1, not placed 1",
+    ]
+    assert main(["status", "--data", str(FIX), "--edition", "1902", "--list"]) == 0
+    assert capsys.readouterr().out.splitlines() == [
+        "1902: listed 1, saved 0, placed 0, not saved 1, not placed 1",
+        "  not saved: 1902-p01",
+        "  not placed: 1902-p01",
+    ]
+
+
+def test_committed_fixture_placement_matches_the_known_transform():
+    placed = json.loads((FIX / "sheets" / "1901" / f"{SHEET}.json").read_text())
+    assert max_error_m(F.from_json(placed)) < 0.5

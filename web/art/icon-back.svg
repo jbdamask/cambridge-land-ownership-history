@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <title>Back: an arrow turning back to the left, used as a CSS mask so it takes the text color</title>
+  <path d="M38,38 V24 A10,10 0 0 0 28,14 H15" fill="none" stroke="#000" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="5,14 17,4.5 17,23.5"/>
+</svg>
