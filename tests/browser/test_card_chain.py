@@ -352,10 +352,45 @@ def test_a_same_deed_link_shows_on_both_years_rows_and_opens_the_other_year_s_ro
     assert page.errors == []
 
 
+def test_a_2014_link_names_the_saved_copy_its_deed_is_read_from(app, built):
+    """Bead arm.43: the 2014 list has no book and page column, so a link from 2014 reads that row's deed from the
+    City GIS repository's copy of the same database by map-lot; the source panel names that row and copy."""
+    page = app
+    srcs = _files(built, "2020")["sources"]
+    today = [t for t in _features(built, "today") if t["properties"]["kind"] == "lot" and t["geometry"]]
+    cases = []
+    for f in _features(built, "2020"):
+        p = f["properties"]
+        s = srcs.get(p["source"]) if p["kind"] == "lot" and p["shade"] == "owner" and f["geometry"] else None
+        link = next((k for k in (s or {}).get("links", []) if k.get("via")), None)
+        if not link:
+            continue
+        g = shape(f["geometry"])
+        for t in today:
+            if shape(t["geometry"]).intersects(g):
+                pt = _point_on(built, t["properties"]["lot"], "2020", lambda q, sid=p["source"]: q["source"] == sid)
+                if pt:
+                    cases.append((p["lot"], pt, p["source"], link))
+                    break
+    assert cases, "the fixture links a 2020 owner to 2014 through the GIS FY2015 copy"
+    lot, pt, sid, link = RNG.choice(sorted(cases, key=lambda c: c[0]))
+    _open_at(page, pt)
+    page.locator("#owner-card .card-row[data-era='2020'] .card-source").first.click()
+    page.wait_for_function("(era) => document.getElementById('source-panel').dataset.era === era", arg="2020")
+    panel = _panel(page)
+    via = link["via"]
+    assert panel["source"] == sid, (SEED, lot, panel)
+    assert f"row PID {via['pid']}, map-lot {via['map_lot']}, book and page {via['book_page']}" in panel["text"], \
+        (SEED, lot, panel["text"])
+    assert any(h.endswith(via["store_path"]) for h in panel["saved"]), (SEED, panel["saved"])
+    assert page.errors == []
+
+
 def test_deeds_a_search_found_and_not_yet_checked_show_under_the_chain_never_in_it(app, built):
     """docs/DATA.md "chains.json": until the chain's check passes its links, the deed a search found and every
     older one wait under `pending`. The fixture's chains are all checked, so the test serves chains.json with
-    one chain as the build writes it before that check."""
+    one chain as the build writes it before that check: in the card's cell files (build/card/), where the card
+    reads chains, and in chains.json."""
     page = app
     chains = _load(built / "chains.json")
     cases = []
@@ -374,7 +409,17 @@ def test_deeds_a_search_found_and_not_yet_checked_show_under_the_chain_never_in_
     def handle(route):
         route.fulfill(status=200, content_type="application/json", body=json.dumps(served))
 
+    def handle_cell(route):
+        if route.request.url.endswith("/index.json"):
+            route.continue_()
+            return
+        cell = route.fetch().json()
+        if lot in cell.get("chains", {}):
+            cell["chains"][lot] = served[lot]
+        route.fulfill(status=200, content_type="application/json", body=json.dumps(cell))
+
     page.route("**/build/chains.json", handle)
+    page.route("**/build/card/*.json", handle_cell)
     _open_at(page, pt)
     listed = _chain_list(page, lot)
     assert [d["deed"] for d in listed["deeds"]] == [d["deed"] for d in kept], (SEED, lot)

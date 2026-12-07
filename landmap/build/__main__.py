@@ -19,7 +19,8 @@ from pathlib import Path
 from landmap import paths
 from landmap.build import geo
 
-MODULES = ["today", "city_eras", "details", "eras", "deeds", "city_links", "colors", "hex", "search", "overlap"]
+MODULES = ["today", "city_eras", "details", "eras", "deeds", "city_links", "colors", "hex", "search", "overlap",
+           "card"]
 
 
 def run(data_dir: Path, store_dir: Path, out_dir: Path, log=print) -> list[str]:
