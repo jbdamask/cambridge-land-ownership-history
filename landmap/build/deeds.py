@@ -461,12 +461,14 @@ class _Build:
                 if not reg.counts(did):
                     continue
                 d = reg.deeds[did]
-                self.page_copies(d)
+                # every listed deed opens its own saved pages and original URL, shown in a deed era or not
+                images = self.page_copies(d)
                 deeds.append({"deed": did, "recorded": d.get("recorded"), "grantors": list(d.get("grantors") or []),
                               "grantees": list(d.get("grantees") or []), "office": d.get("office"),
                               "book": d.get("book"), "page": d.get("page"), "certificate": d.get("certificate"),
                               "cites": [S.cite(c) for c in d.get("cites") or []], "found_by": link.get("found_by"),
-                              "from": link.get("from"), "source": self.deed_source.get(did)})
+                              "from": link.get("from"), "url": reg.first_row(d)["url"], "images": images,
+                              "source": self.deed_source.get(did)})
             end = chain.get("end") or {}
             # a chain with a link not yet counted is not finished: the deeds shown do not reach its end
             whole = all(reg.counts(x["deed"]) for x in links)
