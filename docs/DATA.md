@@ -18,7 +18,7 @@ A bead that finds this contract wrong creates a bead `discovered-from` itself to
 
 | Id | Form | Example |
 |---|---|---|
-| dataset id | `city-<dataset name>[-fy<year>]`, `atlas-<era>-<publisher>`, or `registry-<what>` for the Middlesex South Registry of Deeds | `city-parcels-fy2027`, `city-property-fy2027`, `city-parcels-fy2015`, `city-property-fy2021`, `city-boundary`, `city-streets`, `city-address-points`, `atlas-1873-hopkins`, `atlas-1854-walling`, `registry-recorded`, `registry-registered`, `registry-plans`, `registry-search` |
+| dataset id | `city-<dataset name>[-fy<year>]`, `atlas-<era>-<publisher>`, or `registry-<what>` for the Middlesex South Registry of Deeds | `city-parcels-fy2027`, `city-property-fy2027`, `city-parcels-fy2015`, `city-property-fy2021`, `city-boundary`, `city-streets`, `city-address-points`, `city-neighborhoods`, `atlas-1873-hopkins`, `atlas-1854-walling`, `registry-recorded`, `registry-registered`, `registry-plans`, `registry-search` |
 | era id | the edition's year as a string for an atlas era; the year of 1 January the era shows, for a deed era or a past city era; `today` for the newest city data | `1873`, `1940`, `2014`, `today` |
 | sheet id | `<era>-p<plate, zero-padded to 2>`; a sheet with no plate number uses its kind, such as `<era>-title`; a recorded plan is `plan-<plan book>-<plan number>` | `1873-p07`, `plan-123-45` |
 | past lot id | `<sheet id>-<serial, zero-padded to 4>` | `1873-p07-0012`, `plan-123-45-0002` |
@@ -29,7 +29,8 @@ A bead that finds this contract wrong creates a bead `discovered-from` itself to
 | area id | lower-case words joined by hyphens, chosen by the bead that draws the area | `area-1` |
 | owner record id | `<era id>:<name exactly as spelled>` | `1873:<name as spelled>` |
 | source id | `<era id>:<lot id>`, with `:<unit>` added for a condominium unit. In a deed era the lot id is today's lot id, whose chain of title gives the owner | `1873:1873-p07-0012`, `today:14-1038:E`, `1950:14-1038` |
-| note id | `<era id>:<lot id>` for a lot under fog, `<era id>:ground-<serial>` for fog over ground with no lot | `1854:ground-0001`, `1950:14-1038` |
+| note id | `<era id>:<lot id>` for a lot under fog, `<era id>:ground-<serial, zero-padded to 4>` for fog over ground with no lot; the serial follows "Fog ground ids" below | `1854:ground-0001`, `1950:14-1038` |
+| gap id | the note id, for a lot or ground gap; `gap-` and lower-case words joined by hyphens, chosen by the agent that writes it, for a wider gap | `1854:ground-0001`, `gap-probate-after-1924` |
 
 An owner record id is never shared across eras: "Owners belong to one era" in the spec. In paths below, `<era>` is the era id. Two eras in the same year get era ids `<year>` and `<year>b`, the later in the era list taking `b`; it keeps that id in every path. A deed era is written `<deed era>` and a past city era `<city era>` where only that kind is meant.
 
@@ -137,6 +138,13 @@ The build keeps no other owner field: not `Owner_Address`, `Owner_Address2`, `Ow
 | `StName` | Street name with type |
 | `BldgID` | The city's building ID (missing on 479 points) |
 | geometry | The point; the build reads the geometry, not `lat` and `lon`, which differ from it by up to about 1 meter |
+
+**Neighborhoods**, `city-neighborhoods`: `BOUNDARY_CDDNeighborhoods.geojson` from the City GIS repository (github.com/cambridgegis/cambridgegis_data, `Boundary/CDD_Neighborhoods/`; listed there on 2026-12-07, not yet saved). Today's neighborhood boundaries, read only by `landmap.gaps sync` to file each gap under today's neighborhoods in every era (spec "The gap log"). The bead that saves it adds its manifest row to `city.jsonl` and records here which field holds the neighborhood's name, spelled as the saved copy spells it, with the feature count and coordinate system; until then no code names that field.
+
+| Field | Read for |
+|---|---|
+| `<the name field, as the saved copy spells it>` | The neighborhood's name, written into a gap row's `neighborhoods` exactly as the copy spells it |
+| geometry | The neighborhood's boundary |
 
 ### Past city eras: `data/city/eras.json`
 
@@ -373,6 +381,93 @@ One file per link joining owner records of two eras, each citing a saved source 
 | `note` | string | What the source says that joins them |
 | `by`, `date` | string | Agent name and date |
 
+### Gap log: `data/gaps/`
+
+Every fog lot and fog ground in every era, and every gap wider than a lot, has one row in the gap log (spec "The gap log"; term "Gap" in infinite-source/DEFINITIONS.jsonl). A research agent works from `data/gaps/` alone, with no build and no source store. Ground shown "not yet transcribed" has no row. A row names today's lots and their addresses, never today's owners.
+
+**`data/gaps/gaps.jsonl`**: one GeoJSON Feature per line, `{"type": "Feature", "geometry": ..., "properties": {...}}`, rows in order of `id` so diffs stay small. The geometry is the WGS84 Polygon or MultiPolygon of the lot, ground or area the gap covers, or null for a gap in a source or a span of years. Properties:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `id` | string | Gap id: the fog note id for a lot or ground gap, `gap-<words>` for a wider gap. Unique in the file, and never removed |
+| `scope` | string | `lot`; `ground` (fog where no lot is drawn); `area` (ground no source covers, such as a neighborhood); `era` (years no source covers citywide); or `source` (part of a source that is missing: a sheet missing from a catalog, an index that stops at a year, a record not confirmed online) |
+| `era` | string or null | Era id; null for a gap across eras |
+| `years` | list | `[first, last]`, integer years the gap covers. A lot or ground row takes its era's `year` from `build/eras.json` for both |
+| `lot` | string or null | For a lot gap, the lot id in its note id (a past lot id in an atlas era, today's lot id in a deed era, the map-lot ID in a city era); else null |
+| `today_lots` | list of strings | Today's lot ids whose polygons overlap the geometry with area, computed in EPSG:26986, in order of lot id; empty when the geometry is null |
+| `addresses` | list of strings | The `Address` values of `today_lots` in the newest property database (as `build/eras/today/lots.geojson` gives them), distinct, in the order of `today_lots` |
+| `neighborhoods` | list of strings | Today's neighborhoods (`city-neighborhoods`) the geometry overlaps with area, names as the saved copy spells them, in alphabetical order; empty when the geometry is null |
+| `reason` | string | A code listed in `data/gaps/reasons.json` |
+| `searched` | list | Each source searched, `{"dataset", "sheet", "book", "page", "title", "url", "result"}`: `sheet` the sheet id or null; `book` and `page` the deed's, as the registry writes them, or null; `result` one sentence on what the search found, such as "The sheet covers the lot and writes no name on it." or "Name search for the grantor as grantee, 1951 to 2026: no deed found." A lot or ground row's list matches its fog note's `searched` (below), in the same order |
+| `might_exist` | list | Each place a record might still be found, `{"where", "what", "url", "checked"}`: `url` null when none is known; `checked` the date someone last looked there, or null |
+| `history` | list | Events in order, each `{"date", "status", "by", "how", "sources"}` (below). Appended, never edited |
+
+A row's status is its last event's `status`. A **history event**:
+
+| Key | Meaning |
+|---|---|
+| `date` | `YYYY-MM-DD` |
+| `status` | `open` or `closed` |
+| `by` | Agent name, from `BEADS_ACTOR` |
+| `how` | Null on an `open` event. On a `closed` event: `owner_shown` (a saved source now names an owner there), `sheet_placed` (a placed atlas sheet now covers the ground, which becomes "not yet transcribed"), `deed_found` (in a deed era, a chain of title now reaches past the date, so the ground becomes "not yet transcribed" or shows an owner through a deed not yet counted), `lot_retraced` (the lot no longer exists in that era) or `source_found` (a wider gap filled) |
+| `sources` | Empty on an `open` event. On a `closed` event, never empty: for `owner_shown`, the source ids of the owners now shown there; for `sheet_placed`, the manifest URL of each covering sheet's saved copy; for `deed_found`, the manifest URL of the first page image of each deed that reached past the date; for `lot_retraced`, the lot ids and gap ids that replace it; for `source_found`, the source ids or manifest URLs that filled it |
+
+`deed_found` is not in the spec's list of closes; without it, a deed era's fog lot whose chain is extended past its date, and whose new deed is not yet counted, would have no way to close. A row is closed, never deleted. A closed lot or ground row whose fog comes back gets a new `open` event; no second row takes its id.
+
+**`data/gaps/reasons.json`**: each reason code and the one sentence the list command prints for it, so codes and wording are data, never code.
+
+```json
+{
+  "reasons": {
+    "no_name_on_sheet": "<one sentence>",
+    "no_sheet_covers": "<one sentence>"
+  }
+}
+```
+
+The spec names `no_name_on_sheet`, `no_sheet_covers`, `chain_stops`, `no_city_row`, `sheet_missing`, `index_stops`, `no_citywide_list` and `not_confirmed_online`; the bead that writes a new kind of gap adds its code here first.
+
+**`data/gaps/where.json`**: for each reason code, the places a record might still be, taken from the spec's sources table (the registry's paper indexes, the Middlesex Probate and Family Court's files after 1924, the Cambridge Historical Commission, the Assessing Department by public records request).
+
+```json
+{
+  "where": {
+    "chain_stops": [
+      {"where": "<place>", "what": "<the record that might be there>", "url": "<link or null>"}
+    ]
+  }
+}
+```
+
+A new row's `might_exist` starts as its reason's list here, each with `checked` null. An agent who learns of another place adds it to the row (and here, when it holds for every gap with that reason); `might_exist` is the only part of a row an agent edits by hand.
+
+**Fog ground ids.** Every build module that writes fog ground reads `data/gaps/gaps.jsonl` to name each piece of fog ground (a connected Polygon of `ground` under `fog`):
+1. For each piece, the candidate rows are the era's open `ground` rows whose geometry covers at least half the piece's area, computed in EPSG:26986.
+2. The piece takes the id of the candidate covering most of it (on a tie, the lowest id). If two pieces would take the same id, the piece with the larger overlap with that row keeps it and the other goes to its next candidate.
+3. A piece with no candidate left takes a new serial: one more than the highest ground serial of that era in the log, open or closed rows, and in this build, so no id is ever reused. With no log (a fixture without one) serials start at `0001`.
+
+So a ground gap keeps its id from one build to the next, and its fog note has that id.
+
+**Commands**, each run as `.venv/bin/python -m landmap.gaps <command>` from the repo root, exiting 1 with every failure listed:
+
+| Command | Reads | Writes |
+|---|---|---|
+| `sync` | `build/eras.json`; each era's `build/eras/<era>/lots.geojson` and `notes.json`; `build/eras/today/lots.geojson` for today's lots and addresses; `data/gaps/gaps.jsonl`, `reasons.json` and `where.json`; the saved `city-neighborhoods` copy in the source store | `data/gaps/gaps.jsonl` only |
+| `check` | the same build files and `data/gaps/` | Nothing |
+| `add <row file>` | the row file (one Feature, no `history`) and `data/gaps/` | `data/gaps/gaps.jsonl`: the row with its first `open` event |
+| `close <id> --how source_found --source <source id or URL>` | `data/gaps/gaps.jsonl` | `data/gaps/gaps.jsonl`: a `closed` event on that row |
+| `list` | `data/gaps/gaps.jsonl` and `reasons.json` only | Nothing; prints to standard output |
+
+- **`sync`** opens a row for each fog lot or fog ground with no open row under its note id (or adds an `open` event to a closed row with that id), filled from its fog note (`reason`, `searched`), `where.json` and the neighborhood dataset. It refreshes the geometry, `today_lots`, `addresses`, `neighborhoods` and `searched` of every open lot and ground row from the current build, keeping `might_exist`. It closes each open lot or ground row whose id is no longer fog in its era, with the `how` and `sources` that match what the era now shows there: an owner (`owner_shown`), "not yet transcribed" under a placed sheet (`sheet_placed`) or under a deed (`deed_found`), or no lot with that id (`lot_retraced`, naming the lots and the gap ids now over its ground). It never touches a wider row. Every bead that changes what an era shows runs it and commits the log with its change.
+- **`check`** fails when a fog lot or fog ground has no open row with its note id; when an open lot or ground row has no fog under its id in its era; when a row's `searched` differs from its fog note's in `dataset`, `sheet`, `book`, `page` or `url`; when a closed row's last event has empty `sources`; when a row lacks a field, has a field of the wrong type, or has a `reason` not in `reasons.json`; or when two rows share an id. `make build` ends with it. A fast test runs it on the fixture, which holds a fog lot, a fog ground, a closed row and a lot that shows an owner.
+- **`add`** checks every field and that the id starts with `gap-` and is new, and refuses a `lot` or `ground` row (those come from `sync` alone).
+- **`close`** appends a `closed` event with `how` `source_found` and each `--source` given (the flag repeats); it refuses a lot or ground row, which `sync` closes when its fog goes.
+- **`list`** prints the open gaps grouped by era in order of `years`, then "Across eras" for rows with no era; within each era, by today's neighborhood in alphabetical order, then "No neighborhood" (a row in several neighborhoods is listed under each). Each group's heading gives its count, and the list's heading says "today's neighborhoods". Each gap is one line: its id, its reason's sentence, and its first address, or else the `where` of its first `might_exist`. `--era <era id>` and `--neighborhood <name>` narrow the list, `--closed` lists closed rows with the sources that filled each, and `--json` prints the matching rows, one per line, for an agent.
+
+A fast test reads the history of `data/gaps/gaps.jsonl` in git and fails if a gap id in any earlier commit is missing now, or if any row's `history` is not its earlier `history` with events added at the end.
+
+Slice 1 starts the log with the seven wider rows the spec lists under "The gap log", each written with `add`.
+
 ### Configuration
 
 - `config/paths.json`: `source_store`, as above.
@@ -441,7 +536,7 @@ Two of today's lots whose chains borrow the same older lot in one era are both d
 
 A deed source holds exactly the keys listed above and nothing else; the acceptance 28 test fails on any other key in a deed era's `sources.json`, `lots.geojson` or `owners.json`, or in `chains.json`, beyond those this section lists.
 
-**`eras/<era>/notes.json`**: `{"<note id>": {"id", "era", "text", "searched": [{"dataset", "sheet" (or null), "deed" (or null), "query" (or null), "title", "url", "store_path"}]}}`. Every fog lot and fog ground has one. In a deed era, `searched` lists every deed opened in the lot's chain (by `deed`) and every saved search page (by `query`).
+**`eras/<era>/notes.json`**: `{"<note id>": {"id", "era", "text", "reason", "searched": [{"dataset", "sheet" (or null), "deed" (or null), "book" (or null), "page" (or null), "query" (or null), "title", "url", "store_path", "result"}]}}`. Every fog lot and fog ground has one, and a fog ground note's id follows "Fog ground ids" (Gap log, above). `reason` is the code in `data/gaps/reasons.json` that says why the lot or ground is under fog. `book` and `page` are the opened deed's, as the registry writes them, and null for anything other than a deed. `result` is one sentence on what that search found, such as "The sheet covers the lot and writes no name on it."; the gap row under the note's id copies `searched` with `dataset`, `sheet`, `book`, `page`, `title`, `url` and `result`, so `landmap.gaps check` can compare the two. In a deed era, `searched` lists every deed opened in the lot's chain (by `deed`) and every saved search page (by `query`).
 
 **`chains.json`**: `{"<today's lot id>": {"lot", "start_book_page": [as written], "deeds": [...], "end": {"reason", "note"}}}`, deeds newest first, each `{"deed", "recorded", "grantors", "grantees", "office", "book", "page", "certificate", "cites", "found_by", "from", "source"}`, where `source` is a source id of the deed in a deed era it is in force in, or null when it is in force in none. Only counted deeds are listed; a chain whose newest deed does not count yet is listed with the deeds that do and `end.reason` null.
 
@@ -473,4 +568,4 @@ Each build module `landmap/build/<name>.py` exposes:
 def build(data_dir: Path, store_dir: Path, out_dir: Path) -> None
 ```
 
-`data_dir` is `data/` (or a fixture under `tests/fixtures/data/`), `store_dir` the source store (or `tests/fixtures/store/`), `out_dir` is `build/` (or a temp folder). `.venv/bin/python -m landmap.build` calls them in this order: `today`, `city_eras`, `eras`, `deeds`, `colors`, `hex`, `search`, `overlap`. A module reads only `data_dir`, `store_dir` and what earlier modules wrote to `out_dir`, and writes only the files the table above gives it. The `today` module also writes the city outline. `city_eras` builds the 2014 and 2020 eras from `data/city/eras.json` the way `today` builds today, condominiums and fog included. `eras` writes the era list and the atlas eras; `deeds` writes the deed eras, `chains.json`, `links.json` and the deed page copies, reading today's `BookPage` from the newest property database. `eras`, `city_eras` and `deeds` write source records through `landmap.build.sources`.
+`data_dir` is `data/` (or a fixture under `tests/fixtures/data/`), `store_dir` the source store (or `tests/fixtures/store/`), `out_dir` is `build/` (or a temp folder). `.venv/bin/python -m landmap.build` calls them in this order: `today`, `city_eras`, `eras`, `deeds`, `colors`, `hex`, `search`, `overlap`. A module reads only `data_dir`, `store_dir` and what earlier modules wrote to `out_dir`, and writes only the files the table above gives it. The `today` module also writes the city outline. `city_eras` builds the 2014 and 2020 eras from `data/city/eras.json` the way `today` builds today, condominiums and fog included. `eras` writes the era list and the atlas eras; `deeds` writes the deed eras, `chains.json`, `links.json` and the deed page copies, reading today's `BookPage` from the newest property database. `eras`, `city_eras` and `deeds` write source records through `landmap.build.sources`. `today`, `city_eras`, `eras` and `deeds` also read `data/gaps/gaps.jsonl` to name fog ground ("Fog ground ids"). `make build` runs `.venv/bin/python -m landmap.gaps check` after the build modules and fails when it fails.
