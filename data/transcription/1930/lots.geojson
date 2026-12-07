@@ -130,17 +130,18 @@
             1237
           ]
         ],
-        "reading": 1,
-        "name": "Eda W. Hurlbert",
-        "crop": "data/transcription/1930/crops/1930-p22-0005-r1.png",
+        "reading": 2,
+        "name": "Eda W Hurlbert",
+        "crop": "data/transcription/1930/crops/1930-p22-0005-r2.png",
         "crop_box_px": [
-          4405,
-          1060,
-          4600,
-          1175
+          4400,
+          1030,
+          4605,
+          1180
         ],
         "tracer": "e-cambridge-land-ownership-history-00j",
-        "reader": "e-cambridge-land-ownership-history-00j"
+        "reader": "e-cambridge-land-ownership-history-kpiw",
+        "held_with": null
       },
       "geometry": {
         "type": "Polygon",
@@ -2209,17 +2210,18 @@
             2019
           ]
         ],
-        "reading": 1,
-        "name": "J. I. & E. R. Haffner",
-        "crop": "data/transcription/1930/crops/1930-p22-0138-r1.png",
+        "reading": 2,
+        "name": "J. J. & E. R. Haffner",
+        "crop": "data/transcription/1930/crops/1930-p22-0138-r2.png",
         "crop_box_px": [
-          4245,
-          1970,
-          4425,
+          4240,
+          1960,
+          4428,
           2100
         ],
         "tracer": "e-cambridge-land-ownership-history-00j",
-        "reader": "e-cambridge-land-ownership-history-00j"
+        "reader": "e-cambridge-land-ownership-history-kpiw",
+        "held_with": null
       },
       "geometry": {
         "type": "Polygon",
@@ -3480,17 +3482,18 @@
             1499
           ]
         ],
-        "reading": 1,
+        "reading": 2,
         "name": "Frank M. Hunnewell",
-        "crop": "data/transcription/1930/crops/1930-p22-0153-r1.png",
+        "crop": "data/transcription/1930/crops/1930-p22-0153-r2.png",
         "crop_box_px": [
-          5150,
-          1500,
-          5272,
-          1705
+          5108,
+          1498,
+          5268,
+          1712
         ],
         "tracer": "e-cambridge-land-ownership-history-00j",
-        "reader": "e-cambridge-land-ownership-history-00j"
+        "reader": "e-cambridge-land-ownership-history-kpiw",
+        "held_with": null
       },
       "geometry": {
         "type": "Polygon",
@@ -4238,17 +4241,18 @@
             1818
           ]
         ],
-        "reading": 1,
-        "name": "Hrs. Rich. Baldwin",
-        "crop": "data/transcription/1930/crops/1930-p22-0163-r1.png",
+        "reading": 2,
+        "name": "Hrs. Rich Baldwin",
+        "crop": "data/transcription/1930/crops/1930-p22-0163-r2.png",
         "crop_box_px": [
-          5475,
-          1810,
-          5550,
-          1970
+          5450,
+          1800,
+          5552,
+          1972
         ],
         "tracer": "e-cambridge-land-ownership-history-00j",
-        "reader": "e-cambridge-land-ownership-history-00j"
+        "reader": "e-cambridge-land-ownership-history-kpiw",
+        "held_with": null
       },
       "geometry": {
         "type": "Polygon",
@@ -4319,17 +4323,18 @@
             1806
           ]
         ],
-        "reading": 1,
+        "reading": 2,
         "name": "E. W. Emerson",
-        "crop": "data/transcription/1930/crops/1930-p22-0164-r1.png",
+        "crop": "data/transcription/1930/crops/1930-p22-0164-r2.png",
         "crop_box_px": [
-          5615,
-          1790,
-          5680,
-          1945
+          5600,
+          1785,
+          5690,
+          1950
         ],
         "tracer": "e-cambridge-land-ownership-history-00j",
-        "reader": "e-cambridge-land-ownership-history-00j"
+        "reader": "e-cambridge-land-ownership-history-kpiw",
+        "held_with": null
       },
       "geometry": {
         "type": "Polygon",
@@ -4538,12 +4543,18 @@
             1981
           ]
         ],
-        "reading": 1,
-        "name": null,
-        "crop": null,
-        "crop_box_px": null,
+        "reading": 2,
+        "name": "John Shaw Co.",
+        "crop": "data/transcription/1930/crops/1930-p22-0167-r2.png",
+        "crop_box_px": [
+          5495,
+          1962,
+          5610,
+          2125
+        ],
         "tracer": "e-cambridge-land-ownership-history-00j",
-        "reader": "e-cambridge-land-ownership-history-00j"
+        "reader": "e-cambridge-land-ownership-history-kpiw",
+        "held_with": "1930-p22-0168"
       },
       "geometry": {
         "type": "Polygon",
