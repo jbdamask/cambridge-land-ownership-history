@@ -30,6 +30,7 @@ The first run also downloads the headless Chromium the browser tests use.
 | `make build` | Builds the map's files into `build/` without opening the map |
 | `make test` | Runs the tests, browser tests included |
 | `make test-land` | Runs the tests the landing gate runs: `make test` without the browser tests unless web code changed, and without the source-store test unless store code changed (`tools/land_gate.py` says how it decides) |
+| `make live` | Serves a map that rebuilds itself from its own checkout of main every time new work lands there (checked every 2 minutes); an open page picks up each new build within 30 seconds, keeping its era and view, and names the change for a few seconds. A build that fails leaves the last good one on show |
 | `.venv/bin/python -m landmap.serve --open --port 8800` | Serves the map already built, starting from another port |
 
 ## Tests on GitHub

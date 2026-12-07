@@ -1,6 +1,8 @@
 """Where things live: the repo's data and build folders, and the source store outside the repo.
 
-The source store path comes from config/paths.json (key source_store). The environment variable
+The source store is kept in an S3 bucket (config keys source_bucket, source_region, source_profile)
+with one local cache on this machine, shared by every worktree. The cache path comes from
+config/paths.json (key source_store). The environment variable
 CAMBRIDGE_SOURCE_STORE overrides it, so tests can point at a fixture store. A leading ~ is expanded;
 a relative path is taken from the repo root.
 """
@@ -29,6 +31,19 @@ def source_store(config: Path | None = None) -> Path:
         return _resolve(override)
     cfg = json.loads((config or CONFIG).read_text(encoding="utf-8"))
     return _resolve(cfg["source_store"])
+
+
+def source_bucket(config: Path | None = None) -> dict:
+    """The source store's bucket on S3: {"bucket", "region", "profile"} from config/paths.json.
+
+    profile is the AWS profile whose credentials reach the bucket; no key is ever in the repo.
+    """
+    cfg = json.loads((config or CONFIG).read_text(encoding="utf-8"))
+    return {
+        "bucket": cfg["source_bucket"],
+        "region": cfg.get("source_region"),
+        "profile": cfg.get("source_profile"),
+    }
 
 
 if __name__ == "__main__":

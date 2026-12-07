@@ -114,9 +114,10 @@ def test_real_store_copies_match_their_sha256_when_present(capsys):
         with capsys.disabled():
             print(f"\ncheck 4: the real source store {root} is absent; checked the fixture store only")
         return
-    r = Store(root=root, data_dir=paths.DATA_DIR).verify()
+    # The local cache of the store; a copy evicted from it is in the bucket only and is not re-hashed here.
+    r = Store(root=root, data_dir=paths.DATA_DIR).verify(local=True, ledger=False)
     with capsys.disabled():
-        print(f"\ncheck 4: checked the real source store {root}: {r['checked']} copies listed in "
-              f"{paths.DATA_DIR / 'manifest'}, {len(r['mismatches'])} mismatches, {len(r['missing'])} missing; "
+        print(f"\ncheck 4: checked the real source store's local cache {root}: {r['checked']} cached copies listed in "
+              f"{paths.DATA_DIR / 'manifest'}, {len(r['mismatches'])} mismatches, {len(r['not_cached'])} not cached; "
               f"and the fixture store")
     assert not r["mismatches"] and not r["missing"], r
