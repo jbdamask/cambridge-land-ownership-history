@@ -1,0 +1,137 @@
+{
+  "sheet": "1886-p03",
+  "era": "1886",
+  "image": {
+    "width": 8724,
+    "height": 5494,
+    "sha256": "081c3845bfdcb990b8e5cc2c0949abbee797c0517a88e6e2592b16b48c4f4ce4"
+  },
+  "control_points": [
+    {
+      "px": 4171,
+      "py": 4935,
+      "x": 230830.869,
+      "y": 902926.321,
+      "intersection": "Brattle St & Hawthorn St",
+      "residual_m": 3.113
+    },
+    {
+      "px": 7115,
+      "py": 4198,
+      "x": 230824.039,
+      "y": 903279.74,
+      "intersection": "Craigie St & Concord Ave",
+      "residual_m": 5.72
+    },
+    {
+      "px": 2975,
+      "py": 2590,
+      "x": 230554.744,
+      "y": 902876.736,
+      "intersection": "Foster St & Brown St",
+      "residual_m": 4.361
+    },
+    {
+      "px": 3000,
+      "py": 3240,
+      "x": 230620.063,
+      "y": 902855.061,
+      "intersection": "Willard St & Foster St",
+      "residual_m": 7.018
+    },
+    {
+      "px": 6450,
+      "py": 3350,
+      "x": 230729.624,
+      "y": 903235.797,
+      "intersection": "Craigie St & Berkeley St",
+      "residual_m": 5.804
+    },
+    {
+      "px": 2987,
+      "py": 1467,
+      "x": 230440.039,
+      "y": 902914.046,
+      "intersection": "Sparks St & Foster St",
+      "residual_m": 4.192
+    },
+    {
+      "px": 1581,
+      "py": 1600,
+      "x": 230424.896,
+      "y": 902754.312,
+      "intersection": "Mt Auburn St & Sparks St",
+      "residual_m": 4.641
+    },
+    {
+      "px": 4187,
+      "py": 3307,
+      "x": 230665.887,
+      "y": 902989.759,
+      "intersection": "Brattle St & Willard St",
+      "residual_m": 3.272
+    },
+    {
+      "px": 4427,
+      "py": 2653,
+      "x": 230607.395,
+      "y": 903032.513,
+      "intersection": "Brattle St & Brown St",
+      "residual_m": 5.041
+    },
+    {
+      "px": 7368,
+      "py": 874,
+      "x": 230478.044,
+      "y": 903376.828,
+      "intersection": "Buckingham St & Healey St",
+      "residual_m": 2.171
+    },
+    {
+      "px": 7690,
+      "py": 2764,
+      "x": 230693.797,
+      "y": 903374.947,
+      "intersection": "Concord Ave & Parker St",
+      "residual_m": 2.626
+    },
+    {
+      "px": 5335,
+      "py": 1858,
+      "x": 230541.284,
+      "y": 903148.505,
+      "intersection": "Craigie St & Buckingham St",
+      "residual_m": 1.544
+    },
+    {
+      "px": 4818,
+      "py": 1238,
+      "x": 230457.952,
+      "y": 903103.772,
+      "intersection": "Brattle St & Sparks St",
+      "residual_m": 5.573
+    }
+  ],
+  "neatline_px": [
+    [
+      716,
+      446
+    ],
+    [
+      8243,
+      439
+    ],
+    [
+      8290,
+      5100
+    ],
+    [
+      723,
+      5086
+    ],
+    [
+      716,
+      446
+    ]
+  ]
+}

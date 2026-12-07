@@ -1,0 +1,2970 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0003",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            1580,
+            4524
+          ],
+          [
+            1729,
+            4974
+          ],
+          [
+            1239,
+            5137
+          ],
+          [
+            1179,
+            4585
+          ],
+          [
+            1580,
+            4524
+          ]
+        ],
+        "reading": 1,
+        "name": "Est. of Saml. Batchelder",
+        "crop": "data/transcription/1886/crops/1886-p01-0003-r1.png",
+        "crop_box_px": [
+          1255,
+          4715,
+          1610,
+          4875
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1256206,
+              42.3749166
+            ],
+            [
+              -71.1261241,
+              42.3750217
+            ],
+            [
+              -71.1263436,
+              42.3745141
+            ],
+            [
+              -71.1256819,
+              42.3744632
+            ],
+            [
+              -71.1256206,
+              42.3749166
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0004",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            2435,
+            4636
+          ],
+          [
+            2437,
+            4637
+          ],
+          [
+            2434,
+            4701
+          ],
+          [
+            2107,
+            4687
+          ],
+          [
+            2173,
+            4441
+          ],
+          [
+            2673,
+            4351
+          ],
+          [
+            2658,
+            4644
+          ],
+          [
+            2435,
+            4636
+          ]
+        ],
+        "reading": 1,
+        "name": "A. T. Waitt",
+        "crop": "data/transcription/1886/crops/1886-p01-0004-r1.png",
+        "crop_box_px": [
+          2295,
+          4555,
+          2605,
+          4610
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1246742,
+              42.3744804
+            ],
+            [
+              -71.1244162,
+              42.3743852
+            ],
+            [
+              -71.1242446,
+              42.3746361
+            ],
+            [
+              -71.1248798,
+              42.3747549
+            ],
+            [
+              -71.1250866,
+              42.3745654
+            ],
+            [
+              -71.1247095,
+              42.3744238
+            ],
+            [
+              -71.1246724,
+              42.3744787
+            ],
+            [
+              -71.1246742,
+              42.3744804
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0008",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            2038,
+            4104
+          ],
+          [
+            2084,
+            4417
+          ],
+          [
+            1765,
+            4468
+          ],
+          [
+            1717,
+            4154
+          ],
+          [
+            2038,
+            4104
+          ]
+        ],
+        "reading": 1,
+        "name": "Mrs Lucia Ela",
+        "crop": "data/transcription/1886/crops/1886-p01-0008-r1.png",
+        "crop_box_px": [
+          1770,
+          4260,
+          2060,
+          4340
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1248614,
+              42.3751036
+            ],
+            [
+              -71.1252651,
+              42.3751867
+            ],
+            [
+              -71.1253737,
+              42.3748925
+            ],
+            [
+              -71.1249718,
+              42.3748111
+            ],
+            [
+              -71.1248614,
+              42.3751036
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0009",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            2418,
+            3955
+          ],
+          [
+            2109,
+            3998
+          ],
+          [
+            2063,
+            3683
+          ],
+          [
+            2369,
+            3623
+          ],
+          [
+            2394,
+            3800
+          ],
+          [
+            2418,
+            3955
+          ]
+        ],
+        "reading": 1,
+        "name": null,
+        "crop": null,
+        "crop_box_px": null,
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1243363,
+              42.375084
+            ],
+            [
+              -71.1242831,
+              42.3752293
+            ],
+            [
+              -71.1242195,
+              42.3753944
+            ],
+            [
+              -71.1246108,
+              42.3754628
+            ],
+            [
+              -71.1247222,
+              42.3751685
+            ],
+            [
+              -71.1243363,
+              42.375084
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0011",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            1895,
+            3270
+          ],
+          [
+            1911,
+            3284
+          ],
+          [
+            1918,
+            3299
+          ],
+          [
+            1930,
+            3368
+          ],
+          [
+            1954,
+            3532
+          ],
+          [
+            1729,
+            3562
+          ],
+          [
+            1659,
+            3570
+          ],
+          [
+            1627,
+            3273
+          ],
+          [
+            1882,
+            3266
+          ],
+          [
+            1895,
+            3270
+          ]
+        ],
+        "reading": 1,
+        "name": "Mrs M. F. Stoughten",
+        "crop": "data/transcription/1886/crops/1886-p01-0011-r1.png",
+        "crop_box_px": [
+          1645,
+          3285,
+          1910,
+          3400
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1245913,
+              42.3758912
+            ],
+            [
+              -71.1246045,
+              42.3758998
+            ],
+            [
+              -71.124908,
+              42.3759945
+            ],
+            [
+              -71.1250264,
+              42.3757215
+            ],
+            [
+              -71.1249399,
+              42.3757009
+            ],
+            [
+              -71.1246596,
+              42.3756382
+            ],
+            [
+              -71.1246016,
+              42.3757914
+            ],
+            [
+              -71.1245795,
+              42.3758567
+            ],
+            [
+              -71.1245798,
+              42.3758726
+            ],
+            [
+              -71.1245913,
+              42.3758912
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0012",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            2931,
+            4176
+          ],
+          [
+            3173,
+            4289
+          ],
+          [
+            3363,
+            4375
+          ],
+          [
+            3296,
+            4530
+          ],
+          [
+            2845,
+            4319
+          ],
+          [
+            2931,
+            4176
+          ]
+        ],
+        "reading": 1,
+        "name": "Emma Fuller",
+        "crop": "data/transcription/1886/crops/1886-p01-0012-r1.png",
+        "crop_box_px": [
+          2905,
+          4225,
+          3195,
+          4375
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1238493,
+              42.3746875
+            ],
+            [
+              -71.1240256,
+              42.3745961
+            ],
+            [
+              -71.1236062,
+              42.3742329
+            ],
+            [
+              -71.123446,
+              42.3743422
+            ],
+            [
+              -71.1236242,
+              42.3744927
+            ],
+            [
+              -71.1238493,
+              42.3746875
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0013",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            2018,
+            4679
+          ],
+          [
+            1938,
+            4982
+          ],
+          [
+            1728,
+            4973
+          ],
+          [
+            1652,
+            4737
+          ],
+          [
+            2018,
+            4679
+          ]
+        ],
+        "reading": 1,
+        "name": "A. Stevens",
+        "crop": "data/transcription/1886/crops/1886-p01-0013-r1.png",
+        "crop_box_px": [
+          1700,
+          4730,
+          1935,
+          4785
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1251871,
+              42.3746076
+            ],
+            [
+              -71.1256479,
+              42.3747014
+            ],
+            [
+              -71.1256825,
+              42.3744645
+            ],
+            [
+              -71.1254404,
+              42.3743736
+            ],
+            [
+              -71.1251871,
+              42.3746076
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0016",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            3164,
+            4828
+          ],
+          [
+            3077,
+            5025
+          ],
+          [
+            2830,
+            5014
+          ],
+          [
+            2840,
+            4787
+          ],
+          [
+            2980,
+            4791
+          ],
+          [
+            2979,
+            4775
+          ],
+          [
+            2982,
+            4750
+          ],
+          [
+            3164,
+            4828
+          ]
+        ],
+        "reading": 1,
+        "name": "H. L. Stewart",
+        "crop": "data/transcription/1886/crops/1886-p01-0016-r1.png",
+        "crop_box_px": [
+          2860,
+          4860,
+          3050,
+          4945
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.123918,
+              42.3740238
+            ],
+            [
+              -71.124091,
+              42.3741642
+            ],
+            [
+              -71.1241076,
+              42.3741434
+            ],
+            [
+              -71.1241149,
+              42.374129
+            ],
+            [
+              -71.1242774,
+              42.3741879
+            ],
+            [
+              -71.1244084,
+              42.3739929
+            ],
+            [
+              -71.1241238,
+              42.3738856
+            ],
+            [
+              -71.123918,
+              42.3740238
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0017",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            1398,
+            3871
+          ],
+          [
+            1423,
+            4081
+          ],
+          [
+            1128,
+            4126
+          ],
+          [
+            1104,
+            3906
+          ],
+          [
+            1398,
+            3871
+          ]
+        ],
+        "reading": 1,
+        "name": "Episl. Theological School",
+        "crop": "data/transcription/1886/crops/1886-p01-0017-r1.png",
+        "crop_box_px": [
+          1110,
+          3900,
+          1415,
+          4100
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1254915,
+              42.3755609
+            ],
+            [
+              -71.1258555,
+              42.3756465
+            ],
+            [
+              -71.1259429,
+              42.3754441
+            ],
+            [
+              -71.1255724,
+              42.375367
+            ],
+            [
+              -71.1254915,
+              42.3755609
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0021",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            2653,
+            4768
+          ],
+          [
+            2840,
+            4788
+          ],
+          [
+            2829,
+            5015
+          ],
+          [
+            2643,
+            5007
+          ],
+          [
+            2653,
+            4768
+          ]
+        ],
+        "reading": 1,
+        "name": "Mary A. Direen",
+        "crop": "data/transcription/1886/crops/1886-p01-0021-r1.png",
+        "crop_box_px": [
+          2695,
+          4790,
+          2775,
+          4975
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1244872,
+              42.3742785
+            ],
+            [
+              -71.1246246,
+              42.3740729
+            ],
+            [
+              -71.1244101,
+              42.3739924
+            ],
+            [
+              -71.1242779,
+              42.374187
+            ],
+            [
+              -71.1244872,
+              42.3742785
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0022",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            2381,
+            4226
+          ],
+          [
+            2404,
+            4400
+          ],
+          [
+            2173,
+            4441
+          ],
+          [
+            2147,
+            4259
+          ],
+          [
+            2381,
+            4226
+          ]
+        ],
+        "reading": 1,
+        "name": "Hrs. of D. L. Brown",
+        "crop": "data/transcription/1886/crops/1886-p01-0022-r1.png",
+        "crop_box_px": [
+          2165,
+          4275,
+          2385,
+          4385
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1245222,
+              42.3748611
+            ],
+            [
+              -71.1248147,
+              42.3749247
+            ],
+            [
+              -71.1248798,
+              42.3747549
+            ],
+            [
+              -71.1245866,
+              42.3746995
+            ],
+            [
+              -71.1245222,
+              42.3748611
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0023",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            2358,
+            4057
+          ],
+          [
+            2381,
+            4226
+          ],
+          [
+            2147,
+            4258
+          ],
+          [
+            2122,
+            4091
+          ],
+          [
+            2358,
+            4057
+          ]
+        ],
+        "reading": 1,
+        "name": "C. P. Thayer",
+        "crop": "data/transcription/1886/crops/1886-p01-0023-r1.png",
+        "crop_box_px": [
+          2155,
+          4140,
+          2360,
+          4235
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1244605,
+              42.3750183
+            ],
+            [
+              -71.1247558,
+              42.3750818
+            ],
+            [
+              -71.1248142,
+              42.3749256
+            ],
+            [
+              -71.1245222,
+              42.3748611
+            ],
+            [
+              -71.1244605,
+              42.3750183
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0025",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            2282,
+            4738
+          ],
+          [
+            2433,
+            4744
+          ],
+          [
+            2422,
+            5000
+          ],
+          [
+            2345,
+            4998
+          ],
+          [
+            2272,
+            4994
+          ],
+          [
+            2282,
+            4738
+          ]
+        ],
+        "reading": 1,
+        "name": "G. H. Lyon",
+        "crop": "data/transcription/1886/crops/1886-p01-0025-r1.png",
+        "crop_box_px": [
+          2318,
+          4765,
+          2372,
+          4990
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1249077,
+              42.3744515
+            ],
+            [
+              -71.125054,
+              42.374231
+            ],
+            [
+              -71.1249702,
+              42.3741987
+            ],
+            [
+              -71.1248807,
+              42.3741665
+            ],
+            [
+              -71.1247333,
+              42.3743865
+            ],
+            [
+              -71.1249077,
+              42.3744515
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0026",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            3530,
+            3813
+          ],
+          [
+            3649,
+            3882
+          ],
+          [
+            3515,
+            4114
+          ],
+          [
+            3395,
+            4044
+          ],
+          [
+            3530,
+            3813
+          ]
+        ],
+        "reading": 1,
+        "name": "Mrs P. A. Walus",
+        "crop": "data/transcription/1886/crops/1886-p01-0026-r1.png",
+        "crop_box_px": [
+          3455,
+          3880,
+          3600,
+          4085
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1229543,
+              42.3747688
+            ],
+            [
+              -71.1232344,
+              42.3746197
+            ],
+            [
+              -71.1231301,
+              42.3745109
+            ],
+            [
+              -71.1228506,
+              42.3746612
+            ],
+            [
+              -71.1229543,
+              42.3747688
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0027",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            2849,
+            4583
+          ],
+          [
+            2988,
+            4600
+          ],
+          [
+            2979,
+            4792
+          ],
+          [
+            2839,
+            4787
+          ],
+          [
+            2849,
+            4583
+          ]
+        ],
+        "reading": 1,
+        "name": null,
+        "crop": null,
+        "crop_box_px": null,
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1241596,
+              42.3743631
+            ],
+            [
+              -71.1242785,
+              42.3741883
+            ],
+            [
+              -71.1241166,
+              42.3741285
+            ],
+            [
+              -71.1240051,
+              42.3742933
+            ],
+            [
+              -71.1241596,
+              42.3743631
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0028",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            1045,
+            3344
+          ],
+          [
+            1340,
+            3308
+          ],
+          [
+            1376,
+            3661
+          ],
+          [
+            1082,
+            3696
+          ],
+          [
+            1045,
+            3344
+          ]
+        ],
+        "reading": 1,
+        "name": null,
+        "crop": null,
+        "crop_box_px": null,
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1256296,
+              42.3761624
+            ],
+            [
+              -71.1257711,
+              42.3758392
+            ],
+            [
+              -71.125407,
+              42.3757537
+            ],
+            [
+              -71.1252638,
+              42.3760773
+            ],
+            [
+              -71.1256296,
+              42.3761624
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0029",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            1082,
+            3696
+          ],
+          [
+            1376,
+            3661
+          ],
+          [
+            1383,
+            3735
+          ],
+          [
+            1398,
+            3871
+          ],
+          [
+            1104,
+            3906
+          ],
+          [
+            1082,
+            3696
+          ]
+        ],
+        "reading": 1,
+        "name": "Est. of Saml. Batchelder",
+        "crop": "data/transcription/1886/crops/1886-p01-0029-r1.png",
+        "crop_box_px": [
+          1235,
+          3730,
+          1900,
+          3880
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1257711,
+              42.3758392
+            ],
+            [
+              -71.1258555,
+              42.3756465
+            ],
+            [
+              -71.1254915,
+              42.3755609
+            ],
+            [
+              -71.1254376,
+              42.375686
+            ],
+            [
+              -71.125407,
+              42.3757537
+            ],
+            [
+              -71.1257711,
+              42.3758392
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0030",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            1340,
+            3308
+          ],
+          [
+            1627,
+            3273
+          ],
+          [
+            1659,
+            3570
+          ],
+          [
+            1672,
+            3700
+          ],
+          [
+            1383,
+            3735
+          ],
+          [
+            1376,
+            3661
+          ],
+          [
+            1340,
+            3308
+          ]
+        ],
+        "reading": 1,
+        "name": "Miss Cary",
+        "crop": "data/transcription/1886/crops/1886-p01-0030-r1.png",
+        "crop_box_px": [
+          1380,
+          3570,
+          1625,
+          3640
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1252638,
+              42.3760773
+            ],
+            [
+              -71.125407,
+              42.3757537
+            ],
+            [
+              -71.1254376,
+              42.375686
+            ],
+            [
+              -71.1250795,
+              42.3756025
+            ],
+            [
+              -71.1250264,
+              42.3757215
+            ],
+            [
+              -71.124908,
+              42.3759945
+            ],
+            [
+              -71.1252638,
+              42.3760773
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0031",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            1383,
+            3735
+          ],
+          [
+            1672,
+            3700
+          ],
+          [
+            1659,
+            3570
+          ],
+          [
+            1954,
+            3532
+          ],
+          [
+            2021,
+            3987
+          ],
+          [
+            1423,
+            4080
+          ],
+          [
+            1398,
+            3871
+          ],
+          [
+            1383,
+            3735
+          ]
+        ],
+        "reading": 1,
+        "name": "Est. of Saml. Batchelder",
+        "crop": "data/transcription/1886/crops/1886-p01-0031-r1.png",
+        "crop_box_px": [
+          1235,
+          3730,
+          1900,
+          3880
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1254376,
+              42.375686
+            ],
+            [
+              -71.1254915,
+              42.3755609
+            ],
+            [
+              -71.1255719,
+              42.3753678
+            ],
+            [
+              -71.1248199,
+              42.3752129
+            ],
+            [
+              -71.1246596,
+              42.3756382
+            ],
+            [
+              -71.1250264,
+              42.3757215
+            ],
+            [
+              -71.1250795,
+              42.3756025
+            ],
+            [
+              -71.1254376,
+              42.375686
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0032",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            1141,
+            4243
+          ],
+          [
+            1363,
+            4209
+          ],
+          [
+            1390,
+            4380
+          ],
+          [
+            1160,
+            4416
+          ],
+          [
+            1141,
+            4243
+          ]
+        ],
+        "reading": 1,
+        "name": "Mrs Cornelius",
+        "crop": "data/transcription/1886/crops/1886-p01-0032-r1.png",
+        "crop_box_px": [
+          1155,
+          4275,
+          1340,
+          4400
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1259891,
+              42.3753365
+            ],
+            [
+              -71.1260577,
+              42.3751773
+            ],
+            [
+              -71.1257683,
+              42.3751179
+            ],
+            [
+              -71.1257102,
+              42.3752785
+            ],
+            [
+              -71.1259891,
+              42.3753365
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0033",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            1160,
+            4416
+          ],
+          [
+            1390,
+            4380
+          ],
+          [
+            1416,
+            4547
+          ],
+          [
+            1179,
+            4585
+          ],
+          [
+            1160,
+            4416
+          ]
+        ],
+        "reading": 1,
+        "name": "F. B. Gilman",
+        "crop": "data/transcription/1886/crops/1886-p01-0033-r1.png",
+        "crop_box_px": [
+          1180,
+          4425,
+          1395,
+          4530
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1260577,
+              42.3751773
+            ],
+            [
+              -71.1261241,
+              42.3750217
+            ],
+            [
+              -71.1258255,
+              42.3749613
+            ],
+            [
+              -71.1257683,
+              42.3751179
+            ],
+            [
+              -71.1260577,
+              42.3751773
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0034",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            1363,
+            4209
+          ],
+          [
+            1528,
+            4183
+          ],
+          [
+            1580,
+            4524
+          ],
+          [
+            1416,
+            4547
+          ],
+          [
+            1363,
+            4209
+          ]
+        ],
+        "reading": 1,
+        "name": "Wm. B. Holt",
+        "crop": "data/transcription/1886/crops/1886-p01-0034-r1.png",
+        "crop_box_px": [
+          1430,
+          4400,
+          1525,
+          4540
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1257102,
+              42.3752785
+            ],
+            [
+              -71.1258255,
+              42.3749613
+            ],
+            [
+              -71.1256206,
+              42.3749166
+            ],
+            [
+              -71.1255026,
+              42.375236
+            ],
+            [
+              -71.1257102,
+              42.3752785
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0035",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            1528,
+            4183
+          ],
+          [
+            1717,
+            4154
+          ],
+          [
+            1765,
+            4468
+          ],
+          [
+            1577,
+            4496
+          ],
+          [
+            1528,
+            4183
+          ]
+        ],
+        "reading": 1,
+        "name": "Abby B. Cole",
+        "crop": "data/transcription/1886/crops/1886-p01-0035-r1.png",
+        "crop_box_px": [
+          1600,
+          4200,
+          1690,
+          4480
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1255026,
+              42.375236
+            ],
+            [
+              -71.1256094,
+              42.3749423
+            ],
+            [
+              -71.1253737,
+              42.3748925
+            ],
+            [
+              -71.1252651,
+              42.3751867
+            ],
+            [
+              -71.1255026,
+              42.375236
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0036",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            1577,
+            4496
+          ],
+          [
+            1765,
+            4468
+          ],
+          [
+            2084,
+            4418
+          ],
+          [
+            2018,
+            4679
+          ],
+          [
+            1652,
+            4737
+          ],
+          [
+            1580,
+            4524
+          ],
+          [
+            1577,
+            4496
+          ]
+        ],
+        "reading": 1,
+        "name": "Est. of Jas. Greenleaf",
+        "crop": "data/transcription/1886/crops/1886-p01-0036-r1.png",
+        "crop_box_px": [
+          1620,
+          4440,
+          2020,
+          4545
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1256094,
+              42.3749423
+            ],
+            [
+              -71.1256206,
+              42.3749166
+            ],
+            [
+              -71.1256479,
+              42.3747014
+            ],
+            [
+              -71.1251871,
+              42.3746076
+            ],
+            [
+              -71.1249723,
+              42.3748102
+            ],
+            [
+              -71.1253737,
+              42.3748925
+            ],
+            [
+              -71.1256094,
+              42.3749423
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0037",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            2011,
+            3296
+          ],
+          [
+            2025,
+            3266
+          ],
+          [
+            2060,
+            3260
+          ],
+          [
+            2500,
+            3262
+          ],
+          [
+            2850,
+            3276
+          ],
+          [
+            3091,
+            3298
+          ],
+          [
+            3230,
+            3330
+          ],
+          [
+            3372,
+            3374
+          ],
+          [
+            3247,
+            3619
+          ],
+          [
+            3083,
+            3926
+          ],
+          [
+            3067,
+            3955
+          ],
+          [
+            2928,
+            3882
+          ],
+          [
+            2418,
+            3955
+          ],
+          [
+            2394,
+            3800
+          ],
+          [
+            2369,
+            3623
+          ],
+          [
+            2063,
+            3683
+          ],
+          [
+            2011,
+            3296
+          ]
+        ],
+        "reading": 1,
+        "name": "Est. of Jas. Greenleaf",
+        "crop": "data/transcription/1886/crops/1886-p01-0037-r1.png",
+        "crop_box_px": [
+          2420,
+          3510,
+          2990,
+          3760
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1244686,
+              42.3758225
+            ],
+            [
+              -71.1246108,
+              42.3754628
+            ],
+            [
+              -71.1242195,
+              42.3753944
+            ],
+            [
+              -71.1242831,
+              42.3752293
+            ],
+            [
+              -71.1243363,
+              42.375084
+            ],
+            [
+              -71.1236983,
+              42.3749463
+            ],
+            [
+              -71.1235733,
+              42.3748274
+            ],
+            [
+              -71.1235392,
+              42.3748465
+            ],
+            [
+              -71.1231851,
+              42.3750507
+            ],
+            [
+              -71.1229094,
+              42.375216
+            ],
+            [
+              -71.1230532,
+              42.3753107
+            ],
+            [
+              -71.1231998,
+              42.3753938
+            ],
+            [
+              -71.1234716,
+              42.3755083
+            ],
+            [
+              -71.1238758,
+              42.375659
+            ],
+            [
+              -71.124392,
+              42.3758347
+            ],
+            [
+              -71.1244364,
+              42.3758433
+            ],
+            [
+              -71.1244686,
+              42.3758225
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0038",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            3372,
+            3374
+          ],
+          [
+            3502,
+            3425
+          ],
+          [
+            3667,
+            3501
+          ],
+          [
+            3700,
+            3518
+          ],
+          [
+            3528,
+            3813
+          ],
+          [
+            3395,
+            4044
+          ],
+          [
+            3237,
+            4318
+          ],
+          [
+            2932,
+            4175
+          ],
+          [
+            3067,
+            3955
+          ],
+          [
+            3083,
+            3926
+          ],
+          [
+            3247,
+            3619
+          ],
+          [
+            3372,
+            3374
+          ]
+        ],
+        "reading": 1,
+        "name": "Susan Richardson",
+        "crop": "data/transcription/1886/crops/1886-p01-0038-r1.png",
+        "crop_box_px": [
+          3150,
+          3690,
+          3420,
+          4110
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1229094,
+              42.375216
+            ],
+            [
+              -71.1231851,
+              42.3750507
+            ],
+            [
+              -71.1235392,
+              42.3748465
+            ],
+            [
+              -71.1235733,
+              42.3748274
+            ],
+            [
+              -71.1238476,
+              42.3746879
+            ],
+            [
+              -71.1235642,
+              42.374442
+            ],
+            [
+              -71.1232344,
+              42.3746197
+            ],
+            [
+              -71.1229566,
+              42.3747696
+            ],
+            [
+              -71.1225994,
+              42.3749601
+            ],
+            [
+              -71.1226293,
+              42.3749881
+            ],
+            [
+              -71.1227833,
+              42.3751199
+            ],
+            [
+              -71.1229094,
+              42.375216
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0039",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            3700,
+            3518
+          ],
+          [
+            3825,
+            3576
+          ],
+          [
+            3649,
+            3882
+          ],
+          [
+            3530,
+            3813
+          ],
+          [
+            3700,
+            3518
+          ]
+        ],
+        "reading": 1,
+        "name": null,
+        "crop": null,
+        "crop_box_px": null,
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1225994,
+              42.3749601
+            ],
+            [
+              -71.1229543,
+              42.3747688
+            ],
+            [
+              -71.1228506,
+              42.3746612
+            ],
+            [
+              -71.1224829,
+              42.3748599
+            ],
+            [
+              -71.1225994,
+              42.3749601
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0040",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            3395,
+            4044
+          ],
+          [
+            3515,
+            4114
+          ],
+          [
+            3363,
+            4375
+          ],
+          [
+            3237,
+            4318
+          ],
+          [
+            3395,
+            4044
+          ]
+        ],
+        "reading": 1,
+        "name": "Episl. Theological Schl.",
+        "crop": "data/transcription/1886/crops/1886-p01-0040-r1.png",
+        "crop_box_px": [
+          3290,
+          4080,
+          3490,
+          4380
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1232344,
+              42.3746197
+            ],
+            [
+              -71.1235642,
+              42.374442
+            ],
+            [
+              -71.123446,
+              42.3743422
+            ],
+            [
+              -71.1231301,
+              42.3745109
+            ],
+            [
+              -71.1232344,
+              42.3746197
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0041",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            2358,
+            4057
+          ],
+          [
+            2513,
+            4035
+          ],
+          [
+            2560,
+            4371
+          ],
+          [
+            2404,
+            4400
+          ],
+          [
+            2358,
+            4057
+          ]
+        ],
+        "reading": 1,
+        "name": "J. A. Hunnewell",
+        "crop": "data/transcription/1886/crops/1886-p01-0041-r1.png",
+        "crop_box_px": [
+          2400,
+          4105,
+          2480,
+          4360
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1244605,
+              42.3750183
+            ],
+            [
+              -71.1245866,
+              42.3746995
+            ],
+            [
+              -71.124388,
+              42.3746632
+            ],
+            [
+              -71.1242667,
+              42.3749763
+            ],
+            [
+              -71.1244605,
+              42.3750183
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0042",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            2513,
+            4035
+          ],
+          [
+            2679,
+            4011
+          ],
+          [
+            2725,
+            4341
+          ],
+          [
+            2560,
+            4371
+          ],
+          [
+            2513,
+            4035
+          ]
+        ],
+        "reading": 1,
+        "name": "C. E. Willard",
+        "crop": "data/transcription/1886/crops/1886-p01-0042-r1.png",
+        "crop_box_px": [
+          2590,
+          4065,
+          2700,
+          4340
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1242667,
+              42.3749763
+            ],
+            [
+              -71.124388,
+              42.3746632
+            ],
+            [
+              -71.1241782,
+              42.3746243
+            ],
+            [
+              -71.1240589,
+              42.3749317
+            ],
+            [
+              -71.1242667,
+              42.3749763
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0043",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            2679,
+            4011
+          ],
+          [
+            3067,
+            3955
+          ],
+          [
+            2932,
+            4175
+          ],
+          [
+            2844,
+            4317
+          ],
+          [
+            2725,
+            4341
+          ],
+          [
+            2679,
+            4011
+          ]
+        ],
+        "reading": 1,
+        "name": "Saml. Hutchings",
+        "crop": "data/transcription/1886/crops/1886-p01-0043-r1.png",
+        "crop_box_px": [
+          2720,
+          4030,
+          2830,
+          4290
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1240589,
+              42.3749317
+            ],
+            [
+              -71.1241782,
+              42.3746243
+            ],
+            [
+              -71.1240257,
+              42.3745983
+            ],
+            [
+              -71.1238476,
+              42.3746879
+            ],
+            [
+              -71.1235733,
+              42.3748274
+            ],
+            [
+              -71.1240589,
+              42.3749317
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0044",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            2674,
+            4350
+          ],
+          [
+            2725,
+            4341
+          ],
+          [
+            2845,
+            4319
+          ],
+          [
+            3064,
+            4421
+          ],
+          [
+            3009,
+            4551
+          ],
+          [
+            2834,
+            4529
+          ],
+          [
+            2831,
+            4550
+          ],
+          [
+            2664,
+            4528
+          ],
+          [
+            2674,
+            4350
+          ]
+        ],
+        "reading": 1,
+        "name": "S. H. West",
+        "crop": "data/transcription/1886/crops/1886-p01-0044-r1.png",
+        "crop_box_px": [
+          2715,
+          4355,
+          2950,
+          4445
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1242429,
+              42.3746366
+            ],
+            [
+              -71.1243482,
+              42.3744845
+            ],
+            [
+              -71.1241634,
+              42.3743992
+            ],
+            [
+              -71.1241488,
+              42.3744164
+            ],
+            [
+              -71.1239547,
+              42.3743279
+            ],
+            [
+              -71.1238217,
+              42.3744201
+            ],
+            [
+              -71.1240256,
+              42.3745961
+            ],
+            [
+              -71.1241782,
+              42.3746243
+            ],
+            [
+              -71.1242429,
+              42.3746366
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0045",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            3064,
+            4421
+          ],
+          [
+            3296,
+            4530
+          ],
+          [
+            3242,
+            4653
+          ],
+          [
+            3009,
+            4551
+          ],
+          [
+            3064,
+            4421
+          ]
+        ],
+        "reading": 1,
+        "name": "L. H. West",
+        "crop": "data/transcription/1886/crops/1886-p01-0045-r1.png",
+        "crop_box_px": [
+          3035,
+          4505,
+          3230,
+          4610
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1238217,
+              42.3744201
+            ],
+            [
+              -71.1239547,
+              42.3743279
+            ],
+            [
+              -71.1237343,
+              42.3741464
+            ],
+            [
+              -71.1236062,
+              42.3742329
+            ],
+            [
+              -71.1238217,
+              42.3744201
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0046",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            2107,
+            4687
+          ],
+          [
+            2434,
+            4701
+          ],
+          [
+            2433,
+            4744
+          ],
+          [
+            2282,
+            4738
+          ],
+          [
+            2272,
+            4995
+          ],
+          [
+            2028,
+            4985
+          ],
+          [
+            2107,
+            4687
+          ]
+        ],
+        "reading": 1,
+        "name": "H. Willard",
+        "crop": "data/transcription/1886/crops/1886-p01-0046-r1.png",
+        "crop_box_px": [
+          2195,
+          4725,
+          2250,
+          4985
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1250866,
+              42.3745654
+            ],
+            [
+              -71.1253361,
+              42.3743354
+            ],
+            [
+              -71.1250545,
+              42.3742302
+            ],
+            [
+              -71.1249077,
+              42.3744515
+            ],
+            [
+              -71.1247333,
+              42.3743865
+            ],
+            [
+              -71.1247095,
+              42.3744238
+            ],
+            [
+              -71.1250866,
+              42.3745654
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0047",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            2435,
+            4636
+          ],
+          [
+            2658,
+            4645
+          ],
+          [
+            2653,
+            4768
+          ],
+          [
+            2643,
+            5008
+          ],
+          [
+            2422,
+            5000
+          ],
+          [
+            2433,
+            4744
+          ],
+          [
+            2434,
+            4701
+          ],
+          [
+            2435,
+            4636
+          ]
+        ],
+        "reading": 1,
+        "name": "Hrs. of John Balch",
+        "crop": "data/transcription/1886/crops/1886-p01-0047-r1.png",
+        "crop_box_px": [
+          2440,
+          4695,
+          2530,
+          4950
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1246742,
+              42.3744804
+            ],
+            [
+              -71.1247095,
+              42.3744238
+            ],
+            [
+              -71.1247333,
+              42.3743865
+            ],
+            [
+              -71.1248807,
+              42.3741665
+            ],
+            [
+              -71.1246251,
+              42.3740721
+            ],
+            [
+              -71.1244872,
+              42.3742785
+            ],
+            [
+              -71.1244167,
+              42.3743843
+            ],
+            [
+              -71.1246742,
+              42.3744804
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0048",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            2664,
+            4528
+          ],
+          [
+            2831,
+            4550
+          ],
+          [
+            2829,
+            4581
+          ],
+          [
+            2849,
+            4584
+          ],
+          [
+            2840,
+            4787
+          ],
+          [
+            2653,
+            4768
+          ],
+          [
+            2658,
+            4645
+          ],
+          [
+            2664,
+            4528
+          ]
+        ],
+        "reading": 1,
+        "name": "R. Baldwin",
+        "crop": "data/transcription/1886/crops/1886-p01-0048-r1.png",
+        "crop_box_px": [
+          2720,
+          4565,
+          2805,
+          4770
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1243482,
+              42.3744845
+            ],
+            [
+              -71.1244167,
+              42.3743843
+            ],
+            [
+              -71.1244872,
+              42.3742785
+            ],
+            [
+              -71.1242774,
+              42.3741879
+            ],
+            [
+              -71.1241601,
+              42.3743623
+            ],
+            [
+              -71.1241821,
+              42.3743728
+            ],
+            [
+              -71.1241634,
+              42.3743992
+            ],
+            [
+              -71.1243482,
+              42.3744845
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "lot",
+        "lot": "1886-p01-0049",
+        "sheet": "1886-p01",
+        "status": "traced",
+        "polygon_px": [
+          [
+            2988,
+            4601
+          ],
+          [
+            3222,
+            4697
+          ],
+          [
+            3164,
+            4828
+          ],
+          [
+            2982,
+            4750
+          ],
+          [
+            2988,
+            4601
+          ]
+        ],
+        "reading": 1,
+        "name": "F. Hunnewell",
+        "crop": "data/transcription/1886/crops/1886-p01-0049-r1.png",
+        "crop_box_px": [
+          2980,
+          4675,
+          3180,
+          4810
+        ],
+        "tracer": "e-cambridge-land-ownership-history-e5s",
+        "reader": "e-cambridge-land-ownership-history-e5s"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1240056,
+              42.3742924
+            ],
+            [
+              -71.124091,
+              42.3741642
+            ],
+            [
+              -71.123918,
+              42.3740238
+            ],
+            [
+              -71.1237809,
+              42.3741157
+            ],
+            [
+              -71.1240056,
+              42.3742924
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "era": "1873",
+  "verdicts": [
+    {
+      "lot": "1873-pA-0004",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Mrs. Richardson' letter for letter. Line: west edge on the diagonal line from Brattle St to the Ash St Ct tip and on to Fuller's north line, east edge on the back lines of Saunders, Waters and Epis. Theo lots, north on Brattle St; within 2 px of the ink except where letters cross."
+    },
+    {
+      "lot": "1873-pA-0005",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Crop reads 'A. Waitt'. Line: north on Dan Brown's south line, east on the line at x 1650, south on the drawn lines above Willard, Shedd and Sturtevant, west on Ash St; checked on a raw zoom of x 1330-1680 y 2120-2380."
+    },
+    {
+      "lot": "1873-pA-0006",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Rotated 10x zoom: 'Sam' then a raised letter that could be l or v, so [?] is right, and one period beneath it (the lower dot is the dot of the i in Hutchings), so 'Sam[?]. Hutchings' as printed. Line on Ash St Ct, the Stevens line, Fuller's corner and the Richardson diagonal; one 8 px notch where the line follows the top of the S of Sam at x 1720-1732, under 2 m and inside the tolerance noted on the bead."
+    },
+    {
+      "lot": "1873-pA-0007",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Mrs. A.B. Fuller' (printed with no space between A. and B.; one space after each period is the reader's convention). Line: north on the Richardson line, east on Hilliard St, south on the Gibson line, west tip where Fuller's south line meets Hutchings' south line at x 1720."
+    },
+    {
+      "lot": "1873-pA-0008",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "No name on the sheet: raw zoom x 1600-1960 y 2020-2280 shows two houses and no lettering inside the lot. Line: Waitt's east line, Stevens/Hutchings south lines, Fuller's south line, Gibson's west line, the court's north edge and the line west of the court."
+    },
+    {
+      "lot": "1873-pA-0009",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "No name on the sheet: one house, no lettering in the lot (raw zoom x 1600-1960 y 2020-2280). Line on the drawn lines west (x 1638), north (to the court's west end), east (x 1730) and south (to 1725,2253), stepping round the court's end within 5 px."
+    },
+    {
+      "lot": "1873-pA-0010",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Crop reads 'T. E. Colburn'. Line: solid north line, dashed east line from 1599,1603 to 1608,1685, dashed south line, Ash St; the dashes are the only drawn bound on east and south and the polygon follows them within 2 px."
+    },
+    {
+      "lot": "1873-pA-0011",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Mrs. Jas. Greenleaf': 'Mrs.' lies west of the dashed line, 'Jas. Greenleaf' east of it, so both lots carry the whole name. Line: Brattle St, the Richardson diagonal, Ash St Ct's north edge, the dashed line, Colburn's north line, Ash St; the strip north of Colburn has no line closing it off and belongs here."
+    },
+    {
+      "lot": "1873-pA-0012",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Same crop and name as 1873-pA-0011: the name runs across the dashed line, 'Mrs.' on this lot. Line: Colburn's dashed south line, the dashed line to Ash St Ct, the court, Ash St."
+    },
+    {
+      "lot": "1873-pA-0013",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Crop reads 'C. P. Thayer'. Line on Ash St Ct, the Hunnewell line, Ash St and the line above 'Dan'; that south edge sits up to 6-7 px above the ink at its west end (1.5 m), inside the tolerance noted on the bead."
+    },
+    {
+      "lot": "1873-pA-0014",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Dan' above the double house and 'Brown' below; after Dan the n's hairline exit stroke, no period I can see, so 'Dan Brown' as read. Line: the line through the double house runs on past the house to both lot edges (1414,2025 to 1516,2013), so it is a lot line; north edge up to 7 px off at its west end (1.5 m)."
+    },
+    {
+      "lot": "1873-pA-0015",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Same name and crop as 1873-pA-0014: 'Dan Brown' is lettered across the line through the double house, 'Brown' on this lot. Line on the house line, the Hunnewell line, Waitt's north line and Ash St, within 2 px."
+    },
+    {
+      "lot": "1873-pA-0016",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Rotated zoom reads 'Jas. Hunnewell', the lot line running along the foot of Hunnewell. Line on Ash St Ct, x 1509-1520 and x 1590-1600 lines and Waitt's north line, within 2 px."
+    },
+    {
+      "lot": "1873-pA-0017",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Rotated zoom: 'Abe' then a letter whose stroke rises above x-height into the house outline, so l not v: 'Abel Stevens' (an A. Stevens owns 1873-pC-0005). Line on Ash St Ct, the x 1590-1600 and x 1675-1686 lines and Waitt's north line, within 1 px."
+    },
+    {
+      "lot": "1873-pA-0018",
+      "reading": 1,
+      "name": "fail",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Name fails on punctuation: a 10x rotated zoom of x 2095-2145 y 1755-1805 shows 'W' with a raised 'm' and a printed period centred beneath it, so the sheet spells 'Wm.' (the same rule the reader used for 'Sam[?].' and 'Socy:', and e5s's 'Wm.'), but the reading is 'Wm Saunders Est.'. The rest, 'Saunders Est.', is right. Line passes: Hilliard St, the Richardson diagonal and the drawn lines north and south, within 2 px."
+    },
+    {
+      "lot": "1873-pA-0019",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Rotated zooms read 'Mrs. Geo. Waters': the period after Mrs sits in the house hatching, Geo. has its period. 'Mrs.' stands on the Waters/Epis line, inside this lot. Line: south edge meets Hilliard St 6 px north of where the ink does (1.3 m); the rest within 2 px."
+    },
+    {
+      "lot": "1873-pA-0020",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Rotated 10x zooms: 'Epis' with a raised period, 'Theo' with none, 'Soc' with a raised y and two dots beneath it: 'Epis. Theo Socy:' as the reader's convention writes a raised letter and its mark. Line on the Waters line (6 px off at the street end), Hilliard St, Fuller's line and the Richardson diagonal."
+    },
+    {
+      "lot": "1873-pA-0021",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Crop reads 'W. Gibson'. Line: north on Fuller's line, east on Hilliard St, west on the line at 1813-1843; the south edge cuts straight where the court's north edge bends, up to 8 px inside the lot (1.8 m), inside the tolerance."
+    },
+    {
+      "lot": "1873-pA-0022",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "No name on the sheet: one house, no lettering inside the lot (raw zoom). Line on the court's south edge, the x 1723-1730 line, the x 1793-1797 line and the line above Stewart, within 2 px."
+    },
+    {
+      "lot": "1873-pA-0023",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "5x raw zoom: 'F.' then 'Hunne' with 'well' on the next line: 'F. Hunnewell'; the crop holds the F. Line on the court's south edge, Hilliard St, the line above Stewart and the x 1793-1797 line."
+    },
+    {
+      "lot": "1873-pA-0024",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Rotated zoom reads 'H. L. Stewart'. Line: Mount Auburn St, Hilliard St, the line below F. Hunnewell and 0022, the x 1715-1723 line; within 2 px except where 'well' crosses the north line."
+    },
+    {
+      "lot": "1873-pA-0025",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "'W. F.' is lettered on this lot and 'Blummer' on 0026, across the line that splits the double house; that line runs from the lot's north line through the house to Mount Auburn St (5x raw zoom), so it is a lot line and both lots carry 'W. F. Blummer'. Line within 3 px except 6 px on the west edge."
+    },
+    {
+      "lot": "1873-pA-0026",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Name: darkness profile along the word counts l, u, six m strokes, e, r: 'Blummer', not 'Blumner'; with 'W. F.' on 0025 the whole name is 'W. F. Blummer'. Line on the house-splitting line, the x 1715-1723 line, the north line and Mount Auburn St, within 3 px."
+    },
+    {
+      "lot": "1873-pA-0027",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Rotated zoom reads 'Mrs. Sturtevant'. Line: north line from 1532,2167 to 1634,2180, the x 1625-1634 line, Mount Auburn St and the line shared with Shedd, within 6 px."
+    },
+    {
+      "lot": "1873-pA-0028",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "4x rotated zoom: 'Shedd' clear; before it, over the hatched house, a J-shaped stroke and a dot: 'J. Shedd'. 'Shedd' runs up past the lot's north line into Waitt's lot because the lot is short; it starts here. Line on all four drawn lines within 1 px."
+    },
+    {
+      "lot": "1873-pA-0029",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "4x raw zoom: 'A', then a letter whose body is under the house (only a stroke shows), then 'el'; 'Willard' along the foot. The hidden letter is not guessed: 'A[?]el Willard' is right. Line on Ash St, Waitt's south line, the x 1447-1457 line and Mount Auburn St, within 1 px."
+    },
+    {
+      "lot": "1873-pC-0002",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "6x rotated zoom reads 'Mrs. Ela' (E l a letter-spaced). Line: Acaisey St, Ash St, Greenleaf's north line, Cole's east line; thin overlay of x 3160-3680 y 2590-3200 shows it on the ink."
+    },
+    {
+      "lot": "1873-pC-0003",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "No name on the sheet: empty lot at Hawthorne and Acaisey, no lettering (raw zoom x 3160-3680 y 2590-3200). Line on Acaisey, the line to 3347,2905, the line to Hawthorne and Hawthorne St."
+    },
+    {
+      "lot": "1873-pC-0004",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "No name on the sheet: the band from Hawthorne St to Greenleaf's west line holds no lettering. Line on its four drawn lines within 2 px (thin overlay)."
+    },
+    {
+      "lot": "1873-pC-0005",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Crop reads 'A. Stevens'. Line: Greenleaf's south line, Ash St, the south line at the area's edge, and the line west of the name, on the ink (thin overlay)."
+    },
+    {
+      "lot": "1873-pC-0006",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "No name on the sheet: empty lot between 0003 and Mrs Cole, no lettering. Line on Acaisey, Cole's west line, the band's north line and the 0003 line (thin overlay)."
+    },
+    {
+      "lot": "1873-pC-0007",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "No name on the sheet: empty lot south of the band, no lettering. Line on the band's south line, the two lines either side and the street line at the area's south edge (thin overlay)."
+    },
+    {
+      "lot": "1873-pC-0008",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "No name on the sheet: empty lot, no lettering. Line on the band's south line, Greenleaf's west and south lines (the small step at 3507,2952), Stevens' west line and the south street line (thin overlay)."
+    },
+    {
+      "lot": "1873-pC-0009",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "No name on the sheet: empty corner lot at Hawthorne St, no lettering. Line on the line from 3310,3104, the x 3399-3430 line, the south street line and Hawthorne St (thin overlay)."
+    },
+    {
+      "lot": "1873-pC-0010",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "No name on the sheet: empty lot on Hawthorne St, no lettering. Line on the band's south line, the line to 3399,3066, the line to Hawthorne and Hawthorne St (thin overlay)."
+    },
+    {
+      "lot": "1873-pC-0011",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "6x rotated zoom: 'Mrs' with no period before the house wall, 'Cole' (the l rises to ascender height, so not t) and a period after it: 'Mrs Cole.' as printed. Line on Acaisey, Ela's west line, Greenleaf's north line and the 0006 line, within 3 px."
+    },
+    {
+      "lot": "1873-pC-0012",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Mrs. Greenleaf'. Line on its six drawn edges within 2 px (edge measure and thin overlay)."
+    },
+    {
+      "lot": "1873-pC-0013",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux",
+      "date": "2026-12-07",
+      "note": "Rotated zoom of x 3060-3320 y 2380-3270: 'Samuel Ba' is lettered across the lots west of Hawthorne St and 't chelder' runs into this lot, so this lot is read with the whole name, 'Samuel Batchelder'; the crop covers it all. Line: Brattle St with the rounded corner, Ash St, Acaisey St, Hawthorne St, within 1 px."
+    },
+    {
+      "lot": "1873-pA-0018",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cux-2",
+      "date": "2026-12-07",
+      "note": "Reading 2 'Wm. Saunders Est.' matches the sheet: on raw 8x zooms one dot sits centred under the raised m, at the W's baseline (Saunders has no i to own it), so DATA.md 'Names as printed' gives 'Wm.'. Lot geometry unchanged since reading 1; all four edges lie on the drawn lines."
+    }
+  ],
+  "areas_done": [
+    "area-1"
+  ]
+}

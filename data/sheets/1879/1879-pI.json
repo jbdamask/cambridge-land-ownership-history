@@ -1,0 +1,194 @@
+{
+  "sheet": "1879-pI",
+  "era": "1879",
+  "image": {
+    "width": 11164,
+    "height": 7285,
+    "sha256": "8f8e44b852bee2683778c046a3d8025611c72080af5e4dde0e9c0c6e715f4b7e"
+  },
+  "control_points": [
+    {
+      "px": 9353,
+      "py": 5785,
+      "x": 229800.799,
+      "y": 905505.357,
+      "intersection": "Kimball St & Columbus Ave",
+      "residual_m": 27.906
+    },
+    {
+      "px": 9456,
+      "py": 5968,
+      "x": 229878.587,
+      "y": 905549.992,
+      "intersection": "Harrison Ave & Columbus Ave",
+      "residual_m": 6.613
+    },
+    {
+      "px": 9664,
+      "py": 6127,
+      "x": 229957.366,
+      "y": 905604.326,
+      "intersection": "Madison Ave & Columbus Ave",
+      "residual_m": 7.127
+    },
+    {
+      "px": 9779,
+      "py": 6186,
+      "x": 230008.831,
+      "y": 905640.152,
+      "intersection": "Massachusetts Ave & Columbus Ave",
+      "residual_m": 14.502
+    },
+    {
+      "px": 9017,
+      "py": 5812,
+      "x": 229801.49,
+      "y": 905415.591,
+      "intersection": "Kimball St & Whittemore Ave",
+      "residual_m": 22.035
+    },
+    {
+      "px": 9078,
+      "py": 6096,
+      "x": 229880.864,
+      "y": 905409.257,
+      "intersection": "Harrison Ave & Whittemore Ave",
+      "residual_m": 9.099
+    },
+    {
+      "px": 9132,
+      "py": 6313,
+      "x": 229960.237,
+      "y": 905402.627,
+      "intersection": "Madison Ave & Whittemore Ave",
+      "residual_m": 9.667
+    },
+    {
+      "px": 4246,
+      "py": 6533,
+      "x": 229470.239,
+      "y": 903682.839,
+      "intersection": "Lexington Ave & Worthington St",
+      "residual_m": 5.708
+    },
+    {
+      "px": 4398,
+      "py": 6789,
+      "x": 229573.96,
+      "y": 903709.759,
+      "intersection": "Worthington St & Lakeview Ave",
+      "residual_m": 9.586
+    },
+    {
+      "px": 5429,
+      "py": 6396,
+      "x": 229561.49,
+      "y": 904083.466,
+      "intersection": "Concord Ave & New St",
+      "residual_m": 22.011
+    },
+    {
+      "px": 1215,
+      "py": 5635,
+      "x": 228832.977,
+      "y": 902736.201,
+      "intersection": "Mount Auburn St & Belmont St",
+      "residual_m": 17.11
+    },
+    {
+      "px": 5410,
+      "py": 2486,
+      "x": 228226.199,
+      "y": 904546.543,
+      "intersection": "Concord Ave & Blanchard Rd",
+      "residual_m": 9.45
+    },
+    {
+      "px": 2830,
+      "py": 3260,
+      "x": 228169.192,
+      "y": 903581.002,
+      "intersection": "Grove St & Huron Ave",
+      "residual_m": 19.77
+    },
+    {
+      "px": 1198,
+      "py": 5350,
+      "x": 228717.879,
+      "y": 902765.197,
+      "intersection": "Cushing St & Belmont St",
+      "residual_m": 2.068
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.11572414013457596,
+      0.3438480832205088,
+      226737.7136613365,
+      0.345546465234331,
+      -0.11599831719739641,
+      902971.1095433137
+    ],
+    "to_pixel": [
+      0.8772847229918566,
+      2.599882915791802,
+      -2546532.4680881193,
+      2.6114276832267223,
+      -0.8743543781440751,
+      197410.72680206806
+    ]
+  },
+  "residual_m": 14.956,
+  "neatline_px": [
+    [
+      575,
+      455
+    ],
+    [
+      10798,
+      448
+    ],
+    [
+      10815,
+      6878
+    ],
+    [
+      580,
+      6878
+    ],
+    [
+      575,
+      455
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1726313,
+          42.3780929
+        ],
+        [
+          -71.145845,
+          42.3713215
+        ],
+        [
+          -71.1312791,
+          42.4031157
+        ],
+        [
+          -71.1581236,
+          42.4098606
+        ],
+        [
+          -71.1726313,
+          42.3780929
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-0ex",
+  "placed_at": "2026-12-07"
+}

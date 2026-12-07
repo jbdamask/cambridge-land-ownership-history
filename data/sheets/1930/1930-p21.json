@@ -1,0 +1,194 @@
+{
+  "sheet": "1930-p21",
+  "era": "1930",
+  "image": {
+    "width": 8806,
+    "height": 5388,
+    "sha256": "de26d8a577c033ef800e60f31674e38eab505ba26c74e2f9be352733fb25c15d"
+  },
+  "control_points": [
+    {
+      "px": 1295,
+      "py": 3282,
+      "x": 230729.624,
+      "y": 903235.797,
+      "intersection": "Craigie St & Berkeley St",
+      "residual_m": 4.037
+    },
+    {
+      "px": 3880,
+      "py": 4545,
+      "x": 230916.18,
+      "y": 902899.3,
+      "intersection": "Brattle St & Mason St",
+      "residual_m": 1.215
+    },
+    {
+      "px": 6440,
+      "py": 4845,
+      "x": 231175.282,
+      "y": 902674.244,
+      "intersection": "Brattle St & Church St",
+      "residual_m": 5.654
+    },
+    {
+      "px": 1640,
+      "py": 1835,
+      "x": 230877.68,
+      "y": 903358.022,
+      "intersection": "Shepard St & Garden St",
+      "residual_m": 5.62
+    },
+    {
+      "px": 1570,
+      "py": 2565,
+      "x": 230824.039,
+      "y": 903279.74,
+      "intersection": "Concord Ave & Craigie St",
+      "residual_m": 10.377
+    },
+    {
+      "px": 5558,
+      "py": 4500,
+      "x": 231103.626,
+      "y": 902774.6,
+      "intersection": "Brattle St & Appian Way",
+      "residual_m": 4.824
+    },
+    {
+      "px": 3375,
+      "py": 2615,
+      "x": 231018.416,
+      "y": 903146.725,
+      "intersection": "Concord Ave & Follen St",
+      "residual_m": 4.831
+    },
+    {
+      "px": 2038,
+      "py": 2025,
+      "x": 230907.868,
+      "y": 903307.053,
+      "intersection": "Walker St & Garden St",
+      "residual_m": 4.897
+    },
+    {
+      "px": 2645,
+      "py": 2375,
+      "x": 230950.82,
+      "y": 903230.749,
+      "intersection": "Chauncy St & Garden St",
+      "residual_m": 5.733
+    },
+    {
+      "px": 5635,
+      "py": 3313,
+      "x": 231215.265,
+      "y": 902899.3,
+      "intersection": "Garden St & Appian Way",
+      "residual_m": 4.976
+    },
+    {
+      "px": 6758,
+      "py": 4058,
+      "x": 231282.663,
+      "y": 902722.345,
+      "intersection": "Church St & Palmer St",
+      "residual_m": 9.21
+    },
+    {
+      "px": 1780,
+      "py": 3272,
+      "x": 230786.53,
+      "y": 903194.03,
+      "intersection": "Berkeley St & Berkeley Pl",
+      "residual_m": 3.001
+    },
+    {
+      "px": 2242,
+      "py": 555,
+      "x": 231050.481,
+      "y": 903454.122,
+      "intersection": "Walker St & Shepard St",
+      "residual_m": 4.093
+    },
+    {
+      "px": 2680,
+      "py": 970,
+      "x": 231069.086,
+      "y": 903369.9,
+      "intersection": "Walker St & Walker Ter",
+      "residual_m": 2.818
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.11178526491220786,
+      -0.07974153260115534,
+      230845.97155773526,
+      -0.07665062733643381,
+      -0.10680502842894778,
+      903681.6021539062
+    ],
+    "to_pixel": [
+      5.912290163565365,
+      -4.417478632536214,
+      2627166.436796079,
+      -4.242714593958237,
+      -6.190000138449846,
+      6573203.774210775
+    ]
+  },
+  "residual_m": 5.579,
+  "neatline_px": [
+    [
+      1000,
+      330
+    ],
+    [
+      7980,
+      330
+    ],
+    [
+      7980,
+      5000
+    ],
+    [
+      1000,
+      5000
+    ],
+    [
+      1000,
+      330
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1243932,
+          42.382021
+        ],
+        [
+          -71.1289415,
+          42.3775453
+        ],
+        [
+          -71.1194964,
+          42.3726978
+        ],
+        [
+          -71.1149478,
+          42.3771731
+        ],
+        [
+          -71.1243932,
+          42.382021
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-0nt",
+  "placed_at": "2026-12-07"
+}
