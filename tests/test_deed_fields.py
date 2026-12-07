@@ -20,7 +20,7 @@ REGISTRY = {"dataset", "book_page", "deed"}
 OWNER = {"id", "era", "name", "co_owner", "lots", "units", "sources", "color_index"}
 NOTE = {"id", "era", "text", "reason", "searched"}
 SEARCHED = {"dataset", "sheet", "deed", "book", "page", "query", "title", "url", "store_path", "result"}
-CHAIN = {"lot", "start_book_page", "deeds", "end"}
+CHAIN = {"lot", "start_book_page", "deeds", "pending", "end"}
 CHAIN_DEED = {"deed", "recorded", "grantors", "grantees", "office", "book", "page", "certificate", "cites",
               "found_by", "from", "url", "images", "source"}
 END = {"reason", "note"}
@@ -66,7 +66,7 @@ def extra_keys(out: Path, eras: list[str]) -> list[str]:
     for lot, c in _load(out / "chains.json").items():
         over(f"chain {lot}", c, CHAIN, exact=True)
         over(f"chain {lot} end", c["end"], END, exact=True)
-        for x in c["deeds"]:
+        for x in c["deeds"] + c["pending"]:
             over(f"chain {lot} deed {x.get('deed')}", x, CHAIN_DEED, exact=True)
             for cite in x["cites"]:
                 over(f"chain {lot} deed {x['deed']} cites", cite, CITE)
