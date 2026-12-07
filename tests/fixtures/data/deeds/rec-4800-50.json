@@ -1,0 +1,110 @@
+{
+  "deed": "rec-4800-50",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "4800",
+  "page": "50",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-4800-50/p01.png",
+      "sha256": "ff60c10d8d3388d833c46695134d8c2db1a5b9be58315f1f373c4c54609e3dac",
+      "image_page": 1
+    }
+  ],
+  "reading": 1,
+  "grantors": [
+    "Lyman R. Oldfixture"
+  ],
+  "grantees": [
+    "Orrin B. Samplewood"
+  ],
+  "recorded": "1925-03-02",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "3000",
+      "page": "1",
+      "certificate": null
+    }
+  ],
+  "premises": "same",
+  "plans": [],
+  "crops": {
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-4800-50-book_page-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          101,
+          200,
+          126
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-4800-50-recorded-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          160,
+          329,
+          182
+        ]
+      }
+    ],
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-4800-50-grantors-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          220,
+          203,
+          246
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-4800-50-grantees-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          340,
+          214,
+          366
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-4800-50-cites-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          400,
+          505,
+          426
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-4800-50-premises-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          460,
+          424,
+          486
+        ]
+      }
+    ]
+  },
+  "reader": "fixture-deed-reader",
+  "note": null
+}

@@ -43,6 +43,19 @@ def _condo_classes():
     return set(json.loads((DATA / "city" / "condo-classes.json").read_text(encoding="utf-8"))["building_classes"])
 
 
+def _mailing_prefixes():
+    return json.loads((DATA / "city" / "mailing-contacts.json").read_text(encoding="utf-8"))["prefixes"]
+
+
+def _is_mailing(v):
+    return bool(v) and any(v.lstrip().upper().startswith(p.upper()) for p in _mailing_prefixes())
+
+
+def _shown(v):
+    """An owner or co-owner field as the map should show it: None when empty or a mailing contact."""
+    return None if not v or _is_mailing(v) else v
+
+
 @pytest.fixture(scope="module")
 def built(tmp_path_factory):
     out = tmp_path_factory.mktemp("build")
@@ -98,6 +111,45 @@ def test_every_parcel_shows_an_owner_the_condominium_shade_or_fog_with_a_note(bu
             assert all(s["dataset"] and s["url"] for s in note["searched"])
 
 
+def test_every_note_carries_a_listed_reason_and_its_sentence_as_result(built):
+    """docs/DATA.md notes.json and "Gap log": the reason is a code in data/gaps/reasons.json, and the one
+    searched entry's result is that code's sentence, read from data."""
+    reasons = json.loads((DATA / "gaps" / "reasons.json").read_text(encoding="utf-8"))["reasons"]
+    rows = _csv_rows()
+    by_lot = {f["properties"]["lot"]: f["properties"] for f in built["lots"]}
+    assert built["notes"]
+    for nid, note in built["notes"].items():
+        assert note["reason"] in reasons, nid
+        assert [s["result"] for s in note["searched"]] == [reasons[note["reason"]]], nid
+        p = by_lot[nid.split(":", 1)[1]]
+        lot_rows = [r for r in rows if r["GISID"] == p["lot"]]
+        if p["shade"] == "condo":
+            assert note["reason"] == today.NO_UNIT, nid
+        elif not lot_rows:
+            assert note["reason"] == today.NO_ROW, nid
+        else:
+            assert note["reason"] == today.NO_NAME, nid
+    assert any(n["reason"] == today.NO_ROW for n in built["notes"].values()), "the fixture holds a lot with no row"
+
+
+def test_fixture_reasons_match_the_gap_log(built):
+    """The fixture's sentences are the gap log's own, so the fixture build writes what make build writes."""
+    real = json.loads((FIX.parent.parent / "data" / "gaps" / "reasons.json").read_text(encoding="utf-8"))["reasons"]
+    fixture = json.loads((DATA / "gaps" / "reasons.json").read_text(encoding="utf-8"))["reasons"]
+    for code in (today.NO_ROW, today.NO_NAME, today.NO_UNIT):
+        assert fixture[code] == real[code], code
+
+
+def test_build_stops_without_reasons_json(tmp_path):
+    data = tmp_path / "data"
+    for name in ("manifest", "city", "areas"):
+        (data / name).mkdir(parents=True)
+        for p in (DATA / name).iterdir():
+            (data / name / p.name).write_bytes(p.read_bytes())
+    with pytest.raises(SystemExit, match="reasons.json"):
+        today.build(data, STORE, tmp_path / "out")
+
+
 def test_every_owner_record_has_its_sources(built):
     for oid, rec in built["owners"].items():
         assert oid == f"today:{rec['name']}" and rec["era"] == "today"
@@ -116,8 +168,9 @@ def test_every_unit_of_a_condominium_is_listed(built):
     by_lot = {f["properties"]["lot"]: f["properties"] for f in built["lots"]}
     for lot in condo_lots:
         assert by_lot[lot]["shade"] == "condo"
-        expected = sorted((r["Unit"], r["Owner_Name"], r["Owner_CoOwnerName"] or None) for r in rows
-                          if r["GISID"] == lot and r["Unit"] and r["PropertyClass"] not in classes)
+        expected = sorted((r["Unit"], r["Owner_Name"], _shown(r["Owner_CoOwnerName"])) for r in rows
+                          if r["GISID"] == lot and r["Unit"] and r["PropertyClass"] not in classes
+                          and _shown(r["Owner_Name"]))
         units = built["sources"][by_lot[lot]["source"]]["units"]
         assert expected and sorted((u["unit"], u["name"], u["co_owner"]) for u in units) == expected
         for u in units:
@@ -132,7 +185,7 @@ def test_a_parcel_with_several_owners_lists_them_all(built):
     by_lot = {f["properties"]["lot"]: f["properties"] for f in built["lots"]}
     several = 0
     for lot in {r["GISID"] for r in rows} - {r["GISID"] for r in rows if r["PropertyClass"] in classes}:
-        names = {r["Owner_Name"] for r in rows if r["GISID"] == lot}
+        names = {r["Owner_Name"] for r in rows if r["GISID"] == lot and _shown(r["Owner_Name"])}
         assert {built["owners"][o]["name"] for o in by_lot[lot]["owners"]} == names
         several += len(names) > 1
     assert several >= 1, "the fixture holds a parcel with several owners"
@@ -147,6 +200,66 @@ def test_placeholder_owner_text_never_appears_in_built_output(built):
         assert text in fixture_text, "the fixture must hold the placeholder for this test to mean anything"
         for p in files:
             assert text not in p.read_text(encoding="utf-8"), p
+
+
+def _values(obj, key, out):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k == key and isinstance(v, str):
+                out.append(v)
+            _values(v, key, out)
+    elif isinstance(obj, list):
+        for v in obj:
+            _values(v, key, out)
+    return out
+
+
+def test_a_mailing_contact_is_never_shown_as_a_co_owner(built):
+    """C/O, ATTN and % co-owner values (data/city/mailing-contacts.json) are mailing contacts, not owners."""
+    rows = _csv_rows()
+    contacts = {r["Owner_CoOwnerName"] for r in rows if _is_mailing(r["Owner_CoOwnerName"])}
+    assert contacts, "the fixture must hold a mailing-contact co-owner for this test to mean anything"
+    kept = [r["Owner_CoOwnerName"] for r in rows if _shown(r["Owner_CoOwnerName"])]
+    files = [p for p in built["dir"].rglob("*") if p.is_file()]
+    shown = []
+    for p in files:
+        obj = json.loads(p.read_text(encoding="utf-8"))
+        shown += _values(obj, "co_owner", []) + _values(obj, "name", [])
+    assert shown and not [v for v in shown if _is_mailing(v)]
+    text = "\n".join(p.read_text(encoding="utf-8") for p in files)
+    for c in contacts:
+        assert c not in text, c
+    assert set(_values(built["sources"], "co_owner", [])) <= set(kept)
+
+
+def test_an_owner_field_holding_a_mailing_contact_is_read_as_empty():
+    """A lot whose only owner field is a mailing contact is fog with a note; such a unit owner is not listed."""
+    classes = _condo_classes()
+    rows = _csv_rows()
+    prop = _row("city-property-fy", ".csv")
+    prefixes = tuple(p.casefold() for p in _mailing_prefixes())
+    condo_lots = {r["GISID"] for r in rows if r["PropertyClass"] in classes}
+    lot = next(r["GISID"] for r in rows if r["GISID"] not in condo_lots and r["Owner_Name"])
+    for prefix in _mailing_prefixes():
+        era = today._Era(prop, 2027, today._reasons(DATA), prefixes)
+        changed = [dict(r, Owner_Name=f"{prefix} {r['Owner_Name']}") for r in rows if r["GISID"] == lot]
+        p = era.lot(lot, changed, classes)
+        assert p["shade"] == "fog" and p["owner"] is None and p["owners"] == [], prefix
+        assert "mailing contact" in era.notes[p["note"]]["text"]
+        assert era.notes[p["note"]]["reason"] == today.NO_NAME
+        assert not era.owners
+
+    condo = sorted(condo_lots)[0]
+    era = today._Era(prop, 2027, today._reasons(DATA), prefixes)
+    units =[r for r in rows if r["GISID"] == condo and r["Unit"] and r["PropertyClass"] not in classes]
+    first = units[0]["PID"]
+    changed = [dict(r, Owner_Name=f"{_mailing_prefixes()[0]} {r['Owner_Name']}") if r["PID"] == first else r
+               for r in rows if r["GISID"] == condo]
+    p = era.lot(condo, changed, classes)
+    listed = era.sources[p["source"]]["units"]
+    assert len(listed) == len(units) - 1
+    assert not [u for u in listed if _is_mailing(u["name"])]
+    assert not [o for o in era.owners.values() if _is_mailing(o["name"])]
 
 
 def _keys(obj, out):
