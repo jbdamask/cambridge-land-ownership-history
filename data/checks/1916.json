@@ -468,7 +468,45 @@
       "checker": "e-cambridge-land-ownership-history-s9k",
       "date": "2026-12-07",
       "note": "name: raw 4.5x upright zoom reads 'Agnes J. Donaldson'. line: Hawthorn St, strip line, 0080 line, Mt Auburn St; 2,496 vs 2,208"
+    },
+    {
+      "lot": "1916-p22-0068",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-s9k-2",
+      "date": "2026-12-07",
+      "note": "name: r2 crop turned upright (5x) reads 'Hrs. Rich. Baldwin' and now holds all of 'Rich.'; master TIF zoom 14x at 5385-5440 x 1915-1975 shows a round dot apart from the h's exit stroke, just past the lot line at about (5406,1935): the period. 'Hrs.' as printed, as on the other 1916 Hrs. lots. line: vertices unchanged since reading 1's pass (git diff 61277f601..ce86e52 of lots.geojson changes only crop boxes); page shows Hilliard St edge, the 0067 and 0069 lines and the back line on drawn lines"
+    },
+    {
+      "lot": "1916-p22-0076",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-s9k-2",
+      "date": "2026-12-07",
+      "note": "name: r2 crop upright (5x) and master TIF zooms (9x at 4365-4445 x 2045-2145; 7x at 4335-4425 x 1950-2080) read 'Hrs. Wm B. Holt': the raised m stands over a short level dash, no dot, so no period (DATA.md 'Names as printed'; lead's decision on this bead). The mark after B is a dot sitting on a corner of the house outline at about (4390,2028); the tail below it is the outline's step, so 'B.'. line: vertices unchanged since reading 1's pass (lots.geojson diff 61277f601..ce86e52 changes only crop boxes)"
+    },
+    {
+      "lot": "1916-p22-0077",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-s9k-2",
+      "date": "2026-12-07",
+      "note": "name: same name and crop as 0076, which crosses the drawn split line: 'Hrs. Wm B. Holt' (raised m over a dash, no dot; dot after B on the house outline corner), master TIF zooms as for 0076. line: vertices unchanged since reading 1's pass"
+    },
+    {
+      "lot": "1916-p22-0074",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-s9k-2",
+      "date": "2026-12-07",
+      "note": "name: r2 crop upright (5x) reads 'Geo. E. Hen', then letters crossed by the X-marked building, then a bowl and an n arch whose flourish runs past the lot line: 'an'; the crop now holds the n and flourish. Checker confirms the image does not settle the hidden count (DATA.md [...] rule): on master TIF zooms (9x at 5515-5580 x 2060-2170, 15x at 5510-5552 x 2095-2160) and an ink-contrast view, the building's left edge is collinear with a letter stem and both X diagonals pass through an ascender and a bowl, so the ~43 sheet px between Hen's n and the final a parse as 3 to 5 letters (Hen's letters are 6-9 px wide); no single count is shown. 'Geo. E.' periods clear. line: vertices unchanged since reading 1's pass (lots.geojson diff 61277f601..ce86e52 changes only crop boxes)"
     }
   ],
-  "areas_done": []
+  "areas_done": [
+    "area-1"
+  ]
 }
