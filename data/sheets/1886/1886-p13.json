@@ -1,0 +1,178 @@
+{
+  "sheet": "1886-p13",
+  "era": "1886",
+  "image": {
+    "width": 8796,
+    "height": 5518,
+    "sha256": "adf3e57010cc84c0f8f37a6c6582e1cc5a17171a5157a5c281844091d60d9fca"
+  },
+  "control_points": [
+    {
+      "px": 4755,
+      "py": 1100,
+      "x": 231919.629,
+      "y": 902664.646,
+      "intersection": "Broadway & Ware St",
+      "residual_m": 5.649
+    },
+    {
+      "px": 4893,
+      "py": 3271,
+      "x": 231839.363,
+      "y": 902442.855,
+      "intersection": "Harvard St & Ware St",
+      "residual_m": 3.016
+    },
+    {
+      "px": 6102,
+      "py": 1155,
+      "x": 232052.345,
+      "y": 902594.475,
+      "intersection": "Broadway & Trowbridge St",
+      "residual_m": 2.006
+    },
+    {
+      "px": 6075,
+      "py": 3134,
+      "x": 231956.94,
+      "y": 902400.497,
+      "intersection": "Harvard St & Trowbridge St",
+      "residual_m": 4.696
+    },
+    {
+      "px": 7064,
+      "py": 1182,
+      "x": 232143.795,
+      "y": 902545.585,
+      "intersection": "Broadway & Ellery St",
+      "residual_m": 2.635
+    },
+    {
+      "px": 7064,
+      "py": 3079,
+      "x": 232055.217,
+      "y": 902365.067,
+      "intersection": "Harvard St & Ellery St",
+      "residual_m": 1.869
+    },
+    {
+      "px": 7999,
+      "py": 1210,
+      "x": 232235.537,
+      "y": 902497.884,
+      "intersection": "Broadway & Dana St",
+      "residual_m": 6.589
+    },
+    {
+      "px": 8026,
+      "py": 2996,
+      "x": 232153.494,
+      "y": 902329.634,
+      "intersection": "Harvard St & Dana St",
+      "residual_m": 2.243
+    },
+    {
+      "px": 1237,
+      "py": 4909,
+      "x": 231415.678,
+      "y": 902455.425,
+      "intersection": "Mt Auburn St & Holyoke St",
+      "residual_m": 2.083
+    },
+    {
+      "px": 1897,
+      "py": 4909,
+      "x": 231491.092,
+      "y": 902425.932,
+      "intersection": "Mt Auburn St & Linden St",
+      "residual_m": 10.577
+    },
+    {
+      "px": 4316,
+      "py": 3354,
+      "x": 231772.956,
+      "y": 902466.706,
+      "intersection": "Harvard St & Prescott St",
+      "residual_m": 8.816
+    },
+    {
+      "px": 6047,
+      "py": 4783,
+      "x": 231881.526,
+      "y": 902249.273,
+      "intersection": "Trowbridge St & Massachusetts Ave",
+      "residual_m": 3.047
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.09571995364776249,
+      -0.044617051275107636,
+      231517.96361897886,
+      -0.04614425191265747,
+      -0.09628980076514883,
+      902986.4427237019
+    ],
+    "to_pixel": [
+      8.5359446114879,
+      -3.95170631859359,
+      1592116.9362919426,
+      -4.091484119312789,
+      -8.486753665328807,
+      8610676.459410312
+    ]
+  },
+  "residual_m": 5.237,
+  "neatline_px": [
+    [
+      685,
+      425
+    ],
+    [
+      8300,
+      425
+    ],
+    [
+      8300,
+      5095
+    ],
+    [
+      685,
+      5095
+    ],
+    [
+      685,
+      425
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1167409,
+          42.3760917
+        ],
+        [
+          -71.1192952,
+          42.3720519
+        ],
+        [
+          -71.1104649,
+          42.3688588
+        ],
+        [
+          -71.1079102,
+          42.3728985
+        ],
+        [
+          -71.1167409,
+          42.3760917
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-n11",
+  "placed_at": "2026-12-07"
+}

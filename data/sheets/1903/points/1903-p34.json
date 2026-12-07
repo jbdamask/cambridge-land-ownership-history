@@ -1,0 +1,65 @@
+{
+  "sheet": "1903-p34",
+  "era": "1903",
+  "image": {
+    "width": 9009,
+    "height": 5827,
+    "sha256": "fd75a2f957573d6721fab15a44d6dad7acdc8977a861bd131a77680c3a57abad"
+  },
+  "control_points": [
+    {
+      "px": 6664,
+      "py": 1614,
+      "x": 229672.532,
+      "y": 902777.767,
+      "intersection": "Coolidge Ave & Mt Auburn St",
+      "residual_m": 2.677
+    },
+    {
+      "px": 6640,
+      "py": 2420,
+      "x": 229807.925,
+      "y": 902758.369,
+      "intersection": "Mt Auburn St & Fresh Pond Pkwy",
+      "residual_m": 2.027
+    },
+    {
+      "px": 7830,
+      "py": 2640,
+      "x": 229870.372,
+      "y": 902987.086,
+      "intersection": "Brattle St & Elmwood Ave",
+      "residual_m": 0.797
+    },
+    {
+      "px": 7340,
+      "py": 1050,
+      "x": 229586.53,
+      "y": 902912.166,
+      "intersection": "Fresh Pond Pkwy & Brattle St",
+      "residual_m": 1.447
+    }
+  ],
+  "neatline_px": [
+    [
+      978,
+      399
+    ],
+    [
+      8301,
+      399
+    ],
+    [
+      8301,
+      5386
+    ],
+    [
+      978,
+      5386
+    ],
+    [
+      978,
+      399
+    ]
+  ]
+}

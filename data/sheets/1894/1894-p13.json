@@ -1,0 +1,138 @@
+{
+  "sheet": "1894-p13",
+  "era": "1894",
+  "image": {
+    "width": 8176,
+    "height": 5221,
+    "sha256": "df3a4d4833c2a54100d372ac17d6b88c946b748b042dcec35fee2769bc7cebd9"
+  },
+  "control_points": [
+    {
+      "px": 4060,
+      "py": 2730,
+      "x": 231804.924,
+      "y": 901625.666,
+      "intersection": "Western Ave & Putnam Ave",
+      "residual_m": 2.526
+    },
+    {
+      "px": 6032,
+      "py": 2432,
+      "x": 231834.614,
+      "y": 901378.442,
+      "intersection": "River St & Putnam Ave",
+      "residual_m": 1.869
+    },
+    {
+      "px": 4166,
+      "py": 3307,
+      "x": 231728.617,
+      "y": 901616.464,
+      "intersection": "Western Ave & Blackstone St",
+      "residual_m": 3.598
+    },
+    {
+      "px": 1153,
+      "py": 3321,
+      "x": 231735.743,
+      "y": 901987.599,
+      "intersection": "Flagg St & Banks St",
+      "residual_m": 0.885
+    },
+    {
+      "px": 3784,
+      "py": 617,
+      "x": 232061.749,
+      "y": 901656.25,
+      "intersection": "Western Ave & Howard St",
+      "residual_m": 1.68
+    },
+    {
+      "px": 955,
+      "py": 2545,
+      "x": 231833.425,
+      "y": 902009.864,
+      "intersection": "Kinnaird St & Putnam Ave",
+      "residual_m": 1.257
+    },
+    {
+      "px": 3982,
+      "py": 2177,
+      "x": 231871.629,
+      "y": 901633.682,
+      "intersection": "Western Ave & Hews St",
+      "residual_m": 1.113
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      -0.0023678045450079947,
+      -0.12304317296305621,
+      232147.92105270922,
+      -0.12412342303147705,
+      0.002285082625776773,
+      902123.4531806143
+    ],
+    "to_pixel": [
+      -0.15046084409236438,
+      -8.05341154427777,
+      7300100.426197409,
+      -8.122510752868685,
+      0.15490405312402006,
+      1745881.9417648497
+    ]
+  },
+  "residual_m": 2.044,
+  "neatline_px": [
+    [
+      616,
+      390
+    ],
+    [
+      7547,
+      390
+    ],
+    [
+      7547,
+      4843
+    ],
+    [
+      616,
+      4843
+    ],
+    [
+      616,
+      390
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1103063,
+          42.3682734
+        ],
+        [
+          -71.1169576,
+          42.3683874
+        ],
+        [
+          -71.1172037,
+          42.360643
+        ],
+        [
+          -71.1105532,
+          42.3605291
+        ],
+        [
+          -71.1103063,
+          42.3682734
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-btu",
+  "placed_at": "2026-12-07"
+}

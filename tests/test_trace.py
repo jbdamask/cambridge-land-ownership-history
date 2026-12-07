@@ -162,6 +162,43 @@ def test_no_name_and_name_point(tree):
     assert pts[0]["geometry"]["type"] == "Point" and (data.parent / q["crop"]).is_file()
 
 
+def test_re_place_follows_a_new_placement_with_panels(tree, capsys):
+    data, run = tree
+    lot = extracted(data, run)[0]["properties"]["lot"]
+    assert run("reader-r", "name-point", SHEET, "700,480", "Sample C", "--box", "680", "470", "760", "495") == 0
+    assert run(None, "re-place", ERA, "--check") == 0  # as traced: where the placement puts it
+    before = {f["properties"].get("lot") or f["properties"]["id"]: shape(f["geometry"]) for f in lots(data)}
+
+    # the sheet placed again: its right part (x >= 400) is now a panel 20 pixels off
+    pl_path = data / "sheets" / ERA / f"{SHEET}.json"
+    pl = json.loads(pl_path.read_text())
+    w, h = pl["image"]["width"], pl["image"]["height"]
+    pl["panels"] = [{"id": "left", "ring_px": [[0, 0], [400, 0], [400, h], [0, h], [0, 0]], "offset_px": [0, 0]},
+                    {"id": "right", "ring_px": [[400, 0], [w, 0], [w, h], [400, h], [400, 0]], "offset_px": [-20, 0]}]
+    pl_path.write_text(json.dumps(pl))
+    capsys.readouterr()
+    assert run(None, "re-place", ERA, "--check") == 1
+    assert run(None, "re-place", ERA, "--sheet", SHEET) == 0
+    assert "moved" in capsys.readouterr().out
+    assert run(None, "re-place", ERA, "--check") == 0
+    fitted = F.from_json(pl)
+    after = {f["properties"].get("lot") or f["properties"]["id"]: f for f in lots(data)}
+    pt = after[f"{SHEET}-n0001"]
+    x, y = fitted.pixel_to_map(700, 480)
+    assert np.allclose(pt["geometry"]["coordinates"], F.to_wgs84(float(x), float(y)), atol=1e-6)
+    assert not shape(pt["geometry"]).equals_exact(before[f"{SHEET}-n0001"], 1e-7)  # 20 px moved it
+    assert shape(after[lot]["geometry"]).is_valid
+
+
+def test_committed_lots_sit_where_their_sheets_placements_put_them():
+    """A sheet placed again (georef fit, panels) must be followed by trace re-place, so no committed
+    lot keeps the map geometry of an earlier placement."""
+    data = Path(__file__).resolve().parents[1] / "data"
+    eras = sorted(p.name for p in (data / "transcription").iterdir() if (p / "lots.geojson").is_file())
+    for era in eras:
+        assert main(["re-place", era, "--check", "--data", str(data)]) == 0, era
+
+
 def test_crops_check_matches_byte_for_byte_and_skips_without_a_store(tree, tmp_path, capsys):
     data, run = tree
     lot = extracted(data, run)[0]["properties"]["lot"]
@@ -231,6 +268,83 @@ def test_every_reading_is_kept_and_earlier_crops_are_cut_again(tree, capsys):
     (data / "transcription" / ERA / "lots.geojson").write_text(json.dumps(fc))
     assert run(None, "crops", "--check") == 1
     assert "reading 4: not in" in capsys.readouterr().out
+
+
+KEY = "1901-key"
+
+
+@pytest.fixture
+def key_tree(tree):
+    """The fixture edition with a key page, 1901-key (kind key), saved as a second copy of the scan: an
+    atlas that prints owners in a key list, as the 1900 Stadly atlas does."""
+    data, run = tree
+    ed_path = data / "atlas" / "editions.json"
+    ed = json.loads(ed_path.read_text())
+    ed["editions"][0]["sheets"].append({"sheet": KEY, "plate": None, "kind": "key",
+                                        "title": "Names of property owners plate No. 1",
+                                        "image_url": "https://example.org/key.png",
+                                        "catalog_url": "https://example.org/key"})
+    ed_path.write_text(json.dumps(ed))
+    man = data / "manifest" / "atlas-1901.jsonl"
+    row = json.loads(man.read_text().splitlines()[0])
+    row.update(url="https://example.org/key.png", sheet=KEY, title="Names of property owners plate No. 1")
+    man.write_text(man.read_text() + json.dumps(row) + "\n")
+    return data, run
+
+
+def test_a_name_from_a_key_page_keeps_both_crops_and_crops_check_cuts_both(key_tree, capsys):
+    data, run = key_tree
+    lot = extracted(data, run)[0]["properties"]["lot"]
+    run("tracer-t", "keep", lot)
+    name = ("reader-r", "name", lot, "Testowner K", "--box", "140", "240", "260", "270")
+    # the key page must be a key page of this edition, its box inside it, and both flags given together
+    assert "go together" in refused(run, *name[1:], "--key", KEY, who="reader-r")
+    assert "not a key page" in refused(run, *name[1:], "--key", SHEET, "--key-box", "0", "0", "10", "10",
+                                       who="reader-r")
+    assert "inside" in refused(run, *name[1:], "--key", KEY, "--key-box", "0", "0", "99999", "10", who="reader-r")
+    assert run(*name, "--key", KEY, "--key-box", "600", "100", "700", "130") == 0
+
+    p = next(f for f in lots(data) if f["properties"]["lot"] == lot)["properties"]
+    assert p["name"] == "Testowner K" and p["sheet"] == SHEET and p["crop_box_px"] == [140, 240, 260, 270]
+    key_rel = f"data/transcription/{ERA}/crops/{lot}-r1-key.png"
+    assert p["key"] == {"sheet": KEY, "crop": key_rel, "crop_box_px": [600, 100, 700, 130]}
+    [r] = readings(data)
+    assert r["sheet"] == SHEET and r["key"] == p["key"]
+    scan = np.asarray(Image.open(SCAN).convert("RGB"))
+    assert (np.asarray(Image.open(data.parent / key_rel)) == scan[100:130, 600:700]).all()
+    assert (np.asarray(Image.open(data.parent / p["crop"])) == scan[240:270, 140:260]).all()
+
+    # crops --check cuts the key row's crop again from the key page, byte for byte
+    capsys.readouterr()
+    assert run(None, "crops", "--check") == 0
+    assert "2 crops cut again" in capsys.readouterr().out
+    key_png = data.parent / key_rel
+    good = key_png.read_bytes()
+    im = Image.open(key_png).convert("RGB")
+    im.putpixel((0, 0), tuple(255 - v for v in im.getpixel((0, 0))))
+    im.save(key_png)
+    assert run(None, "crops", "--check") == 1
+    assert f"{lot}-r1-key.png: differs" in capsys.readouterr().out
+    assert run(None, "crops") == 0 and key_png.read_bytes() == good
+
+    # the checker's page shows both crops and names the key page
+    assert run(None, "page", "--era", ERA) == 0
+    index = (data.parent / "out" / "trace" / ERA / "index.html").read_text()
+    assert f"{lot}-r1.png" in index and f"{lot}-r1-key.png" in index and f"key list {KEY}" in index
+
+    # a later reading from the plate alone, or no-name, drops the key; the earlier key crop is still cut again
+    run("reader-s", "no-name", lot)
+    p = next(f for f in lots(data) if f["properties"]["lot"] == lot)["properties"]
+    assert "key" not in p and "key" not in readings(data)[-1]
+    assert run(None, "crops", "--check") == 0
+    # lots.geojson out of step with its reading's key is a difference
+    run("reader-s", "name", *name[2:], "--key", KEY, "--key-box", "600", "100", "700", "130")
+    fc = json.loads((data / "transcription" / ERA / "lots.geojson").read_text())
+    next(f for f in fc["features"] if f["properties"].get("lot") == lot)["properties"]["key"]["sheet"] = SHEET
+    (data / "transcription" / ERA / "lots.geojson").write_text(json.dumps(fc))
+    capsys.readouterr()
+    assert run(None, "crops", "--check") == 1
+    assert "disagree" in capsys.readouterr().out
 
 
 # ---- checking ----------------------------------------------------------------------------------

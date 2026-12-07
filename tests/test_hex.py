@@ -79,6 +79,22 @@ def test_every_era_has_tiles_whose_winner_is_an_owner_of_that_era_or_a_shade(out
                 assert t["owner"] is None and t["color_index"] is None
 
 
+def test_the_deed_eras_and_the_2014_and_2020_eras_have_hex_tiles_like_the_others(out):
+    """The tests above run over every built era; the fixture's eras include deed eras and past city eras."""
+    kinds = {e["era"]: e["kind"] for e in _load(out / "eras.json")["eras"]}
+    built = set(_eras(out))
+    deed = [e for e in built if kinds[e] == "deed"]
+    assert deed and {"2014", "2020", "today"} <= built
+    for era in deed:
+        shades = {t["shade"] for t in _load(out / "eras" / era / "hex.json").values()}
+        # a deed era draws its traced lines in their owners' colors, and the rest "not yet transcribed"
+        assert "not_yet_transcribed" in shades, era
+    assert any(t["shade"] == "owner" for era in deed for t in _load(out / "eras" / era / "hex.json").values())
+    for era in ("2014", "2020"):
+        shades = {t["shade"] for t in _load(out / "eras" / era / "hex.json").values()}
+        assert {"owner", "condo"} <= shades, era
+
+
 def _key(p):
     return (p["shade"], p["owner"] if p["shade"] == "owner" else None)
 
@@ -115,6 +131,55 @@ def test_an_owner_s_lots_add_up_in_a_tile():
     geoms = np.array([sq(0, 4), sq(4, 6.5), sq(6.5, 8.5), sq(8.5, 10)], dtype=object)
     got = H.majority([("0,0", tile)], feats, geoms)["0,0"]
     assert got == {"shade": "owner", "owner": "e:B", "color_index": 5, "share": 0.45}
+
+
+FILLED_KEYS = {"owner", "not_yet_transcribed", "fog"}
+FILLED_SHADES = {"owner": {"owner", "condo"}, "not_yet_transcribed": {"not_yet_transcribed"}, "fog": {"fog"}}
+
+
+def test_each_era_carries_its_three_filled_shares_summing_to_one(out):
+    """docs/DATA.md "eras.json" `filled`: by area, inside the city outline, of the ground the era draws."""
+    city = _city(out)
+    eras = _load(out / "eras.json")["eras"]
+    assert {e["kind"] for e in eras} == {"atlas", "deed", "city"}
+    for e in eras:
+        f = e["filled"]
+        if not (out / "eras" / e["era"]).is_dir():
+            assert f is None, e["era"]
+            continue
+        assert set(f) == FILLED_KEYS, e["era"]
+        assert all(0 <= v <= 1 for v in f.values()), (e["era"], f)
+        assert sum(f.values()) == pytest.approx(1, abs=1e-5), (e["era"], f)
+        # each share against each shade's own area, counted here feature by feature
+        feats = _load(out / "eras" / e["era"] / "lots.geojson")["features"]
+        geoms = geo.to_map([shape(x["geometry"]) for x in feats])
+        area = {k: sum(g.intersection(city).area for x, g in zip(feats, geoms)
+                       if x["properties"]["kind"] in ("lot", "ground") and x["properties"]["shade"] in shades)
+                for k, shades in FILLED_SHADES.items()}
+        drawn = shapely.union_all([g for x, g in zip(feats, geoms) if x["properties"]["kind"] != "name_point"])
+        total = drawn.intersection(city).area
+        for k in FILLED_KEYS:
+            # a feature that overlaps another is counted once in `filled`, so `filled` is at most the plain sum
+            assert f[k] <= area[k] / total + 1e-5, (e["era"], k)
+            assert (f[k] > 0) == (area[k] > 0), (e["era"], k)
+    kinds = {e["era"]: e for e in eras}
+    assert kinds["today"]["filled"]["owner"] > 0.5 and kinds["today"]["filled"]["not_yet_transcribed"] == 0
+    assert any(e["kind"] == "atlas" and 0 < e["filled"]["owner"] < 0.01 for e in eras), \
+        "the fixture shows a few atlas lots, a share well under 1% that still reads above 0"
+
+
+def test_filled_counts_ground_two_features_cover_once_under_owners_first():
+    city = Polygon([(0, 0), (10, 0), (10, 10), (0, 10)])
+    sq = lambda x0, x1: Polygon([(x0, 0), (x1, 0), (x1, 10), (x0, 10)])  # noqa: E731
+    feats = [{"properties": {"kind": "lot", "shade": "owner"}},
+             {"properties": {"kind": "lot", "shade": "condo"}},
+             {"properties": {"kind": "ground", "shade": "not_yet_transcribed"}},
+             {"properties": {"kind": "ground", "shade": "fog"}},
+             {"properties": {"kind": "name_point", "shade": "owner"}}]
+    # owner 0-3, condo 3-4, "not yet transcribed" 2-6 (2-4 under the lots), fog 6-12 (10-12 outside the city)
+    geoms = np.array([sq(0, 3), sq(3, 4), sq(2, 6), sq(6, 12), shapely.Point(8, 5)], dtype=object)
+    assert H.filled(city, feats, geoms) == {"owner": 0.4, "not_yet_transcribed": 0.2, "fog": 0.4}
+    assert H.filled(city, feats[4:], geoms[4:]) is None
 
 
 def test_color_indexes_are_in_the_palette_and_neighbors_differ(out):

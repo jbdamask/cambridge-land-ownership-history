@@ -2,8 +2,13 @@
 // transcribed areas. Everything it draws comes from build/ (docs/DATA.md "Built files"); every color and
 // texture comes from web/theme.css. No basemap and no tiles from anywhere else.
 //
+// An era's hex.json is small and is all city zoom needs, so its hex tiles are drawn as soon as it arrives;
+// its lots.geojson (megabytes on real data) is asked for after hex.json and drawn when it arrives. Until
+// then lot zoom shows no lot lines and the lot hooks below see no lots; settled() waits for them.
+//
 // Hooks for the other modules, so they never edit this file or index.html:
-//   init(app)                  creates the map in #map, fits the whole city outline and shows app.state's era
+//   init(app)                  creates the map in #map, fits the whole city outline and shows app.state's era;
+//                              resolves once that era's hex tiles are drawn (its lots may still be loading)
 //   setEra(era)                sets the era on show; resolves once its lots and tiles are drawn
 //   highlightLots(ids)         outlines the lots of the era on show whose `lot` is in ids, at every zoom;
 //                              [] clears; returns their bbox [w, s, e, n] or null
@@ -17,6 +22,8 @@
 //   view() / moveTo(view)      the map's {center: [lon, lat], zoom}; moveTo jumps there without animation
 //   lotsOf(era)                resolves to that era's built lots FeatureCollection (empty when not built)
 //   settled()                  resolves when the era on show is drawn and the map is idle
+//   reload()                   a new build landed (live.js): fetches the built files again and redraws the
+//                              era on show in place; the view, the era, the highlights and the territory stay
 //   LOT_ZOOM                   the zoom level at and above which lot lines replace hex tiles
 //   map()                      the MapLibre map, for tests
 
@@ -32,12 +39,14 @@ let app = null;
 let mapObj = null;
 let grid = EMPTY;
 let gridIndex = null;
-const eras = new Map(); // era id -> Promise of {era, built, lots, boxes, hex, borders}
-let current = null; // the drawn era's data
-let showing = null; // {era, promise}
+const eras = new Map(); // era id -> {hex: Promise of {hex, borders}, lots: Promise of {built, lots, boxes}}
+let current = null; // the drawn era: {era, lots, boxes}; lots is empty until its lots.geojson is drawn
+let showing = null; // {era, tiles, promise}: tiles resolves when its hex tiles are drawn, promise when all is
 let highlightIds = [];
 let territoryOwner = null;
 const clickHandlers = [];
+const areaMarkers = [];
+let generation = 0; // reload() adds one, so a draw begun on the build before it is dropped
 
 // ---------- theme ----------
 
@@ -233,21 +242,24 @@ function edgeFeature(coords, p) {
     properties: {hex: p.hex, owner: p.owner, color_index: p.color_index}};
 }
 
-export function lotsOf(era) {
+function eraData(era) {
   if (!eras.has(era)) {
-    eras.set(era, (async () => {
-      const base = `${app.build}eras/${encodeURIComponent(era)}/`;
-      const [lotsRaw, hex] = await Promise.all([fetchJSON(base + "lots.geojson"), fetchJSON(base + "hex.json")]);
-      const {lots, boxes} = prepareLots(lotsRaw);
-      const hexFC = hexFeatures(hex || {});
-      return {era, built: Boolean(lotsRaw), lots, boxes, hex: hexFC, borders: territoryEdges(hexFC)};
-    })());
+    const base = `${app.build}eras/${encodeURIComponent(era)}/`;
+    const hex = fetchJSON(base + "hex.json").then((raw) => {
+      const hexFC = hexFeatures(raw || {});
+      return {hex: hexFC, borders: territoryEdges(hexFC)};
+    });
+    // lots() asks for lots.geojson on its first call; show() calls it once the hex tiles are drawn, so the
+    // big file shares neither the connection nor the map's workers with them
+    let lots = null;
+    eras.set(era, {hex, lots: () => lots || (lots = fetchJSON(base + "lots.geojson").then((raw) => (
+      {built: Boolean(raw), ...prepareLots(raw)})))});
   }
-  return eras.get(era).then((d) => d.lots);
+  return eras.get(era);
 }
 
-function eraData(era) {
-  return lotsOf(era).then(() => eras.get(era));
+export function lotsOf(era) {
+  return eraData(era).lots().then((d) => d.lots);
 }
 
 // ---------- point in polygon ----------
@@ -378,6 +390,7 @@ function applyFilters() {
 
 function addAreaLabels() {
   // HTML labels, so no glyph server is needed; each sits above its area's northernmost corner
+  for (const m of areaMarkers.splice(0)) m.remove();
   for (const f of app.areas.features) {
     const rings = f.geometry.type === "Polygon" ? [f.geometry.coordinates[0]]
       : f.geometry.coordinates.map((p) => p[0]);
@@ -388,7 +401,7 @@ function addAreaLabels() {
     el.className = "area-label";
     el.dataset.area = f.properties.id;
     el.textContent = f.properties.label;
-    new maplibregl.Marker({element: el, anchor: "bottom", offset: [0, -4]}).setLngLat(top).addTo(mapObj);
+    areaMarkers.push(new maplibregl.Marker({element: el, anchor: "bottom", offset: [0, -4]}).setLngLat(top).addTo(mapObj));
   }
 }
 
@@ -463,25 +476,67 @@ export async function init(a) {
     mapObj.getCanvas().style.cursor = lotAt([e.lngLat.lng, e.lngLat.lat]) ? "pointer" : "";
   });
   app.state.on("era", ({value}) => show(value));
-  await show(app.state.get().era);
+  show(app.state.get().era);
+  await showing.tiles;
 }
 
-function show(era) {
+function show(era, inPlace = false) {
   if (showing && showing.era === era) return showing.promise;
+  const gen = generation;
+  // a later step, or a reload (a new build), wins
+  const stale = () => app.state.get().era !== era || gen !== generation;
+  const data = eraData(era);
+  const tiles = (async () => {
+    const h = await data.hex;
+    if (stale()) return false;
+    mapObj.getSource("hex").setData(h.hex);
+    mapObj.getSource("hex-borders").setData(h.borders);
+    if (!inPlace) {
+      // the last era's lot lines go now, so lot zoom never shows them under this era's banner; a reload
+      // of the same era keeps them until the new ones come
+      current = {era, lots: EMPTY, boxes: []};
+      mapObj.getSource("lots").setData(EMPTY);
+    }
+    applyFilters();
+    return true;
+  })();
   const promise = (async () => {
-    const d = await eraData(era);
-    if (app.state.get().era !== era) return; // a later step won
-    current = d;
+    if (!(await tiles)) return;
+    await idle();
+    if (stale()) return;
+    const d = await data.lots();
+    if (stale()) return;
+    current = {era, lots: d.lots, boxes: d.boxes};
     mapObj.getSource("lots").setData(d.lots);
-    mapObj.getSource("hex").setData(d.hex);
-    mapObj.getSource("hex-borders").setData(d.borders);
     applyFilters();
     document.body.dataset.eraBuilt = String(d.built);
     await idle();
     if (app.state.get().era === era) document.body.dataset.eraShown = era;
   })();
-  showing = {era, promise};
+  showing = {era, tiles, promise};
   return promise;
+}
+
+export async function reload() {
+  generation += 1;
+  eras.clear();
+  const [city, areas, gridFC] = await Promise.all([
+    fetchJSON(`${app.build}city.geojson`), fetchJSON(`${app.build}areas.geojson`), fetchJSON(`${app.build}hex/grid.geojson`)]);
+  if (city) {
+    app.city = city;
+    mapObj.getSource("city").setData(city);
+  }
+  if (areas) {
+    app.areas = areas;
+    mapObj.getSource("areas").setData(areas);
+    addAreaLabels();
+  }
+  if (gridFC) {
+    grid = gridFC;
+    gridIndex = null;
+  }
+  showing = null;
+  await show(app.state.get().era, true);
 }
 
 export function setEra(era) {
@@ -514,6 +569,7 @@ export function fitTo(bbox) {
 export async function showTerritory(era, owner) {
   territoryOwner = owner || null;
   if (era) await setEra(era);
+  else if (showing) await showing.promise; // the lots of the era on show, for the bbox
   applyFilters();
   if (!territoryOwner || !current) return null;
   const key = SEP + territoryOwner + SEP;

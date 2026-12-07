@@ -1,0 +1,105 @@
+{
+  "sheet": "1894-p16",
+  "era": "1894",
+  "image": {
+    "width": 8185,
+    "height": 5228,
+    "sha256": "387ce9dc81324e95ec03d106c0e06213944567cd62951c699049d55f29ac2291"
+  },
+  "control_points": [
+    {
+      "px": 2160,
+      "py": 491,
+      "x": 232381.716,
+      "y": 902420.687,
+      "intersection": "Broadway & Highland Ave",
+      "residual_m": 0.502
+    },
+    {
+      "px": 2160,
+      "py": 3432,
+      "x": 232704.85,
+      "y": 902250.459,
+      "intersection": "Broadway & Inman St",
+      "residual_m": 1.12
+    },
+    {
+      "px": 2160,
+      "py": 4861,
+      "x": 232862.707,
+      "y": 902167.324,
+      "intersection": "Broadway & Prospect St",
+      "residual_m": 1.309
+    },
+    {
+      "px": 1053,
+      "py": 3454,
+      "x": 232644.677,
+      "y": 902129.023,
+      "intersection": "Harvard St & Inman St",
+      "residual_m": 0.473
+    },
+    {
+      "px": 5462,
+      "py": 2318,
+      "x": 232770.962,
+      "y": 902675.235,
+      "intersection": "Cambridge St & Fayette St",
+      "residual_m": 1.075
+    },
+    {
+      "px": 5088,
+      "py": 4836,
+      "x": 233029.765,
+      "y": 902488.578,
+      "intersection": "Hampshire St & Prospect St",
+      "residual_m": 1.25
+    },
+    {
+      "px": 2135,
+      "py": 4123,
+      "x": 232781.947,
+      "y": 902209.682,
+      "intersection": "Broadway & Amory St",
+      "residual_m": 1.995
+    },
+    {
+      "px": 998,
+      "py": 1848,
+      "x": 232464.948,
+      "y": 902214.928,
+      "intersection": "Harvard St & Lee St",
+      "residual_m": 0.583
+    },
+    {
+      "px": 2162,
+      "py": 2066,
+      "x": 232555.605,
+      "y": 902329.039,
+      "intersection": "Broadway & Fayette St",
+      "residual_m": 0.752
+    }
+  ],
+  "neatline_px": [
+    [
+      649,
+      390
+    ],
+    [
+      7525,
+      390
+    ],
+    [
+      7525,
+      4880
+    ],
+    [
+      649,
+      4880
+    ],
+    [
+      649,
+      390
+    ]
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "sheet": "1894-p25",
+  "era": "1894",
+  "image": {
+    "width": 8164,
+    "height": 5223,
+    "sha256": "bd65550d3d14fdb61e2986eb5838ac97fa9763a63e70f1f2c280027aa946b2c1"
+  },
+  "control_points": [
+    {
+      "px": 825,
+      "py": 4008,
+      "x": 230889.854,
+      "y": 903666.014,
+      "intersection": "Raymond St & Linnaean St",
+      "residual_m": 2.601
+    },
+    {
+      "px": 811,
+      "py": 1178,
+      "x": 230746.449,
+      "y": 903989.346,
+      "intersection": "Raymond St & Bellevue Ave",
+      "residual_m": 1.252
+    },
+    {
+      "px": 6906,
+      "py": 4505,
+      "x": 231609.458,
+      "y": 903923.433,
+      "intersection": "Forest St & Oxford St",
+      "residual_m": 4.316
+    },
+    {
+      "px": 1773,
+      "py": 1178,
+      "x": 230855.71,
+      "y": 904039.821,
+      "intersection": "Avon Hill St & Bellevue Ave",
+      "residual_m": 2.89
+    },
+    {
+      "px": 2759,
+      "py": 1938,
+      "x": 231005.55,
+      "y": 904001.422,
+      "intersection": "Washington Ave & Arlington St",
+      "residual_m": 2.067
+    },
+    {
+      "px": 3512,
+      "py": 2640,
+      "x": 231126.489,
+      "y": 903958.369,
+      "intersection": "Agassiz St & Lancaster St",
+      "residual_m": 2.599
+    },
+    {
+      "px": 2757,
+      "py": 3723,
+      "x": 231096.503,
+      "y": 903797.249,
+      "intersection": "Linnaean St & Washington Ave",
+      "residual_m": 1.042
+    },
+    {
+      "px": 6667,
+      "py": 2865,
+      "x": 231505.344,
+      "y": 904094.353,
+      "intersection": "Frost St & Roseland St",
+      "residual_m": 2.651
+    },
+    {
+      "px": 5571,
+      "py": 2475,
+      "x": 231355.702,
+      "y": 904077.726,
+      "intersection": "Massachusetts Ave & Arlington St",
+      "residual_m": 4.986
+    },
+    {
+      "px": 5623,
+      "py": 2322,
+      "x": 231358.177,
+      "y": 904104.747,
+      "intersection": "Massachusetts Ave & Roseland St",
+      "residual_m": 3.335
+    },
+    {
+      "px": 5835,
+      "py": 1835,
+      "x": 231356.989,
+      "y": 904165.414,
+      "intersection": "Massachusetts Ave & Mt Vernon St",
+      "residual_m": 3.169
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.1149532699835474,
+      0.049646277045511666,
+      230594.1401262831,
+      0.050703850679248666,
+      -0.11348453080307089,
+      904080.810183195
+    ],
+    "to_pixel": [
+      7.291948529108273,
+      3.1892369070719124,
+      -4564808.48470872,
+      3.257308892808254,
+      -7.383640331370519,
+      5924291.8899702085
+    ]
+  },
+  "residual_m": 3.022,
+  "neatline_px": [
+    [
+      689,
+      400
+    ],
+    [
+      7613,
+      400
+    ],
+    [
+      7627,
+      4800
+    ],
+    [
+      707,
+      4832
+    ],
+    [
+      689,
+      400
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1272596,
+          42.3865375
+        ],
+        [
+          -71.1245893,
+          42.382009
+        ],
+        [
+          -71.1149296,
+          42.3851686
+        ],
+        [
+          -71.1175747,
+          42.3896664
+        ],
+        [
+          -71.1272596,
+          42.3865375
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-3mi",
+  "placed_at": "2026-12-07"
+}

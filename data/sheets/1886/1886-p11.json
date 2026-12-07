@@ -1,0 +1,154 @@
+{
+  "sheet": "1886-p11",
+  "era": "1886",
+  "image": {
+    "width": 4543,
+    "height": 5462,
+    "sha256": "a40957b8ee712a4d8297ee52acbb664773f785f8c1640f9ccc0fef77d416db8c"
+  },
+  "control_points": [
+    {
+      "px": 1871,
+      "py": 3602,
+      "x": 231989.005,
+      "y": 903035.086,
+      "intersection": "Kirkland St & Francis Ave",
+      "residual_m": 0.499
+    },
+    {
+      "px": 1086,
+      "py": 342,
+      "x": 231605.203,
+      "y": 903633.653,
+      "intersection": "Oxford St & Sacramento St",
+      "residual_m": 1.376
+    },
+    {
+      "px": 1406,
+      "py": 1425,
+      "x": 231745.838,
+      "y": 903434.822,
+      "intersection": "Hammond St & Gorham St",
+      "residual_m": 3.657
+    },
+    {
+      "px": 1368,
+      "py": 901,
+      "x": 231700.115,
+      "y": 903539.235,
+      "intersection": "Wendell St & Gorham St",
+      "residual_m": 1.587
+    },
+    {
+      "px": 1742,
+      "py": 903,
+      "x": 231774.44,
+      "y": 903566.353,
+      "intersection": "Wendell St & Howland St",
+      "residual_m": 2.086
+    },
+    {
+      "px": 2202,
+      "py": 897,
+      "x": 231869.55,
+      "y": 903601.783,
+      "intersection": "Wendell St & Carver St",
+      "residual_m": 3.407
+    },
+    {
+      "px": 2202,
+      "py": 667,
+      "x": 231851.735,
+      "y": 903651.17,
+      "intersection": "Sacramento St & Carver St",
+      "residual_m": 1.47
+    },
+    {
+      "px": 730,
+      "py": 1166,
+      "x": 231590.457,
+      "y": 903442.442,
+      "intersection": "Oxford St & Hammond St",
+      "residual_m": 2.653
+    },
+    {
+      "px": 2345,
+      "py": 1243,
+      "x": 231915.767,
+      "y": 903548.242,
+      "intersection": "Hammond St & Carver St",
+      "residual_m": 5.016
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.19985042947736834,
+      0.06950923367166062,
+      231364.35516221667,
+      0.07452582990670141,
+      -0.20123998004634225,
+      903620.1662898704
+    ],
+    "to_pixel": [
+      4.432214304645757,
+      1.531043648679198,
+      -2408938.091397276,
+      1.6410357545114542,
+      -4.4015492080711445,
+      3597651.764751076
+    ]
+  },
+  "residual_m": 2.756,
+  "neatline_px": [
+    [
+      530,
+      385
+    ],
+    [
+      4045,
+      385
+    ],
+    [
+      4045,
+      5050
+    ],
+    [
+      530,
+      5050
+    ],
+    [
+      530,
+      385
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1175245,
+          42.3821107
+        ],
+        [
+          -71.1136386,
+          42.373646
+        ],
+        [
+          -71.1050948,
+          42.3759754
+        ],
+        [
+          -71.1089797,
+          42.3844404
+        ],
+        [
+          -71.1175245,
+          42.3821107
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-n11",
+  "placed_at": "2026-12-07"
+}
