@@ -1,14 +1,18 @@
 """Serve the map: the page in web/, the built files in build/ and the saved copies in the source store.
 
-  .venv/bin/python -m landmap.serve [--port N] [--open] [--build DIR] [--store DIR] [--web DIR]
+  .venv/bin/python -m landmap.serve [--port N] [--open] [--build DIR] [--store DIR] [--data DIR] [--web DIR]
 
 URL paths:
   /           web/ (index.html, js/, theme.css, art/, fonts/, vendor/)
   /build/     the built files (docs/DATA.md "Built files"), default build/
   /store/     the source store (config/paths.json), so a source opens its saved copy
+  /data/      the committed data, default data/, so a built source's crop (a repo path such as
+              data/transcription/<era>/crops/<file>.png) is served at "/" + that path
 
 It listens on 127.0.0.1 only, on --port (default 8765); when that port is taken it takes the next free
-one of the 20 after it, else any free port. --port 0 takes a free port. The first line printed on stdout
+one of the 20 after it, else any free port. --port 0 takes a free port. Each folder is resolved again on every
+request, so a folder that is a link is followed to where it points now: make live (landmap/live.py) swaps
+the build that way. The first line printed on stdout
 is "Serving <url>", which tests read to find the port. --open opens that URL in the default browser.
 Standard library only.
 """
@@ -18,6 +22,7 @@ import argparse
 import errno
 import functools
 import http.server
+import os
 import posixpath
 import sys
 import urllib.parse
@@ -67,10 +72,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         root = self.roots[""]
         if parts and parts[0] in self.roots and parts[0] != "":
             root, parts = self.roots[parts[0]], parts[1:]
+        # resolved on each request, so a root that is a link (make live swaps one) is followed to the
+        # folder it names now, and the whole file comes from that one folder
+        root = root.resolve()
         target = root.joinpath(*parts) if parts else root
         # a path that leaves its root (a link, say) is served as missing
         try:
-            target.resolve().relative_to(root.resolve())
+            target.resolve().relative_to(root)
         except ValueError:
             return str(root / "\0missing")
         out = str(target)
@@ -92,10 +100,31 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             super().log_message(format, *args)
 
 
-def make_server(port: int, web: Path, build: Path, store: Path, quiet: bool = True) -> http.server.ThreadingHTTPServer:
-    roots = {"": web.resolve(), "build": build.resolve(), "store": store.expanduser().resolve()}
+def make_server(port: int, web: Path, build: Path, store: Path, quiet: bool = True,
+                data: Path | None = None) -> http.server.ThreadingHTTPServer:
+    # absolute but not resolved: Handler resolves each root per request, so a swapped link is followed
+    roots = {"": Path(os.path.abspath(web)), "build": Path(os.path.abspath(build)),
+             "store": Path(os.path.abspath(store.expanduser())),
+             "data": Path(os.path.abspath(data or paths.DATA_DIR))}
     handler = functools.partial(Handler, roots=roots, quiet=quiet)
     return http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
+
+
+def bind(port: int, web: Path, build: Path, store: Path, quiet: bool = True,
+         data: Path | None = None) -> http.server.ThreadingHTTPServer:
+    """make_server on the port asked for, else the next free one of the 20 after it, else any free port.
+    Says so on stderr when it takes another port."""
+    server = None
+    for p in ([port] if port == 0 else [*range(port, port + 21), 0]):
+        try:
+            server = make_server(p, web, build, store, quiet=quiet, data=data)
+            break
+        except OSError as err:
+            if err.errno != errno.EADDRINUSE:
+                raise
+    if p != port:
+        print(f"Port {port} is taken; using port {server.server_address[1]}.", file=sys.stderr, flush=True)
+    return server
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -105,20 +134,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--web", type=Path, default=WEB_DIR)
     ap.add_argument("--build", type=Path, default=paths.BUILD_DIR)
     ap.add_argument("--store", type=Path, default=None, help="source store (default: config/paths.json)")
+    ap.add_argument("--data", type=Path, default=paths.DATA_DIR, help="committed data, for crops (default data/)")
     ap.add_argument("--verbose", action="store_true", help="log every request")
     args = ap.parse_args(argv)
     store = args.store or paths.source_store()
-    server = None
-    # the port asked for, else the next free one of the 20 after it, else any free port
-    for port in ([args.port] if args.port == 0 else [*range(args.port, args.port + 21), 0]):
-        try:
-            server = make_server(port, args.web, args.build, store, quiet=not args.verbose)
-            break
-        except OSError as err:
-            if err.errno != errno.EADDRINUSE:
-                raise
-    if port != args.port:
-        print(f"Port {args.port} is taken; using port {server.server_address[1]}.", file=sys.stderr, flush=True)
+    server = bind(args.port, args.web, args.build, store, quiet=not args.verbose, data=args.data)
     url = f"http://127.0.0.1:{server.server_address[1]}/"
     print(f"Serving {url}", flush=True)
     if not (args.build / "eras.json").is_file():

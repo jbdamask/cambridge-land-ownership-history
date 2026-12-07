@@ -133,6 +133,55 @@ def test_an_owner_s_lots_add_up_in_a_tile():
     assert got == {"shade": "owner", "owner": "e:B", "color_index": 5, "share": 0.45}
 
 
+FILLED_KEYS = {"owner", "not_yet_transcribed", "fog"}
+FILLED_SHADES = {"owner": {"owner", "condo"}, "not_yet_transcribed": {"not_yet_transcribed"}, "fog": {"fog"}}
+
+
+def test_each_era_carries_its_three_filled_shares_summing_to_one(out):
+    """docs/DATA.md "eras.json" `filled`: by area, inside the city outline, of the ground the era draws."""
+    city = _city(out)
+    eras = _load(out / "eras.json")["eras"]
+    assert {e["kind"] for e in eras} == {"atlas", "deed", "city"}
+    for e in eras:
+        f = e["filled"]
+        if not (out / "eras" / e["era"]).is_dir():
+            assert f is None, e["era"]
+            continue
+        assert set(f) == FILLED_KEYS, e["era"]
+        assert all(0 <= v <= 1 for v in f.values()), (e["era"], f)
+        assert sum(f.values()) == pytest.approx(1, abs=1e-5), (e["era"], f)
+        # each share against each shade's own area, counted here feature by feature
+        feats = _load(out / "eras" / e["era"] / "lots.geojson")["features"]
+        geoms = geo.to_map([shape(x["geometry"]) for x in feats])
+        area = {k: sum(g.intersection(city).area for x, g in zip(feats, geoms)
+                       if x["properties"]["kind"] in ("lot", "ground") and x["properties"]["shade"] in shades)
+                for k, shades in FILLED_SHADES.items()}
+        drawn = shapely.union_all([g for x, g in zip(feats, geoms) if x["properties"]["kind"] != "name_point"])
+        total = drawn.intersection(city).area
+        for k in FILLED_KEYS:
+            # a feature that overlaps another is counted once in `filled`, so `filled` is at most the plain sum
+            assert f[k] <= area[k] / total + 1e-5, (e["era"], k)
+            assert (f[k] > 0) == (area[k] > 0), (e["era"], k)
+    kinds = {e["era"]: e for e in eras}
+    assert kinds["today"]["filled"]["owner"] > 0.5 and kinds["today"]["filled"]["not_yet_transcribed"] == 0
+    assert any(e["kind"] == "atlas" and 0 < e["filled"]["owner"] < 0.01 for e in eras), \
+        "the fixture shows a few atlas lots, a share well under 1% that still reads above 0"
+
+
+def test_filled_counts_ground_two_features_cover_once_under_owners_first():
+    city = Polygon([(0, 0), (10, 0), (10, 10), (0, 10)])
+    sq = lambda x0, x1: Polygon([(x0, 0), (x1, 0), (x1, 10), (x0, 10)])  # noqa: E731
+    feats = [{"properties": {"kind": "lot", "shade": "owner"}},
+             {"properties": {"kind": "lot", "shade": "condo"}},
+             {"properties": {"kind": "ground", "shade": "not_yet_transcribed"}},
+             {"properties": {"kind": "ground", "shade": "fog"}},
+             {"properties": {"kind": "name_point", "shade": "owner"}}]
+    # owner 0-3, condo 3-4, "not yet transcribed" 2-6 (2-4 under the lots), fog 6-12 (10-12 outside the city)
+    geoms = np.array([sq(0, 3), sq(3, 4), sq(2, 6), sq(6, 12), shapely.Point(8, 5)], dtype=object)
+    assert H.filled(city, feats, geoms) == {"owner": 0.4, "not_yet_transcribed": 0.2, "fog": 0.4}
+    assert H.filled(city, feats[4:], geoms[4:]) is None
+
+
 def test_color_indexes_are_in_the_palette_and_neighbors_differ(out):
     cfg = geo.config()
     size = cfg["palette_size"]

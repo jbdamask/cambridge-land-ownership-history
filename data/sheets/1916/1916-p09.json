@@ -1,0 +1,194 @@
+{
+  "sheet": "1916-p09",
+  "era": "1916",
+  "image": {
+    "width": 8472,
+    "height": 5436,
+    "sha256": "44c3b7d4c8671e8820312274c3a811fd46afa7e2132cc0d5b2e1de4782b78bc1"
+  },
+  "control_points": [
+    {
+      "px": 2259,
+      "py": 1545,
+      "x": 233685.04,
+      "y": 902251.449,
+      "intersection": "Berkshire St & Hardwick St",
+      "residual_m": 3.548
+    },
+    {
+      "px": 2373,
+      "py": 3352,
+      "x": 233595.274,
+      "y": 902036.19,
+      "intersection": "Berkshire St & Bristol St",
+      "residual_m": 2.96
+    },
+    {
+      "px": 3201,
+      "py": 3296,
+      "x": 233692.365,
+      "y": 901995.712,
+      "intersection": "Cardinal Medeiros Ave & Binney St",
+      "residual_m": 3.407
+    },
+    {
+      "px": 992,
+      "py": 5090,
+      "x": 233325.583,
+      "y": 901924.06,
+      "intersection": "Broadway & Windsor St",
+      "residual_m": 0.737
+    },
+    {
+      "px": 1795,
+      "py": 5092,
+      "x": 233422.177,
+      "y": 901873.484,
+      "intersection": "Clark St & Broadway",
+      "residual_m": 2.861
+    },
+    {
+      "px": 2946,
+      "py": 5088,
+      "x": 233554.5,
+      "y": 901804.404,
+      "intersection": "Davis St & Broadway",
+      "residual_m": 1.35
+    },
+    {
+      "px": 3358,
+      "py": 5087,
+      "x": 233601.906,
+      "y": 901779.267,
+      "intersection": "Broadway & Portland St",
+      "residual_m": 2.351
+    },
+    {
+      "px": 3319,
+      "py": 4615,
+      "x": 233625.36,
+      "y": 901835.284,
+      "intersection": "Hampshire St & Cardinal Medeiros Ave",
+      "residual_m": 2.499
+    },
+    {
+      "px": 2029,
+      "py": 4138,
+      "x": 233505.607,
+      "y": 901966.318,
+      "intersection": "Hampshire St & Clark St",
+      "residual_m": 2.902
+    },
+    {
+      "px": 6904,
+      "py": 956,
+      "x": 234270.245,
+      "y": 902031.142,
+      "intersection": "Charles St & Fifth St",
+      "residual_m": 1.376
+    },
+    {
+      "px": 7442,
+      "py": 2636,
+      "x": 234230.856,
+      "y": 901798.665,
+      "intersection": "Binney St & Fifth St",
+      "residual_m": 5.44
+    },
+    {
+      "px": 7618,
+      "py": 3208,
+      "x": 234218.547,
+      "y": 901729.27,
+      "intersection": "Munroe St & Fifth St",
+      "residual_m": 1.805
+    },
+    {
+      "px": 5897,
+      "py": 1303,
+      "x": 234134.557,
+      "y": 902053.908,
+      "intersection": "Charles St & Sixth St",
+      "residual_m": 3.626
+    },
+    {
+      "px": 6279,
+      "py": 2414,
+      "x": 234109.32,
+      "y": 901901.496,
+      "intersection": "Rogers St & Sixth St",
+      "residual_m": 0.557
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.11761708469151881,
+      -0.06048401863653321,
+      233516.33341354146,
+      -0.062278543863975765,
+      -0.11449802128615608,
+      902569.2286853113
+    ],
+    "to_pixel": [
+      6.643585530656001,
+      -3.5086279217883947,
+      1615394.561158437,
+      -3.6136148844364415,
+      -6.823248202088891,
+      7002292.925058393
+    ]
+  },
+  "residual_m": 2.827,
+  "neatline_px": [
+    [
+      780,
+      422
+    ],
+    [
+      7705,
+      432
+    ],
+    [
+      7717,
+      5084
+    ],
+    [
+      780,
+      5090
+    ],
+    [
+      780,
+      422
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.0922644,
+          42.3720321
+        ],
+        [
+          -71.0957231,
+          42.3672325
+        ],
+        [
+          -71.0858388,
+          42.3633141
+        ],
+        [
+          -71.0824086,
+          42.3681037
+        ],
+        [
+          -71.0922644,
+          42.3720321
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-cwd",
+  "placed_at": "2026-12-07"
+}

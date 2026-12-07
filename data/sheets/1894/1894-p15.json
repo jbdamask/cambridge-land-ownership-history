@@ -1,0 +1,170 @@
+{
+  "sheet": "1894-p15",
+  "era": "1894",
+  "image": {
+    "width": 8181,
+    "height": 5226,
+    "sha256": "fae30be6a07df210c95f600b813394c91eb33a6078bd3efa990ad84eac0eadbb"
+  },
+  "control_points": [
+    {
+      "px": 931,
+      "py": 661,
+      "x": 232378.945,
+      "y": 902246.499,
+      "intersection": "Hancock St & Harvard St",
+      "residual_m": 3.154
+    },
+    {
+      "px": 1668,
+      "py": 661,
+      "x": 232464.948,
+      "y": 902214.928,
+      "intersection": "Lee St & Harvard St",
+      "residual_m": 4.126
+    },
+    {
+      "px": 2882,
+      "py": 661,
+      "x": 232598.655,
+      "y": 902150.499,
+      "intersection": "Bigelow St & Harvard St",
+      "residual_m": 1.22
+    },
+    {
+      "px": 4707,
+      "py": 661,
+      "x": 232803.819,
+      "y": 902054.204,
+      "intersection": "Prospect St & Harvard St",
+      "residual_m": 2.69
+    },
+    {
+      "px": 6249,
+      "py": 661,
+      "x": 232975.827,
+      "y": 901973.346,
+      "intersection": "Norfolk St & Harvard St",
+      "residual_m": 4.879
+    },
+    {
+      "px": 6249,
+      "py": 1340,
+      "x": 232940.79,
+      "y": 901905.056,
+      "intersection": "Norfolk St & Worcester St",
+      "residual_m": 1.977
+    },
+    {
+      "px": 6249,
+      "py": 1825,
+      "x": 232914.169,
+      "y": 901852.801,
+      "intersection": "Norfolk St & Suffolk St",
+      "residual_m": 3.278
+    },
+    {
+      "px": 6199,
+      "py": 2297,
+      "x": 232886.655,
+      "y": 901799.061,
+      "intersection": "Norfolk St & Washington St",
+      "residual_m": 1.453
+    },
+    {
+      "px": 7614,
+      "py": 661,
+      "x": 233124.28,
+      "y": 901910.402,
+      "intersection": "Columbia St & Harvard St",
+      "residual_m": 2.848
+    },
+    {
+      "px": 4592,
+      "py": 2690,
+      "x": 232688.123,
+      "y": 901836.174,
+      "intersection": "Prospect St & Bishop Allen Dr",
+      "residual_m": 2.93
+    },
+    {
+      "px": 6182,
+      "py": 3109,
+      "x": 232843.108,
+      "y": 901713.354,
+      "intersection": "Norfolk St & Bishop Allen Dr",
+      "residual_m": 1.436
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.11148698910715095,
+      -0.05033349370175542,
+      232310.79458887313,
+      -0.05088900939821482,
+      -0.11004066982916715,
+      902368.6904400457
+    ],
+    "to_pixel": [
+      7.420833709814484,
+      -3.39265330543836,
+      1337484.7238731456,
+      -3.429731625816473,
+      -7.514501653699529,
+      7577615.17401703
+    ]
+  },
+  "residual_m": 2.939,
+  "neatline_px": [
+    [
+      598,
+      365
+    ],
+    [
+      7709,
+      365
+    ],
+    [
+      7709,
+      4877
+    ],
+    [
+      598,
+      4877
+    ],
+    [
+      598,
+      365
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1071283,
+          42.3705152
+        ],
+        [
+          -71.1099131,
+          42.3660547
+        ],
+        [
+          -71.1003093,
+          42.3627639
+        ],
+        [
+          -71.097524,
+          42.3672241
+        ],
+        [
+          -71.1071283,
+          42.3705152
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-btu",
+  "placed_at": "2026-12-07"
+}

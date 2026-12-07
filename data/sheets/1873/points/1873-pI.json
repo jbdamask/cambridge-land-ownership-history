@@ -1,0 +1,161 @@
+{
+  "sheet": "1873-pI",
+  "era": "1873",
+  "image": {
+    "width": 4429,
+    "height": 5079,
+    "sha256": "920768e4e0b699ad77f84481a7c92f308ecbf33c4943bb20514fd2e4f2169a35"
+  },
+  "control_points": [
+    {
+      "px": 1525,
+      "py": 1819,
+      "x": 230008.831,
+      "y": 905640.152,
+      "intersection": "Massachusetts Ave & Columbus Ave",
+      "residual_m": 1.054
+    },
+    {
+      "px": 1468,
+      "py": 2104,
+      "x": 229957.366,
+      "y": 905604.326,
+      "intersection": "Columbus Ave & Madison Ave",
+      "residual_m": 3.492
+    },
+    {
+      "px": 1364,
+      "py": 2468,
+      "x": 229878.587,
+      "y": 905549.992,
+      "intersection": "Columbus Ave & Harrison Ave",
+      "residual_m": 9.678
+    },
+    {
+      "px": 1314,
+      "py": 2923,
+      "x": 229800.799,
+      "y": 905505.357,
+      "intersection": "Columbus Ave & Kimball St",
+      "residual_m": 12.535
+    },
+    {
+      "px": 1569,
+      "py": 3181,
+      "x": 229801.49,
+      "y": 905415.591,
+      "intersection": "Kimball St & Whittemore Ave",
+      "residual_m": 3.584
+    },
+    {
+      "px": 1812,
+      "py": 2920,
+      "x": 229880.864,
+      "y": 905409.257,
+      "intersection": "Harrison Ave & Whittemore Ave",
+      "residual_m": 7.961
+    },
+    {
+      "px": 2430,
+      "py": 3139,
+      "x": 229937.474,
+      "y": 905289.306,
+      "intersection": "Harvey St & Clifton St",
+      "residual_m": 3.365
+    },
+    {
+      "px": 2769,
+      "py": 2914,
+      "x": 230023.282,
+      "y": 905282.28,
+      "intersection": "Harvey St & Jackson St",
+      "residual_m": 11.523
+    },
+    {
+      "px": 3040,
+      "py": 2602,
+      "x": 230108.888,
+      "y": 905275.352,
+      "intersection": "Harvey St & Clay St",
+      "residual_m": 9.491
+    },
+    {
+      "px": 3350,
+      "py": 2379,
+      "x": 230194.497,
+      "y": 905268.424,
+      "intersection": "Harvey St & Montgomery St",
+      "residual_m": 4.782
+    },
+    {
+      "px": 3638,
+      "py": 2180,
+      "x": 230280.305,
+      "y": 905261.694,
+      "intersection": "Harvey St & Reed St",
+      "residual_m": 7.465
+    },
+    {
+      "px": 3089,
+      "py": 3756,
+      "x": 229944.402,
+      "y": 905082.559,
+      "intersection": "Clifton St & Dudley St",
+      "residual_m": 3.032
+    },
+    {
+      "px": 3351,
+      "py": 3495,
+      "x": 230029.615,
+      "y": 905085.333,
+      "intersection": "Jackson St & Dudley St",
+      "residual_m": 5.386
+    },
+    {
+      "px": 2076,
+      "py": 2707,
+      "x": 229960.237,
+      "y": 905402.627,
+      "intersection": "Madison Ave & Whittemore Ave",
+      "residual_m": 11.102
+    }
+  ],
+  "neatline_px": [
+    [
+      413,
+      397
+    ],
+    [
+      500,
+      397
+    ],
+    [
+      500,
+      222
+    ],
+    [
+      3968,
+      222
+    ],
+    [
+      3968,
+      2200
+    ],
+    [
+      3857,
+      2200
+    ],
+    [
+      3857,
+      4651
+    ],
+    [
+      413,
+      4651
+    ],
+    [
+      413,
+      397
+    ]
+  ]
+}

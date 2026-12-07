@@ -170,6 +170,10 @@ def test_an_address_a_street_and_an_owner_drawn_at_random_are_found_by_typing_th
     address, lot = RNG.choice(sorted(_today_addresses(built).items()))
     d = _depth(page)
     _search(page, address)
+    # an owner spelled with the address in it (such as "98 HANCOCK STREET LLC") also matches, so a list shows
+    if _find(page, address)["count"] > 1:
+        page.wait_for_selector("#search-results:not([hidden]) .search-row--address")
+        page.click(f"#search-results .search-row--address[data-lot=\"{lot}\"]")
     _wait_jump(page, d)
     opened = page.evaluate("window.cardOpened")
     assert [p["lot"] for p in opened] == [lot], (SEED, address, opened)

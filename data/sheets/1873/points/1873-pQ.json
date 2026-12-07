@@ -1,0 +1,105 @@
+{
+  "sheet": "1873-pQ",
+  "era": "1873",
+  "image": {
+    "width": 8324,
+    "height": 5078,
+    "sha256": "33b8beb0448d6e517aaf284f10fff20cb31d3752ddacf5403b985363f73f1c93"
+  },
+  "control_points": [
+    {
+      "px": 2623,
+      "py": 2760,
+      "x": 234198.392,
+      "y": 902433.452,
+      "intersection": "Cambridge St & Sixth St",
+      "residual_m": 0.656
+    },
+    {
+      "px": 5126,
+      "py": 2716,
+      "x": 234605.749,
+      "y": 902364.869,
+      "intersection": "Cambridge St & Third St",
+      "residual_m": 3.025
+    },
+    {
+      "px": 2641,
+      "py": 4150,
+      "x": 234159.697,
+      "y": 902204.44,
+      "intersection": "Spring St & Sixth St",
+      "residual_m": 1.183
+    },
+    {
+      "px": 5173,
+      "py": 4092,
+      "x": 234567.645,
+      "y": 902136.448,
+      "intersection": "Spring St & Third St",
+      "residual_m": 0.971
+    },
+    {
+      "px": 3458,
+      "py": 2278,
+      "x": 234347.738,
+      "y": 902488.282,
+      "intersection": "Gore St & Fifth St",
+      "residual_m": 2.391
+    },
+    {
+      "px": 5799,
+      "py": 3170,
+      "x": 234696.604,
+      "y": 902267.976,
+      "intersection": "Otis St & Second St",
+      "residual_m": 1.243
+    },
+    {
+      "px": 1959,
+      "py": 3708,
+      "x": 234062.509,
+      "y": 902298.459,
+      "intersection": "Thorndike St & Eighth St",
+      "residual_m": 0.047
+    },
+    {
+      "px": 6621,
+      "py": 2671,
+      "x": 234845.947,
+      "y": 902323.401,
+      "intersection": "Cambridge St & First St",
+      "residual_m": 0.913
+    },
+    {
+      "px": 3447,
+      "py": 1807,
+      "x": 234360.308,
+      "y": 902560.432,
+      "intersection": "Winter St & Fifth St",
+      "residual_m": 2.838
+    }
+  ],
+  "neatline_px": [
+    [
+      783,
+      428
+    ],
+    [
+      7801,
+      428
+    ],
+    [
+      7801,
+      4674
+    ],
+    [
+      783,
+      4674
+    ],
+    [
+      783,
+      428
+    ]
+  ]
+}

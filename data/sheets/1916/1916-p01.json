@@ -1,0 +1,154 @@
+{
+  "sheet": "1916-p01",
+  "era": "1916",
+  "image": {
+    "width": 8403,
+    "height": 5455,
+    "sha256": "a7f0af79f307a9dbfaebfd7f1098fcf4357f03a8c1dac0183e9b2a8e2f826aef"
+  },
+  "control_points": [
+    {
+      "px": 2380,
+      "py": 1556,
+      "x": 233925.239,
+      "y": 901423.967,
+      "intersection": "Main St & Ames St",
+      "residual_m": 6.498
+    },
+    {
+      "px": 3930,
+      "py": 2518,
+      "x": 234171.868,
+      "y": 901399.425,
+      "intersection": "Main St & Hayward St",
+      "residual_m": 6.827
+    },
+    {
+      "px": 4536,
+      "py": 2479,
+      "x": 234241.542,
+      "y": 901435.251,
+      "intersection": "Broadway & Third St",
+      "residual_m": 4.62
+    },
+    {
+      "px": 1816,
+      "py": 4425,
+      "x": 234009.659,
+      "y": 901053.229,
+      "intersection": "Memorial Dr & Ames St #1",
+      "residual_m": 3.728
+    },
+    {
+      "px": 3376,
+      "py": 3699,
+      "x": 234157.122,
+      "y": 901224.149,
+      "intersection": "Amherst St & Hayward St",
+      "residual_m": 1.398
+    },
+    {
+      "px": 4090,
+      "py": 4422,
+      "x": 234277.963,
+      "y": 901175.951,
+      "intersection": "Wadsworth St & Memorial Dr #1",
+      "residual_m": 3.385
+    },
+    {
+      "px": 1807,
+      "py": 3712,
+      "x": 233969.675,
+      "y": 901138.738,
+      "intersection": "Amherst St & Ames St",
+      "residual_m": 0.763
+    },
+    {
+      "px": 4065,
+      "py": 3672,
+      "x": 234236.891,
+      "y": 901261.46,
+      "intersection": "Amherst St & Wadsworth St",
+      "residual_m": 4.476
+    },
+    {
+      "px": 7400,
+      "py": 4515,
+      "x": 234686.709,
+      "y": 901339.404,
+      "intersection": "Main St & Memorial Dr #4",
+      "residual_m": 1.816
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.1211412619188226,
+      0.05017834793975483,
+      233563.90238027493,
+      0.05353710141179717,
+      -0.12017380560840611,
+      901487.6202710103
+    ],
+    "to_pixel": [
+      6.967005761422612,
+      2.9067509908601137,
+      -4247640.598801149,
+      3.104635636061891,
+      -7.023842362625756,
+      5606776.343897731
+    ]
+  },
+  "residual_m": 4.235,
+  "neatline_px": [
+    [
+      706,
+      452
+    ],
+    [
+      7650,
+      428
+    ],
+    [
+      7692,
+      5078
+    ],
+    [
+      726,
+      5124
+    ],
+    [
+      706,
+      452
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.0912353,
+          42.3630145
+        ],
+        [
+          -71.0883929,
+          42.3579593
+        ],
+        [
+          -71.078155,
+          42.3613295
+        ],
+        [
+          -71.0810159,
+          42.3663506
+        ],
+        [
+          -71.0912353,
+          42.3630145
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-cwd",
+  "placed_at": "2026-12-07"
+}

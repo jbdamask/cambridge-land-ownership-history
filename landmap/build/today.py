@@ -47,6 +47,7 @@ from pyproj import Transformer
 from shapely.geometry import shape
 
 from landmap import paths
+from landmap.store import Store
 
 ERA = "today"
 MANIFEST = "manifest/city.jsonl"
@@ -400,12 +401,13 @@ def build(data_dir: Path, store_dir: Path, out_dir: Path) -> None:
     boundary_row = _newest(rows, BOUNDARY, ".geojson")
     condo_classes = set(json.loads((data_dir / CONDO_CLASSES).read_text(encoding="utf-8"))["building_classes"])
 
-    by_lot = _read_property(store_dir / prop["store_path"])
-    parcels = _read_geojson_wgs84(store_dir / parcels_row["store_path"])
+    store = Store(root=store_dir, data_dir=data_dir)  # a copy evicted from the cache comes back from S3
+    by_lot = _read_property(store.path(prop))
+    parcels = _read_geojson_wgs84(store.path(parcels_row))
     era = _Era(prop, year, _reasons(data_dir), mailing_prefixes(data_dir))
     out_feats = lot_features(era, parcels, by_lot, condo_classes, _areas(data_dir), skip=not_lots(data_dir))
 
-    boundary = _read_geojson_wgs84(store_dir / boundary_row["store_path"])
+    boundary = _read_geojson_wgs84(store.path(boundary_row))
     outline = [f for f in boundary.get("features", []) if f.get("geometry")]
     if len(outline) != 1:
         geom = shapely.geometry.mapping(shapely.union_all([shape(f["geometry"]) for f in outline]))

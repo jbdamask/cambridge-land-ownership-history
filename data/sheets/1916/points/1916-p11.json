@@ -1,0 +1,121 @@
+{
+  "sheet": "1916-p11",
+  "era": "1916",
+  "image": {
+    "width": 8514,
+    "height": 5451,
+    "sha256": "57b6773c8b83a9cd84198cf3de948a73ca5e40d0d82f065c7f1e7ad5b640dad7"
+  },
+  "control_points": [
+    {
+      "px": 856,
+      "py": 2222,
+      "x": 234618.812,
+      "y": 902442.361,
+      "intersection": "Third St & Gore St",
+      "residual_m": 1.735
+    },
+    {
+      "px": 1639,
+      "py": 2222,
+      "x": 234721.149,
+      "y": 902425.436,
+      "intersection": "Second St & Gore St",
+      "residual_m": 1.606
+    },
+    {
+      "px": 856,
+      "py": 2829,
+      "x": 234605.749,
+      "y": 902364.869,
+      "intersection": "Third St & Cambridge St",
+      "residual_m": 1.042
+    },
+    {
+      "px": 2649,
+      "py": 2842,
+      "x": 234845.947,
+      "y": 902323.401,
+      "intersection": "First St & Cambridge St",
+      "residual_m": 2.137
+    },
+    {
+      "px": 2649,
+      "py": 3442,
+      "x": 234833.38,
+      "y": 902245.116,
+      "intersection": "First St & Otis St",
+      "residual_m": 1.547
+    },
+    {
+      "px": 1639,
+      "py": 4021,
+      "x": 234684.134,
+      "y": 902194.442,
+      "intersection": "Second St & Thorndike St",
+      "residual_m": 1.822
+    },
+    {
+      "px": 833,
+      "py": 4618,
+      "x": 234567.645,
+      "y": 902136.448,
+      "intersection": "Third St & Spring St",
+      "residual_m": 1.004
+    },
+    {
+      "px": 2647,
+      "py": 4620,
+      "x": 234808.34,
+      "y": 902095.276,
+      "intersection": "First St & Spring St",
+      "residual_m": 0.484
+    },
+    {
+      "px": 2647,
+      "py": 5209,
+      "x": 234795.673,
+      "y": 902020.157,
+      "intersection": "Hurley St & First St",
+      "residual_m": 1.079
+    },
+    {
+      "px": 1589,
+      "py": 1875,
+      "x": 234719.467,
+      "y": 902465.916,
+      "intersection": "Water St & Monsignor OBrien Hwy",
+      "residual_m": 4.247
+    },
+    {
+      "px": 5131,
+      "py": 3643,
+      "x": 235158.788,
+      "y": 902165.941,
+      "intersection": "Monsignor OBrien Hwy & Land Blvd",
+      "residual_m": 0.695
+    }
+  ],
+  "neatline_px": [
+    [
+      795,
+      401
+    ],
+    [
+      7786,
+      396
+    ],
+    [
+      7786,
+      5115
+    ],
+    [
+      795,
+      5115
+    ],
+    [
+      795,
+      401
+    ]
+  ]
+}

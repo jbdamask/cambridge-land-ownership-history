@@ -1,0 +1,44 @@
+{
+  "sheet": "1886-p26",
+  "era": "1886",
+  "image": {
+    "width": 4721,
+    "height": 5488,
+    "sha256": "7e46726317770810a035ba2be072b0e16e8df01d8df8ed0d5ac75f18938023b1"
+  },
+  "control_points": [
+    {
+      "px": 2283,
+      "py": 5180,
+      "x": 234925.108,
+      "y": 902327.108,
+      "feature": "hydrant at the corner of East St and Bridge St (east side of East St)",
+      "from_sheet": "1886-p25",
+      "from_px": 8009,
+      "from_py": 2077,
+      "from_residual_m": 3.559,
+      "residual_m": null
+    },
+    {
+      "px": 1923,
+      "py": 5077,
+      "x": 234952.15,
+      "y": 902386.142,
+      "feature": "hydrant at the south corner of North St and East St",
+      "from_sheet": "1886-p25",
+      "from_px": 8106,
+      "from_py": 1700,
+      "from_residual_m": 3.559,
+      "residual_m": null
+    },
+    {
+      "px": 3185,
+      "py": 3735,
+      "x": 235158.788,
+      "y": 902165.941,
+      "intersection": "Monsignor OBrien Hwy & Charlestown Ave",
+      "residual_m": null
+    }
+  ],
+  "neatline_px": []
+}

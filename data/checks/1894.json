@@ -1,0 +1,494 @@
+{
+  "era": "1894",
+  "verdicts": [
+    {
+      "lot": "1894-p19-0001",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'James Greenleaf Hrs.' (period after Hrs); 'James' is over 0004, the rest over this lot. line: Brattle St, Ash St, the 10,000 lot's top and right lines, Ash Pl's north edge to its tip, the line to Brattle shared with 0002; 73,299 sq ft traced vs 72,158 printed"
+    },
+    {
+      "lot": "1894-p19-0004",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: 'James' of 'James Greenleaf Hrs.' is written in this lot, the rest runs on into 0001; same reading and crop as 0001. line: 10,000 lot's bottom, Greenleaf line, Ash Pl, Ash St; 11,955 vs 12,246 printed"
+    },
+    {
+      "lot": "1894-p19-0011",
+      "reading": 1,
+      "name": "fail",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "line: 10,000 lot's four drawn lines (Ash St edge, top at y~530, right to 0001, bottom to 0004); 8,101 sq ft traced vs 10,000 printed, lot lies outside the control-point hull. name: read no-name, but the sheet draws a tie mark (wavy hook) across its right line at about px 1465,630 to 0001 'James Greenleaf Hrs.'; per lead DECIDED on bead pkn a tie mark carries the neighbor's name, so this lot is to be read with tie, not no-name"
+    },
+    {
+      "lot": "1894-p19-0002",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: 'Susan C. Richardson' as printed across 0002 and 0005. line: Brattle, the line shared with 0001, the drawn line from 2135,855 to 2400,990 (0005 below), and 0021/0022's back line; 0002+0005 = 33,604 sq ft vs 34,508 printed for the two"
+    },
+    {
+      "lot": "1894-p19-0005",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: 'Susan C. Richardson' written over this lot and 0002 (same crop). line: L-shaped piece around Edith D. Fuller's lot, every edge on a drawn line (raw zoom checked)"
+    },
+    {
+      "lot": "1894-p19-0021",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Susan C. Richardson' 6125. line: Brattle (62), Hilliard St edge, line to 0022, back line shared with 0002; 5,934 sq ft vs 6,125 printed"
+    },
+    {
+      "lot": "1894-p19-0022",
+      "reading": 1,
+      "name": "fail",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "line: drawn lines (0021 line, 0002/0005 back lines, Hilliard St); 4,265 sq ft vs 4,368 printed. name: crop shows initials P. A. and 'Waters', read correctly, but written 'P.A. Waters'; the spelling rule (lead, notes on 74g; 1873 and 1886 follow it) is one space after each period: 'P. A. Waters'"
+    },
+    {
+      "lot": "1894-p19-0006",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Edith D. Fuller' 7198. line: the four drawn lines (0005's two, 0007's top, Hilliard St edge); 9,784 sq ft traced vs 7,198 printed, but every edge sits on a drawn line"
+    },
+    {
+      "lot": "1894-p19-0007",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Emma L. Fuller' 9693. line: drawn lines; the south edge follows the West building's top edge, which is the drawn line there (raw zoom, within about 1 m); 9,722 sq ft vs 9,693 printed"
+    },
+    {
+      "lot": "1894-p19-0020",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: rotated zoom reads 'Saml. Hutchins Hrs' (raised l with a mark under it; no period visible after Hrs, where the s meets the lot line). line: Ash Pl, the Fannie R. White line, 0007 and 0005 lines; 10,045 sq ft traced = 8,039 printed + Emma Hutchings' 1,881, which has no drawn line (her name point n0001 lies inside)"
+    },
+    {
+      "lot": "1894-p19-0019",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: rotated zoom reads 'Fannie R. White' (dot after R). line: Ash St, drawn side lines, back line to 0003; 6,563 sq ft vs 6,612 printed"
+    },
+    {
+      "lot": "1894-p19-n0001",
+      "reading": 1,
+      "name": "pass",
+      "line": null,
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name point: rotated zoom reads 'Emma Hutchings' with 1881 under it; no drawn line around her building, so a name point (inside 0020's line) is right"
+    },
+    {
+      "lot": "1894-p19-0018",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Hrs. Jas. A. Hunnewell' 6610. line: Ash St and drawn lines; 6,469 sq ft vs 6,610 printed"
+    },
+    {
+      "lot": "1894-p19-0015",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Cephas P. Thayer Hrs.' 4428. line: Ash St on two sides, drawn lines to 0016 and 0018; 4,882 sq ft vs 4,428 printed"
+    },
+    {
+      "lot": "1894-p19-0016",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Emma Bearse et al' (no period after al), written across 0016 and 0017, which a drawn line at y~1275 splits. line: drawn lines"
+    },
+    {
+      "lot": "1894-p19-0017",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: 'Emma Bearse et al' runs over 0016 and this lot (same crop). line: drawn lines; 0016+0017 = 5,143 sq ft vs about 5,109 printed"
+    },
+    {
+      "lot": "1894-p19-0008",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Andrew S. Wait' 9976. line: drawn lines and Ash St; 9,830 sq ft vs 9,976 printed"
+    },
+    {
+      "lot": "1894-p19-0010",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: zoom reads 'Wm. Kimball' 8570. line: L-shape wrapping 0024: the strip north of Balch is closed by a drawn line at y~1635 (raw zoom), Ash St, Mt Auburn; 8,517 sq ft vs 8,570 printed"
+    },
+    {
+      "lot": "1894-p19-0024",
+      "reading": 1,
+      "name": "fail",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "line: drawn lines (top at y~1635, west at x~1470, Mt Auburn, 0003's west line); 4,811 sq ft vs 4,216 printed. name: crop shows the initials M. A. and 'Balch', read correctly, but written 'M.A. Balch'; the spelling rule (lead, notes on 74g; 1873 and 1886 follow it) is one space after each period: 'M. A. Balch'"
+    },
+    {
+      "lot": "1894-p19-0003",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'John Balch Hrs.' 16,900. line: drawn lines and Mt Auburn; 16,609 sq ft vs 16,900 printed"
+    },
+    {
+      "lot": "1894-p19-0009",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Levi H. West Hrs.' across 0009 (7777) and 0023 (4491). line: drawn lines; 8,646 sq ft vs 7,777 printed"
+    },
+    {
+      "lot": "1894-p19-0023",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: 'Levi H. West Hrs.' runs over 0009 and this lot (same crop). line: drawn lines and Hilliard St; 4,489 sq ft vs 4,491 printed"
+    },
+    {
+      "lot": "1894-p19-0014",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Richd. Baldwin' (dot under the raised d). line: drawn lines and Hilliard Pl; 5,015 sq ft vs 5,284 printed"
+    },
+    {
+      "lot": "1894-p19-0025",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Phineas Hubbard' 3565. line: drawn lines; 3,281 sq ft vs 3,565 printed"
+    },
+    {
+      "lot": "1894-p19-0026",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'F. Hunnewell' 3876. line: drawn lines, Hilliard Pl and Hilliard St; 4,035 sq ft vs 3,876 printed"
+    },
+    {
+      "lot": "1894-p19-0027",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Mary Direen', written across 0027 and 0028, which a drawn line at x~1870 splits. line: drawn lines and Mt Auburn"
+    },
+    {
+      "lot": "1894-p19-0028",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: 'Mary Direen' runs over 0027 and this lot (same crop). line: drawn lines and Mt Auburn; 0027+0028 = 5,112 sq ft vs 5,056 printed"
+    },
+    {
+      "lot": "1894-p19-0029",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: rotated zoom reads 'Richd. Balmer' (dot under the raised d; the a partly under the building). line: drawn lines and Mt Auburn; 3,049 sq ft vs 3,040 printed"
+    },
+    {
+      "lot": "1894-p19-0013",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Sophia A. Smith' 4860. line: drawn lines, Hilliard St and Mt Auburn; 5,270 sq ft vs 4,860 printed"
+    },
+    {
+      "lot": "1894-p20-0002",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Nathan Morse Jr.', written across 0009 (7477) and 0002 (12,100). line: Brattle St, the street on the west, drawn lines to 0009 and 0010; 13,568 sq ft vs 12,100 printed"
+    },
+    {
+      "lot": "1894-p20-0009",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: 'Nathan Morse Jr.' runs over this lot and 0002 (same crop). line: drawn lines and the street; 8,101 sq ft vs 7,477 printed"
+    },
+    {
+      "lot": "1894-p20-0007",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop and zoom read 'Episl Theo. School' 7560: the l of Episl is raised, and the faint specks to its right are not a clear dot, so no period. line: the street, Acacia St and drawn lines; 8,884 sq ft vs 7,560 printed"
+    },
+    {
+      "lot": "1894-p20-0010",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Emma F. & Sarah Cary' 15,000. line: Brattle St (92) and the drawn lines to 0002, 0009, 0011, 0008 and 0004; 15,443 sq ft vs 15,000 printed"
+    },
+    {
+      "lot": "1894-p20-0011",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Warren K. Blodgett Jr.' 11,757. line: Acacia St and drawn lines; 11,108 sq ft vs 11,757 printed"
+    },
+    {
+      "lot": "1894-p20-0004",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Mary F. Stoughton' 10.196. line: Brattle St, the corner and Ash St, drawn lines to 0010 and 0008; 10,139 sq ft vs 10,196 printed"
+    },
+    {
+      "lot": "1894-p20-0008",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Harriet E. Brooks' 8400. line: Ash St and drawn lines, with the jog where 0010's corner meets 0011; 8,190 sq ft vs 8,400 printed"
+    },
+    {
+      "lot": "1894-p20-0005",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Emma F. Harris' 8772. line: Acacia St, Ash St and drawn lines to 0011 and 0008; 9,871 sq ft vs 8,772 printed"
+    },
+    {
+      "lot": "1894-p20-0012",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Lydia F. Cornelius' 4832. line: Acacia St and drawn lines; 5,060 sq ft vs 4,832 printed"
+    },
+    {
+      "lot": "1894-p20-0013",
+      "reading": 1,
+      "name": "fail",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "line: Hawthorn St and drawn lines to 0012, 0014 and 0017; 5,460 sq ft vs 6,562 printed. name: crop shows 'Hrs. F. B.' above 'Gilman', read correctly, but written 'Hrs. F.B. Gilman'; the spelling rule (lead, notes on 74g; 1886 has 'F. B. Gilman') is one space after each period: 'Hrs. F. B. Gilman'"
+    },
+    {
+      "lot": "1894-p20-0014",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Wm. B. Holt' across 0014 and 0015 (a drawn line through the house splits them; 6789 is in 0015). line: drawn lines; the south-west corner is at 5137,4012, about 16 px (2 m) down the west line from the drawn junction at about 5150,4002, a 7 m2 sliver, inside the placement error, so pass"
+    },
+    {
+      "lot": "1894-p20-0015",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: 'Wm. B. Holt' runs over 0014 and this lot (same crop). line: drawn lines, Acacia St; the south edge runs along the crossed building to 5264,4078; 0014+0015 = 6,225 sq ft vs 6,789 printed"
+    },
+    {
+      "lot": "1894-p20-0016",
+      "reading": 1,
+      "name": "fail",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "line: Acacia St and drawn lines to 0015, 0003 and 0001; 7,692 sq ft vs 7,344 printed. name: crop shows 'Abby B. S. Cole', read correctly, but written 'Abby B.S. Cole'; the spelling rule (lead, notes on 74g; 1873 and 1886 follow it) is one space after each period: 'Abby B. S. Cole'"
+    },
+    {
+      "lot": "1894-p20-0017",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Sarah Moore' 6110. line: L-shaped lot from Hawthorn St between 0013 and 0018 to behind the Holt lots, drawn lines throughout (step at 5065,4116 confirmed on raw zoom); vertex 2 at 5137,4012 sits about 16 px (2 m) short of the drawn junction at about 5150,4002, as in 0014, a 7 m2 sliver, pass; 5,053 sq ft vs 6,110 printed"
+    },
+    {
+      "lot": "1894-p20-0018",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Annie Moore' 6178. line: Hawthorn St and drawn lines, including the notch under Sarah Moore's step and the long line to 5030,4235 (raw zoom); 7,104 sq ft vs 6,178 printed. A small tick crosses its east line at about 5058,4190, but 0019 beyond is named, so it changes no reading"
+    },
+    {
+      "lot": "1894-p20-0006",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Mary E. Walker' 8000. line: Hawthorn St, Mt Auburn St and drawn lines to 0018 and 0019; 9,836 sq ft vs 8,000 printed, every edge on a drawn line"
+    },
+    {
+      "lot": "1894-p20-0003",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Standard Turning Works' 12,283. line: Acacia St, Ash St and drawn lines to 0016 and 0001; 12,781 sq ft vs 12,283 printed"
+    },
+    {
+      "lot": "1894-p20-0001",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop shows 'Hrs.' written above 'Jas. Greenleaf'; read top to bottom 'Hrs. Jas. Greenleaf', the same order as Gilman and Hunnewell. line: Ash St and drawn lines to 0017, 0016, 0003, 0019 and 0020; 13,796 sq ft vs 12,698 printed"
+    },
+    {
+      "lot": "1894-p20-0019",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Sarah E. Harriman' 6023. line: Mt Auburn St and drawn lines to 0006, 0018, 0017, 0001 and 0020; 7,820 sq ft vs 6,023 printed, every edge on a drawn line"
+    },
+    {
+      "lot": "1894-p20-0020",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "name: crop reads 'Emily M. Raynor' 10,050 (Raynor, not Rayner). line: Mt Auburn St, Ash St and drawn lines to 0019 and 0001; 8,910 sq ft vs 10,050 printed"
+    },
+    {
+      "lot": "1894-p19-0022",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "reading 2 'P. A. Waters' matches crop r2 letter for letter, one space after each period; line passed in reading 1, unchanged"
+    },
+    {
+      "lot": "1894-p19-0024",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "reading 2 'M. A. Balch' matches crop r2 (written up the page), one space after each period; line passed in reading 1, unchanged"
+    },
+    {
+      "lot": "1894-p20-0013",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "reading 2 'Hrs. F. B. Gilman' matches crop r2 (Hrs. F. B. on the first line, Gilman below), one space after each period; line passed in reading 1, unchanged"
+    },
+    {
+      "lot": "1894-p20-0016",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "reading 2 'Abby B. S. Cole' matches crop r2 (written up the page), one space after each period; line passed in reading 1, unchanged"
+    },
+    {
+      "lot": "1894-p19-0011",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-z1l",
+      "date": "2026-12-07",
+      "note": "reading 2 tie to 1894-p19-0001 'James Greenleaf Hrs.': raw scan zoom (px 1380-1540, 560-700) shows a wavy tie mark crossing 0011's east line at about px 1470,632 into 0001; 0011 writes only 10,000 and no name of its own; name matches crop r2; line passed in reading 1, unchanged"
+    }
+  ],
+  "areas_done": [
+    "area-1"
+  ]
+}
