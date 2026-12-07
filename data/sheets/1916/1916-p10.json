@@ -1,0 +1,178 @@
+{
+  "sheet": "1916-p10",
+  "era": "1916",
+  "image": {
+    "width": 8472,
+    "height": 5421,
+    "sha256": "6e3d377514490d157ab304e7af2064450b84ba111dbbfecef83611678814e3a4"
+  },
+  "control_points": [
+    {
+      "px": 1339,
+      "py": 1020,
+      "x": 234270.245,
+      "y": 902031.142,
+      "intersection": "Charles St & Fifth St",
+      "residual_m": 0.603
+    },
+    {
+      "px": 4245,
+      "py": 1020,
+      "x": 234646.129,
+      "y": 901967.902,
+      "intersection": "Charles St & Second St",
+      "residual_m": 2.783
+    },
+    {
+      "px": 5268,
+      "py": 1020,
+      "x": 234783.002,
+      "y": 901944.744,
+      "intersection": "Charles St & First St",
+      "residual_m": 1.582
+    },
+    {
+      "px": 1332,
+      "py": 2194,
+      "x": 234244.612,
+      "y": 901880.019,
+      "intersection": "Rogers St & Fifth St",
+      "residual_m": 0.547
+    },
+    {
+      "px": 2752,
+      "py": 2193,
+      "x": 234430.97,
+      "y": 901849.536,
+      "intersection": "Rogers St & Third St",
+      "residual_m": 2.185
+    },
+    {
+      "px": 5261,
+      "py": 2775,
+      "x": 234744.207,
+      "y": 901712.662,
+      "intersection": "Binney St & First St",
+      "residual_m": 5.455
+    },
+    {
+      "px": 1336,
+      "py": 3361,
+      "x": 234218.547,
+      "y": 901729.27,
+      "intersection": "Munroe St & Fifth St",
+      "residual_m": 0.968
+    },
+    {
+      "px": 4243,
+      "py": 3354,
+      "x": 234595.952,
+      "y": 901666.54,
+      "intersection": "Munroe St & Second St",
+      "residual_m": 1.663
+    },
+    {
+      "px": 4242,
+      "py": 3940,
+      "x": 234584.074,
+      "y": 901591.818,
+      "intersection": "Athenaeum St & Second St",
+      "residual_m": 1.476
+    },
+    {
+      "px": 5262,
+      "py": 3940,
+      "x": 234716.891,
+      "y": 901569.751,
+      "intersection": "Athenaeum St & First St",
+      "residual_m": 2.1
+    },
+    {
+      "px": 1336,
+      "py": 4164,
+      "x": 234202.452,
+      "y": 901627.745,
+      "intersection": "Fifth St & Potter St",
+      "residual_m": 1.498
+    },
+    {
+      "px": 2236,
+      "py": 4463,
+      "x": 234312.305,
+      "y": 901566.187,
+      "intersection": "Third St & Potter St",
+      "residual_m": 1.603
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.13005232729002125,
+      -0.02179740533963737,
+      234118.7987836922,
+      -0.022310443461190894,
+      -0.12887855893692607,
+      902192.8613228699
+    ],
+    "to_pixel": [
+      7.472121723600907,
+      -1.2634045357834298,
+      -609529.3287107984,
+      -1.293645343286281,
+      -7.539486508835573,
+      7104938.0495510595
+    ]
+  },
+  "residual_m": 2.246,
+  "neatline_px": [
+    [
+      834,
+      433
+    ],
+    [
+      7772,
+      430
+    ],
+    [
+      7759,
+      5100
+    ],
+    [
+      840,
+      5072
+    ],
+    [
+      834,
+      433
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.0845724,
+          42.3688186
+        ],
+        [
+          -71.0858258,
+          42.3634394
+        ],
+        [
+          -71.0749193,
+          42.3619774
+        ],
+        [
+          -71.0736266,
+          42.3673885
+        ],
+        [
+          -71.0845724,
+          42.3688186
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-cwd",
+  "placed_at": "2026-12-07"
+}

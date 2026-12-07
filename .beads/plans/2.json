@@ -1,0 +1,730 @@
+{
+  "commit_message": "beads for #2",
+  "nodes": [
+    {
+      "key": "epic",
+      "type": "epic",
+      "priority": 1,
+      "title": "Historical map overlay: each era's own map under the owner colors, first era to today (#2)",
+      "description": "Spec: infinite-source/specs/2-historical-map-overlay.md (the requirement; issue #2 is context). Every era read from data/atlas/editions.json, data/deeds/eras.json, data/city/eras.json and data/city/today.json gets a historical map drawn under the owner colors wherever a free public one exists: atlas eras (partial ones over their own coverage only) their own placed sheets; deed and city eras the map chosen by 'Which map each era shows' from a new map list, data/maps/maps.json (USGS topographic maps, 1950 Sanborn sheets, the city's aerial mosaics, MassGIS orthophotos). One slider, 'Owner colors' to 'Original map', fades fills and keeps lot lines on top. Tiles are cut locally into the overlay_tiles folder outside the repo, after the map opens.\nDecide 1 (MrSID decoder): John added approved_spec with no comment answering it, so the recommendation holds: yes. The plan builds the table's main column (city photographs for 1950 beneath, 1970 and 1980; MassGIS April 2001 for 2000).\nRead: infinite-source/specs/2-historical-map-overlay.md, docs/DATA.md\nTree: shared",
+      "acceptance_criteria": "The epic is checked once issue #1's slice 1 has placed the sheets covering area-1 in every atlas era and this issue has placed the Sanborn sheets covering area-1; each item holds for every sheet placed when it is checked.\n\n1. In each era whose historical map is drawn, with the control at \"Original map\", every placed or georeferenced sheet of the era's map is drawn at its placement, clipped to its neatline; ground none of them covers shows the map beneath where rule 5 of \"Which map each era shows\" gives one, and no image otherwise.\n2. With the control at \"Owner colors\", the page may read the index `/overlay/overlay.json` (it needs it to grey the slider and give the reasons) and requests no tile under `/overlay/` (no `/overlay/<era>/<z>/<x>/<y>.webp`), and the map canvas looks as spec 1 draws it. The browser test records the page's requests while it steps through every era at \"Owner colors\" and finds no tile among them, and compares a screenshot of the map canvas alone (not the control or its reason line, which differ by design) with the overlay tiles folder present and absent; the two are identical.\n3. In an era whose historical map is drawn, as the control moves from \"Owner colors\" to \"Original map\", the fill opacity of owner colors, the three shades and hex tiles goes from full to zero, while lot lines, territory borders and transcribed area outlines and labels keep full opacity at every position (checked by the browser test reading the map's paint properties at both ends and midway).\n4. The historical map is drawn below every fill and line of spec 1 (checked by the browser test from the drawing order of the map's MapLibre style).\n5. A fast test on the fixture cuts the tiles of each fixture sheet, one placed scan and one georeferenced sheet in a coordinate system other than EPSG:26986, and, at sample points inside its neatline, finds the tile pixel's color equal to the saved copy's pixel at the placement's `to_pixel` position (within the error of one tile pixel); at sample points outside the neatline the tile pixel is transparent.\n6. A fast test with two overlapping fixture sheets of one era finds the one with the smaller placement error on top in the overlap, and a sheet of another map placed in that era beneath the era's own map's sheet.\n7. Each era's top zoom is the zoom whose ground pixel is nearest, by ratio, the finest ground pixel of that era's sheets (step 8); a fast test checks it on the fixture, including a sheet just finer than a zoom's pixel (as 1886 plate 1 is than zoom 20's), which gets that zoom and not the next. The bead that cuts the real eras records each era's top zoom, tile count and size on disk, and the total, in the epic's notes beside the estimate in \"What it costs\".\n8. Each era's `overlay.json` lists exactly the sheets drawn; a fast test fails if a drawn sheet has no manifest row whose sha256 equals its placement's `image.sha256` (and, for an atlas sheet, whose `url` equals the sheet's `image_url`).\n9. With the control off \"Owner colors\" in an era whose map is drawn, the first line under the control names the map, and the map beneath if any, with its date; the second gives, for a placed scan, the number of its map sheets placed out of its total and the median and largest placement error in meters, and for a georeferenced map, its publisher's accuracy statement and the 10-point check's median and largest error; both match `overlay.json`. The attribution names each shown map's publisher and date and links its catalog page.\n10. `data/maps/maps.json` lists every map in \"The sources\" table with its licence quoted, accuracy statement quoted (or \"none stated\"), catalog URL and each sheet's date and download URL, and a fast test fails if any of these is missing. Each sheet of a map an era draws has a manifest row and a saved copy, saved without credentials.\n11. A fast test on fixture maps and eras checks each step of \"Which map each era shows\": a map outside an era's window is never chosen; a map whose window holds two eras serves only the nearer; the nearest saved and readable whole-city map wins, a tie going to the earlier; a map with `covers_city` false is never chosen, however near; a scan with unplaced sheets gets the nearest georeferenced map beneath; an atlas era, partial or whole, gets its own map and no other; an era left with none gets the reason \"No public map of this era has been found\". The fixture's eras are read from fixture copies of `data/atlas/editions.json` and the era files, with a partial edition among them, and no era id or count is written in the test. Run on the real data, the choice for every era in `data/atlas/editions.json` and the era files matches the table in \"Which map each era shows\" (for the column that matches John's answer to Decide 1), with 1990 and 2000 following the flight year the harvest records as the 1990 and 2000 rows and their notes say; when 1990 gets none, `data/gaps/gaps.jsonl` holds the open `gap-historical-map-1990` row and `landmap.gaps check` passes.\n12. Every georeferenced sheet drawn has a placement file whose transform reproduces its publisher's georeferencing (a fast test maps the file's four corners both ways and compares with the publisher's corner coordinates within one pixel), and the 10-point check's median and largest error are recorded with the points used.\n13. `landmap.overlay cut` re-cuts an era whose choice, placement files or saved copies changed and no other era; a fast test on the fixture changes one placement and checks which eras' `overlay.json` change. With the source store absent, it cuts nothing, prints why, and exits 0. No tile and no `overlay.json` is tracked in git, and no tile is written to the S3 source store (a fast test checks `git ls-files` and that the cutter writes only under `overlay_tiles`).\n14. **Rule 1.** Clicking \"Original map\" sets the slider to 1 and clicking \"Owner colors\" sets it to 0, and Back after either does not change the slider (browser test).\n15. **Rule 2.** In an era with no historical map drawn, the owner colors, shades and hex tiles are at full opacity with the slider at \"Original map\", the slider is greyed above its one-line reason, and after stepping into that era and back to an era with a map the slider's position is unchanged (browser test, on an atlas era with no placed sheet in the fixture).\n16. **Rule 3.** With the slider at \"Original map\", the lot in an open owner card and the lots of a searched street have their outline drawn at full opacity (browser test reading the highlight layer's paint properties).\n17. **Rule 4.** After a drag on the slider, the arrow keys step eras; after Tab to the slider, the arrow keys move it by 0.1 and Escape returns the keys to the map (browser test).\n18. **Rule 5.** `make run` serves the map before any tile is cut: with every era's tiles removed, the browser test loads the map, finds each atlas era showing \"This era's historical map is still being made; it appears when ready\" with full colors, and finds the historical map shown once the background cut finishes, without a reload. With the source store absent, the reason reads \"Historical maps need the saved scans and photographs, which are not on this machine\". Each of the four reasons appears in a browser test.\n19. **Rule 6.** The returns of the assistant tools `show`, `eras` and `play_history` are built only from `overlay.json`, the map files and `owners_at`; a fast test fails if the assistant tool code opens an image file or a tile.\n20. The tests for checks 1, 4 and 6 below pass in the fast tests; the check 2 review is recorded in the epic's notes with screenshots.\n21. **Partial eras.** In a partial era with a placed sheet and the slider at \"Original map\", the era's own map is drawn inside its coverage and no image outside it; the fog with note id `gap-<era>-outside-map`, and the hex tiles drawn in it at city zoom, are at full opacity while fills inside the coverage are at zero; the first line under the slider ends \"no map of this year covers the rest of the city\". In a partial era with no sheet placed, rule 2 holds for the whole era (browser test on a fixture partial era, one with a placed sheet and one without).\n22. **Check 3, placement.** Every placed Sanborn set and every georeferenced map an era draws has a row in `data/maps/checks.jsonl` by an agent named in none of that set's placement files or 10-point check, holding the 10 street corners it chose, each corner's miss in meters, the median, the largest and the verdict against check 3's limit. A fast test fails if an era's `overlay.json` lists a sheet whose set has no row with a passing verdict, if the row's agent appears in the set's `placed_by` or 10-point check, or if a passing row breaks the limit by its own numbers.",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md"
+    },
+    {
+      "key": "contract",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Overlay data contract: map list, placements, checks, tile folder, config and the new gap reason",
+      "priority": 1,
+      "description": "Every later bead of #2 writes or reads files this bead defines, so they must fit together before anyone builds (spec 'How the historical map is made' steps 1 to 4, 9 and 10; 'Which map each era shows' rule 6).\n- docs/DATA.md: a new section 'Historical maps' that gives path and fields of: data/maps/maps.json (step 1: map id, title, publisher, kind georeferenced|scan, catalog_url, licence and licence_quote, covers_city with its evidence quote, accuracy quote with its URL or \"none stated\", sheets each with id, date as its catalog gives it plus date_from and date_to (ISO dates: the first and last day the catalog's text can mean, so '1943' is 1943-01-01 to 1943-12-31, 'corrected to Feb. 1950' 1950-02-01 to 1950-02-28, '24 March to 25 April 2019' those two days, a spring of an unknown year range from 1 March of the first year to 31 May of the last; the choosing rule's window needs both inside it and its distance takes the larger of the two gaps), download URL, and for a georeferenced sheet the publisher's coordinate system and its WGS84 bounds; a top-level city_bounds with the dataset it came from so the covers_city test runs without the store; a list of maps checked and not used, each with the rule step that rules it out); manifest group maps-<map id> (data/manifest/maps-<map id>.jsonl); a georeferenced sheet's placement data/maps/<map id>/<sheet id>.json (step 3: the atlas placement's fields plus publisher_crs, publisher_corners as read from the file, accuracy quote in place of residual_m, and a check object pointing at the map's 10-point file with its median_m and largest_m); the 10-point check, one file per map at data/maps/points-<map id>.json (top level of data/maps, so a glob of data/maps/*/*.json finds only placements): agent, and each point's street pair, pixel, today's corner in EPSG:26986 and miss; data/maps/checks.jsonl (step 4: set id, sheets with placement sha256, agent, 10 corners, misses, median, largest, verdict); Sanborn scans placed into data/sheets/<era>/ for a deed era exactly as atlas sheets, with sheet ids following 'Ids' (add a map sheet id form, such as <map id>-<volume>-<sheet>); the overlay_tiles folder layout and both overlay.json files (steps 9 and 10), with the index's per-era state cut | cutting | none and a reason code for each of the four reasons of experience rule 5 (no_sheet_placed, cutting, no_source_store, no_historical_map).\n- config/paths.json: key overlay_tiles, default ~/.cambridge-land-ownership-history/overlay/ (step 9). landmap/paths.py: overlay_tiles(), with an environment variable override CAMBRIDGE_OVERLAY_TILES like CAMBRIDGE_SOURCE_STORE. tests/test_paths.py covers both.\n- A converted copy's manifest row (step 3, the mrsid bead): url is the source row's url with '#geotiff' appended, and a new field derived_from holds the source copy's sha256. landmap/store.py keeps derived_from in ROW_FIELDS (it drops unknown keys today) and `add` takes it as an option; tests/test_store.py covers it.\n- config/map.json: overlay_format (webp), overlay_quality (80), overlay_min_zoom (10, the map page's minZoom), placement_limit_m (15, spec check 3), check_points (10), each explained in its note and in DATA.md 'Configuration'.\n- landmap/overlay/__init__.py: the package, a docstring naming its modules-to-be (choose, tiles, cut, georead, points) and nothing else, so later beads each add their own module without sharing a file.\n- data/gaps/reasons.json and tests/fixtures/data/gaps/reasons.json: add no_historical_map, \"No public map of this era has been found\" (rule 6).\nNothing in code or docs names a particular map's year as a rule; examples in DATA.md are labelled as examples.\nRead: infinite-source/specs/2-historical-map-overlay.md, docs/DATA.md, config/paths.json, config/map.json, landmap/paths.py, tests/test_paths.py, data/gaps/reasons.json, landmap/store.py, tests/test_store.py\nTree: worktree",
+      "acceptance_criteria": "- docs/DATA.md has a 'Historical maps' section naming data/maps/maps.json, data/maps/checks.jsonl, the placement and 10-point files, the overlay_tiles layout and both overlay.json files with their fields\n- `.venv/bin/python -c \"from landmap import paths; print(paths.overlay_tiles())\"` prints the overlay folder, and prints the override when CAMBRIDGE_OVERLAY_TILES is set\n- config/map.json has placement_limit_m 15 and check_points 10\n- data/gaps/reasons.json has no_historical_map\n- `.venv/bin/python -m landmap.store add --help` names the derived_from option\n- `make test` exits 0 and includes the new tests in tests/test_paths.py and tests/test_store.py\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md",
+      "metadata": {
+        "files": [
+          "docs/DATA.md",
+          "config/paths.json",
+          "config/map.json",
+          "landmap/paths.py",
+          "tests/test_paths.py",
+          "data/gaps/reasons.json",
+          "tests/fixtures/data/gaps/reasons.json",
+          "landmap/overlay/__init__.py",
+          "landmap/store.py",
+          "tests/test_store.py"
+        ],
+        "new_files": [
+          "landmap/overlay/__init__.py"
+        ]
+      }
+    },
+    {
+      "key": "maplist",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Map list data/maps/maps.json for the USGS, city and MassGIS maps, its fast test, and check 1 over it",
+      "priority": 1,
+      "description": "Write the map list every later step reads (spec step 1, 'The sources', 'Checked and not used'; acceptance 10). Fields as docs/DATA.md 'Historical maps' defines them.\n- USGS Historical Topographic Map Collection: each edition set the table and 'If Decide 1 is no' name (1943/44 1:24,000, 1946 1:31,680, 1956, 1970/71, 1977) and the 1985/87 1:25,000 editions (covers_city false), each quadrangle sheet of Boston North, Boston South, Lexington and Newton with its date, GeoTIFF URL on prd-tnm.s3.amazonaws.com and WGS84 bounds, as The National Map's API (tnmaccess.nationalmap.gov) lists them. Query the API once per set; no faster than one request every 5 seconds.\n- City of Cambridge historical aerial mosaics (19 Nov 1947, 5 May 1969, 19 Nov 1978): the zipped MrSID URLs on cambmagisdata.blob.core.windows.net, licence (PDDL v1.0) and the page's accuracy text quoted.\n- MassGIS 1990s black and white, 2001, 2005, 2013/2014, 2019 and 2025 orthophotos: the tiles that cover the city's bounds, with each tile's flight date from MassGIS's index shapefile (save each index file once with landmap.store; this is how the 1990s flight year for Cambridge is learned: record it in the map's sheets and note it on this bead). mass.gov pages refuse curl, so read the licence and accuracy text through the Claude in Chrome extension at a person's pace.\n- The maps under 'Checked and not used', each with the rule step that rules it out, so an era's gap row can list them.\n- covers_city: computed from the sheets' bounds against city_bounds for a georeferenced map. The Sanborn entry is added by a later bead (sanborn list); leave it out here.\n- tests/test_maps_list.py (acceptance 10): fails if any map lacks its licence quote, accuracy quote or \"none stated\", catalog URL, or any sheet lacks a date or download URL; checks each georeferenced map's covers_city against its sheets' bounds and city_bounds, without the source store.\n- tests/test_check1_no_particular_case.py: add every map id, map title, sheet id and catalog URL in data/maps/maps.json to the strings code must not hold (spec check 1), so landmap/overlay/ and the overlay code in web/ name no map.\nRead: infinite-source/specs/2-historical-map-overlay.md, docs/DATA.md, landmap/store.py, tests/test_check1_no_particular_case.py\nTree: worktree",
+      "acceptance_criteria": "- data/maps/maps.json lists every map of 'The sources' table except the Sanborn maps, and every 'Checked and not used' map with its ruling step\n- the bead's notes give the flight year of the MassGIS 1990s photographs over Cambridge, read from the index file\n- `.venv/bin/python -m pytest -q tests/test_maps_list.py tests/test_check1_no_particular_case.py` exits 0\n- `make test` exits 0\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md",
+      "metadata": {
+        "files": [
+          "data/maps/maps.json",
+          "tests/test_maps_list.py",
+          "tests/test_check1_no_particular_case.py"
+        ],
+        "new_files": [
+          "data/maps/maps.json",
+          "tests/test_maps_list.py"
+        ]
+      }
+    },
+    {
+      "key": "sanborn1",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Sanborn 1950: list both volumes' sheets in the map list and harvest the key maps and area-1's sheets through Chrome",
+      "priority": 1,
+      "description": "The 1950 era's map is the Library of Congress's Sanborn atlas of Cambridge, vol. 1 (1934, corrected to Feb. 1950, 86 sheets) and vol. 2 (1935, corrected to Mar. 1950, 89 sheets, 4 skeleton maps) (spec 'The sources', step 2). loc.gov refuses curl (a bot check), so everything here goes through the Claude in Chrome extension at a person's pace, one request every few seconds, and each file is registered with `landmap.store add`.\n- Add the Sanborn map to data/maps/maps.json: kind scan, catalog URLs, the public-domain statement quoted, covers_city true with the key maps quoted as evidence, and every sheet with its id (docs/DATA.md 'Ids'), its volume's 'corrected to' date, its full-size IIIF download URL, and the streets its key map shows on it (a list of street names as the key map prints them).\n- Take area-1's streets: today's street centerlines (city-streets in the store) that cross data/areas/areas.geojson's area-1. Write a bead note listing each street and, for each, the Sanborn sheets the key map shows on it: these are 'area-1's Sanborn sheets' for later beads. Save both volumes' key maps and every one of those sheets, with manifest rows in data/manifest/maps-<the Sanborn map id>.jsonl.\n- Note on this bead the sheet ids saved, their bytes, and the S3 cost estimate (PROJECT.md 'Spend').\nThe rest of the sheets are harvested by a later bead (sanborn rest).\nRead: infinite-source/specs/2-historical-map-overlay.md, docs/DATA.md, data/maps/maps.json, landmap/store.py, data/areas/areas.geojson\nTree: worktree",
+      "acceptance_criteria": "- data/maps/maps.json lists the Sanborn map with all its sheets (86 in vol. 1, 89 in vol. 2, or the counts the catalog shows, noted)\n- a bead note lists area-1's streets with the Sanborn sheets the key map shows on each, and the key maps are saved so anyone can check that list against them\n- each of those sheets has a manifest row whose sha256 `.venv/bin/python -m landmap.store verify` confirms\n- `.venv/bin/python -m pytest -q tests/test_maps_list.py` exits 0\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md",
+      "metadata": {
+        "files": [
+          "data/maps/maps.json"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "sanborn2",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Sanborn 1950: harvest the rest of both volumes' sheets through Chrome",
+      "priority": 1,
+      "description": "Save every Sanborn sheet listed in data/maps/maps.json that the sanborn list bead did not save, once each, through the Claude in Chrome extension at a person's pace, registered with `landmap.store add` into the same manifest group (spec step 2, 'What it costs': about 9 GB for all 175 sheets). Later loops place these sheets (spec 'Not in this issue'); this bead only saves them. Log bytes and the S3 cost estimate as a bead note.\nIt is needed: the choosing rule (step 4, 'saved in the source store') takes a map only when every sheet is saved, and acceptance 10 asks a saved copy of every sheet of a map an era draws, so 1950 shows the Sanborn map (with the 1947 photographs beneath its unplaced sheets) only once this is done; the real cut waits on it.\nRead: infinite-source/specs/2-historical-map-overlay.md, docs/DATA.md, data/maps/maps.json, landmap/store.py\nTree: worktree",
+      "acceptance_criteria": "- every Sanborn sheet in data/maps/maps.json has a manifest row, and `.venv/bin/python -m landmap.store verify` reports no mismatch for them\n- the bead's notes give total bytes saved and the monthly S3 cost estimate\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md"
+    },
+    {
+      "key": "harvest",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Harvest the USGS, city and MassGIS map sheets the map list names, once each",
+      "priority": 1,
+      "description": "Save each sheet of the georeferenced maps in data/maps/maps.json once to the source store with landmap.store (spec step 2), one request every 5 seconds at most, manifest rows in data/manifest/maps-<map id>.jsonl per map. Skip the maps listed only as 'Checked and not used' and the USGS 1985/87 editions (covers_city false; never drawn).\n- USGS GeoTIFFs from prd-tnm.s3.amazonaws.com; the city's three zipped MrSID mosaics from cambmagisdata.blob.core.windows.net (save the zip as served; unzipping is the mrsid bead's); MassGIS tiles from the links in its index files (BIL for the 1990s, MrSID for 2001, JPEG 2000 for 2005, 2013, 2019, 2025).\n- Saved without credentials: no account, cookie or key is used.\n- If a listed date or URL proves wrong, do not edit maps.json: create a bead discovered-from this one.\n- Note on this bead per map: files, bytes, and the S3 cost estimate (PROJECT.md 'Spend'; spec 'What it costs' estimates about 4 GB here).\nRead: infinite-source/specs/2-historical-map-overlay.md, docs/DATA.md, data/maps/maps.json, landmap/store.py\nTree: worktree",
+      "acceptance_criteria": "- every sheet of every georeferenced map in data/maps/maps.json that an era can draw (covers_city true) has a manifest row in data/manifest/\n- `.venv/bin/python -m landmap.store verify` reports no mismatch\n- the bead's notes give bytes per map and the S3 cost estimate\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md"
+    },
+    {
+      "key": "mrsid",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Install Extensis's free MrSID decoder and convert the city mosaics and MassGIS 2001 tiles to lossless GeoTIFF",
+      "priority": 1,
+      "description": "Decide 1 is yes (John approved the spec without answering it differently): install Extensis's free MrSID decoder on John's machine, accepting its licence, and convert each saved MrSID file once (spec 'Open for John' 1, step 3).\n- Unzip each saved city mosaic (1947, 1969, 1978) and convert it, and each MassGIS 2001 tile, to a lossless GeoTIFF that keeps the publisher's georeferencing (the decoder's GeoTIFF output, or a TIFF plus its world file). Save each converted file to the source store with `landmap.store add`, with `landmap.store add --derived-from <source sha256>` and url as docs/DATA.md 'Historical maps' gives it for a converted copy.\n- Note on this bead: decoder name, version, download URL, the licence's title, and why no package in requirements.in reads MrSID (step 3: a new tool needs a note).\n- If Extensis offers no build that runs on John's Mac, or the download asks for an account, an email address or payment, stop: write a LEAD note (Decide 1 would fall back to the 'If Decide 1 is no' column, which is the lead's to settle) and unclaim.\nRead: infinite-source/specs/2-historical-map-overlay.md, docs/DATA.md, data/maps/maps.json, landmap/store.py\nTree: worktree",
+      "acceptance_criteria": "- each of the city's three mosaics and each saved MassGIS 2001 tile has a converted GeoTIFF manifest row whose derived_from equals its source row's sha256\n- `.venv/bin/python -m landmap.store verify` reports no mismatch\n- the bead's notes name the decoder, its version and licence\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md"
+    },
+    {
+      "key": "tools",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "landmap.overlay georead and points: read a georeferenced sheet's placement, the 10-point check and the check 3 re-measure",
+      "priority": 1,
+      "description": "Two tools under landmap/overlay/ (spec step 3, step 4, check 3; acceptance 12 and 22).\n- landmap/overlay/georead.py: read a saved georeferenced file's own georeferencing (GeoTIFF tags, a world file, a JPEG 2000 GML box, a BIL header with its world file) into a placement file data/maps/<map id>/<sheet id>.json as docs/DATA.md 'Historical maps' defines it: affine to_map and to_pixel, publisher_crs, publisher_corners, neatline_px (a USGS quadrangle's four corners from its collar so the legend is not drawn; the whole image otherwise), the accuracy quote, image sha256. CLI `.venv/bin/python -m landmap.overlay.georead place <map id>` and `check` (re-reads the saved files and exits 1 when a placement's transform or corners differ; skips with a message when the store is absent). Say in a bead note which formats Pillow/numpy read and which need the mrsid bead's conversion.\n- landmap/overlay/points.py: pick a street corner on a sheet's image (pixel, '<street> & <street>'), map it through the sheet's placement (a georeferenced placement or a data/sheets placement), and measure its miss against today's intersection from the city street centerlines, as landmap.georef measures residuals: import its Streets class from landmap/georef/__main__.py and do not edit that file (the georef bead edits it at the same time). Writes a map's 10-point check (data/maps/points-<map id>.json) or, run as the check 3 re-measure, one row of data/maps/checks.jsonl for a set with its verdict against placement_limit_m and against the largest error the placement line states: for a georeferenced map the 10-point check's largest miss (the publisher's statement is quoted, never used as the limit), for a placed scan set the largest residual_m of its sheets. The agent's name (BEADS_ACTOR) is written as placed_by on georeferenced placements and as agent in the points file and the checks row. Render a crop for the agent to look at, as georef's sheet-view does.\n- infinite-source/GENERATED.json: a row for data/maps/*/*.json with the georead check command (infinite-source/TEAM.md 'Generated files').\n- Fixtures under tests/fixtures/overlay/georead/ made by a small script beside them: a tiny GeoTIFF in a coordinate system other than EPSG:26986, a JPEG 2000 with a GML box, a BIL with header and world file.\n- tests/test_overlay_georead.py (acceptance 12): each fixture file's placement maps its four corners both ways within one pixel of the publisher's corner coordinates; the same check over every real placement file in data/maps/ using its recorded publisher_corners (no store needed).\n- tests/test_overlay_checks.py (acceptance 22, data part): over data/maps/checks.jsonl fails if a row's agent appears in its set's placed_by or 10-point check, or a passing row breaks the limit by its own numbers; passes when the file is absent.\nRead: infinite-source/specs/2-historical-map-overlay.md, docs/DATA.md, landmap/georef/__main__.py, landmap/georef/fit.py, landmap/overlay/__init__.py, infinite-source/GENERATED.json, infinite-source/TEAM.md\nTree: worktree",
+      "acceptance_criteria": "- `.venv/bin/python -m pytest -q tests/test_overlay_georead.py tests/test_overlay_checks.py` exits 0\n- `.venv/bin/python -m landmap.overlay.georead check` exits 0\n- infinite-source/GENERATED.json has a row for data/maps/*/*.json\n- `make test` exits 0\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md",
+      "metadata": {
+        "files": [
+          "landmap/overlay/georead.py",
+          "landmap/overlay/points.py",
+          "tests/test_overlay_georead.py",
+          "tests/test_overlay_checks.py",
+          "infinite-source/GENERATED.json",
+          "tests/fixtures/overlay/georead"
+        ],
+        "new_files": [
+          "landmap/overlay/georead.py",
+          "landmap/overlay/points.py",
+          "tests/test_overlay_georead.py",
+          "tests/test_overlay_checks.py",
+          "tests/fixtures/overlay/georead"
+        ]
+      }
+    },
+    {
+      "key": "georef",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "landmap.georef places scan sheets listed in data/maps/maps.json, such as the Sanborn sheets",
+      "priority": 1,
+      "description": "The Sanborn sheets are placed 'with landmap.georef into data/sheets/<era>/<sheet id>.json, exactly as atlas sheets are' (spec step 4). Today landmap.georef finds a sheet only in data/atlas/editions.json (Ctx.listed_sheet, era_of, sheet_row). Teach it to find a sheet of a scan map in data/maps/maps.json too: its era is the deed or city era whose as_of is nearest the sheet's date (its date_from and date_to, docs/DATA.md 'Historical maps'), a tie going to the earlier (read from data/deeds/eras.json, data/city/eras.json and data/city/today.json, never named; landmap.overlay.choose is built beside this and is not imported), its saved copy the manifest row in data/manifest/maps-<map id>.jsonl whose url equals the sheet's download URL. `status` lists the scan maps' sheets as it lists editions.\n- Code that lists atlas placements (landmap/build/eras.py, landmap/gaps/__init__.py, georef status) must not count a deed era's data/sheets folder as an atlas era: build output is unchanged when such a folder exists.\n- tests/test_georef.py: a fixture scan map with one sheet is placed into data/sheets/<deed era>/ in a temp copy, and building the fixture with that folder present gives the same build/eras.json as without it.\nRead: infinite-source/specs/2-historical-map-overlay.md, docs/DATA.md, landmap/georef/__main__.py, tests/test_georef.py, landmap/build/eras.py\nTree: worktree",
+      "acceptance_criteria": "- `.venv/bin/python -m pytest -q tests/test_georef.py` exits 0, including the new scan-map test\n- `make test` exits 0\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md",
+      "metadata": {
+        "files": [
+          "landmap/georef/__main__.py",
+          "tests/test_georef.py",
+          "landmap/build/eras.py",
+          "landmap/gaps/__init__.py"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "placeusgs",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Read the USGS maps' placements and do each one's 10-point check",
+      "priority": 1,
+      "description": "The USGS topographic sets the map list marks covers_city true (1943/44, 1946, 1956, 1970/71, 1977) (spec step 3; 'What the user sees': 'How well it is placed').\n\nFor each map: run `.venv/bin/python -m landmap.overlay.georead place <map id>` on its saved sheets (converted GeoTIFF where the mrsid bead made one); then do the 10-point check with landmap.overlay.points: 10 street corners spread across the map's sheets inside the city, each still in today's street data, looked at on the image (never guessed), giving the median and largest miss. Record the points in data/maps/points-<map id>.json. Note on this bead each map's median and largest miss, and any sheet whose file the tools could not read.\nThis is a judgment: an agent that did none of it re-measures each map later (check 3, the blind-checker bead). Do not pick corners for any map you will re-measure.\n\nRead: infinite-source/specs/2-historical-map-overlay.md, docs/DATA.md, data/maps/maps.json, landmap/overlay/georead.py, landmap/overlay/points.py\nTree: worktree",
+      "acceptance_criteria": "- each USGS map with covers_city true has data/maps/<map id>/<sheet id>.json for every sheet and data/maps/points-<map id>.json with 10 points\n- `.venv/bin/python -m landmap.overlay.georead check` exits 0\n- `.venv/bin/python -m pytest -q tests/test_overlay_georead.py` exits 0\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md"
+    },
+    {
+      "key": "placecity",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Read the city's 1947, 1969 and 1978 aerial mosaics' placements and do each one's 10-point check",
+      "priority": 1,
+      "description": "The City of Cambridge historical aerial mosaics, from the mrsid bead's lossless GeoTIFFs (spec step 3). The city states no accuracy ('not an orthophoto, but a mosaic of photos with overlap'), so the 10-point check is the only measured error the control line will show; record the mosaic's ground pixel size in a bead note (spec 'What it costs' assumed zoom 20; above 8 cm a pixel changes the disk estimate).\n\nFor each map: run `.venv/bin/python -m landmap.overlay.georead place <map id>` on its saved sheets (converted GeoTIFF where the mrsid bead made one); then do the 10-point check with landmap.overlay.points: 10 street corners spread across the map's sheets inside the city, each still in today's street data, looked at on the image (never guessed), giving the median and largest miss. Record the points in data/maps/points-<map id>.json. Note on this bead each map's median and largest miss, and any sheet whose file the tools could not read.\nThis is a judgment: an agent that did none of it re-measures each map later (check 3, the blind-checker bead). Do not pick corners for any map you will re-measure.\n\nRead: infinite-source/specs/2-historical-map-overlay.md, docs/DATA.md, data/maps/maps.json, landmap/overlay/georead.py, landmap/overlay/points.py\nTree: worktree",
+      "acceptance_criteria": "- each of the three mosaics has its placement file(s) under data/maps/ and data/maps/points-<map id>.json with 10 points\n- the bead's notes give each mosaic's ground pixel size in meters\n- `.venv/bin/python -m landmap.overlay.georead check` exits 0\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md"
+    },
+    {
+      "key": "placemassgis",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Read the MassGIS orthophotos' placements and do each one's 10-point check",
+      "priority": 1,
+      "description": "The MassGIS orthophotos in the map list (1990s black and white, 2001 from the mrsid bead's GeoTIFFs, 2005, 2013/2014, 2019, 2025) (spec step 3). Where a JPEG 2000 tile is too large for Pillow to open whole, read it at reduced resolution only for picking points and say so in a note; the cutter reads the full file.\n\nFor each map: run `.venv/bin/python -m landmap.overlay.georead place <map id>` on its saved sheets (converted GeoTIFF where the mrsid bead made one); then do the 10-point check with landmap.overlay.points: 10 street corners spread across the map's sheets inside the city, each still in today's street data, looked at on the image (never guessed), giving the median and largest miss. Record the points in data/maps/points-<map id>.json. Note on this bead each map's median and largest miss, and any sheet whose file the tools could not read.\nThis is a judgment: an agent that did none of it re-measures each map later (check 3, the blind-checker bead). Do not pick corners for any map you will re-measure.\n\nRead: infinite-source/specs/2-historical-map-overlay.md, docs/DATA.md, data/maps/maps.json, landmap/overlay/georead.py, landmap/overlay/points.py\nTree: worktree",
+      "acceptance_criteria": "- each MassGIS map with covers_city true has a placement file for every saved tile and data/maps/points-<map id>.json with 10 points\n- `.venv/bin/python -m landmap.overlay.georead check` exits 0\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md"
+    },
+    {
+      "key": "placesanborn",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Place the 1950 Sanborn sheets that cover area-1",
+      "priority": 1,
+      "description": "Place, with landmap.georef, every Sanborn sheet the sanborn list bead's note names as on area-1's streets, into data/sheets/<the 1950 era>/<sheet id>.json, exactly as issue #1 places atlas sheets (spec step 4; docs/DATA.md 'Sheet placement'): street-intersection control points against today's streets, the neatline around the map's border (not the margin, title block or neighbors' borders), fit, residual_m. A sheet whose placement error exceeds placement_limit_m in config/map.json gets more points before it counts.\nNote each sheet's residual_m and the set's median and largest. An agent that did none of this re-measures the set (check 3, the blind-checker bead); do not re-measure it yourself.\nRead: infinite-source/specs/2-historical-map-overlay.md, docs/DATA.md, data/maps/maps.json, landmap/georef/__main__.py, data/areas/areas.geojson\nTree: worktree",
+      "acceptance_criteria": "- every Sanborn sheet the sanborn list bead's note names as on area-1's streets has data/sheets/<1950 era>/<sheet id>.json with a transform and footprint\n- `.venv/bin/python -m landmap.georef status` lists those sheets as placed\n- the bead's notes give each sheet's residual_m\n- `make test` exits 0\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md"
+    },
+    {
+      "key": "choose",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "landmap.overlay.choose: which map each era shows, with its fixture tests",
+      "priority": 1,
+      "description": "Code the rule in spec 'Which map each era shows' (rules 1 to 6, 'Partial eras') as landmap/overlay/choose.py, a pure function over data/atlas/editions.json, data/deeds/eras.json, data/city/eras.json, data/city/today.json, data/maps/maps.json, the manifest rows in data/manifest/ and the placements under data/sheets/ and data/maps/. Its result per era: own atlas (with partial true/false), map, map beneath (rule 5) if any, distance in days, or none with a reason code (docs/DATA.md 'Historical maps').\n- Atlas eras (partial included) get their own map and no other. An atlas era has no as_of; for neighbors' windows take 1 January of its year (decided by the planner, say so in a note if the data proves it wrong). Sheet dates are read from date_from and date_to. Today's window ends on the day the choice runs (a parameter, so tests fix it).\n- 'Saved in the source store in a form the cutter reads': every sheet has a manifest row of a format the cutter reads (the original or a converted GeoTIFF row); read from the manifest, never by opening the store.\n- Nothing names a map, year or era; check 1 applies (tests/test_check1_no_particular_case.py already scans landmap/; the map list bead adds the map strings to it).\n- Fixture: tests/fixtures/overlay/choose/ with copies of the edition and era files (a partial edition among them) and a small maps.json, manifest and placements.\n- tests/test_overlay_choose.py, one test per clause of acceptance 11: out-of-window map never chosen; a map in two windows serves only the nearer; nearest saved readable whole-city map wins, tie to the earlier; covers_city false never chosen however near; scan with unplaced sheets gets the nearest georeferenced map beneath; atlas era, partial or whole, gets its own map and no other; an era left with none gets reason no_historical_map. No era id or count is written in the test: read them from the fixture files.\nRead: infinite-source/specs/2-historical-map-overlay.md, docs/DATA.md, landmap/overlay/__init__.py, data/atlas/editions.json, data/deeds/eras.json, data/city/eras.json, data/city/today.json\nTree: worktree",
+      "acceptance_criteria": "- `.venv/bin/python -m pytest -q tests/test_overlay_choose.py` exits 0 with one test per clause of acceptance 11's fixture part\n- `make test` exits 0\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md",
+      "metadata": {
+        "files": [
+          "landmap/overlay/choose.py",
+          "tests/test_overlay_choose.py",
+          "tests/fixtures/overlay/choose"
+        ],
+        "new_files": [
+          "landmap/overlay/choose.py",
+          "tests/test_overlay_choose.py",
+          "tests/fixtures/overlay/choose"
+        ]
+      }
+    },
+    {
+      "key": "tiles",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "landmap.overlay.tiles: warp placed sheets into Web Mercator tiles, clipped to the neatline, with overlap order and top zoom",
+      "priority": 1,
+      "description": "The tile cutter's core, as landmap/overlay/tiles.py (spec steps 6, 7, 8; acceptance 5, 6, 7). Given an era's ordered list of sheets (saved copy path, placement, neatline_px, placement error, own-map or beneath) it writes {z}/{x}/{y} WebP tiles (format and quality from config/map.json) for EPSG:3857, 256 px.\n- Each tile pixel: ground point, converted to the sheet's coordinate system (EPSG:26986 for a data/sheets placement, publisher_crs for a georeferenced one) with pyproj, to sheet pixels by to_pixel, sampled from the saved copy. Outside neatline_px the pixel is transparent. Read large images in windows or reduced copies so a 1:600 sheet or a 10,000-px JPEG 2000 fits in memory.\n- A placement with panels (docs/DATA.md 'Sheet placement', such as the 1854 map) is applied the same way the footprint applies it: shift by the panel's offset_px before the transform, pixels on linen between panels transparent; the fixture includes a two-panel sheet.\n- Overlap (step 7): the era's own map over any other; among sheets of one map the smaller placement error on top, equal errors by sheet id; nothing blended.\n- Top zoom (step 8): the zoom whose ground pixel at the sheet's own centre latitude is nearest, by ratio, the finest sheet's ground pixel (from its placement at its neatline's centre, or the file's own pixel size); down to overlay_min_zoom in config/map.json.\n- Only numpy, Pillow, pyproj, opencv-python-headless (requirements.in).\n- Fixture tests/fixtures/overlay/sheets/, made by a script beside it: one placed scan (EPSG:26986) and one georeferenced sheet in another coordinate system, each a few hundred pixels, with a known pattern.\n- tests/test_overlay_tiles.py: acceptance 5 (tile pixel equals the saved copy's pixel at to_pixel within one tile pixel inside the neatline; transparent outside); acceptance 6 (smaller error on top in the overlap; another map's sheet beneath the era's own); acceptance 7 (top zoom by nearest ratio, including a sheet just finer than a zoom's pixel getting that zoom, not the next).\nRead: infinite-source/specs/2-historical-map-overlay.md, docs/DATA.md, landmap/overlay/__init__.py, landmap/georef/fit.py, config/map.json, requirements.in\nTree: worktree",
+      "acceptance_criteria": "- `.venv/bin/python -m pytest -q tests/test_overlay_tiles.py` exits 0 and covers acceptance 5, 6 and 7\n- `make test` exits 0\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md",
+      "metadata": {
+        "files": [
+          "landmap/overlay/tiles.py",
+          "tests/test_overlay_tiles.py",
+          "tests/fixtures/overlay/sheets"
+        ],
+        "new_files": [
+          "landmap/overlay/tiles.py",
+          "tests/test_overlay_tiles.py",
+          "tests/fixtures/overlay/sheets"
+        ]
+      }
+    },
+    {
+      "key": "cut",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "landmap.overlay cut: per-era records, the index, re-cutting only what changed, and drawing only checked sets",
+      "priority": 1,
+      "description": "The command `.venv/bin/python -m landmap.overlay cut` (landmap/overlay/__main__.py and landmap/overlay/cut.py) that ties choose and tiles together (spec steps 5, 9, 10, 11; acceptance 8, 13, 22).\n- For each era: run choose; collect the sheets to draw (an atlas era's placed map sheets from data/sheets/<era>/; a georeferenced map's placements from data/maps/<map id>/; a scan's placed sheets; a partial era's coverage); draw a set only when data/maps/checks.jsonl has a passing row for it whose placement sha256 values match the files (atlas sheets are checked by issue #1 and need no row); write tiles with landmap.overlay.tiles into <overlay_tiles>/<era>/, then <era>/overlay.json (step 10's fields).\n- The index <overlay_tiles>/overlay.json: every era's state cut | cutting | none with its reason code. Write 'cutting' for an era before cutting it, so the open page can say so.\n- Re-cut an era only when its choice, its set of placement files, any placement sha256 or any saved copy sha256 differs from its overlay.json (step 11). Print each era it cuts.\n- Source store absent means its root folder does not exist, as `make crops-check` treats it. A copy not in the local cache is read through landmap.store as other tools read it (from the bucket on a miss); fast tests use the fixture store only and touch no bucket.\n- Source store absent: cut nothing, print why, write the index with reason no_source_store for every era, exit 0.\n- Write only under overlay_tiles (landmap.paths.overlay_tiles()); never to the source store or S3; nothing tracked in git.\n- tests/test_overlay_cut.py on the fixtures under tests/fixtures/overlay/: acceptance 8 (each overlay.json lists exactly the sheets drawn; fails if a drawn sheet has no manifest row whose sha256 equals its placement's image.sha256, or for an atlas sheet whose url equals its image_url); acceptance 13 (change one placement, only that era's overlay.json changes; store absent prints why and exits 0; `git ls-files` holds no tile or overlay.json; nothing written outside the overlay folder); acceptance 22 (an era's overlay.json never lists a sheet whose set has no passing row).\nRead: infinite-source/specs/2-historical-map-overlay.md, docs/DATA.md, landmap/overlay/choose.py, landmap/overlay/tiles.py, landmap/paths.py, landmap/store.py\nTree: worktree",
+      "acceptance_criteria": "- `.venv/bin/python -m pytest -q tests/test_overlay_cut.py` exits 0 and covers acceptance 8, 13 and 22's cutter part\n- with CAMBRIDGE_SOURCE_STORE pointing at a folder that does not exist, `.venv/bin/python -m landmap.overlay cut` prints why it cut nothing and exits 0\n- `make test` exits 0\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md",
+      "metadata": {
+        "files": [
+          "landmap/overlay/__main__.py",
+          "landmap/overlay/cut.py",
+          "tests/test_overlay_cut.py"
+        ],
+        "new_files": [
+          "landmap/overlay/__main__.py",
+          "landmap/overlay/cut.py",
+          "tests/test_overlay_cut.py"
+        ]
+      }
+    },
+    {
+      "key": "serve",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Serve the overlay folder under /overlay/, add make overlay, and have make run open the map first and cut after",
+      "priority": 1,
+      "description": "Spec step 9 (serving), step 11 and experience rule 5 (the map opens first; tiles after).\n- landmap/serve.py: serve landmap.paths.overlay_tiles() under /overlay/ (option --overlay DIR, for tests), with .webp served as image/webp; a missing tile is a 404, quietly.\n- Makefile: `overlay` runs `.venv/bin/python -m landmap.overlay cut`; `run` builds, then starts `landmap.serve --open --cut-overlay`: serve.py starts listening, prints its 'Serving' line, opens the page, and only then starts `landmap.overlay cut` as a child process whose output (each era it cuts) it passes through, so the page never waits. Bead 0xu ('make live') changes `make run` and serve.py too and lands first; keep its behaviour.\n- README.md: one or two lines on what `make run` now does after the map opens and how much disk the tiles take (spec 'What it costs').\n- tests/test_serve_overlay.py: /overlay/overlay.json and a tile from a temp overlay folder are served with the right types; run with --cut-overlay on a temp overlay folder and the fixture store, the 'Serving' line is printed before the cut's first line and the page answers while the cut runs.\nRead: infinite-source/specs/2-historical-map-overlay.md, landmap/serve.py, Makefile, README.md, landmap/paths.py\nTree: worktree",
+      "acceptance_criteria": "- `.venv/bin/python -m pytest -q tests/test_serve_overlay.py` exits 0, including the --cut-overlay order test\n- `GET /overlay/overlay.json` on a running `landmap.serve --overlay <dir>` returns 200 with application/json\n- `make test` exits 0\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md",
+      "metadata": {
+        "files": [
+          "landmap/serve.py",
+          "Makefile",
+          "README.md",
+          "tests/test_serve_overlay.py"
+        ],
+        "new_files": [
+          "tests/test_serve_overlay.py"
+        ]
+      }
+    },
+    {
+      "key": "layer",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Map page: draw each era's historical map under every fill, fade fills by one strength value, keep lines on top",
+      "priority": 1,
+      "description": "The map side of the overlay in the page (spec 'What the user sees': 'Under the colors', partial eras; experience rules 2 and 3; acceptance 1, 2, 3, 4, 16, 21).\n- web/js/overlay.js: read /overlay/overlay.json once the map opens (and poll it every few seconds so an era cut later appears without a reload: rule 5); add an era's raster source and layer only when the strength is above 0 and the era's state is cut, inserted below every spec 1 fill and line; expose setStrength(t) (0 'Owner colors' to 1 'Original map') and the current era's record for the control bead.\n- web/js/map.js: at strength t in an era whose map is drawn, the fill opacity of owner colors, the condominium, fog and 'not yet transcribed' shades and the city-zoom hex tiles is 1 - t; lot lines, territory borders, area outlines and labels, and the lot highlight stay at full opacity. In an era with no map drawn, or on a partial era's ground outside its coverage (fog note gap-<era>-outside-map and hex tiles drawn there), fills stay at full opacity.\n- Zoom: each era's raster source has its record's zoom range as minzoom and maxzoom, so above the top zoom MapLibre enlarges the top tiles; raise the map's maxZoom in web/js/map.js if any era's top zoom exceeds it (the 1950 Sanborn sheets may reach zoom 21).\n- web/js/main.js: start it.\n- tests/browser/conftest.py: a session fixture serving a second fixture build with an overlay folder cut by landmap.overlay on the fixtures (made from a copy of tests/fixtures/data with a partial edition added, as tests/test_partial_eras.py does), so the existing browser tests' fixture is unchanged. It needs eras with a map drawn, an atlas era with no placed sheet, and a partial era with and without a placed sheet.\n- tests/browser/test_overlay_layers.py: acceptance 1, 2 (record requests stepping every era at 'Owner colors': no tile request; map canvas screenshots identical with the overlay folder present and absent), 3 (paint properties at 0, 0.5, 1), 4 (style order), 16 (highlight outline at full opacity at 1), 21 (partial era drawing and fog opacity).\nRead: infinite-source/specs/2-historical-map-overlay.md, web/js/map.js, web/js/main.js, web/js/nav.js, tests/browser/conftest.py, tests/browser/test_shell.py, tests/test_partial_eras.py\nTree: worktree",
+      "acceptance_criteria": "- `.venv/bin/python -m pytest -q tests/browser/test_overlay_layers.py` exits 0 and covers acceptance 1, 2, 3, 4, 16 and 21's drawing part\n- the existing browser tests in tests/browser/ pass unchanged\n- `make test` exits 0\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md",
+      "metadata": {
+        "files": [
+          "web/js/overlay.js",
+          "web/js/map.js",
+          "web/js/main.js",
+          "tests/browser/conftest.py",
+          "tests/browser/test_overlay_layers.py"
+        ],
+        "new_files": [
+          "web/js/overlay.js",
+          "tests/browser/test_overlay_layers.py"
+        ]
+      }
+    },
+    {
+      "key": "control",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "The 'Historical map' control: slider with end buttons, map and placement lines, reasons, attribution, keyboard",
+      "priority": 1,
+      "description": "The control beside the era stepper (spec 'What the user sees'; experience rules 1, 2, 4, 5; acceptance 9, 14, 15, 17, 18). It drives setStrength from web/js/overlay.js.\n- A slider 'Owner colors' to 'Original map' starting at 'Owner colors'; each end label is a button that jumps to that end (rule 1); a slider move is not a jump, so Back does not undo it.\n- Off 'Owner colors' in an era with a map drawn: line 1 'Map: <title>, <date>' (with the map beneath, and for a partial era ending 'no map of this year covers the rest of the city'); line 2 the placement ('<n> of <n> sheets placed; placed against today's streets to within <m> m (median), <m> m at most', or the publisher's accuracy and 'checked here at 10 points: ...'); every value from the era's overlay.json. Attribution names each shown map's publisher and date and links its catalog page.\n- An era with no map drawn (rule 2): slider greyed, position kept, the one-line reason for its index reason code, the four texts word for word from experience rule 5.\n- Keyboard (rule 4): releasing a drag gives the arrow keys back to the era stepper; Tab to the slider, arrows move it by 0.1, Escape gives keys back to the map.\n- The project's own art and fonts (docs/ART.md); nothing from Civilization (PROJECT.md 'Never').\n- web/js/overlay-control.js, web/index.html, web/theme.css, web/js/main.js.\n- Acceptance 18 needs a server whose overlay folder starts empty and a background cut; add that fixture to tests/browser/conftest.py beside the layer bead's.\n- tests/browser/test_overlay_control.py: acceptance 9, 14, 15 (on the fixture's atlas era with no placed sheet), 17, and 18 (serve with the tiles removed, each atlas era shows 'This era's historical map is still being made; it appears when ready' with full colors, run the cut in the background and see the map appear without a reload; with the store absent the store reason; each of the four reasons appears).\nRead: infinite-source/specs/2-historical-map-overlay.md, web/js/overlay.js, web/js/main.js, web/js/nav.js, web/index.html, web/theme.css, docs/ART.md, tests/browser/conftest.py\nTree: worktree",
+      "acceptance_criteria": "- `.venv/bin/python -m pytest -q tests/browser/test_overlay_control.py` exits 0 and covers acceptance 9, 14, 15, 17 and 18\n- the control's two lines and four reasons show the texts the spec gives, word for word\n- `make test` exits 0\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md",
+      "metadata": {
+        "files": [
+          "web/js/overlay-control.js",
+          "web/index.html",
+          "web/theme.css",
+          "web/js/main.js",
+          "tests/browser/conftest.py",
+          "tests/browser/test_overlay_control.py"
+        ],
+        "new_files": [
+          "web/js/overlay-control.js",
+          "tests/browser/test_overlay_control.py"
+        ]
+      }
+    },
+    {
+      "key": "plays",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Browser test: it still plays with the control at both ends and midway (check 6), and Animated history names each era's map",
+      "priority": 1,
+      "description": "Spec check 6 and 'Everything else plays as before'. Animated history comes from bead 3kx (issue #1), which this waits on.\n- tests/browser/test_overlay_plays.py, on the overlay fixture server from tests/browser/conftest.py: with the control at 'Owner colors', midway and 'Original map', run search, click a lot, step through every era and Animated history from the first era to today, at city zoom and at lot zoom. Every era is read from the fixture's edition and era files, partial eras included; the test names no era or count. During Animated history with the control midway, each era's first control line names its map (or its reason) in turn.\n- Fix in web/js/overlay.js or web/js/overlay-control.js only what this test shows broken; anything in issue #1's files becomes a bead discovered-from this one.\nRead: infinite-source/specs/2-historical-map-overlay.md, tests/browser/conftest.py, tests/browser/test_overlay_layers.py, tests/browser/test_overlay_control.py, web/js/history.js\nTree: worktree",
+      "acceptance_criteria": "- `.venv/bin/python -m pytest -q tests/browser/test_overlay_plays.py` exits 0 at all three control positions\n- `make test` exits 0\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md",
+      "metadata": {
+        "files": [
+          "tests/browser/test_overlay_plays.py"
+        ],
+        "new_files": [
+          "tests/browser/test_overlay_plays.py"
+        ]
+      }
+    },
+    {
+      "key": "assist",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Assistant tools show, eras and play_history carry the historical map; they never open an image",
+      "priority": 1,
+      "description": "Spec 'By assistant' (the tool table) and experience rule 6; acceptance 19. The tools are built by bead arm.1 (issue #1), which this waits on: read its close reason for the module's path.\n- show takes historical map (0 to 1) and returns the slider position and either the name line, placement line and attribution, or the reason; eras returns each era's historical map (title, date, kind, distance, map beneath, sheets placed of total, placement or accuracy and check, attribution) or its reason; play_history takes historical map and reports which map each era played showed.\n- Built only from overlay.json, data/maps/ files and owners_at; never a name read from an image.\n- tests/test_overlay_assistant.py: each changed tool's answer matches the page on the overlay fixture; fails if the assistant tool code opens an image file or a tile (scan its source for image and tile paths and open calls, and run it with file opens of images trapped).\nRead: infinite-source/specs/2-historical-map-overlay.md, web/js/overlay.js, web/js/overlay-control.js, landmap/overlay/cut.py, tests/browser/conftest.py\nTree: worktree",
+      "acceptance_criteria": "- `.venv/bin/python -m pytest -q tests/test_overlay_assistant.py` exits 0\n- `make test` exits 0\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md",
+      "metadata": {
+        "files": [
+          "tests/test_overlay_assistant.py"
+        ],
+        "new_files": [
+          "tests/test_overlay_assistant.py"
+        ]
+      }
+    },
+    {
+      "key": "chksanborn",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Check 3: re-measure the placed Sanborn set at 10 street corners of your own",
+      "priority": 1,
+      "description": "The set: the 1950 era's placed Sanborn sheets (data/sheets/<1950 era>/).\n\nThis is the project's check 3, 'No worse than today', for a judgment with no earlier version: the spec replaces the old-against-new comparison with an independent re-measure. Spec check 3 and step 4; acceptance 22. You placed none of the set and picked none of its points (you must not appear in any placement's placed_by or any data/maps/points-<map id>.json of the set; if you do, stop and say so). For each set: pick 10 street corners of your own, spread over the set and still in today's street data, look at each on the image, and measure its miss with landmap.overlay.points as the check 3 re-measure, which writes one row to data/maps/checks.jsonl. The set passes only if no corner misses by more than placement_limit_m (config/map.json, 15 m) and the median miss is no larger than the largest error the control line states for it. A failing set: a Sanborn set is re-placed, a georeferenced map's 10-point check is redone by another agent; file that as a bead discovered-from this one, never fix it yourself.\n\nRead: infinite-source/specs/2-historical-map-overlay.md, docs/DATA.md, landmap/overlay/points.py, config/map.json\nTree: worktree",
+      "acceptance_criteria": "- data/maps/checks.jsonl has a row for the Sanborn set with 10 corners, each miss, median, largest and verdict\n- `.venv/bin/python -m pytest -q tests/test_overlay_checks.py` exits 0\n- a verdict note on this bead names the set and whether it passes\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md",
+      "labels": [
+        "role:blind-checker"
+      ],
+      "metadata": {
+        "files": [
+          "data/maps/checks.jsonl"
+        ],
+        "new_files": [
+          "data/maps/checks.jsonl"
+        ]
+      }
+    },
+    {
+      "key": "chkgeoref",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Check 3: re-measure each georeferenced map an era can draw at 10 street corners of your own",
+      "priority": 1,
+      "description": "The sets: each georeferenced map with placement files under data/maps/ (USGS, the city's mosaics, MassGIS), one row each.\n\nThis is the project's check 3, 'No worse than today', for a judgment with no earlier version: the spec replaces the old-against-new comparison with an independent re-measure. Spec check 3 and step 4; acceptance 22. You placed none of the set and picked none of its points (you must not appear in any placement's placed_by or any data/maps/points-<map id>.json of the set; if you do, stop and say so). For each set: pick 10 street corners of your own, spread over the set and still in today's street data, look at each on the image, and measure its miss with landmap.overlay.points as the check 3 re-measure, which writes one row to data/maps/checks.jsonl. The set passes only if no corner misses by more than placement_limit_m (config/map.json, 15 m) and the median miss is no larger than the largest error the control line states for it. A failing set: a Sanborn set is re-placed, a georeferenced map's 10-point check is redone by another agent; file that as a bead discovered-from this one, never fix it yourself.\n\nRead: infinite-source/specs/2-historical-map-overlay.md, docs/DATA.md, landmap/overlay/points.py, config/map.json, data/maps/maps.json\nTree: worktree",
+      "acceptance_criteria": "- data/maps/checks.jsonl has one row per georeferenced map with placement files, each with 10 corners and a verdict\n- `.venv/bin/python -m pytest -q tests/test_overlay_checks.py` exits 0\n- a verdict note on this bead lists each map and whether it passes\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md",
+      "labels": [
+        "role:blind-checker"
+      ],
+      "metadata": {
+        "files": [
+          "data/maps/checks.jsonl"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "cutreal",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Cut the real eras' tiles, check every era's choice against the spec's table, log 1990's gap if it has no map",
+      "priority": 1,
+      "description": "Run the overlay on the real data (spec 'Which map each era shows' table; rule 6; acceptance 7 and 11's real-data part; 'What it costs').\n- `make overlay` on John's machine. Compare every era's choice in the index with the spec's table (Decide 1 is yes, so the main column), with 1990 and 2000 following the 1990s flight year the map list records. A mismatch is a bead discovered-from this one, never an edit to the table.\n- If 1990 is left with no map: add the open row gap-historical-map-1990 to data/gaps/gaps.jsonl with `landmap.gaps add`, reason no_historical_map, its searched listing each map in data/maps/maps.json with the step that ruled it out; `landmap.gaps check` passes.\n- Record in the epic's notes (`bd note` on the epic): per era the top zoom, tile count, size on disk, and the total, beside the spec's estimate of about 15 GB (acceptance 7), and how long the cut took.\n- Tiles stay in the overlay folder; nothing is committed but the gap row.\nRead: infinite-source/specs/2-historical-map-overlay.md, docs/DATA.md, landmap/overlay/cut.py, landmap/gaps/__main__.py, data/gaps/gaps.jsonl\nTree: worktree",
+      "acceptance_criteria": "- `make overlay` exits 0 and the index lists every era with state cut or none\n- every era's choice matches the spec's table (main column), listed in the epic's notes era by era\n- the epic's notes give each era's top zoom, tile count and size, and the total\n- if 1990 has no map, data/gaps/gaps.jsonl holds an open gap-historical-map-1990 row and `.venv/bin/python -m landmap.gaps check` exits 0\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md",
+      "metadata": {
+        "files": [
+          "data/gaps/gaps.jsonl"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "product",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Product review of the historical map overlay on cases it was not built on (check 2)",
+      "priority": 1,
+      "description": "Spec check 2, on the real data with `make run` (infinite-source/PRODUCT-REVIEW.md). First confirm the epic's precondition: `.venv/bin/python -m landmap.georef status` shows area-1's sheets placed in every atlas era (issue #1 slice 1); if not, write a LEAD note and stop.\n- Pick at random one placed atlas or Sanborn sheet not named in any bead note, test or fixture of this epic, and a random point inside it. At lot zoom with the control at 'Original map', screenshot the point and the same spot in the source panel's sheet; show the ink matches, and inside a transcribed area that the traced lot lines lie on the ink lines within the sheet's placement error.\n- Pick one deed or city era at random and a street corner in it at random; show the corner on the photograph or map within the error its control line states.\n- Run Animated history with the control midway and see each era's map named in turn.\n- Record the review with screenshots in the epic's notes (acceptance 20). File what is wrong as beads discovered-from this one.\nRead: infinite-source/specs/2-historical-map-overlay.md, infinite-source/PRODUCT-REVIEW.md\nTree: shared",
+      "acceptance_criteria": "- the epic's notes contain the review: the random sheet and point, the random era and corner, the Animated history run, each with screenshot paths\n- a note on this bead lists each problem found, each filed as a bead discovered-from this one",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md",
+      "labels": [
+        "role:product-reviewer"
+      ]
+    },
+    {
+      "key": "fresh",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Run the overlay from a fresh clone as John will: map first, tiles after, three random eras",
+      "priority": 1,
+      "description": "Show the feature working on cases nobody built it on, the way John runs it (spec experience rule 5; acceptance 18 on real data).\n- Fresh clone of main in your scratch folder; `make run` as the README says. Note how long until the map shows and that the terminal names each era it cuts after it opens (the shared overlay folder may already hold tiles: then note which eras it re-cut, if any).\n- Pick three eras at random (one whole-city atlas, one partial, one deed or city era) and in each a random lot no bead note of this epic names; screenshot it at 'Owner colors' and 'Original map', and check the two control lines against the era's overlay.json.\n- Click 'Original map', step through every era with the keyboard, then click 'Owner colors': screenshot one era to show the map is spec 1's again.\nRecord findings and screenshot paths in the epic's notes; problems become beads discovered-from this one.\nRead: infinite-source/specs/2-historical-map-overlay.md, README.md\nTree: shared",
+      "acceptance_criteria": "- the epic's notes contain the time to first map, the eras the background cut named, and the three random eras with screenshot paths at both ends\n- a note on this bead lists each problem found, each filed as a bead discovered-from this one",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md"
+    },
+    {
+      "key": "red",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Red team the #2 evidence before John sees it",
+      "priority": 1,
+      "description": "First confirm `.venv/bin/python -m landmap.georef status` shows area-1's sheets placed in every atlas era (the acceptance's precondition); if not, write a LEAD note and stop. Then try to show the evidence for issue #2's acceptance does not hold (infinite-source/RED-TEAM.md; BUILD.md step 6). Did none of the work. For each of acceptance items 1 to 22 and checks 1 to 6, find the evidence (test, note, screenshot, file) and try to break it: run the tests, open the page, compare a control line with overlay.json, re-measure one corner, look for a tile request at 'Owner colors', look for a map, year or era named in code.\nRead: infinite-source/specs/2-historical-map-overlay.md, infinite-source/RED-TEAM.md\nTree: shared",
+      "acceptance_criteria": "- a verdict note on this bead names each acceptance line 1 to 22 and each check 1 to 6 and whether its evidence holds\n- each break found is a bead discovered-from this one",
+      "external_ref": "gh-2",
+      "spec_id": "infinite-source/specs/2-historical-map-overlay.md",
+      "labels": [
+        "role:red-team"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from_key": "maplist",
+      "to_key": "contract",
+      "type": "blocks"
+    },
+    {
+      "from_key": "sanborn1",
+      "to_key": "maplist",
+      "type": "blocks"
+    },
+    {
+      "from_key": "sanborn2",
+      "to_key": "sanborn1",
+      "type": "blocks"
+    },
+    {
+      "from_key": "harvest",
+      "to_key": "maplist",
+      "type": "blocks"
+    },
+    {
+      "from_key": "mrsid",
+      "to_key": "harvest",
+      "type": "blocks"
+    },
+    {
+      "from_key": "tools",
+      "to_key": "contract",
+      "type": "blocks"
+    },
+    {
+      "from_key": "georef",
+      "to_key": "contract",
+      "type": "blocks"
+    },
+    {
+      "from_key": "placeusgs",
+      "to_key": "tools",
+      "type": "blocks"
+    },
+    {
+      "from_key": "placeusgs",
+      "to_key": "harvest",
+      "type": "blocks"
+    },
+    {
+      "from_key": "placecity",
+      "to_key": "tools",
+      "type": "blocks"
+    },
+    {
+      "from_key": "placecity",
+      "to_key": "mrsid",
+      "type": "blocks"
+    },
+    {
+      "from_key": "placemassgis",
+      "to_key": "tools",
+      "type": "blocks"
+    },
+    {
+      "from_key": "placemassgis",
+      "to_key": "mrsid",
+      "type": "blocks"
+    },
+    {
+      "from_key": "placesanborn",
+      "to_key": "georef",
+      "type": "blocks"
+    },
+    {
+      "from_key": "placesanborn",
+      "to_key": "sanborn1",
+      "type": "blocks"
+    },
+    {
+      "from_key": "choose",
+      "to_key": "contract",
+      "type": "blocks"
+    },
+    {
+      "from_key": "tiles",
+      "to_key": "contract",
+      "type": "blocks"
+    },
+    {
+      "from_key": "cut",
+      "to_key": "tiles",
+      "type": "blocks"
+    },
+    {
+      "from_key": "cut",
+      "to_key": "choose",
+      "type": "blocks"
+    },
+    {
+      "from_key": "serve",
+      "to_key": "cut",
+      "type": "blocks"
+    },
+    {
+      "from_key": "serve",
+      "to_id": "cambridge-land-ownership-history-0xu",
+      "type": "blocks"
+    },
+    {
+      "from_key": "layer",
+      "to_key": "serve",
+      "type": "blocks"
+    },
+    {
+      "from_key": "control",
+      "to_key": "layer",
+      "type": "blocks"
+    },
+    {
+      "from_key": "plays",
+      "to_key": "control",
+      "type": "blocks"
+    },
+    {
+      "from_key": "plays",
+      "to_id": "cambridge-land-ownership-history-3kx",
+      "type": "blocks"
+    },
+    {
+      "from_key": "assist",
+      "to_key": "control",
+      "type": "blocks"
+    },
+    {
+      "from_key": "assist",
+      "to_key": "plays",
+      "type": "blocks"
+    },
+    {
+      "from_key": "assist",
+      "to_id": "cambridge-land-ownership-history-arm.1",
+      "type": "blocks"
+    },
+    {
+      "from_key": "chksanborn",
+      "to_key": "placesanborn",
+      "type": "blocks"
+    },
+    {
+      "from_key": "chksanborn",
+      "to_key": "tools",
+      "type": "blocks"
+    },
+    {
+      "from_key": "chkgeoref",
+      "to_key": "placeusgs",
+      "type": "blocks"
+    },
+    {
+      "from_key": "chkgeoref",
+      "to_key": "placecity",
+      "type": "blocks"
+    },
+    {
+      "from_key": "chkgeoref",
+      "to_key": "placemassgis",
+      "type": "blocks"
+    },
+    {
+      "from_key": "chkgeoref",
+      "to_key": "chksanborn",
+      "type": "blocks"
+    },
+    {
+      "from_key": "cutreal",
+      "to_key": "cut",
+      "type": "blocks"
+    },
+    {
+      "from_key": "cutreal",
+      "to_key": "serve",
+      "type": "blocks"
+    },
+    {
+      "from_key": "cutreal",
+      "to_key": "chkgeoref",
+      "type": "blocks"
+    },
+    {
+      "from_key": "cutreal",
+      "to_key": "chksanborn",
+      "type": "blocks"
+    },
+    {
+      "from_key": "cutreal",
+      "to_key": "sanborn2",
+      "type": "blocks"
+    },
+    {
+      "from_key": "product",
+      "to_key": "cutreal",
+      "type": "blocks"
+    },
+    {
+      "from_key": "product",
+      "to_key": "control",
+      "type": "blocks"
+    },
+    {
+      "from_key": "product",
+      "to_key": "plays",
+      "type": "blocks"
+    },
+    {
+      "from_key": "product",
+      "to_key": "assist",
+      "type": "blocks"
+    },
+    {
+      "from_key": "product",
+      "to_key": "fresh",
+      "type": "blocks"
+    },
+    {
+      "from_key": "fresh",
+      "to_key": "cutreal",
+      "type": "blocks"
+    },
+    {
+      "from_key": "fresh",
+      "to_key": "control",
+      "type": "blocks"
+    },
+    {
+      "from_key": "fresh",
+      "to_key": "plays",
+      "type": "blocks"
+    },
+    {
+      "from_key": "red",
+      "to_key": "product",
+      "type": "blocks"
+    },
+    {
+      "from_key": "red",
+      "to_key": "fresh",
+      "type": "blocks"
+    }
+  ]
+}
