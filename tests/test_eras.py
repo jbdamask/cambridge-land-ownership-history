@@ -93,24 +93,7 @@ def test_era_list_is_every_edition_then_today_in_year_order(built):
         assert e["kind"] in ("atlas", "deed", "city") and e["title"] and e["dataset"] and e["label"]
 
 
-def test_era_list_takes_deed_and_city_eras_from_data(tmp_path):
-    d = _copy_data(tmp_path)
-    (d / "deeds").mkdir()
-    (d / "deeds" / "eras.json").write_text(json.dumps({"eras": [
-        {"era": "1950", "year": 1950, "as_of": "1950-01-01"}, {"era": "1940", "year": 1940, "as_of": "1940-01-01"}],
-        "note": "Test registry, read lot by lot"}), encoding="utf-8")
-    (d / "city" / "eras.json").write_text(json.dumps({"eras": [
-        {"era": "2014", "year": 2014, "fiscal_year": 2015, "as_of": "2014-01-01",
-         "property": {"dataset": "city-property-fy2015"}, "parcels": {"dataset": "city-parcels-fy2015"}}]}),
-        encoding="utf-8")
-    listed = eras.era_list(d)
-    atlas = sorted(ed["era"] for ed in _editions())
-    assert [e["era"] for e in listed] == atlas + ["1940", "1950", "2014", today.ERA]
-    assert [e["kind"] for e in listed] == ["atlas"] * len(atlas) + ["deed", "deed", "city", "city"]
-    deed = listed[len(atlas)]
-    assert deed["as_of"] == "1940-01-01" and deed["dataset"] == eras.DEED_DATASET
-    assert deed["title"] == "Test registry, read lot by lot"
-    assert listed[-2]["fiscal_year"] == 2015 and listed[-2]["as_of"] == "2014-01-01"
+# The deed and city eras in the list, from the fixture's data files: tests/test_era_list.py.
 
 
 # ---- acceptance 6: owners, fog and "not yet transcribed" in an atlas era ------------------------
