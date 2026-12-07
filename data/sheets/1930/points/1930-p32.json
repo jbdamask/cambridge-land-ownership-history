@@ -1,0 +1,97 @@
+{
+  "sheet": "1930-p32",
+  "era": "1930",
+  "image": {
+    "width": 8742,
+    "height": 5425,
+    "sha256": "8ed2e9e9e86ccc60f3b4d2c7e665e19376178d50ec0a4dd2514b40a80a265f11"
+  },
+  "control_points": [
+    {
+      "px": 1600,
+      "py": 4269,
+      "x": 229476.18,
+      "y": 902881.884,
+      "intersection": "Brattle St & Larch Rd",
+      "residual_m": 2.614
+    },
+    {
+      "px": 1120,
+      "py": 430,
+      "x": 228989.45,
+      "y": 902777.864,
+      "intersection": "Homer Ave & Mt Auburn St",
+      "residual_m": 1.622
+    },
+    {
+      "px": 4213,
+      "py": 1185,
+      "x": 229046.95,
+      "y": 903199.772,
+      "intersection": "Aberdeen Ave & Huron Ave",
+      "residual_m": 1.747
+    },
+    {
+      "px": 3470,
+      "py": 1953,
+      "x": 229159.477,
+      "y": 903105.354,
+      "intersection": "Larchwood Dr & Meadow Way #1",
+      "residual_m": 4.231
+    },
+    {
+      "px": 2765,
+      "py": 3765,
+      "x": 229399.477,
+      "y": 903034.887,
+      "intersection": "Larchwood Dr & Meadow Way #2",
+      "residual_m": 2.077
+    },
+    {
+      "px": 5260,
+      "py": 3725,
+      "x": 229358.009,
+      "y": 903366.236,
+      "intersection": "Huron Ave & Larch Rd",
+      "residual_m": 2.086
+    },
+    {
+      "px": 1471,
+      "py": 3758,
+      "x": 229414.522,
+      "y": 902865.156,
+      "intersection": "Fresh Pond Ln & Brattle St",
+      "residual_m": 4.058
+    },
+    {
+      "px": 2338,
+      "py": 3054,
+      "x": 229311.792,
+      "y": 902965.807,
+      "intersection": "Fresh Pond Ln & Larchwood Dr #2",
+      "residual_m": 3.136
+    }
+  ],
+  "neatline_px": [
+    [
+      940,
+      316
+    ],
+    [
+      7905,
+      320
+    ],
+    [
+      8010,
+      4995
+    ],
+    [
+      925,
+      4995
+    ],
+    [
+      940,
+      316
+    ]
+  ]
+}

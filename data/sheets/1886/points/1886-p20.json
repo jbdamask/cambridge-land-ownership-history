@@ -1,0 +1,97 @@
+{
+  "sheet": "1886-p20",
+  "era": "1886",
+  "image": {
+    "width": 8762,
+    "height": 5459,
+    "sha256": "28c05963eb92d48bf0b9bfff2e1f8736e85493ae4ffcf542e9f7f668079659ec"
+  },
+  "control_points": [
+    {
+      "px": 2870,
+      "py": 2200,
+      "x": 233125.271,
+      "y": 902673.059,
+      "intersection": "Clary St & Prospect St",
+      "residual_m": 0.595
+    },
+    {
+      "px": 5461,
+      "py": 4065,
+      "x": 233329.247,
+      "y": 902401.585,
+      "intersection": "Columbia St & Lincoln St",
+      "residual_m": 1.542
+    },
+    {
+      "px": 4244,
+      "py": 2565,
+      "x": 233254.622,
+      "y": 902593.091,
+      "intersection": "Cambridge St & Norfolk St",
+      "residual_m": 0.208
+    },
+    {
+      "px": 6528,
+      "py": 2290,
+      "x": 233497.89,
+      "y": 902551.623,
+      "intersection": "Cambridge St & Windsor St",
+      "residual_m": 0.806
+    },
+    {
+      "px": 2960,
+      "py": 1633,
+      "x": 233154.27,
+      "y": 902727.688,
+      "intersection": "Houghton St & Prospect St",
+      "residual_m": 0.749
+    },
+    {
+      "px": 2545,
+      "py": 4108,
+      "x": 233029.765,
+      "y": 902488.578,
+      "intersection": "Hampshire St & Prospect St",
+      "residual_m": 0.545
+    },
+    {
+      "px": 3970,
+      "py": 4965,
+      "x": 233149.417,
+      "y": 902357.246,
+      "intersection": "Hampshire St & Norfolk St",
+      "residual_m": 1.284
+    },
+    {
+      "px": 7661,
+      "py": 2140,
+      "x": 233618.829,
+      "y": 902531.134,
+      "intersection": "Cambridge St & Willow St",
+      "residual_m": 0.163
+    }
+  ],
+  "neatline_px": [
+    [
+      597,
+      412
+    ],
+    [
+      8406,
+      412
+    ],
+    [
+      8406,
+      5133
+    ],
+    [
+      597,
+      5133
+    ],
+    [
+      597,
+      412
+    ]
+  ]
+}
