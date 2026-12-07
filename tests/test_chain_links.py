@@ -77,6 +77,7 @@ def test_chains_json_lists_the_counted_deeds_newest_first_to_the_end(deeds_built
     for lot, c in out.items():
         links = chains[lot]["links"]
         counted = [x for x in links if (deeds_built / "deeds" / x["deed"]).is_dir()]
+        assert c["pending"] == []  # every fixture chain's last verdict passes its links
         assert [d["deed"] for d in c["deeds"]] == [x["deed"] for x in counted]
         assert [d["recorded"] for d in c["deeds"]] == sorted((d["recorded"] for d in c["deeds"]), reverse=True)
         assert c["start_book_page"] == chains[lot]["start"]["book_page"]
