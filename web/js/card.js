@@ -23,6 +23,11 @@
 //   - a condominium: every unit owner, with the unit as the city designates it
 //   - fog: the note and every source searched
 //   - not yet transcribed: the sheets that cover the ground, or the registry and today's lot's last deed
+//     (and in a deed era, the deed the era waits on)
+// Below the eras, for today's lot under the point and each lot a deed era row names by `chain`, its chain of
+// title from build/chains.json, newest deed first (recording date, book and page, grantor, grantee), each
+// deed opening its page images in the source panel; deeds a search found that are not yet checked are
+// listed under the chain, never in it.
 // Rule 3: a click at city zoom jumps to lot zoom centered on the spot with the card open; at lot zoom a
 // click opens the card. Rule 4: clicking a row moves the map to its era (a jump, so Back undoes it); the
 // row of the era on show is marked (aria-current), and an open source panel shows that era's source.
@@ -34,6 +39,7 @@ let place = null;
 let token = 0;
 let rendering = Promise.resolve();
 let rows = []; // [{era, items: [panel items]}] for the card on show
+let chainData = {}; // build/chains.json
 
 // ---------- where the place lies in each era ----------
 
@@ -214,7 +220,8 @@ function entryNode(e, era) {
     if (f.registry) {
       const bp = f.registry.book_page ? `today's lot's last deed is book and page ${f.registry.book_page}`
         : "the city's data gives no book and page for today's lot's last deed";
-      node.append(el("p", "card-owner card-nyt", `Not yet transcribed: ${era.title}; ${bp}.`));
+      const waits = f.registry.deed ? ` This era waits on ${sources.deedName(chainData, f.registry.deed)}.` : "";
+      node.append(el("p", "card-owner card-nyt", `Not yet transcribed: ${era.title}; ${bp}.${waits}`));
     } else {
       node.append(el("p", "card-owner card-nyt", `Not yet transcribed: ${sources.sheetsCover(f.sheets)} this ground.`));
     }
@@ -268,6 +275,84 @@ function heading(p, todayLot) {
   return box;
 }
 
+// ---------- the chain of title, below the eras ----------
+
+// today's lots whose chains the card lists: the lot under the point (or searched), then each deed era's chain
+function chainLots(p, todayLot, built) {
+  const ids = [];
+  const add = (id) => {
+    if (id && chainData[id] && !ids.includes(id)) ids.push(id);
+  };
+  add(p.via === "search" ? p.lot : todayLot && todayLot.lot);
+  for (const row of built) {
+    if (row.era.kind !== "deed") continue;
+    for (const e of row.entries) add(e.item.feature && e.item.feature.chain);
+  }
+  return ids;
+}
+
+const SEARCH_WORDS = {name_search: "name search", grantor_index: "grantor index", certificate: "certificate"};
+
+function deedNode(d, lot, pending) {
+  const li = el("li", `card-chain-deed${pending ? " card-chain-deed--pending" : ""}`);
+  li.dataset.deed = d.deed;
+  const where = sources.deedPlace(d);
+  li.append(el("p", "card-chain-when", `${d.recorded}${where ? `, ${where}` : ""}`));
+  const parties = el("p", "card-chain-parties");
+  parties.append(el("span", "card-chain-grantor", (d.grantors || []).join("; ")), " to ",
+    el("span", "card-chain-grantee", (d.grantees || []).join("; ")));
+  li.append(parties);
+  if (SEARCH_WORDS[d.found_by]) {
+    li.append(el("p", "card-chain-how", `Found by ${sources.FOUND_BY[d.found_by]}.`));
+  }
+  const n = (d.images || []).length;
+  const b = el("button", "card-deed-open", n > 1 ? `${n} page images` : "Page image");
+  b.type = "button";
+  b.addEventListener("click", (event) => {
+    event.stopPropagation();
+    sources.show({era: app.state.get().era, chain: lot, deed: d, pending});
+  });
+  li.append(b);
+  return li;
+}
+
+const END_WORDS = {
+  before_1930: "The walk back stopped at the first deed recorded before 1930.",
+  no_online_link: "The walk back stopped where no online record names the deed before.",
+};
+
+function chainNode(lot) {
+  const c = chainData[lot];
+  const box = el("section", "card-chain");
+  box.dataset.lot = lot;
+  box.append(el("h3", "card-chain-title", `Chain of title of today's lot ${lot}, newest deed first`));
+  const deeds = c.deeds || [];
+  if (deeds.length) {
+    const ol = el("ol", "card-chain-deeds");
+    for (const d of deeds) ol.append(deedNode(d, lot, false));
+    box.append(ol);
+  } else {
+    box.append(el("p", "card-chain-none", "No deed in this chain has been read and checked yet."));
+  }
+  const end = c.end || {};
+  const words = END_WORDS[end.reason] || "The walk back is not finished, or a deed in it is not yet checked.";
+  box.append(el("p", "card-chain-end", end.note ? `${words} ${end.note}` : words));
+  const pending = c.pending || [];
+  if (pending.length) {
+    const first = pending.find((d) => SEARCH_WORDS[d.found_by]) || pending[0];
+    const how = SEARCH_WORDS[first.found_by] || "search";
+    const wrap = el("div", "card-chain-pending");
+    wrap.append(el("h4", "card-chain-pending-title", `Found by ${how}, not yet checked`),
+      el("p", "card-chain-pending-why", "These deeds are not part of the chain until a second agent checks that "
+        + "the search found this lot's deed; no era shows them."));
+    const ol = el("ol", "card-chain-deeds");
+    for (const d of pending) ol.append(deedNode(d, lot, true));
+    wrap.append(ol);
+    box.append(wrap);
+  }
+  return box;
+}
+
 // ---------- following the era ----------
 
 function primaryItem(era) {
@@ -309,11 +394,20 @@ async function render(p, mine) {
   const built = await Promise.all(app.eras.map((era) => rowFor(era, p, ov)));
   const todayFc = await app.map.lotsOf("today");
   const todayLot = p.point ? under(todayFc, p.point) : null;
+  const all = await sources.chains();
   if (mine !== token) return;
   rows = built;
+  chainData = all;
   const list = el("ol", "card-eras");
   for (const row of built) list.append(rowNode(row));
-  card.replaceChildren(heading(p, todayLot), list);
+  const parts = [heading(p, todayLot), list];
+  const lots = chainLots(p, todayLot, built);
+  if (lots.length) {
+    const chainsBox = el("div", "card-chains");
+    for (const lot of lots) chainsBox.append(chainNode(lot));
+    parts.push(chainsBox);
+  }
+  card.replaceChildren(...parts);
   card.scrollTop = 0;
   mark(app.state.get().era);
   card.dataset.ready = "true";
@@ -388,6 +482,18 @@ const STYLE = `
   border: 1px solid var(--ink-soft); cursor: pointer; padding: 0 6px; }
 #owner-card .card-units, #owner-card .card-searched { margin: 2px 0; padding-left: 18px; font-size: 14px; }
 #owner-card .card-fog, #owner-card .card-nyt, #owner-card .card-nothing { font-style: italic; }
+#owner-card .card-chain { margin-top: 10px; padding-top: 6px; border-top: 2px solid var(--ink-soft); }
+#owner-card .card-chain-title { margin: 0 0 4px; font-size: 15px; }
+#owner-card .card-chain-deeds { margin: 2px 0; padding-left: 20px; font-size: 14px; }
+#owner-card .card-chain-deed { margin-bottom: 5px; }
+#owner-card .card-chain-when { font-weight: 700; }
+#owner-card .card-chain-how, #owner-card .card-chain-end, #owner-card .card-chain-pending-why,
+#owner-card .card-chain-none { font-size: 13px; color: var(--ink-soft); }
+#owner-card .card-chain-pending { margin-top: 6px; }
+#owner-card .card-chain-pending-title { margin: 0; font-size: 14px; font-style: italic; }
+#owner-card .card-chain-deed--pending { font-style: italic; }
+#owner-card .card-deed-open { font: inherit; font-size: 13px; color: var(--ink); background: var(--highlight);
+  border: 1px solid var(--ink-soft); cursor: pointer; padding: 0 6px; }
 `;
 
 export function init(a) {

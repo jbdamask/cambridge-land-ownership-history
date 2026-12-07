@@ -333,6 +333,33 @@
       "checker": "e-cambridge-land-ownership-history-8i8",
       "date": "2026-12-07",
       "note": "Crop reads 'F. Hunnewell'. Line: Hilliard Pl's south side, Hilliard St, the Stewart line, the 0027 line (raw scan)."
+    },
+    {
+      "lot": "1886-p01-0028",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Tie reading 2: Z mark crosses the 0028/0029 line at about 1240,3675 (raw scan, no overlay); crop shows the Z and 0029's name 'Est. of Saml. Batchelder' as spelled (superscript l). Line unchanged from reading 1."
+    },
+    {
+      "lot": "1886-p01-0009",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Tie reading 2: sideways Z/two-way arrow crosses 0009's east line (the 0009/0037 line) at about 2395,3800 (raw scan, no overlay); crop shows the mark and 0037's name 'Est. of Jas. Greenleaf' as spelled. Line unchanged from reading 1."
+    },
+    {
+      "lot": "1886-p01-0039",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Tie reading 2: Z mark crosses 0039's west line (the 0039/0038 line) at about 3553,3770, above corner 3 and so not on the 0039/0026 line (raw scan, no overlay); crop shows the mark and 0038's name 'Susan Richardson' as spelled. Line unchanged from reading 1."
     }
   ],
   "areas_done": [

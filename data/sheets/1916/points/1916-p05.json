@@ -1,0 +1,129 @@
+{
+  "sheet": "1916-p05",
+  "era": "1916",
+  "image": {
+    "width": 8440,
+    "height": 5432,
+    "sha256": "ea9d14f553aaed3dae8d69a97dc1e6730f9318d88d70b1573bc9c43a0d031dbf"
+  },
+  "control_points": [
+    {
+      "px": 4131,
+      "py": 2630,
+      "x": 232201.591,
+      "y": 901230.977,
+      "intersection": "Magazine St & Erie St",
+      "residual_m": 3.979
+    },
+    {
+      "px": 4152,
+      "py": 958,
+      "x": 232339.949,
+      "y": 901401.897,
+      "intersection": "Magazine St & Perry St",
+      "residual_m": 2.635
+    },
+    {
+      "px": 6449,
+      "py": 2687,
+      "x": 232445.55,
+      "y": 901035.414,
+      "intersection": "Brookline St & Erie St",
+      "residual_m": 1.755
+    },
+    {
+      "px": 6440,
+      "py": 4620,
+      "x": 232292.147,
+      "y": 900837.577,
+      "intersection": "Brookline St & Putnam Ave",
+      "residual_m": 0.315
+    },
+    {
+      "px": 6440,
+      "py": 3829,
+      "x": 232355.686,
+      "y": 900919.62,
+      "intersection": "Brookline St & Allston St",
+      "residual_m": 1.543
+    },
+    {
+      "px": 7594,
+      "py": 993,
+      "x": 232699.605,
+      "y": 901116.274,
+      "intersection": "Sidney St & Tudor St",
+      "residual_m": 4.551
+    },
+    {
+      "px": 7610,
+      "py": 1578,
+      "x": 232653.684,
+      "y": 901063.324,
+      "intersection": "Sidney St & Emily St",
+      "residual_m": 4.509
+    },
+    {
+      "px": 2897,
+      "py": 1080,
+      "x": 232195.16,
+      "y": 901486.516,
+      "intersection": "Pleasant St & Upton St",
+      "residual_m": 1.468
+    },
+    {
+      "px": 2726,
+      "py": 3839,
+      "x": 231959.909,
+      "y": 901215.441,
+      "intersection": "Pleasant St & Allston St",
+      "residual_m": 1.123
+    },
+    {
+      "px": 2689,
+      "py": 4575,
+      "x": 231899.043,
+      "y": 901142.499,
+      "intersection": "Pleasant St & Putnam Ave",
+      "residual_m": 0.153
+    },
+    {
+      "px": 2011,
+      "py": 2713,
+      "x": 231974.457,
+      "y": 901387.349,
+      "intersection": "Fairmont Ave & Fairmont St",
+      "residual_m": 2.033
+    },
+    {
+      "px": 1836,
+      "py": 2237,
+      "x": 231995.14,
+      "y": 901452.966,
+      "intersection": "River St & Rockwell St",
+      "residual_m": 2.07
+    }
+  ],
+  "neatline_px": [
+    [
+      720,
+      393
+    ],
+    [
+      7680,
+      393
+    ],
+    [
+      7703,
+      5042
+    ],
+    [
+      720,
+      5060
+    ],
+    [
+      720,
+      393
+    ]
+  ]
+}

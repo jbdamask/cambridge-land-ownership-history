@@ -19,10 +19,18 @@ only once the bucket holds the bytes and their sha256 matches the row; S3 checks
 upload. If the upload fails the row is still recorded (the bytes are safe in the cache and the site
 is never asked twice) and fetch() raises; `upload` sends it later.
 
+Registry copies (docs/DATA.md "Source store") are saved through Chrome under session URLs, so they are named
+and looked up by what they hold: a page image by its deed (or plan sheet) id and image page, a search page
+by the search form's fields as submitted. Their rows carry `deed`, `image_page` and `query`, and go in
+data/manifest/registry-<today's lot id>.jsonl.
+
 CLI:
   .venv/bin/python -m landmap.store add <file> <url> <group> --dataset <id> --title <title> [--sheet <id>]
+  .venv/bin/python -m landmap.store add <file> <url> registry-<lot> --dataset <id> --title <title>
+                                        (--deed <deed or plan sheet id> --image-page <n> | --query '<json>')
   .venv/bin/python -m landmap.store get <url>
   .venv/bin/python -m landmap.store where [<url>]
+  .venv/bin/python -m landmap.store where (--deed <id> --image-page <n> | --query '<json>')
   .venv/bin/python -m landmap.store upload
   .venv/bin/python -m landmap.store verify [--download | --local]
   .venv/bin/python -m landmap.store evict (--older-than DAYS | --all)
@@ -52,6 +60,13 @@ LOCK_NAME = ".fetch.lock"
 LEDGER_NAME = "ledger.jsonl"
 USER_AGENT = "cambridge-land-ownership-history harvest (one request every 5 s; each URL fetched once)"
 ROW_FIELDS = ("url", "fetched_at", "sha256", "bytes", "store_path", "dataset", "sheet", "title", "via")
+REGISTRY_FIELDS = ("deed", "image_page", "query")  # registry copies only (docs/DATA.md "Manifest")
+REGISTRY_GROUP = "registry-"  # registry-<today's lot id>: the copies saved while walking that lot's chain
+SEARCH_DATASET = "registry-search"
+# The dataset a page image belongs in, by the prefix of its deed id (or plan sheet id): docs/DATA.md "Ids".
+REGISTRY_DATASET = {"rec": "registry-recorded", "reg": "registry-registered", "cert": "registry-registered",
+                    "plan": "registry-plans"}
+REGISTRY_ID = re.compile(r"^(?:(?:rec|reg|plan)-[^-/\s]+-[^-/\s]+|cert-[^-/\s]+)$")
 
 # A fetcher takes a URL and returns (body bytes, response headers).
 Fetcher = Callable[[str], "tuple[bytes, dict[str, str]]"]
@@ -186,6 +201,60 @@ class Store:
                 return hits[-1]
         return None
 
+    def lookup_registry(self, deed: str | None = None, image_page: int | None = None,
+                        query: dict | None = None) -> dict | None:
+        """A registry copy by what it holds, as the site's session URLs cannot find it: a page image by deed
+        (or plan sheet) id and image page, a search page by its query. Newest manifest row, else ledger row."""
+        if (query is None) == (deed is None):
+            raise ValueError("look a registry copy up by deed and image page, or by query")
+
+        def hit(r: dict) -> bool:
+            if query is not None:
+                return r.get("dataset") == SEARCH_DATASET and r.get("query") == query
+            return r.get("deed") == deed and r.get("image_page") == image_page
+
+        for source in (self.rows(), self.ledger_rows()):
+            hits = [r for r in source if hit(r)]
+            if hits:
+                return hits[-1]
+        return None
+
+    def registry_path(self, group: str, dataset: str, name: str, deed: str | None, image_page: int | None,
+                      query: dict | None) -> str:
+        """Where a registry copy goes in the store (docs/DATA.md "Source store"): a page image at
+        registry/<dataset>/<deed id>/p<nn>.<extension as served>, a search page at
+        registry/registry-search/<today's lot id>-s<nn>.html."""
+        if not group.startswith(REGISTRY_GROUP) or group == REGISTRY_GROUP:
+            raise ValueError(f"registry copies go in the group registry-<today's lot id>, not {group!r}")
+        lot = group[len(REGISTRY_GROUP):]
+        if query is not None:
+            if deed is not None or image_page is not None:
+                raise ValueError("a search page has --query only, no --deed or --image-page")
+            if dataset != SEARCH_DATASET:
+                raise ValueError(f"a search page's dataset is {SEARCH_DATASET}, not {dataset!r}")
+            if not isinstance(query, dict) or not query:
+                raise ValueError("--query is the search form's fields as submitted: a JSON object keyed by label")
+            pat = re.compile(rf"^registry/{SEARCH_DATASET}/{re.escape(lot)}-s(\d+)\.html$")
+            used = [int(m.group(1)) for r in self.all_rows() if (m := pat.match(r.get("store_path", "")))]
+            d = self.root / "registry" / SEARCH_DATASET
+            used += [int(m.group(1)) for p in (d.glob(f"{lot}-s*.html") if d.is_dir() else [])
+                     if (m := pat.match(f"registry/{SEARCH_DATASET}/{p.name}"))]
+            return f"registry/{SEARCH_DATASET}/{lot}-s{max(used, default=0) + 1:02d}.html"
+        if deed is None or image_page is None:
+            raise ValueError("a page image needs --deed and --image-page; a search page needs --query")
+        if not REGISTRY_ID.match(deed):
+            raise ValueError(f"{deed!r} is not a deed id (rec-<book>-<page>, reg-<book>-<page>, cert-<number>) "
+                             f"or a plan sheet id (plan-<book>-<number>); write any / as _")
+        want = REGISTRY_DATASET[deed.split("-", 1)[0]]
+        if dataset != want:
+            raise ValueError(f"{deed}'s page images belong in dataset {want}, not {dataset!r}")
+        if int(image_page) < 1:
+            raise ValueError("--image-page counts from 1")
+        ext = Path(name).suffix
+        if not ext:
+            raise ValueError(f"{name} has no extension; save the image under the extension the site served")
+        return f"registry/{dataset}/{deed}/p{int(image_page):02d}{ext}"
+
     def _record(self, group: str, row: dict, ledger: bool = True) -> None:
         mp = self.manifest_path(group)
         if not any(r == row for r in _read_jsonl(mp)):
@@ -263,19 +332,42 @@ class Store:
         title: str,
         sheet: str | None = None,
         fetched_at: str | None = None,
+        deed: str | None = None,
+        image_page: int | None = None,
+        query: dict | None = None,
     ) -> Result:
         """Register a file saved through the Claude in Chrome extension (via: chrome).
 
         The file is copied into the cache at <group>/<dataset>/<its name> unless it is already
-        there, then uploaded to the bucket.
+        there, then uploaded to the bucket. A registry copy (deed and image_page, or query, given) is
+        looked up by those instead of its session URL, and copied to its registry store path.
         """
         path = Path(path).resolve()
-        hit = self.lookup(url)
-        if hit is not None:
-            raise ValueError(f"already listed: {url} -> {hit['store_path']}")
+        registry = deed is not None or image_page is not None or query is not None
+        if registry:
+            if image_page is not None:
+                image_page = int(image_page)
+            rel_want = self.registry_path(group, dataset, path.name, deed, image_page, query)
+            hit = self.lookup_registry(deed=deed, image_page=image_page, query=query)
+            if hit is not None:
+                what = f"{deed} image page {image_page}" if query is None else f"the search {json.dumps(query)}"
+                raise ValueError(f"already saved: {what} -> {hit['store_path']}")
+        else:
+            hit = self.lookup(url)
+            if hit is not None:
+                raise ValueError(f"already listed: {url} -> {hit['store_path']}")
         body = path.read_bytes()
         root = self.root.resolve()
-        if path.is_relative_to(root):
+        if registry:
+            rel = rel_want
+            dest = self.root / rel
+            if dest.exists() and _sha256(dest.read_bytes()) != _sha256(body):
+                raise ValueError(f"{dest} already holds other bytes that no row lists; the store is never "
+                                 f"overwritten, so look at that file first")
+            if not dest.exists():
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(path, dest)
+        elif path.is_relative_to(root):
             rel = path.relative_to(root).as_posix()
         else:
             rel = self._free_path(group, dataset, path.name, body)
@@ -285,6 +377,8 @@ class Store:
                 shutil.copyfile(path, dest)
         when = fetched_at or _utc(datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).timestamp())
         row = _row(url, when, body, rel, dataset, sheet, title, "chrome")
+        if registry:
+            row |= {"deed": deed, "image_page": image_page, "query": query}
         self._record(group, row)
         self._send(row)
         return Result(self.root / rel, row, requested=False)
@@ -508,7 +602,19 @@ def _read_jsonl(p: Path) -> list[dict]:
 def _append_jsonl(p: Path, row: dict) -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
     with open(p, "a", encoding="utf-8") as f:
-        f.write(json.dumps({k: row.get(k) for k in ROW_FIELDS}, ensure_ascii=False) + "\n")
+        # a registry row carries deed, image_page and query too; other rows keep the fields they always had
+        keys = ROW_FIELDS + (REGISTRY_FIELDS if any(k in row for k in REGISTRY_FIELDS) else ())
+        f.write(json.dumps({k: row.get(k) for k in keys}, ensure_ascii=False) + "\n")
+
+
+def _query(text: str) -> dict:
+    try:
+        q = json.loads(text)
+    except json.JSONDecodeError as e:
+        raise argparse.ArgumentTypeError(f"--query is not JSON: {e}")
+    if not isinstance(q, dict) or not q:
+        raise argparse.ArgumentTypeError("--query is a JSON object of the search form's fields, keyed by label")
+    return q
 
 
 def _gb(n: int) -> str:
@@ -526,10 +632,20 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--dataset", required=True)
     a.add_argument("--title", required=True)
     a.add_argument("--sheet")
+
+    def registry_args(p):
+        p.add_argument("--deed", help="registry page image: the deed id (or plan sheet id) it is a page of")
+        p.add_argument("--image-page", dest="image_page", type=int, help="registry page image: its page, from 1")
+        p.add_argument("--query", type=_query, help="registry search page: the form's fields as submitted, "
+                                                    "a JSON object keyed by their labels on the page")
+
+    registry_args(a)
     g = sub.add_parser("get", help="print the saved copy of a URL on disk, restoring it from the bucket if needed")
     g.add_argument("url")
-    w = sub.add_parser("where", help="print the cache root, or where the saved copy of a URL goes in it")
+    w = sub.add_parser("where", help="print the cache root, or where the saved copy of a URL (or of a registry "
+                                     "page or search) is in it")
     w.add_argument("url", nargs="?")
+    registry_args(w)
     sub.add_parser("upload", help="send every listed copy the bucket lacks")
     v = sub.add_parser("verify", help="check every listed copy against the bucket (size and sha256)")
     how = v.add_mutually_exclusive_group()
@@ -544,7 +660,12 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         if args.cmd == "add":
-            res = store.add(Path(args.file), args.url, args.group, args.dataset, args.title, args.sheet)
+            try:
+                res = store.add(Path(args.file), args.url, args.group, args.dataset, args.title, args.sheet,
+                                deed=args.deed, image_page=args.image_page, query=args.query)
+            except ValueError as err:
+                print(str(err), file=sys.stderr)
+                return 1
             print(f"added {res.row['store_path']} sha256 {res.row['sha256']}")
             return 0
         if args.cmd == "get":
@@ -582,6 +703,23 @@ def main(argv: list[str] | None = None) -> int:
         print(str(err), file=sys.stderr)
         return 1
     if args.cmd == "where":
+        if args.deed is not None or args.image_page is not None or args.query is not None:
+            if args.url:
+                print("give a URL, or --deed and --image-page, or --query; not both", file=sys.stderr)
+                return 2
+            if args.query is None and (args.deed is None or args.image_page is None):
+                print("a registry page image is looked up by --deed and --image-page together", file=sys.stderr)
+                return 2
+            try:
+                hit = store.lookup_registry(deed=args.deed, image_page=args.image_page, query=args.query)
+            except ValueError as err:
+                print(str(err), file=sys.stderr)
+                return 2
+            if hit is None:
+                print("not saved", file=sys.stderr)
+                return 1
+            print(store.root / hit["store_path"])
+            return 0
         if not args.url:
             print(store.root)
             return 0
