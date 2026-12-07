@@ -1,0 +1,202 @@
+{
+  "sheet": "1903-p29",
+  "era": "1903",
+  "image": {
+    "width": 8948,
+    "height": 5769,
+    "sha256": "f5a2fc2c85391122513833ce120bccb635703e8bb3589ac83377cda2f66d93f9"
+  },
+  "control_points": [
+    {
+      "px": 1548,
+      "py": 1317,
+      "x": 229937.474,
+      "y": 905289.306,
+      "intersection": "Harvey St & Clifton St",
+      "residual_m": 4.335
+    },
+    {
+      "px": 2928,
+      "py": 1418,
+      "x": 230108.888,
+      "y": 905275.352,
+      "intersection": "Harvey St & Clay St",
+      "residual_m": 0.956
+    },
+    {
+      "px": 1560,
+      "py": 4775,
+      "x": 229951.33,
+      "y": 904862.947,
+      "intersection": "Rindge Ave & Clifton St",
+      "residual_m": 0.908
+    },
+    {
+      "px": 2962,
+      "py": 4902,
+      "x": 230122.647,
+      "y": 904849.091,
+      "intersection": "Rindge Ave & Clay St",
+      "residual_m": 1.741
+    },
+    {
+      "px": 5221,
+      "py": 2879,
+      "x": 230392.337,
+      "y": 905097.406,
+      "intersection": "Dudley St & Cedar St",
+      "residual_m": 6.06
+    },
+    {
+      "px": 7122,
+      "py": 3433,
+      "x": 230634.514,
+      "y": 905047.032,
+      "intersection": "Massachusetts Ave & Rice St",
+      "residual_m": 8.292
+    },
+    {
+      "px": 5646,
+      "py": 1458,
+      "x": 230440.435,
+      "y": 905277.924,
+      "intersection": "Massachusetts Ave & Cameron Ave",
+      "residual_m": 2.448
+    },
+    {
+      "px": 1556,
+      "py": 2952,
+      "x": 229944.402,
+      "y": 905082.559,
+      "intersection": "Dudley St & Clifton St",
+      "residual_m": 2.464
+    },
+    {
+      "px": 3624,
+      "py": 2944,
+      "x": 230200.337,
+      "y": 905090.972,
+      "intersection": "Dudley St & Montgomery St",
+      "residual_m": 1.326
+    },
+    {
+      "px": 4335,
+      "py": 5045,
+      "x": 230293.862,
+      "y": 904836.027,
+      "intersection": "Rindge Ave & Reed St",
+      "residual_m": 0.443
+    },
+    {
+      "px": 4300,
+      "py": 1565,
+      "x": 230280.305,
+      "y": 905261.694,
+      "intersection": "Harvey St & Reed St",
+      "residual_m": 2.841
+    },
+    {
+      "px": 7416,
+      "py": 1890,
+      "x": 230658.069,
+      "y": 905228.242,
+      "intersection": "Frank St & Locke St",
+      "residual_m": 4.18
+    },
+    {
+      "px": 6522,
+      "py": 2549,
+      "x": 230555.537,
+      "y": 905140.755,
+      "intersection": "Massachusetts Ave & Frank St",
+      "residual_m": 5.457
+    },
+    {
+      "px": 7728,
+      "py": 2388,
+      "x": 230706.562,
+      "y": 905169.159,
+      "intersection": "Woodbridge St & Locke St",
+      "residual_m": 4.272
+    },
+    {
+      "px": 8205,
+      "py": 2936,
+      "x": 230760.799,
+      "y": 905102.85,
+      "intersection": "Meacham Rd & Locke St",
+      "residual_m": 2.119
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.12310203023947314,
+      0.003422036403019993,
+      229742.81595663607,
+      0.002371796927676154,
+      -0.12231651454185798,
+      905442.4101569699
+    ],
+    "to_pixel": [
+      8.11849027583383,
+      0.2262908494017784,
+      -2070058.154155726,
+      0.15733728459792284,
+      -8.167663452437262,
+      7359202.980158951
+    ]
+  },
+  "residual_m": 3.839,
+  "neatline_px": [
+    [
+      920,
+      396
+    ],
+    [
+      8560,
+      396
+    ],
+    [
+      8560,
+      5418
+    ],
+    [
+      920,
+      5418
+    ],
+    [
+      920,
+      396
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1373408,
+          42.3985057
+        ],
+        [
+          -71.1371638,
+          42.392975
+        ],
+        [
+          -71.1257403,
+          42.3931015
+        ],
+        [
+          -71.1259163,
+          42.3986323
+        ],
+        [
+          -71.1373408,
+          42.3985057
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-8ev",
+  "placed_at": "2026-12-07"
+}

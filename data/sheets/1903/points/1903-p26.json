@@ -1,0 +1,201 @@
+{
+  "sheet": "1903-p26",
+  "era": "1903",
+  "image": {
+    "width": 8970,
+    "height": 5773,
+    "sha256": "cb0830b4c5f42e7f196bb747b0c22487bdf699dcf3bb70fdfb7702b11e53755a"
+  },
+  "control_points": [
+    {
+      "px": 971,
+      "py": 624,
+      "x": 230719.428,
+      "y": 904049.819,
+      "intersection": "Upland Rd & Raymond St",
+      "residual_m": 5.879
+    },
+    {
+      "px": 1966,
+      "py": 624,
+      "x": 230829.583,
+      "y": 904098.511,
+      "intersection": "Upland Rd & Avon Hill St",
+      "residual_m": 0.535
+    },
+    {
+      "px": 2961,
+      "py": 624,
+      "x": 230942.307,
+      "y": 904143.938,
+      "intersection": "Upland Rd & Washington Ave",
+      "residual_m": 3.611
+    },
+    {
+      "px": 3902,
+      "py": 624,
+      "x": 231054.44,
+      "y": 904186.394,
+      "intersection": "Upland Rd & Walnut Ave",
+      "residual_m": 3.764
+    },
+    {
+      "px": 2988,
+      "py": 1868,
+      "x": 231005.55,
+      "y": 904001.422,
+      "intersection": "Washington Ave & Arlington St",
+      "residual_m": 1.645
+    },
+    {
+      "px": 3924,
+      "py": 1893,
+      "x": 231118.177,
+      "y": 904040.019,
+      "intersection": "Walnut Ave & Arlington St",
+      "residual_m": 3.059
+    },
+    {
+      "px": 1115,
+      "py": 4008,
+      "x": 230889.854,
+      "y": 903666.014,
+      "intersection": "Raymond St & Linnaean St",
+      "residual_m": 1.834
+    },
+    {
+      "px": 1081,
+      "py": 2959,
+      "x": 230835.225,
+      "y": 903788.638,
+      "intersection": "Raymond St & Bates St",
+      "residual_m": 3.504
+    },
+    {
+      "px": 2094,
+      "py": 2959,
+      "x": 230945.672,
+      "y": 903838.717,
+      "intersection": "Bates St & Avon Hill St",
+      "residual_m": 7.63
+    },
+    {
+      "px": 2122,
+      "py": 3853,
+      "x": 230993.078,
+      "y": 903731.534,
+      "intersection": "Linnaean St & Avon Hill St",
+      "residual_m": 2.332
+    },
+    {
+      "px": 3078,
+      "py": 3600,
+      "x": 231096.503,
+      "y": 903797.249,
+      "intersection": "Linnaean St & Washington Ave",
+      "residual_m": 9.681
+    },
+    {
+      "px": 3832,
+      "py": 3558,
+      "x": 231178.25,
+      "y": 903841.884,
+      "intersection": "Linnaean St & Agassiz St",
+      "residual_m": 4.766
+    },
+    {
+      "px": 6157,
+      "py": 820,
+      "x": 231338.384,
+      "y": 904254.882,
+      "intersection": "Upland Rd & Massachusetts Ave",
+      "residual_m": 3.816
+    },
+    {
+      "px": 6087,
+      "py": 1618,
+      "x": 231356.989,
+      "y": 904165.414,
+      "intersection": "Massachusetts Ave & Mt Vernon St",
+      "residual_m": 4.331
+    },
+    {
+      "px": 5879,
+      "py": 2242,
+      "x": 231355.702,
+      "y": 904077.726,
+      "intersection": "Arlington St & Massachusetts Ave",
+      "residual_m": 10.519
+    },
+    {
+      "px": 6881,
+      "py": 2550,
+      "x": 231505.344,
+      "y": 904094.353,
+      "intersection": "Frost St & Roseland St",
+      "residual_m": 7.874
+    },
+    {
+      "px": 7602,
+      "py": 2878,
+      "x": 231596.693,
+      "y": 904087.029,
+      "intersection": "Beacon St & Roseland St",
+      "residual_m": 3.574
+    },
+    {
+      "px": 6368,
+      "py": 3848,
+      "x": 231492.972,
+      "y": 903932.736,
+      "intersection": "Forest St & Frost St",
+      "residual_m": 2.681
+    },
+    {
+      "px": 7212,
+      "py": 4275,
+      "x": 231609.458,
+      "y": 903923.433,
+      "intersection": "Forest St & Oxford St",
+      "residual_m": 3.815
+    },
+    {
+      "px": 4720,
+      "py": 4637,
+      "x": 231332.345,
+      "y": 903767.756,
+      "intersection": "Massachusetts Ave & Garfield St",
+      "residual_m": 0.445
+    },
+    {
+      "px": 5274,
+      "py": 3328,
+      "x": 231346.202,
+      "y": 903944.614,
+      "intersection": "Massachusetts Ave & Forest St",
+      "residual_m": 9.843
+    }
+  ],
+  "neatline_px": [
+    [
+      890,
+      375
+    ],
+    [
+      8300,
+      375
+    ],
+    [
+      8300,
+      5300
+    ],
+    [
+      890,
+      5300
+    ],
+    [
+      890,
+      375
+    ]
+  ]
+}
