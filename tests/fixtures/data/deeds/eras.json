@@ -1,0 +1,7 @@
+{
+  "eras": [
+    {"era": "1940", "year": 1940, "as_of": "1940-01-01"},
+    {"era": "1960", "year": 1960, "as_of": "1960-01-01"}
+  ],
+  "note": "Fixture registry of deeds, read lot by lot along each chain of title"
+}

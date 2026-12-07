@@ -73,7 +73,7 @@ def test_a_fog_lot_on_an_atlas_sheet_names_its_sheet(built):
     trans = {}
     for p in sorted((DATA / "transcription").glob("*/lots.geojson")):
         for f in _load(p)["features"]:
-            trans[(p.parent.name, f["properties"]["lot"])] = f["properties"]
+            trans[(p.parent.name, f["properties"].get("lot") or f["properties"]["id"])] = f["properties"]
     named = 0
     for e, feats, notes in _eras(built):
         if e["kind"] != "atlas":
