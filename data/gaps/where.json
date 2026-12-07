@@ -32,6 +32,10 @@
       {"where": "Middlesex South Registry of Deeds, recorded land", "what": "A deed for the owner's ground recorded near the atlas year, whose description gives its bounds", "url": "https://www.masslandrecords.com/MiddlesexSouth/"},
       {"where": "Middlesex South Registry of Deeds, paper indexes at the registry", "what": "The owner's name in the grantor and grantee indexes for the years around the atlas", "url": "https://massrods.com/middlesexsouth"}
     ],
+    "no_name_on_unit_row": [
+      {"where": "City of Cambridge Assessing Department, by public records request", "what": "The year's owner of record for the unit", "url": null},
+      {"where": "Middlesex South Registry of Deeds, recorded land", "what": "The unit's deed, found by the book and page on the unit's row in the city's property database", "url": "https://www.masslandrecords.com/MiddlesexSouth/"}
+    ],
     "no_name_on_sheet": [
       {"where": "Digital Commonwealth, Atlas of the City of Cambridge", "what": "The same ground on an earlier or later edition's sheet, which may name the owner", "url": "https://www.digitalcommonwealth.org/search?q=%22atlas+of+the+city+of+cambridge%22"},
       {"where": "Middlesex South Registry of Deeds, recorded land", "what": "A deed for the lot recorded near the atlas year, opened by a book and page another deed cites", "url": "https://www.masslandrecords.com/MiddlesexSouth/"},
