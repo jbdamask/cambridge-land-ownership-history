@@ -1,0 +1,161 @@
+{
+  "sheet": "1900-p07",
+  "era": "1900",
+  "image": {
+    "width": 10939,
+    "height": 7061,
+    "sha256": "14335d7282d01769c0b81a4d7c96cfb8eb3c52dc39be42db3186670703c11202"
+  },
+  "control_points": [
+    {
+      "px": 3145,
+      "py": 1179,
+      "x": 230830.869,
+      "y": 902926.321,
+      "intersection": "Hawthorn St & Brattle St",
+      "residual_m": 2.002
+    },
+    {
+      "px": 2196,
+      "py": 1654,
+      "x": 230768.22,
+      "y": 902725.807,
+      "intersection": "Hawthorn St & Mt Auburn St",
+      "residual_m": 16.95
+    },
+    {
+      "px": 2663,
+      "py": 2569,
+      "x": 230954.283,
+      "y": 902657.221,
+      "intersection": "Hilliard St & Mt Auburn St",
+      "residual_m": 4.29
+    },
+    {
+      "px": 3593,
+      "py": 2620,
+      "x": 231103.626,
+      "y": 902774.6,
+      "intersection": "Hilliard St & Brattle St",
+      "residual_m": 4.626
+    },
+    {
+      "px": 4366,
+      "py": 2622,
+      "x": 231215.265,
+      "y": 902899.3,
+      "intersection": "Appian Way & Garden St",
+      "residual_m": 11.201
+    },
+    {
+      "px": 7040,
+      "py": 5951,
+      "x": 232115.39,
+      "y": 902786.082,
+      "intersection": "Trowbridge St & Cambridge St",
+      "residual_m": 12.396
+    },
+    {
+      "px": 3874,
+      "py": 5521,
+      "x": 231541.17,
+      "y": 902393.965,
+      "intersection": "Plympton St & Mt Auburn St",
+      "residual_m": 18.452
+    },
+    {
+      "px": 6018,
+      "py": 3899,
+      "x": 231651.719,
+      "y": 902938.394,
+      "intersection": "Kirkland St & Oxford St",
+      "residual_m": 4.996
+    },
+    {
+      "px": 7756,
+      "py": 4854,
+      "x": 232066.101,
+      "y": 903057.354,
+      "intersection": "Kirkland St & Irving St",
+      "residual_m": 10.627
+    },
+    {
+      "px": 7068,
+      "py": 2280,
+      "x": 231582.044,
+      "y": 903328.331,
+      "intersection": "Everett St & Oxford St",
+      "residual_m": 3.117
+    },
+    {
+      "px": 7452,
+      "py": 1914,
+      "x": 231590.457,
+      "y": 903442.442,
+      "intersection": "Hammond St & Oxford St",
+      "residual_m": 5.724
+    },
+    {
+      "px": 6550,
+      "py": 925,
+      "x": 231307.9,
+      "y": 903442.345,
+      "intersection": "Langdon St & Massachusetts Ave",
+      "residual_m": 10.262
+    },
+    {
+      "px": 4280,
+      "py": 1960,
+      "x": 231115.998,
+      "y": 902964.323,
+      "intersection": "Mason St & Garden St",
+      "residual_m": 9.917
+    },
+    {
+      "px": 3521,
+      "py": 2987,
+      "x": 231151.132,
+      "y": 902710.964,
+      "intersection": "Story St & Brattle St",
+      "residual_m": 7.871
+    },
+    {
+      "px": 8699,
+      "py": 5366,
+      "x": 232271.464,
+      "y": 903117.528,
+      "intersection": "Holden St & Kirkland St",
+      "residual_m": 4.408
+    },
+    {
+      "px": 3372,
+      "py": 1588,
+      "x": 230916.18,
+      "y": 902899.3,
+      "intersection": "Brattle St & Mason St",
+      "residual_m": 6.74
+    }
+  ],
+  "neatline_px": [
+    [
+      827,
+      553
+    ],
+    [
+      9900,
+      473
+    ],
+    [
+      9940,
+      6550
+    ],
+    [
+      927,
+      6613
+    ],
+    [
+      827,
+      553
+    ]
+  ]
+}
