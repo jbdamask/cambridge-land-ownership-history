@@ -79,6 +79,22 @@ def test_every_era_has_tiles_whose_winner_is_an_owner_of_that_era_or_a_shade(out
                 assert t["owner"] is None and t["color_index"] is None
 
 
+def test_the_deed_eras_and_the_2014_and_2020_eras_have_hex_tiles_like_the_others(out):
+    """The tests above run over every built era; the fixture's eras include deed eras and past city eras."""
+    kinds = {e["era"]: e["kind"] for e in _load(out / "eras.json")["eras"]}
+    built = set(_eras(out))
+    deed = [e for e in built if kinds[e] == "deed"]
+    assert deed and {"2014", "2020", "today"} <= built
+    for era in deed:
+        shades = {t["shade"] for t in _load(out / "eras" / era / "hex.json").values()}
+        # a deed era draws its traced lines in their owners' colors, and the rest "not yet transcribed"
+        assert "not_yet_transcribed" in shades, era
+    assert any(t["shade"] == "owner" for era in deed for t in _load(out / "eras" / era / "hex.json").values())
+    for era in ("2014", "2020"):
+        shades = {t["shade"] for t in _load(out / "eras" / era / "hex.json").values()}
+        assert {"owner", "condo"} <= shades, era
+
+
 def _key(p):
     return (p["shade"], p["owner"] if p["shade"] == "owner" else None)
 
@@ -160,7 +176,11 @@ def test_a_spelling_in_two_eras_gets_two_colors_unless_a_source_links_them(tmp_p
     for era in _eras(out):
         for rec in _load(out / "eras" / era / "owners.json").values():
             by_name.setdefault(rec["name"], []).append(rec)
-    shared = [recs for recs in by_name.values() if len({r["era"] for r in recs}) > 1]
+    # records a saved source links (build/links.json, such as one deed in force across deed eras) may share
+    linked = {frozenset(x["owners"]) for x in (_load(out / "links.json")["links"] if (out / "links.json").is_file()
+                                                else [])}
+    shared = [recs for recs in by_name.values() if len({r["era"] for r in recs}) > 1
+              and not any({r["id"] for r in recs} <= link for link in linked)]
     assert shared, "the fixture holds one spelling in two eras"
     for recs in shared:
         assert len({r["color_index"] for r in recs}) == len(recs)

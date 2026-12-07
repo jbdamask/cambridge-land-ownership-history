@@ -1,6 +1,44 @@
 {
   "editions": [
     {
+      "era": "1841",
+      "year": 1841,
+      "dataset": "atlas-1841-parker",
+      "publisher": "Geo. A. Parker",
+      "title": "Map of Fresh Pond showing the division lines of the proprietors extended into the pond",
+      "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:1257bc247",
+      "partial": true,
+      "sheets": [
+        {
+          "sheet": "1841-map",
+          "plate": null,
+          "kind": "map",
+          "title": "Map of Fresh Pond showing the division lines of the proprietors extended into the pond",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:1257bc25h/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:1257bc247"
+        }
+      ]
+    },
+    {
+      "era": "1850",
+      "year": 1850,
+      "dataset": "atlas-1850-white",
+      "publisher": "F. E. White",
+      "title": "Plan of the Craigie Estate in Cambridge, to be sold at public auction on the premises on Thursday June 27th, 1850",
+      "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:1257bc17t",
+      "partial": true,
+      "sheets": [
+        {
+          "sheet": "1850-map",
+          "plate": null,
+          "kind": "map",
+          "title": "Plan of the Craigie Estate in Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:1257bc183/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:1257bc17t"
+        }
+      ]
+    },
+    {
       "era": "1854",
       "year": 1854,
       "dataset": "atlas-1854-walling",
@@ -225,6 +263,28 @@
       ],
       "other_copies": [
         "https://www.digitalcommonwealth.org/search/commonwealth:2j62vt42v"
+      ]
+    },
+    {
+      "era": "1879",
+      "year": 1879,
+      "dataset": "atlas-1879-barbour",
+      "publisher": "Cambridge (Mass.). Special Committee on the Water Supply of the City",
+      "title": "Plan of Fresh Pond and surroundings, to accompany report of Water Supply Committee",
+      "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:rb695g487",
+      "partial": true,
+      "sheets": [
+        {
+          "sheet": "1879-pI",
+          "plate": "I",
+          "kind": "map",
+          "title": "Cambridge Water Works: plan of Fresh Pond and surroundings",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:3t94ds65w/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:rb695g487"
+        }
+      ],
+      "other_copies": [
+        "https://archive.org/details/b24764620"
       ]
     },
     {
