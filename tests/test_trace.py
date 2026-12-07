@@ -178,6 +178,61 @@ def test_crops_check_matches_byte_for_byte_and_skips_without_a_store(tree, tmp_p
     assert "skipped" in capsys.readouterr().out
 
 
+def readings(data):
+    p = data / "transcription" / ERA / "readings.jsonl"
+    return [json.loads(line) for line in p.read_text().splitlines()]
+
+
+def test_every_reading_is_kept_and_earlier_crops_are_cut_again(tree, capsys):
+    data, run = tree
+    cands = extracted(data, run)
+    lot, gone = cands[0]["properties"]["lot"], cands[1]["properties"]["lot"]
+    for x in (lot, gone):
+        run("tracer-t", "keep", x)
+    run("reader-r", "name", lot, "Q. Exampel", "--box", "35", "85", "125", "112")
+    run("checker-c", "check", lot, "--name", "fail", "--line", "pass", "--note", "last two letters swapped")
+    run("reader-s", "name", lot, "Q. Example", "--box", "35", "85", "130", "114")
+    run("reader-s", "no-name", lot)
+    run("reader-r", "name", gone, "Deleted Lot", "--box", "40", "40", "80", "60")
+    run(None, "delete", gone)
+    run("reader-r", "name-point", SHEET, "700,480", "Sample C", "--box", "680", "470", "760", "495")
+
+    rows = readings(data)
+    assert [(r["lot"], r["reading"], r["name"], r["reader"]) for r in rows] == [
+        (lot, 1, "Q. Exampel", "reader-r"), (lot, 2, "Q. Example", "reader-s"), (lot, 3, None, "reader-s"),
+        (gone, 1, "Deleted Lot", "reader-r"), (f"{SHEET}-n0001", 1, "Sample C", "reader-r")]
+    assert rows[0]["crop_box_px"] == [35, 85, 125, 112] and rows[0]["crop"].endswith(f"{lot}-r1.png")
+    assert rows[2]["crop"] is None and rows[2]["crop_box_px"] is None
+    # the failed reading 1 is a stored case: its verdict pairs with its row on (lot, reading)
+    v = checks(data)["verdicts"][0]
+    assert (v["lot"], v["reading"], v["name"]) == (lot, 1, "fail")
+
+    crops = data / "transcription" / ERA / "crops"
+    assert run(None, "crops", "--check") == 0
+    assert "4 crops cut again" in capsys.readouterr().out
+    # an earlier reading's crop and a deleted lot's crop are cut again too
+    for name in (f"{lot}-r1.png", f"{gone}-r1.png"):
+        c = crops / name
+        good = c.read_bytes()
+        im = Image.open(c).convert("RGB")
+        im.putpixel((0, 0), tuple(255 - v for v in im.getpixel((0, 0))))
+        im.save(c)
+        assert run(None, "crops", "--check") == 1
+        assert f"{name}: differs" in capsys.readouterr().out
+        assert run(None, "crops") == 0 and c.read_bytes() == good
+    # a crop no reading keeps the box of cannot be cut again: a difference
+    (crops / f"{SHEET}-0999-r1.png").write_bytes(good)
+    assert run(None, "crops", "--check") == 1
+    assert "no reading" in capsys.readouterr().out
+    (crops / f"{SHEET}-0999-r1.png").unlink()
+    # lots.geojson out of step with its latest reading
+    fc = json.loads((data / "transcription" / ERA / "lots.geojson").read_text())
+    next(f for f in fc["features"] if f["properties"].get("lot") == lot)["properties"]["reading"] = 4
+    (data / "transcription" / ERA / "lots.geojson").write_text(json.dumps(fc))
+    assert run(None, "crops", "--check") == 1
+    assert "reading 4: not in" in capsys.readouterr().out
+
+
 # ---- checking ----------------------------------------------------------------------------------
 def test_check_refuses_the_tracer_and_the_reader_as_checker(tree):
     data, run = tree

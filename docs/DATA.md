@@ -270,11 +270,21 @@ A **lot** feature has a WGS84 Polygon geometry and these properties:
 
 A **name point** (a name the sheet writes with no drawn boundary around it) has a WGS84 Point geometry and properties `kind` (`name_point`), `id` (name point id), `sheet`, `point_px` (`[x, y]`), `reading`, `name`, `crop`, `crop_box_px` and `reader`.
 
-**Crops** are PNGs in `data/transcription/<era>/crops/`, cut at full resolution with no scaling from the saved scan at `crop_box_px`. They are generated from the store, so a re-cut must match byte for byte.
+A feature's `name`, `crop`, `crop_box_px` and `reader` are its latest reading's. Every reading, earlier ones included, is kept in `readings.jsonl` (below).
+
+**Readings** are kept in `data/transcription/<era>/readings.jsonl`, one line per reading of a lot or name point, appended by `name`, `no-name` and `name-point` and never edited, so a re-read lot or a deleted one keeps what each earlier reading saw:
+
+```json
+{"lot": "1873-pG-0012", "sheet": "1873-pG", "reading": 1, "name": "J. Brown", "crop": "data/transcription/1873/crops/1873-pG-0012-r1.png", "crop_box_px": [140, 240, 260, 270], "reader": "<agent name>", "date": "2026-12-07"}
+```
+
+`lot` is the lot id or the name point id; `name`, `crop` and `crop_box_px` are null for a no-name reading. A verdict in the checks file judges the reading with the same `lot` and `reading`, so the pair is one of check 3's stored cases: the name as read, the crop it was read from, and the checked answer. The feature in `lots.geojson` matches its latest line here.
+
+**Crops** are PNGs in `data/transcription/<era>/crops/`, cut at full resolution with no scaling from the saved scan at `crop_box_px`. They are generated from the store, so a re-cut must match byte for byte. `crops --check` cuts again every crop that `readings.jsonl` names, earlier readings' included, and exits 1 on any difference, on a crop in `crops/` that no reading names, and on a feature that disagrees with its latest reading.
 
 ### Checks: `data/checks/<era>.json`
 
-Every verdict ever given in the era, kept as check 3's stored cases, and the areas done.
+Every verdict ever given in the era, kept with the readings they judge (`readings.jsonl`, above) as check 3's stored cases, and the areas done.
 
 ```json
 {

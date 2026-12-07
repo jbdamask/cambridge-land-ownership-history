@@ -1,7 +1,8 @@
 """Trace lot lines on placed atlas sheets, read the owners' names on them, and check both.
 
 Spec 1 "How a name gets onto the map", steps 2 to 4. Lots are kept in sheet pixels and in WGS84 in
-data/transcription/<era>/lots.geojson, verdicts in data/checks/<era>.json, name crops in
+data/transcription/<era>/lots.geojson, every reading (earlier ones too) in
+data/transcription/<era>/readings.jsonl, verdicts in data/checks/<era>.json, name crops in
 data/transcription/<era>/crops/ (docs/DATA.md). Today's parcel lines are never read here.
 
 Tracing
@@ -23,7 +24,8 @@ Checking
   check <lot> --name pass|fail [--line pass|fail] --note '...'   a verdict on the lot's latest reading
   area-done <era> <area>                every lot in the area passed: record the area as done
   status [--edition <era>]              counts per edition
-  crops [--check]                       cut every crop again from the store; --check compares
+  crops [--check]                       cut every crop again from the store, earlier readings' crops
+                                        included (boxes from readings.jsonl); --check compares
 
 The tracer and reader are BEADS_ACTOR on keep, the vertex commands, add, name, no-name and
 name-point; the checker is BEADS_ACTOR on check, and is refused when it is the lot's tracer or reader.
@@ -68,6 +70,25 @@ class Ctx(GeorefCtx):
 
     def checks_path(self, era: str) -> Path:
         return self.data / "checks" / f"{era}.json"
+
+    def readings_path(self, era: str) -> Path:
+        return self.era_dir(era) / "readings.jsonl"
+
+    def load_readings(self, era: str) -> list[dict]:
+        p = self.readings_path(era)
+        if not p.is_file():
+            return []
+        return [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+    def append_reading(self, era: str, p: dict, item: str) -> None:
+        """Every reading, earlier ones included, kept with its name and crop box (docs/DATA.md
+        "Readings"): lots.geojson holds only the latest."""
+        row = {"lot": item, "sheet": p["sheet"], "reading": p["reading"], "name": p["name"], "crop": p["crop"],
+               "crop_box_px": p["crop_box_px"], "reader": p["reader"], "date": today()}
+        path = self.readings_path(era)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
     def crop_rel(self, era: str, item: str, reading: int) -> str:
         """The crop's path as stored in lots.geojson: relative to the repo root (the data folder's
@@ -221,6 +242,7 @@ def next_serial(ctx: Ctx, era: str, sheet: str, point: bool = False) -> int:
     pat = re.compile(re.escape(sheet) + (r"-n(\d{4})" if point else r"-(\d{4})") + r"(?:-r\d+\.png)?$")
     used = [P.item_id(f) for f in ctx.load_lots(era)["features"]]
     used += [v.get("lot", "") for v in ctx.load_checks(era)["verdicts"]]
+    used += [r.get("lot", "") for r in ctx.load_readings(era)]
     crops = ctx.era_dir(era) / "crops"
     if crops.is_dir():
         used += [p.name for p in crops.glob("*.png")]
@@ -486,6 +508,7 @@ def cmd_name(ctx: Ctx, a) -> int:
     p["crop_box_px"] = box
     p["crop"] = write_crop(ctx, Sheets(ctx), era, p["sheet"], a.lot, p["reading"], box)
     p["reader"] = who
+    ctx.append_reading(era, p, a.lot)
     ctx.save_lots(era, fc)
     print(f"{a.lot} reading {p['reading']}: {p['name']!r}, read by {who}; crop {p['crop']}")
     return 0
@@ -501,6 +524,7 @@ def cmd_no_name(ctx: Ctx, a) -> int:
         raise SystemExit(f"{a.lot} is still a candidate; keep or correct it first")
     p["reading"] = int(p.get("reading") or 0) + 1
     p["name"], p["crop"], p["crop_box_px"], p["reader"] = None, None, None, who
+    ctx.append_reading(era, p, a.lot)
     ctx.save_lots(era, fc)
     print(f"{a.lot} reading {p['reading']}: no name on the sheet, read by {who}")
     return 0
@@ -521,6 +545,7 @@ def cmd_name_point(ctx: Ctx, a) -> int:
              "crop_box_px": box, "reader": who}
     fc["features"].append({"type": "Feature", "properties": props,
                            "geometry": X.point_px_to_wgs84(ctx.fit(a.sheet), px, py)})
+    ctx.append_reading(era, props, item)
     ctx.save_lots(era, fc)
     print(f"added name point {item}: {props['name']!r}, read by {who}; crop {props['crop']}")
     return 0
@@ -632,39 +657,56 @@ def cmd_crops(ctx: Ctx, a) -> int:
         return 0
     sheets = Sheets(ctx)
     checked, bad, written = 0, [], 0
-    named = set()
     for era in ctx.eras_with_transcription():
+        readings = ctx.load_readings(era)
+        # every reading, earlier ones included, from readings.jsonl: one box per crop path
+        boxes: dict[str, tuple[str, list]] = {}
+        for r in readings:
+            if not r.get("crop"):
+                continue
+            seen = boxes.setdefault(r["crop"], (r["sheet"], r["crop_box_px"]))
+            if seen != (r["sheet"], r["crop_box_px"]):
+                bad.append(f"{r['crop']}: two readings in {ctx.readings_path(era)} give it different boxes")
+        # lots.geojson's latest reading must be the one readings.jsonl keeps
+        kept = {(r["lot"], r["reading"]): r for r in readings}
         for f in ctx.load_lots(era)["features"]:
             p = f["properties"]
-            if not p.get("crop"):
+            if not p.get("reading"):
                 continue
-            named.add(Path(p["crop"]).name)
+            r = kept.get((P.item_id(f), p["reading"]))
+            if r is None:
+                bad.append(f"{P.item_id(f)} reading {p['reading']}: not in {ctx.readings_path(era)}")
+            elif any(r[k] != p.get(k) for k in ("name", "crop", "crop_box_px", "reader")):
+                bad.append(f"{P.item_id(f)} reading {p['reading']}: lots.geojson and readings.jsonl disagree")
+        for rel, (sheet, box) in sorted(boxes.items()):
             try:
-                fresh = cut(sheets.get(p["sheet"]), p["crop_box_px"])
+                fresh = cut(sheets.get(sheet), box)
             except SystemExit as e:
-                bad.append(f"{p['crop']}: {e}")
+                bad.append(f"{rel}: {e}")
                 continue
-            dest = ctx.crop_abs(p["crop"])
+            dest = ctx.crop_abs(rel)
             checked += 1
             if a.check:
                 if not dest.is_file():
-                    bad.append(f"{p['crop']}: missing")
+                    bad.append(f"{rel}: missing")
                 elif dest.read_bytes() != fresh:
-                    bad.append(f"{p['crop']}: differs from a fresh cut")
+                    bad.append(f"{rel}: differs from a fresh cut")
             elif not dest.is_file() or dest.read_bytes() != fresh:
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(fresh)
                 written += 1
-    # a re-read lot's earlier crops stay as the images its earlier verdicts judged; no box is kept for them
-    earlier = sum(1 for era in ctx.eras_with_transcription() for c in (ctx.era_dir(era) / "crops").glob("*.png")
-                  if c.name not in named)
+        # a crop no reading names has no box, so it cannot be cut again: that is a difference too
+        crops = ctx.era_dir(era) / "crops"
+        known = {Path(rel).name for rel in boxes}
+        for c in sorted(crops.glob("*.png")) if crops.is_dir() else []:
+            if c.name not in known:
+                bad.append(f"{c.relative_to(ctx.data.parent)}: no reading in {ctx.readings_path(era)} keeps its box")
     for line in bad:
         print(line)
-    tail = f"; {earlier} crops of earlier readings kept as they are" if earlier else ""
     if a.check:
-        print(f"{checked} crops cut again from {ctx.store}, {len(bad)} differ{tail}")
+        print(f"{checked} crops cut again from {ctx.store}, {len(bad)} differ")
         return 1 if bad else 0
-    print(f"{checked} crops cut, {written} written{tail}")
+    print(f"{checked} crops cut, {written} written, {len(bad)} problems")
     return 1 if bad else 0
 
 
