@@ -48,12 +48,14 @@ def sheet_row(rows: list[dict], sheet: dict, sha256: str | None = None) -> dict 
 
 
 def atlas_source(era: str, lot: dict, row: dict, sheet: dict, scale: float | None) -> dict:
-    """The source record of one traced lot's owner. `lot` is the lot's properties in
-    data/transcription/<era>/lots.geojson, `row` its sheet's manifest row, `sheet` the sheet's entry in
-    editions.json. The edition is the era's entry in eras.json (same `dataset`)."""
+    """The source record of one traced lot's owner, or of a name point's. `lot` is the lot's (or name
+    point's) properties in data/transcription/<era>/lots.geojson, `row` its sheet's manifest row, `sheet` the
+    sheet's entry in editions.json. The edition is the era's entry in eras.json (same `dataset`). A lot has
+    its ring in `outline_px` and `point_px` null; a name point has `outline_px` null and its place in
+    `point_px`."""
     sid = sheet["sheet"]
     return {
-        "id": f"{era}:{lot['lot']}",
+        "id": f"{era}:{lot.get('lot') or lot['id']}",
         "kind": "atlas",
         "era": era,
         "dataset": row["dataset"],
@@ -67,6 +69,7 @@ def atlas_source(era: str, lot: dict, row: dict, sheet: dict, scale: float | Non
         "sheet_image": f"sheets/{sid}.jpg",
         "sheet_scale": scale,
         "outline_px": lot.get("polygon_px"),
+        "point_px": lot.get("point_px"),
     }
 
 
