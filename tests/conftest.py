@@ -23,6 +23,12 @@ DATA = FIX / "data"
 STORE = FIX / "store"
 
 
+def pytest_configure(config):
+    config.addinivalue_line(
+        "markers", "needs_store: reads the real source store; GitHub Actions deselects it (-m 'not needs_store') "
+        "and make test-land runs it only when data/manifest/ or landmap/store* changed")
+
+
 def _stand_in_2014(out: Path) -> None:
     feats = json.loads((out / "eras" / "today" / "lots.geojson").read_text(encoding="utf-8"))["features"]
     lots = [{"type": "Feature", "geometry": f["geometry"],
