@@ -1,0 +1,154 @@
+{
+  "sheet": "1886-p19",
+  "era": "1886",
+  "image": {
+    "width": 8769,
+    "height": 5479,
+    "sha256": "320790ce1d473cf977583213a0a535ef520831db6830e11c497fe9d49caae7bf"
+  },
+  "control_points": [
+    {
+      "px": 2780,
+      "py": 3105,
+      "x": 232397.749,
+      "y": 902654.649,
+      "intersection": "Ellsworth Ave & Greenough Ave",
+      "residual_m": 2.565
+    },
+    {
+      "px": 3790,
+      "py": 3140,
+      "x": 232488.6,
+      "y": 902600.315,
+      "intersection": "Highland Ave & Greenough Ave",
+      "residual_m": 0.69
+    },
+    {
+      "px": 3830,
+      "py": 1910,
+      "x": 232553.822,
+      "y": 902711.951,
+      "intersection": "Cambridge St & Highland Ave",
+      "residual_m": 2.544
+    },
+    {
+      "px": 1170,
+      "py": 5107,
+      "x": 232143.795,
+      "y": 902545.585,
+      "intersection": "Broadway & Ellery St",
+      "residual_m": 1.536
+    },
+    {
+      "px": 8000,
+      "py": 1385,
+      "x": 232964.842,
+      "y": 902559.737,
+      "intersection": "Amory St & Hampshire St",
+      "residual_m": 4.565
+    },
+    {
+      "px": 7950,
+      "py": 3505,
+      "x": 232859.835,
+      "y": 902358.632,
+      "intersection": "Amory St & St Mary Rd",
+      "residual_m": 2.145
+    },
+    {
+      "px": 7115,
+      "py": 3515,
+      "x": 232781.651,
+      "y": 902399.409,
+      "intersection": "Inman St & St Mary Rd",
+      "residual_m": 2.234
+    },
+    {
+      "px": 2150,
+      "py": 5085,
+      "x": 232235.537,
+      "y": 902497.884,
+      "intersection": "Broadway & Dana St",
+      "residual_m": 1.999
+    },
+    {
+      "px": 7160,
+      "py": 5080,
+      "x": 232704.85,
+      "y": 902250.459,
+      "intersection": "Broadway & Inman St",
+      "residual_m": 0.655
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.09335475181195471,
+      -0.05001629582255271,
+      232291.14724002744,
+      -0.04955125384810631,
+      -0.09435578888057712,
+      903084.4093691114
+    ],
+    "to_pixel": [
+      8.3593332279272,
+      -4.430614119471429,
+      2059419.9636269084,
+      -4.389964446020793,
+      -8.270504377909168,
+      8488713.701706355
+    ]
+  },
+  "residual_m": 2.375,
+  "neatline_px": [
+    [
+      600,
+      320
+    ],
+    [
+      8300,
+      320
+    ],
+    [
+      8300,
+      5200
+    ],
+    [
+      600,
+      5200
+    ],
+    [
+      600,
+      320
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1074269,
+          42.3770558
+        ],
+        [
+          -71.1104161,
+          42.3729206
+        ],
+        [
+          -71.1017102,
+          42.3694558
+        ],
+        [
+          -71.0987206,
+          42.3735908
+        ],
+        [
+          -71.1074269,
+          42.3770558
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-j0u",
+  "placed_at": "2026-12-07"
+}
