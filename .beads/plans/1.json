@@ -1,0 +1,925 @@
+{
+  "commit_message": "beads for #1 (slice 1)",
+  "nodes": [
+    {
+      "key": "epic",
+      "type": "epic",
+      "priority": 1,
+      "title": "Strategy-game-style map of Cambridge land ownership, 1850 to today (#1)",
+      "description": "Spec: infinite-source/specs/1-cambridge-ownership-map.md. An explorable, searchable map of Cambridge, MA from 1854 to today, built only from saved public records: today's owners citywide (condominiums list every unit owner), every atlas sheet harvested once and placed, past owners in every era for one first area of 50 to 100 lots around Harvard Square and Brattle Street (Decide 1, accepted as recommended), with search, owner card, source panel, era stepper, Animated history, hex tiles and lot lines.\nThe children of this plan are slice 1 (acceptance items 1 to 21). Later loops (past owners one plate's ground at a time, then the registry of deeds) are added under this epic after slice 1, about 4 beads per plate; item 22 closes it.\nRead: infinite-source/specs/1-cambridge-ownership-map.md\nTree: shared",
+      "acceptance_criteria": "Slice 1 (today) is met when items 1 to 21 hold, with the first area as the only transcribed area. The issue closes when they hold with every placed sheet's ground transcribed, and item 22 holds too.\n\n1. One command, given in the README, opens the map in a desktop browser on John's machine, showing the whole Cambridge city outline.\n2. In the today era, every lot in the newest city parcel dataset shows an owner whose source names the city dataset, its fiscal year and fetch date, or shows the condominium shade (item 3), or shows fog with a note.\n3. Every parcel the city's data marks as a condominium building shows the \"condominium, many owners\" shade on its lot and in hex tile majorities, and its owner card's today row lists every unit owner in the city's unit records for that parcel, each with name, unit and source. A fast test fails if the city's placeholder owner text appears anywhere in the built data the map shows.\n4. The era stepper lists 1854, every harvested atlas edition, and today, in order.\n5. Every atlas sheet of every harvested edition, and the 1854 Walling map, has one manifest entry (URL, fetch time, sha256, store path) and is placed on the map, with its control points and placement error saved as data.\n6. In each past era, every lot inside the transcribed areas shows a checked owner linked to its atlas sheet, plate and name crop, or fog with a note. Ground a placed sheet covers outside them shows \"not yet transcribed\", never fog. Ground no placed sheet covers shows fog with a note.\n7. A search for a today's address, a street name, and an owner name each return the right lots (checked by a test on addresses, streets and owners drawn at random from the data).\n8. Clicking a lot opens an owner card listing the owner of that ground in every era, each opening its saved source.\n9. City zoom shows hex tiles colored by majority owner or shade; lot zoom shows lot lines.\n10. Animated history plays every era from 1854 to today, at city zoom and at lot zoom, and can be paused.\n11. Every past-era name and lot line shown was checked against the atlas image by an agent that did not read or trace it; the bead notes name the checker.\n12. No owner record, territory or color spans two eras unless a saved source links them, and that link shows its source. A fast test fails if two eras share an owner record without such a link. Every search group that holds one spelling from more than one era carries the label \"same name, not confirmed the same person\".\n13. Rule 1: a search with matches of more than one kind shows them under the headings Addresses, Streets and Owners; under Owners, each spelling heads its own group, and each row starts with its era and today's address.\n14. Rule 2: a search with exactly one match shows no list and goes to that match; for an address, the owner card is open.\n15. Rule 3: one click on a lot at city zoom shows lot zoom centered on that spot with the owner card for it open.\n16. Rule 4: clicking an owner card row moves the map to that era; after a step or during Animated history, the card marks the row of the era on show, and an open source panel shows that era's source.\n17. Rule 5: opening a source shows it in a panel beside the map with the original URL in the panel, and no new tab or window opens.\n18. Rule 6: after a search jump, a click-to-zoom and an owner card row click, each press of the Back button, and each press of the browser's back, returns the map to the view before that jump.\n19. Rule 7: on first load, before any search, every transcribed area is outlined and labeled, in every era.\n20. Rule 8: after an address search, each past-era row lists exactly the lots of that era whose overlap with today's lot covers at least 10% of today's lot's area and, shrunk inward by that sheet's placement error, still has area. A fast test on the fixture includes a sliver neighbor that must not be listed and a lot that must be.\n21. The tests for checks 1, 4, 5 and 6 below pass in the fast tests.\n22. (Issue close only) No lot in any era is under fog while a saved source names its owner, and no ground anywhere shows \"not yet transcribed\".",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md"
+    },
+    {
+      "key": "setup",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Project skeleton: Python env, test runner, source-store config and the data contract",
+      "priority": 1,
+      "description": "Nothing exists yet besides infinite-source/. Set up what every later bead builds on: one Python environment, the fast tests, the source-store path, and the data contract (docs/DATA.md) so beads that run side by side write files that fit together.\n- Python: look up the latest stable release on python.org; use it unless a package below has no macOS arm64 wheel for it, then the newest version that has them all (note which and why). Create the env with uv as `.venv` in the tree root (git-ignored), so each worktree gets its own; uv's cache keeps that fast. Pin the version in `.python-version`.\n- requirements.in lists the top-level packages (pytest, playwright, shapely, pyproj, numpy, opencv-python-headless, Pillow, requests, plus any other the spec plainly needs, so no later bead edits these files); requirements.txt is compiled from it with `uv pip compile` at current versions looked up today.\n- Makefile targets: `venv` (create `.venv` with uv if missing, `uv pip sync requirements.txt`, and `.venv/bin/python -m playwright install chromium`, the last two only when requirements.txt changed since the last run, by a stamp file in `.venv`), `test` (venv, then `.venv/bin/python -m pytest -q tests`; only tests/, because land.py runs infinite-source/tests itself), `build` (venv, then `.venv/bin/python -m landmap.build`), `run` (build, then `.venv/bin/python -m landmap.serve --open`). landmap.build and landmap.serve come from later beads.\n- Set `fast_tests` in infinite-source/project.json to `make test`. Why: once a tests/ folder exists, land.py would otherwise run pytest under the system python3, which has none of these packages.\n- config/paths.json with key `source_store`, default `~/.cambridge-land-ownership-history/sources/` (spec 'Where saved copies live'). landmap/paths.py resolves it (expands ~; the env var CAMBRIDGE_SOURCE_STORE overrides it, for tests). tests/test_paths.py is the first passing test.\n- .gitignore: add `/.venv/` and `/build/`, anchored to the root: a bare `build/` would also ignore the code folder landmap/build/.\n- docs/DATA.md, the data contract. Decided layout (write each file's fields, with the city's real field names from the data.cambridgema.gov metadata of dataset waa7-ibdu and the FY2025 parcels data dictionary):\n  - data/manifest/<group>.jsonl: one row per saved copy (url, fetched_at, sha256, store_path relative to the store root, dataset id such as city-parcels-fy2026 or atlas-1873-hopkins, sheet id when the copy is an atlas sheet, title). One file per group (city, atlas-<year>, atlas-catalog) so harvest beads never share a file.\n  - data/atlas/editions.json: each edition (year, publisher, title, catalog URL; the 1854 Walling map is an edition like the others, so the era list comes from data, never code) and its sheets (sheet id, plate number, image URL, kind: map, or title, index or key sheet; only map sheets are placed).\n  - data/sheets/<year>/<sheet id>.json: control points (sheet pixel x,y to EPSG:26986 meters, with the intersection named), transform, residual in meters, neatline in pixels, footprint in WGS84.\n  - data/areas/areas.geojson: transcribed areas (id, label). Whether an area is done in an era is recorded in that era's checks file, not here.\n  - data/transcription/<year>/lots.geojson: one feature per traced lot: lot id, sheet id, polygon in WGS84 and in sheet pixels, reading number, name as spelled or null (no name on the sheet) with each illegible letter written as `[?]`, crop path and crop pixel box, tracer and reader names; also name points (a name the sheet writes with no drawn boundary around it: point, name, crop); crops in data/transcription/<year>/crops/.\n  - data/checks/<year>.json: every verdict ever given (lot, reading number judged, name verdict, line verdict, checker, date, note), kept as check 3's stored cases; a lot counts by its latest verdict on its latest reading. Also `areas_done`: the areas whose every lot in this era passed, written by the check beads.\n  - data/links/: cross-era owner links, each citing a saved source (empty in slice 1; spec 'Owners belong to one era').\n  - build/ (git-ignored): what the browser reads. Name each built file and its fields: eras list; per era lots (owner record id, color_index or shade kind: condo, fog, not-yet-transcribed), hex tiles, sources, fog notes, areas; the search index; the overlap rows for rule 8.\n  - Owner record id = era + exact spelling; never shared across eras. Store WGS84 for the browser; compute areas and distances in EPSG:26986.\n  - Build interface: each build module exposes `build(data_dir, store_dir, out_dir)`; landmap.build calls them in order today, eras, colors, hex, search, overlap. The today module also writes the city outline.\n  - Later beads build to this contract. A bead that finds it wrong creates a bead discovered-from itself to change it, rather than editing docs/DATA.md alongside other beads.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, infinite-source/tools/land.py, infinite-source/project.json, infinite-source/TEAM.md\nTree: worktree",
+      "acceptance_criteria": "- `make test` exits 0 in a fresh worktree with no `.venv` (it creates one) and runs tests/test_paths.py\n- `.venv/bin/python -c 'import shapely, pyproj, cv2, PIL, playwright'` exits 0\n- infinite-source/project.json has `fast_tests` set to `make test`\n- docs/DATA.md names the path and fields of each of: manifest, editions, sheet placement, areas, transcription, crops, checks, links, every built file, and the build interface\n- `git check-ignore -q landmap/build/__init__.py` exits 1 (not ignored) and `git check-ignore -q build/any` exits 0\n- config/paths.json has the key source_store\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "requirements.in",
+          "requirements.txt",
+          ".python-version",
+          "Makefile",
+          "config/paths.json",
+          "landmap/__init__.py",
+          "landmap/paths.py",
+          "tests/test_paths.py",
+          ".gitignore",
+          "infinite-source/project.json",
+          "docs/DATA.md"
+        ],
+        "new_files": [
+          "requirements.in",
+          "requirements.txt",
+          ".python-version",
+          "Makefile",
+          "config/paths.json",
+          "landmap/__init__.py",
+          "landmap/paths.py",
+          "tests/test_paths.py",
+          "docs/DATA.md"
+        ]
+      }
+    },
+    {
+      "key": "city",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Source store library and the one-time harvest of today's city data",
+      "priority": 1,
+      "description": "Every raw file is fetched once into one store outside the repo and listed in a committed manifest (spec 'The sources, harvested once', 'Where saved copies live'; PROJECT.md Never on fetching twice). Build that library, then use it to harvest today's City of Cambridge data.\n- landmap/store.py: read and write the per-source manifests in data/manifest/ (docs/DATA.md). `fetch(url, source)` looks the URL up in every manifest first and returns the saved copy with no request when it exists; else it fetches no faster than one request every 5 seconds (a lock file in the store, so agents running side by side share the pace), writes to the store at the path from landmap/paths.py, and records sha256 and fetch time. `add(path, url, source)` registers a file obtained through the Claude in Chrome extension. `verify()` re-hashes every listed copy. CLI: `.venv/bin/python -m landmap.store add|verify|where`.\n- landmap/harvest/city.py: harvest once, as GeoJSON or CSV exports where offered: the newest parcel polygons (FY2026 if published, else FY2025; data dictionary at https://www.cambridgema.gov/GIS/gisdatadictionary/Assessing/FY2025/ASSESSING_ParcelsFY2025); the property database 'Cambridge Property Database FY2026' (data.cambridgema.gov id waa7-ibdu), every parcel and unit row; the city boundary; street centerlines with names (needed to place atlas sheets); address points if the city publishes them. The City GIS publishes these layers as GeoJSON in its public GitHub repository cambridgegis/cambridgegis_data (confirm it is current; else the city's open data portal). Each dataset gets its own dataset id in its rows (docs/DATA.md). Rows go to data/manifest/city.jsonl.\n- tests/test_store.py, with a fake fetcher and a temp store: a second fetch of a saved URL makes no request; sha256 and fetch time are recorded; requests are at least 5 s apart.\n- Note on this bead each dataset's id, year and row count.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/paths.py, config/paths.json\nTree: worktree",
+      "acceptance_criteria": "- `make test` exits 0 and includes tests/test_store.py\n- data/manifest/city.jsonl lists the parcels, the property database, the city boundary and the street centerlines, each with url, fetched_at, sha256 and store_path\n- `.venv/bin/python -m landmap.store verify` prints 0 mismatches\n- running the city harvest a second time makes 0 requests (its output says so)\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "landmap/store.py",
+          "landmap/harvest/__init__.py",
+          "landmap/harvest/city.py",
+          "tests/test_store.py",
+          "data/manifest/city.jsonl"
+        ],
+        "new_files": [
+          "landmap/store.py",
+          "landmap/harvest/__init__.py",
+          "landmap/harvest/city.py",
+          "tests/test_store.py",
+          "data/manifest/city.jsonl"
+        ]
+      }
+    },
+    {
+      "key": "today",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Build the today era (owners, condominiums, fog) and set the first transcribed area",
+      "priority": 1,
+      "description": "Build the today era from the saved city data (spec 'Condominiums', 'What the user sees'; acceptance 2 and 3), and set the first area for past owners (Decide 1, accepted: around Harvard Square and Brattle Street).\n- landmap/build/today.py reads the store through data/manifest/city.jsonl and joins parcels to the property database by map-lot ID. It finds condominium buildings by the city's property class field, never by the placeholder owner text. A non-condominium parcel gets its owner as the city spells it, with source = dataset, fiscal year, fetch date. A condominium parcel gets the condominium shade and every unit row (owner name, unit as the city designates it) with the same source. A parcel with no owner row gets fog with a note naming the datasets searched. Keep no other owner field: no mailing address, value or sale price (spec DECIDED on living owners). It also writes the city outline from the boundary dataset. Write both through `build(data_dir, store_dir, out_dir)` (docs/DATA.md).\n- data/areas/areas.geojson: one area of 50 to 100 of today's parcels around Harvard Square and Brattle Street, a compact block, with a label. Area names live only in data, never in code (PROJECT.md check 1).\n- Fixture: tests/fixtures/store/city/ and tests/fixtures/data/manifest/city.jsonl, a small cut of the real files (about 20 parcels around one block, at least 2 condominium buildings with their units, one parcel with no owner row), and tests/fixtures/data/areas/areas.geojson over part of that block. Keep the placeholder text in a fixture data file (tests/fixtures/forbidden.json), not in test or app code, because check 1 scans code for it.\n- tests/test_today.py: every fixture parcel shows an owner, the condominium shade or fog with a note (acceptance 2); every unit is listed (acceptance 3); the test fails if the placeholder text appears anywhere in the built output (acceptance 3); no mailing address, value or sale price field is in the output.\n- `.venv/bin/python -m landmap.build.today --report` prints parcels, owners, condominiums, units, fog, and the number of today's parcels inside each area.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/store.py, data/manifest/city.jsonl\nTree: worktree",
+      "acceptance_criteria": "- `make test` exits 0 and includes tests/test_today.py\n- on the real store, `.venv/bin/python -m landmap.build.today --report` prints a parcel count equal to owners + condominiums + fog\n- the same report prints between 50 and 100 parcels inside the first area in data/areas/areas.geojson\n- a bead note quotes the report's counts\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "landmap/build/__init__.py",
+          "landmap/build/today.py",
+          "tests/test_today.py",
+          "tests/fixtures/store/city/",
+          "tests/fixtures/data/manifest/city.jsonl",
+          "tests/fixtures/data/areas/areas.geojson",
+          "tests/fixtures/forbidden.json",
+          "data/areas/areas.geojson"
+        ],
+        "new_files": [
+          "landmap/build/__init__.py",
+          "landmap/build/today.py",
+          "tests/test_today.py",
+          "tests/fixtures/store/city/",
+          "tests/fixtures/data/manifest/city.jsonl",
+          "tests/fixtures/data/areas/areas.geojson",
+          "tests/fixtures/forbidden.json",
+          "data/areas/areas.geojson"
+        ]
+      }
+    },
+    {
+      "key": "eras",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Build the past eras, the sources, fog notes and 'not yet transcribed', with the check 1, 4 and 5 tests",
+      "priority": 1,
+      "description": "Build every past era from committed data only, so it is built and tested on a fixture before real transcriptions exist (spec 'Eras', 'Owners belong to one era', 'How a name gets onto the map' step 4; acceptance 4, 6, 11, 12; PROJECT.md checks 1, 4, 5).\n- landmap/build/eras.py: the era list is every edition in data/atlas/editions.json (the 1854 Walling map is one of them), then today, in year order (acceptance 4); no year is written in code. For each past era: an area is transcribed in an era only when it is listed in `areas_done` in data/checks/<year>.json. Inside a transcribed area, each traced lot in data/transcription/<year>/lots.geojson shows its checked owner; a traced lot with no name, and ground with no traced lot, is fog with a note naming the sheets searched. Ground inside a placed sheet's footprint (data/sheets/<year>/) but outside every transcribed area is 'not yet transcribed', naming the covering sheets, never fog; ground no placed sheet covers is fog with a note listing the sources searched. Owner records belong to one era (id = era + exact spelling); no record spans eras unless data/links/ holds a link citing a saved source (acceptance 12).\n- landmap/build/sources.py: one source record per owner shown (kind; edition and plate, or dataset and year; fetch date; store path; original URL; crop path). For each atlas sheet used, a web-viewable downscaled JPEG and the lot outline in its pixels, for the source panel (raise Pillow's image-size limit deliberately; sheets are large).\n- Fixture (alongside the today fixture, over its ground): tests/fixtures/data/atlas/editions.json with two editions, 1854 and 1873; tests/fixtures/store/atlas/ with one small synthetic sheet image per edition and the manifests tests/fixtures/data/manifest/atlas-1854.jsonl and tests/fixtures/data/manifest/atlas-1873.jsonl; tests/fixtures/data/sheets/. The 1873 edition is transcribed and done for the fixture area in tests/fixtures/data/transcription/ and tests/fixtures/data/checks/, with 4 to 6 lots: one with no name; one covering at least 10% of a today's fixture parcel and one sliver neighbor of that parcel inside the sheet's residual (the rule 8 case the index and card beads test); and one spelling that also appears in 1854. In 1854 only one lot is traced and checked, outside any done area, so its ground shows 'not yet transcribed'.\n- Tests: tests/test_eras.py (acceptance 4, 6 and 12, including one spelling in two eras giving two owner records); tests/test_check4_sources.py (check 4 as the spec words it: every owner shown, unit owners included, has a source with a manifest entry; each fixture saved copy exists and matches its sha256; the real store at config/paths.json is checked the same way when present, and the test prints which it checked); tests/test_check5_fog.py; tests/test_check1_no_particular_case.py (fails if any owner name of two or more words, address or area label from the fixture or data/, or the placeholder text in tests/fixtures/forbidden.json, appears case-sensitively as a whole string in landmap/ or web/ outside web/vendor/). The check 4 test re-hashes the real store's listed copies when present; it does not rebuild the real eras.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/build/today.py, landmap/store.py, tests/fixtures/data/areas/areas.geojson\nTree: worktree",
+      "acceptance_criteria": "- `make test` exits 0 and includes tests/test_eras.py, tests/test_check1_no_particular_case.py, tests/test_check4_sources.py and tests/test_check5_fog.py\n- tests/test_eras.py has a case where one spelling in two eras gives two owner records, and it passes\n- the check 4 test prints whether it checked the real store or the fixture only\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "landmap/build/eras.py",
+          "landmap/build/sources.py",
+          "tests/test_eras.py",
+          "tests/test_check1_no_particular_case.py",
+          "tests/test_check4_sources.py",
+          "tests/test_check5_fog.py",
+          "tests/fixtures/data/atlas/editions.json",
+          "tests/fixtures/store/atlas/",
+          "tests/fixtures/data/manifest/atlas-1854.jsonl",
+          "tests/fixtures/data/manifest/atlas-1873.jsonl",
+          "tests/fixtures/data/sheets/",
+          "tests/fixtures/data/transcription/",
+          "tests/fixtures/data/checks/"
+        ],
+        "new_files": [
+          "landmap/build/eras.py",
+          "landmap/build/sources.py",
+          "tests/test_eras.py",
+          "tests/test_check1_no_particular_case.py",
+          "tests/test_check4_sources.py",
+          "tests/test_check5_fog.py",
+          "tests/fixtures/data/atlas/editions.json",
+          "tests/fixtures/store/atlas/",
+          "tests/fixtures/data/manifest/atlas-1854.jsonl",
+          "tests/fixtures/data/manifest/atlas-1873.jsonl",
+          "tests/fixtures/data/sheets/",
+          "tests/fixtures/data/transcription/",
+          "tests/fixtures/data/checks/"
+        ]
+      }
+    },
+    {
+      "key": "index",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Build hex tiles, owner colors, the search index, rule 8 overlap rows and the one build command",
+      "priority": 1,
+      "description": "Build what the map draws and searches from the era data, and the single build command (spec 'What the user sees', rules 1 and 8; acceptance 7, 9, 20).\n- landmap/build/colors.py: a color_index from 0 to palette_size - 1 (config/map.json, 24, matching the art bead's --owner-0 to --owner-23) per owner record per era, with adjacent territories given different indexes where the palette allows; condominium, fog and 'not yet transcribed' are shade kinds. The colors themselves live in web/theme.css; the build carries only indexes and kinds.\n- landmap/build/hex.py: a hex grid over the city outline in EPSG:26986, tile size in config/map.json; in each era each tile takes the owner or shade covering most of its area.\n- landmap/build/search.py: an index of today's addresses (to today's lot), streets (to their lots), and owner spellings from every era, unit owners included, each with its eras and lots, flagged 'same name, not confirmed the same person' when a spelling appears in more than one era.\n- landmap/build/overlap.py: for each today's lot and each past era, the lots whose overlap covers at least 10% of today's lot's area and, shrunk inward by that sheet's saved placement residual (negative buffer in meters), still has area (rule 8). The 10% fraction is in config/map.json; the residual comes from each sheet's file.\n- landmap/build/__main__.py: `.venv/bin/python -m landmap.build [--data DIR] [--store DIR] [--out DIR]` runs today, eras, colors, hex, search and overlap into build/; defaults are data/, config/paths.json and build/. It prints the era list and counts.\n- Tests: tests/test_hex.py; tests/test_search_index.py (addresses, streets and owners drawn at random from the fixture return their lots, acceptance 7); tests/test_overlap.py on the fixture's rule 8 case in tests/fixtures/data (the eras bead made it): the sliver neighbor is not listed and the overlapping lot is (acceptance 20).\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/build/today.py, landmap/build/eras.py, landmap/build/sources.py\nTree: worktree",
+      "acceptance_criteria": "- `make test` exits 0 and includes tests/test_hex.py, tests/test_search_index.py and tests/test_overlap.py\n- `.venv/bin/python -m landmap.build --data tests/fixtures/data --store tests/fixtures/store --out` to a temp dir exits 0 and writes every built file docs/DATA.md names\n- `make build` on the real store exits 0 and prints the era list with counts (quoted in a bead note)\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "landmap/build/colors.py",
+          "landmap/build/hex.py",
+          "landmap/build/search.py",
+          "landmap/build/overlap.py",
+          "landmap/build/__main__.py",
+          "config/map.json",
+          "tests/test_hex.py",
+          "tests/test_search_index.py",
+          "tests/test_overlap.py"
+        ],
+        "new_files": [
+          "landmap/build/colors.py",
+          "landmap/build/hex.py",
+          "landmap/build/search.py",
+          "landmap/build/overlap.py",
+          "landmap/build/__main__.py",
+          "config/map.json",
+          "tests/test_hex.py",
+          "tests/test_search_index.py",
+          "tests/test_overlap.py"
+        ]
+      }
+    },
+    {
+      "key": "art",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "The product's own name and art: tiles, borders, fog, shades, banner, buttons, font",
+      "priority": 2,
+      "description": "Make the product's own name and art (spec 'Its own art and name'; DECIDED: the name and art are the team's own, the name does not use 'Civilization' or 'Civ'; PROJECT.md Never on Civilization's name, art, icons, fonts or layouts). The look is the strategy-game genre's, drawn for this product with Blender via MCP or by hand; nothing traced from any game.\n- Pick the product's name. Write it, why, and every asset's origin and licence in docs/ART.md.\n- web/art/: hex tile texture(s), territory border style, fog texture, the 'not yet transcribed' shade, the 'condominium, many owners' shade, the era banner, and buttons (previous, next, Animated history, pause, back), as PNG or SVG. Fog and 'not yet transcribed' must be told apart at a glance.\n- web/fonts/: one open-licensed font (OFL or similar) with its licence file.\n- web/theme.css: CSS variables for the owner palette (exactly 24 colors told apart side by side, --owner-0 to --owner-23, matching the built color_index), the three shades, the fonts, and classes for banner and buttons.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, infinite-source/PROJECT.md\nTree: worktree",
+      "acceptance_criteria": "- docs/ART.md names the product and lists every file in web/art/ and web/fonts/ with its origin and licence\n- web/theme.css defines --owner-0 to --owner-23 and the fog, not-yet-transcribed and condominium shade variables\n- `grep -rIiwE 'civilization|civ' web/art web/fonts web/theme.css docs/ART.md` prints nothing\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "docs/ART.md",
+          "web/art/",
+          "web/fonts/",
+          "web/theme.css"
+        ],
+        "new_files": [
+          "docs/ART.md",
+          "web/art/",
+          "web/fonts/",
+          "web/theme.css"
+        ]
+      }
+    },
+    {
+      "key": "shell",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Map page, era stepper, zoom switch, area outlines, view history and the one run command",
+      "priority": 1,
+      "description": "Build the map page and the one command that opens it (spec 'What the user sees', rule 7, 'The steps, on screen' row 1; acceptance 1, 4, 9, 19). Front end: plain ES modules with no build step, and MapLibre GL JS (open source; the current release, vendored into web/vendor/maplibre/; no basemap or paid tiles: the board is the city's own data, spec DECIDED on spend).\n- landmap/serve.py: a stdlib HTTP server for web/, build/ and the source store under /store/ (so a source 'opens the saved copy'); `--open` opens the default browser; the port is an option.\n- README.md: the one command (`make run`), what it needs (uv; the source store at config/paths.json), what opens.\n- web/index.html, web/js/main.js, web/js/state.js (era, zoom, selection, change events) and web/js/map.js: city zoom shows hex tiles, lot zoom shows lot lines, switching by zoom level; fills from web/theme.css by color_index and shade kind; territory borders; every transcribed area outlined and labeled in every era from first load (rule 7); the era stepper (previous, next, a list of eras, arrow keys) and an era banner naming the era and its source year. It opens on today, city zoom, the whole city outline, with the cursor in the search box.\n- web/js/nav.js: one view history for rule 6. A view is {era, zoom, center, open card place or none}. `jump(view)` records the view before each jump with history.pushState; the Back button and the browser's back return to it. The search, card and history beads call it.\n- map.js exports the hooks the next beads use, so they never edit map.js or index.html: `highlightLots(ids)`, `fitTo(bbox)`, `showTerritory(era, ownerId)`, `onLotClick(handler)` (gives the point, the zoom and the lot), `setEra(era)`; index.html has a side panel element for the card and the source panel.\n- Stubs the next beads fill, each exporting `init(app)` with its interface written in a comment: web/js/search.js, web/js/card.js (`open(place)`; the stub records each call so the search bead's test can see it), web/js/history.js.\n- tests/browser/conftest.py: builds the fixture (tests/fixtures/data, tests/fixtures/store) to a temp dir, starts landmap.serve on a free port, and yields a Playwright headless Chromium page. tests/browser/test_shell.py.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, docs/ART.md, web/theme.css, landmap/build/__main__.py, landmap/paths.py\nTree: worktree",
+      "acceptance_criteria": "- `make test` exits 0 and includes tests/browser/test_shell.py, which shows: the page loads with the city outline; the era stepper lists the fixture editions (1854, 1873) and today in order (acceptance 4); city zoom shows hex tiles and lot zoom shows lot lines (acceptance 9); each transcribed area is outlined and labeled in every era on first load (acceptance 19)\n- README.md gives `make run` as the one command\n- `make run` on the real store opens the map in a desktop browser on the whole city outline; a bead note gives the screenshot path\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "landmap/serve.py",
+          "README.md",
+          "web/index.html",
+          "web/js/main.js",
+          "web/js/state.js",
+          "web/js/map.js",
+          "web/js/nav.js",
+          "web/js/search.js",
+          "web/js/card.js",
+          "web/js/history.js",
+          "web/vendor/maplibre/",
+          "tests/browser/__init__.py",
+          "tests/browser/conftest.py",
+          "tests/browser/test_shell.py"
+        ],
+        "new_files": [
+          "landmap/serve.py",
+          "README.md",
+          "web/index.html",
+          "web/js/main.js",
+          "web/js/state.js",
+          "web/js/map.js",
+          "web/js/nav.js",
+          "web/js/search.js",
+          "web/js/card.js",
+          "web/js/history.js",
+          "web/vendor/maplibre/",
+          "tests/browser/__init__.py",
+          "tests/browser/conftest.py",
+          "tests/browser/test_shell.py"
+        ]
+      }
+    },
+    {
+      "key": "search",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Search box: addresses, streets, owners, one-match jump (rules 1 and 2)",
+      "priority": 1,
+      "description": "Fill web/js/search.js against the built search index (spec rules 1 and 2, 'The steps, on screen' row 2; acceptance 7, 13, 14).\n- One box. Results grouped under Addresses, Streets and Owners. Under Owners each spelling heads its own group, labelled 'same name, not confirmed the same person' when it appears in more than one era; each row starts with its era and today's address.\n- Exactly one match: no list; jump to it through nav.jump; an address match also opens the owner card through card.js `open(place)`.\n- A street highlights every lot on it and fits the map to the street. Picking an owner spelling shows its territory in the first era it appears.\n- No match: 'No lot, street or owner matches ...' and the three nearest spellings in the data.\n- tests/browser/test_search.py on the fixture.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, web/js/main.js, web/js/nav.js, web/js/state.js, web/js/card.js, tests/browser/conftest.py\nTree: worktree",
+      "acceptance_criteria": "- `make test` exits 0 and includes tests/browser/test_search.py\n- that test shows: an address, a street and an owner drawn at random from the fixture each return the right lots (acceptance 7); a search with several kinds of match shows the headings Addresses, Streets, Owners and each owner row starts with its era and today's address (acceptance 13); a one-match address search shows no list, jumps to the lot and calls card.js `open` with its place (acceptance 14; the card bead's test shows the card itself); a no-match search shows the message and three nearest spellings\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "web/js/search.js",
+          "tests/browser/test_search.py"
+        ],
+        "new_files": [
+          "tests/browser/test_search.py"
+        ]
+      }
+    },
+    {
+      "key": "card",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Owner card and source panel (rules 3, 4, 5 and 8)",
+      "priority": 1,
+      "description": "Fill web/js/card.js and write web/js/sources.js (spec 'Owner card', rules 3, 4, 5 and 8, 'The steps, on screen' rows 3 to 5; acceptance 3, 8, 15, 16, 17, 20).\n- A click on a lot at city zoom zooms to lot zoom centered on that spot through nav.jump and opens the card (rule 3); at lot zoom a click opens the card. History follows the ground under the click, not a lot number (spec DECIDED).\n- The card has one row per era for that ground: the owner as spelled, with its source. Atlas rows show the name crop inline. A condominium's today row lists every unit owner with the unit. Fog rows list the sources searched. 'Not yet transcribed' rows name the sheets that cover the ground. Arrived by an address search, each past-era row lists every lot from the built overlap rows (rule 8).\n- Rule 4: clicking a row moves the map to that era through nav.jump; after an era change the card marks the row on show, and an open source panel shows that era's source.\n- Rule 5: a source opens in a panel beside the map, never a new tab or window: the sheet view with the traced lot outlined and the crop, or for a city source the dataset, year, map-lot and the row's name (and unit) from the built source record; a link to the saved copy (served under /store/) and the original URL, both in the panel.\n- Show nothing about today's owners beyond name (and unit), dataset and date.\n- tests/browser/test_card.py on the fixture.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, web/js/main.js, web/js/nav.js, web/js/state.js, web/js/map.js, web/js/search.js, tests/browser/conftest.py\nTree: worktree",
+      "acceptance_criteria": "- `make test` exits 0 and includes tests/browser/test_card.py\n- that test shows: one click at city zoom gives lot zoom centered there with the card open (acceptance 15); the card lists every era and each row's source opens in the panel with the original URL, and no new page or popup event fires (acceptance 8, 17); a row click moves the era, and stepping marks the row and the open panel follows (acceptance 16); a fixture condominium's today row lists every unit owner (acceptance 3); a one-match address search opens the card itself (acceptance 14), and its past-era row lists the fixture's overlapping lot and not its sliver neighbor (acceptance 20)\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "web/js/card.js",
+          "web/js/sources.js",
+          "tests/browser/test_card.py"
+        ],
+        "new_files": [
+          "web/js/sources.js",
+          "tests/browser/test_card.py"
+        ]
+      }
+    },
+    {
+      "key": "history",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Animated history, Back, and the end-to-end browser test (check 6)",
+      "priority": 1,
+      "description": "Build Animated history and finish Back, then the browser test that check 6 asks for (spec 'Animated history', rule 6; acceptance 10, 18, 21; PROJECT.md check 6).\n- web/js/history.js: the Animated history button plays every era in order from 1854 to today at the current zoom; Pause stops on the era shown; pressing again resumes; it ends on today and stays there.\n- Back: a search jump, a click-to-zoom and an owner card row click each return, on each press of the Back button and of the browser's back, to the view before that jump. Fix web/js/nav.js where needed.\n- tests/browser/test_back.py (acceptance 18).\n- tests/browser/test_plays.py (check 6): search, clicking a lot, stepping through every era and Animated history, at city zoom and at lot zoom, from 1854 to today, on the fixture.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, web/js/main.js, web/js/nav.js, web/js/state.js, web/js/search.js, web/js/card.js, tests/browser/conftest.py\nTree: worktree",
+      "acceptance_criteria": "- `make test` exits 0 and includes tests/browser/test_back.py and tests/browser/test_plays.py\n- test_plays.py plays every fixture era from 1854 to today at city zoom and at lot zoom, pauses and resumes (acceptance 10)\n- test_back.py returns to the prior view after each of the three kinds of jump, by the Back button and by the browser's back (acceptance 18)\n- `.venv/bin/python -m pytest tests -v` lists the check 1, 4, 5 and 6 tests (test_check1_no_particular_case, test_check4_sources, test_check5_fog, test_plays) as PASSED (acceptance 21)\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "web/js/history.js",
+          "web/js/nav.js",
+          "tests/browser/test_back.py",
+          "tests/browser/test_plays.py"
+        ],
+        "new_files": [
+          "tests/browser/test_back.py",
+          "tests/browser/test_plays.py"
+        ]
+      }
+    },
+    {
+      "key": "atlas1",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "List every atlas edition; harvest the 1854, 1873, 1886 and 1894 sheets once",
+      "priority": 1,
+      "description": "Find every atlas that names owners on Cambridge lots, and harvest the first four editions' sheets once (spec 'The sources, harvested once', 'Eras'; acceptance 4 and 5).\n- Inventory first, into data/atlas/editions.json (format in docs/DATA.md): the 1854 Walling map (Digital Commonwealth commonwealth:1257bc83d; note the Harvard georeferenced copy), Hopkins 1873 (19 maps) and 1886, Bromley 1894, 1903, 1916 (36 maps) and 1930, and every other edition naming owners on Cambridge lots that the Leventhal Map Center or Digital Commonwealth holds. For each sheet: plate number, kind (map, title, index or key sheet), catalog URL, full-resolution image URL (IIIF where offered).\n- Harvest 1854, 1873, 1886 and 1894: each sheet's full-resolution image once, through landmap.store (fetch once, at most one request every 5 seconds). The Leventhal site answers automated fetches with a bot check: try curl once on one Digital Commonwealth IIIF image URL; where curl is refused, use the Claude in Chrome extension at a person's pace and register each download with `.venv/bin/python -m landmap.store add`. Save each catalog page you read, for every edition, into the store too, so nobody fetches it again; their rows go to data/manifest/atlas-catalog.jsonl. Sheet image rows go to one manifest file per edition in data/manifest/, named by the edition's year (a second edition with the same year adds its publisher to the name).\n- If the context runs low, note the next sheet id as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/store.py, data/manifest/city.jsonl\nTree: worktree",
+      "acceptance_criteria": "- data/atlas/editions.json lists every edition found, each with its sheets, plate numbers and sheet kinds\n- a bead note lists each catalog search run at the Leventhal Map Center and Digital Commonwealth with its query and result count, so the inventory can be checked\n- every 1854, 1873, 1886 and 1894 sheet in data/atlas/editions.json has one row in its edition's manifest file in data/manifest/\n- `.venv/bin/python -m landmap.store verify` prints 0 mismatches\n- a bead note names each site and whether curl or Chrome fetched it\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/atlas/editions.json",
+          "data/manifest/atlas-catalog.jsonl",
+          "data/manifest/atlas-1854.jsonl",
+          "data/manifest/atlas-1873.jsonl",
+          "data/manifest/atlas-1886.jsonl",
+          "data/manifest/atlas-1894.jsonl"
+        ],
+        "new_files": [
+          "data/atlas/editions.json",
+          "data/manifest/atlas-catalog.jsonl",
+          "data/manifest/atlas-1854.jsonl",
+          "data/manifest/atlas-1873.jsonl",
+          "data/manifest/atlas-1886.jsonl",
+          "data/manifest/atlas-1894.jsonl"
+        ]
+      }
+    },
+    {
+      "key": "atlas2",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Harvest the 1903, 1916, 1930 and every other edition's sheets once",
+      "priority": 1,
+      "description": "Harvest the remaining editions listed in data/atlas/editions.json once, the same way as the previous harvest bead (spec 'The sources, harvested once'; acceptance 5): 1903, 1916 (36 maps), 1930, and every other edition the inventory found. Fetch once through landmap.store at most one request every 5 seconds; where curl is refused, the Claude in Chrome extension at a person's pace, each download registered with `.venv/bin/python -m landmap.store add`. One manifest file per edition in data/manifest/. Correct data/atlas/editions.json if a sheet turns out missing or misnumbered, and note it. If the context runs low, note the next sheet id and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/store.py, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "- every sheet of every edition after 1894 in data/atlas/editions.json has one row in its edition's manifest file in data/manifest/\n- `.venv/bin/python -m landmap.store verify` prints 0 mismatches\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/atlas/editions.json",
+          "data/manifest/atlas-catalog.jsonl",
+          "data/manifest/atlas-1903.jsonl",
+          "data/manifest/atlas-1916.jsonl",
+          "data/manifest/atlas-1930.jsonl"
+        ],
+        "new_files": [
+          "data/manifest/atlas-1903.jsonl",
+          "data/manifest/atlas-1916.jsonl",
+          "data/manifest/atlas-1930.jsonl"
+        ]
+      }
+    },
+    {
+      "key": "georef",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Georeferencing tool: control points against city streets, residual, footprint, status",
+      "priority": 1,
+      "description": "Build the tool that places an atlas sheet on the map by georeferencing it against the city's street data (spec 'How a name gets onto the map' step 1; acceptance 5). Agents drive it without a GUI, by reading rendered PNGs.\n- landmap/georef/fit.py: from control points (sheet pixel to EPSG:26986 meters) fit an affine transform, or a second-order polynomial when there are at least 6 points and it lowers the residual (record which); residual RMS in meters; pixel to map and back; neatline to footprint polygon in WGS84.\n- landmap/georef/__main__.py CLI: `sheet-view <sheet> [--box x0 y0 x1 y1]` renders the sheet downscaled, or a zoomed crop, with a pixel grid to a PNG in the agent's scratch folder; `street-view --near <street names or lon,lat>` renders the city's street centerlines with names and a meter grid; `add-point <sheet> <px> <py> --intersection '<street> & <street>'` looks the intersection up in the street data; `neatline <sheet> <px,py ...>`; `fit <sheet>` writes data/sheets/<year>/<sheet id>.json; `status [--edition YEAR] [--data DIR]` prints, per edition, counting map sheets only: listed, saved, placed, not saved, not placed. A sheet ties to its manifest row by sheet id.\n- tests/test_georef.py on tests/fixtures/georef/ (a synthetic sheet with a known transform and a tiny street set).\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/store.py, data/manifest/city.jsonl\nTree: worktree",
+      "acceptance_criteria": "- `make test` exits 0 and includes tests/test_georef.py, which recovers the fixture's known transform within 0.5 m\n- `.venv/bin/python -m landmap.georef status --data tests/fixtures/georef` prints one line per fixture edition with listed, saved, placed, not saved and not placed counts\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "landmap/georef/__init__.py",
+          "landmap/georef/fit.py",
+          "landmap/georef/__main__.py",
+          "tests/test_georef.py",
+          "tests/fixtures/georef/"
+        ],
+        "new_files": [
+          "landmap/georef/__init__.py",
+          "landmap/georef/fit.py",
+          "landmap/georef/__main__.py",
+          "tests/test_georef.py",
+          "tests/fixtures/georef/"
+        ]
+      }
+    },
+    {
+      "key": "placeA",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Place every 1854 and 1873 atlas sheet on the map",
+      "priority": 1,
+      "description": "Place every sheet of the 1854 and 1873 editions on the map with the georeferencing tool (spec 'How a name gets onto the map' step 1; acceptance 5). Every sheet is placed whether or not its names will be read soon.\n- For each map sheet of these editions in data/atlas/editions.json (title, index and key sheets are not placed): pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes the sheet's file in data/sheets/<year>/ with control points, transform, residual in meters and footprint.\n- A sheet with a residual over 15 m: add points, or note why (a street moved or vanished).\n- A published georeferencing of a sheet (for example the Leventhal Map Center's) may show where to look, but every control point is matched to the city's street data, never copied.\n- Work sheet by sheet. If the context runs low, note the next sheet id as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "- `.venv/bin/python -m landmap.georef status --edition 1854` prints 0 not saved and 0 not placed\n- `.venv/bin/python -m landmap.georef status --edition 1873` prints 0 not saved and 0 not placed\n- every file in data/sheets/1854/ has at least 4 control points and a residual in meters\n- every file in data/sheets/1873/ has at least 4 control points and a residual in meters\n- a bead note lists each sheet's residual in meters\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1854/",
+          "data/sheets/1873/"
+        ],
+        "new_files": [
+          "data/sheets/1854/",
+          "data/sheets/1873/"
+        ]
+      }
+    },
+    {
+      "key": "placeB",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Place every 1886 and 1894 atlas sheet on the map",
+      "priority": 1,
+      "description": "Place every sheet of the 1886 and 1894 editions on the map with the georeferencing tool (spec 'How a name gets onto the map' step 1; acceptance 5). Every sheet is placed whether or not its names will be read soon.\n- For each map sheet of these editions in data/atlas/editions.json (title, index and key sheets are not placed): pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes the sheet's file in data/sheets/<year>/ with control points, transform, residual in meters and footprint.\n- A sheet with a residual over 15 m: add points, or note why (a street moved or vanished).\n- A published georeferencing of a sheet (for example the Leventhal Map Center's) may show where to look, but every control point is matched to the city's street data, never copied.\n- Work sheet by sheet. If the context runs low, note the next sheet id as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "- `.venv/bin/python -m landmap.georef status --edition 1886` prints 0 not saved and 0 not placed\n- `.venv/bin/python -m landmap.georef status --edition 1894` prints 0 not saved and 0 not placed\n- every file in data/sheets/1886/ has at least 4 control points and a residual in meters\n- every file in data/sheets/1894/ has at least 4 control points and a residual in meters\n- a bead note lists each sheet's residual in meters\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1886/",
+          "data/sheets/1894/"
+        ],
+        "new_files": [
+          "data/sheets/1886/",
+          "data/sheets/1894/"
+        ]
+      }
+    },
+    {
+      "key": "placeC",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Place every 1903 and 1916 atlas sheet on the map",
+      "priority": 1,
+      "description": "Place every sheet of the 1903 and 1916 editions on the map with the georeferencing tool (spec 'How a name gets onto the map' step 1; acceptance 5). Every sheet is placed whether or not its names will be read soon.\n- For each map sheet of these editions in data/atlas/editions.json (title, index and key sheets are not placed): pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes the sheet's file in data/sheets/<year>/ with control points, transform, residual in meters and footprint.\n- A sheet with a residual over 15 m: add points, or note why (a street moved or vanished).\n- A published georeferencing of a sheet (for example the Leventhal Map Center's) may show where to look, but every control point is matched to the city's street data, never copied.\n- Work sheet by sheet. If the context runs low, note the next sheet id as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "- `.venv/bin/python -m landmap.georef status --edition 1903` prints 0 not saved and 0 not placed\n- `.venv/bin/python -m landmap.georef status --edition 1916` prints 0 not saved and 0 not placed\n- every file in data/sheets/1903/ has at least 4 control points and a residual in meters\n- every file in data/sheets/1916/ has at least 4 control points and a residual in meters\n- a bead note lists each sheet's residual in meters\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1903/",
+          "data/sheets/1916/"
+        ],
+        "new_files": [
+          "data/sheets/1903/",
+          "data/sheets/1916/"
+        ]
+      }
+    },
+    {
+      "key": "placeD",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Place every 1930 sheet and every other edition's sheets on the map",
+      "priority": 1,
+      "description": "Place every sheet of the 1930 and every other (not 1854, 1873, 1886, 1894, 1903 or 1916) editions on the map with the georeferencing tool (spec 'How a name gets onto the map' step 1; acceptance 5). Every sheet is placed whether or not its names will be read soon.\n- For each map sheet of these editions in data/atlas/editions.json (title, index and key sheets are not placed): pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes the sheet's file in data/sheets/<year>/ with control points, transform, residual in meters and footprint.\n- A sheet with a residual over 15 m: add points, or note why (a street moved or vanished).\n- A published georeferencing of a sheet (for example the Leventhal Map Center's) may show where to look, but every control point is matched to the city's street data, never copied.\n- Work sheet by sheet. If the context runs low, note the next sheet id as the resume step and unclaim.\n- Each other edition's sheets go in their own data/sheets/<year>/ folder.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "- `.venv/bin/python -m landmap.georef status` prints 0 not saved and 0 not placed for 1930 and for every edition not in 1854, 1873, 1886, 1894, 1903, 1916\n- every file in data/sheets/1930/ has at least 4 control points and a residual in meters\n- a bead note lists each sheet's residual in meters\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1930/"
+        ],
+        "new_files": [
+          "data/sheets/1930/"
+        ]
+      }
+    },
+    {
+      "key": "trace",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Tracing tool: OpenCV lot-line extraction, tracing page, reading, checking and crops",
+      "priority": 1,
+      "description": "Build the tool for tracing lot lines, reading names and checking both (spec 'How a name gets onto the map' steps 2 to 4; DECIDED: OpenCV line extraction, then an agent keeps, corrects or deletes each polygon in a tracing page, and a second agent checks; PROJECT.md check 3's stored cases).\n- landmap/trace/extract.py: inside an area polygon mapped onto a placed sheet's pixels (landmap.georef), binarize the scan, extract the drawn lines and close them into candidate lot polygons, with OpenCV run locally.\n- landmap/trace/page.py, the tracing page: for each candidate lot, a PNG of a zoomed crop with the polygon drawn and a pixel coordinate grid, which an agent opens with Read; plus a static HTML index of those PNGs for a person.\n- landmap/trace/__main__.py CLI: `extract <year> --area <id>`; `page <lot>`; `keep <lot>`; `move-vertex <lot> <i> <px> <py>`; `delete <lot>`; `add <sheet> <px,py ...>` (a lot traced by hand); `name <lot> '<as spelled>' --box x0 y0 x1 y1` (cuts the crop into the edition's crops folder; a re-read raises the lot's reading number); `no-name <lot>`; `name-point <sheet> <px,py> '<as spelled>' --box ...` (a name with no drawn boundary). Tracer and reader are recorded from BEADS_ACTOR on keep, move-vertex, add and name. `check <lot> --name pass|fail --line pass|fail --note '...'`, which appends a verdict on the lot's latest reading to data/checks/<year>.json with the checker from BEADS_ACTOR and refuses when the checker is the lot's tracer or reader; `area-done <year> <area>`, which adds the area to `areas_done` and refuses unless every lot in it has a passing latest verdict on its latest reading and no candidate is untraced; `status [--edition YEAR]` prints, per edition (all editions when none is given): untraced candidates, traced, named, no-name, name points, checked, failed, unchecked, and areas done; `crops --check` re-cuts every crop from the store and exits 1 on any difference, and when the store is absent prints that it skipped and exits 0.\n- Polygons are saved in sheet pixels and in WGS84 (docs/DATA.md); today's parcel lines are never copied into a past era (spec DECIDED).\n- Crops are cut from saved scans, so they are generated files: add a Makefile target `crops-check` (venv, then the crops check) and a row in infinite-source/GENERATED.json for the crops in data/transcription/ with check `make crops-check`.\n- tests/test_trace.py on tests/fixtures/trace/ (a small synthetic sheet with drawn lot lines and a known placement).\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/fit.py, landmap/store.py, Makefile, infinite-source/TEAM.md\nTree: worktree",
+      "acceptance_criteria": "- `make test` exits 0 and includes tests/test_trace.py, which closes at least 90% of the fixture's drawn lots into polygons and shows `check` refusing the tracer as checker\n- `python3 infinite-source/tools/generated.py check` exits 0 with the new crops row\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "landmap/trace/__init__.py",
+          "landmap/trace/extract.py",
+          "landmap/trace/page.py",
+          "landmap/trace/__main__.py",
+          "tests/test_trace.py",
+          "tests/fixtures/trace/",
+          "Makefile",
+          "infinite-source/GENERATED.json"
+        ],
+        "new_files": [
+          "landmap/trace/__init__.py",
+          "landmap/trace/extract.py",
+          "landmap/trace/page.py",
+          "landmap/trace/__main__.py",
+          "tests/test_trace.py",
+          "tests/fixtures/trace/"
+        ]
+      }
+    },
+    {
+      "key": "transA",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Trace and read the first area's owners in the 1854 and 1873 atlases",
+      "priority": 1,
+      "description": "Trace lot lines and read past owners inside the first area for the 1854 and 1873 editions (spec 'How a name gets onto the map' steps 2 and 3; slice 1). The first area is the one in data/areas/areas.geojson.\n- For each edition: find the placed sheets covering the area (data/sheets/<year>/); run `.venv/bin/python -m landmap.trace extract`; open each candidate's tracing page; keep, correct or delete it; trace by hand any lot the extraction did not close. Never copy today's parcel lines (spec DECIDED).\n- Read the name written on each lot exactly as spelled: no expanding abbreviations, no guessing illegible letters. A lot with no name on the sheet is marked no-name and stays fog with a note naming the sheet. Trace only lines the sheet draws. A name the sheet writes with no drawn boundary around it (the 1854 map may do this) is saved as a name point. If an edition draws no lot lines in the area at all, write a `LEAD:` note (how to show its names) and finish the rest.\n- Do not check your own work: a different agent checks every name and line in the check bead.\n- If the context runs low, note the next lot as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/trace/__main__.py, data/areas/areas.geojson, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "- `.venv/bin/python -m landmap.trace status --edition 1854` prints 0 untraced candidates, and traced = named + no-name\n- `.venv/bin/python -m landmap.trace status --edition 1873` prints 0 untraced candidates, and traced = named + no-name\n- every named lot in data/transcription/1854/ and data/transcription/1873/ has its crop file\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/transcription/1854/",
+          "data/transcription/1873/"
+        ],
+        "new_files": [
+          "data/transcription/1854/",
+          "data/transcription/1873/"
+        ]
+      }
+    },
+    {
+      "key": "transB",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Trace and read the first area's owners in the 1886 and 1894 atlases",
+      "priority": 1,
+      "description": "Trace lot lines and read past owners inside the first area for the 1886 and 1894 editions (spec 'How a name gets onto the map' steps 2 and 3; slice 1). The first area is the one in data/areas/areas.geojson.\n- For each edition: find the placed sheets covering the area (data/sheets/<year>/); run `.venv/bin/python -m landmap.trace extract`; open each candidate's tracing page; keep, correct or delete it; trace by hand any lot the extraction did not close. Never copy today's parcel lines (spec DECIDED).\n- Read the name written on each lot exactly as spelled: no expanding abbreviations, no guessing illegible letters. A lot with no name on the sheet is marked no-name and stays fog with a note naming the sheet. Trace only lines the sheet draws. A name the sheet writes with no drawn boundary around it (the 1854 map may do this) is saved as a name point. If an edition draws no lot lines in the area at all, write a `LEAD:` note (how to show its names) and finish the rest.\n- Do not check your own work: a different agent checks every name and line in the check bead.\n- If the context runs low, note the next lot as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/trace/__main__.py, data/areas/areas.geojson, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "- `.venv/bin/python -m landmap.trace status --edition 1886` prints 0 untraced candidates, and traced = named + no-name\n- `.venv/bin/python -m landmap.trace status --edition 1894` prints 0 untraced candidates, and traced = named + no-name\n- every named lot in data/transcription/1886/ and data/transcription/1894/ has its crop file\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/transcription/1886/",
+          "data/transcription/1894/"
+        ],
+        "new_files": [
+          "data/transcription/1886/",
+          "data/transcription/1894/"
+        ]
+      }
+    },
+    {
+      "key": "transC",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Trace and read the first area's owners in the 1903 and 1916 atlases",
+      "priority": 1,
+      "description": "Trace lot lines and read past owners inside the first area for the 1903 and 1916 editions (spec 'How a name gets onto the map' steps 2 and 3; slice 1). The first area is the one in data/areas/areas.geojson.\n- For each edition: find the placed sheets covering the area (data/sheets/<year>/); run `.venv/bin/python -m landmap.trace extract`; open each candidate's tracing page; keep, correct or delete it; trace by hand any lot the extraction did not close. Never copy today's parcel lines (spec DECIDED).\n- Read the name written on each lot exactly as spelled: no expanding abbreviations, no guessing illegible letters. A lot with no name on the sheet is marked no-name and stays fog with a note naming the sheet. Trace only lines the sheet draws. A name the sheet writes with no drawn boundary around it (the 1854 map may do this) is saved as a name point. If an edition draws no lot lines in the area at all, write a `LEAD:` note (how to show its names) and finish the rest.\n- Do not check your own work: a different agent checks every name and line in the check bead.\n- If the context runs low, note the next lot as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/trace/__main__.py, data/areas/areas.geojson, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "- `.venv/bin/python -m landmap.trace status --edition 1903` prints 0 untraced candidates, and traced = named + no-name\n- `.venv/bin/python -m landmap.trace status --edition 1916` prints 0 untraced candidates, and traced = named + no-name\n- every named lot in data/transcription/1903/ and data/transcription/1916/ has its crop file\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/transcription/1903/",
+          "data/transcription/1916/"
+        ],
+        "new_files": [
+          "data/transcription/1903/",
+          "data/transcription/1916/"
+        ]
+      }
+    },
+    {
+      "key": "transD",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Trace and read the first area's owners in the 1930 atlas and every other edition",
+      "priority": 1,
+      "description": "Trace lot lines and read past owners inside the first area for the 1930 and every other (not 1854, 1873, 1886, 1894, 1903 or 1916) editions (spec 'How a name gets onto the map' steps 2 and 3; slice 1). The first area is the one in data/areas/areas.geojson.\n- For each edition: find the placed sheets covering the area (data/sheets/<year>/); run `.venv/bin/python -m landmap.trace extract`; open each candidate's tracing page; keep, correct or delete it; trace by hand any lot the extraction did not close. Never copy today's parcel lines (spec DECIDED).\n- Read the name written on each lot exactly as spelled: no expanding abbreviations, no guessing illegible letters. A lot with no name on the sheet is marked no-name and stays fog with a note naming the sheet. Trace only lines the sheet draws. A name the sheet writes with no drawn boundary around it (the 1854 map may do this) is saved as a name point. If an edition draws no lot lines in the area at all, write a `LEAD:` note (how to show its names) and finish the rest.\n- Do not check your own work: a different agent checks every name and line in the check bead.\n- If the context runs low, note the next lot as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/trace/__main__.py, data/areas/areas.geojson, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "- `.venv/bin/python -m landmap.trace status` prints, for 1930 and every edition not in 1854, 1873, 1886, 1894, 1903, 1916, 0 untraced candidates, and traced = named + no-name\n- every named lot in data/transcription/1930/ has its crop file\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/transcription/1930/"
+        ],
+        "new_files": [
+          "data/transcription/1930/"
+        ]
+      }
+    },
+    {
+      "key": "checkAB",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Check every traced name and lot line for 1854, 1873, 1886, 1894 against the atlas image",
+      "priority": 1,
+      "description": "Check every name and lot line traced for the 1854, 1873, 1886, 1894 editions against the atlas image (spec 'How a name gets onto the map' step 4; acceptance 11; DECIDED: a different agent checks). You must not be the agent that traced or read them; the tool refuses if you are.\n- For each lot: open its tracing page and its crop (`.venv/bin/python -m landmap.trace page <lot>`); record the name verdict and the line verdict with `check`, with a note for every fail.\n- For each fail, create a bead discovered-from this one to re-trace or re-read that lot, by an agent other than you and the original tracer and reader; `bd dep add` this bead on it, note why, and stop. The next agent on this bead checks the new reading.\n- These verdicts are the stored cases PROJECT.md check 3 later compares against; the tool keeps every one, passes and fails.\n- When every lot of the first area passes in an edition, run `area-done <year> <area>`; only then does that era show the area's owners.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/trace/__main__.py, data/transcription/1854/, data/transcription/1873/, data/transcription/1886/, data/transcription/1894/\nTree: worktree",
+      "acceptance_criteria": "- `.venv/bin/python -m landmap.trace status --edition 1854` prints 0 unchecked and 0 failed\n- `.venv/bin/python -m landmap.trace status --edition 1873` prints 0 unchecked and 0 failed\n- `.venv/bin/python -m landmap.trace status --edition 1886` prints 0 unchecked and 0 failed\n- `.venv/bin/python -m landmap.trace status --edition 1894` prints 0 unchecked and 0 failed\n- data/checks/1854.json and each other checked edition's file list the first area in areas_done\n- a bead note names the checker, which differs from every tracer and reader named in the checked lots\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/checks/1854.json",
+          "data/checks/1873.json",
+          "data/checks/1886.json",
+          "data/checks/1894.json"
+        ],
+        "new_files": [
+          "data/checks/1854.json",
+          "data/checks/1873.json",
+          "data/checks/1886.json",
+          "data/checks/1894.json"
+        ]
+      }
+    },
+    {
+      "key": "checkCD",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Check every traced name and lot line for 1903, 1916, 1930 and every other edition against the atlas image",
+      "priority": 1,
+      "description": "Check every name and lot line traced for the 1903, 1916, 1930 and every other (not 1854, 1873, 1886 or 1894) editions against the atlas image (spec 'How a name gets onto the map' step 4; acceptance 11; DECIDED: a different agent checks). You must not be the agent that traced or read them; the tool refuses if you are.\n- For each lot: open its tracing page and its crop (`.venv/bin/python -m landmap.trace page <lot>`); record the name verdict and the line verdict with `check`, with a note for every fail.\n- For each fail, create a bead discovered-from this one to re-trace or re-read that lot, by an agent other than you and the original tracer and reader; `bd dep add` this bead on it, note why, and stop. The next agent on this bead checks the new reading.\n- These verdicts are the stored cases PROJECT.md check 3 later compares against; the tool keeps every one, passes and fails.\n- When every lot of the first area passes in an edition, run `area-done <year> <area>`; only then does that era show the area's owners.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/trace/__main__.py, data/transcription/1903/, data/transcription/1916/, data/transcription/1930/\nTree: worktree",
+      "acceptance_criteria": "- `.venv/bin/python -m landmap.trace status --edition 1903` prints 0 unchecked and 0 failed\n- `.venv/bin/python -m landmap.trace status --edition 1916` prints 0 unchecked and 0 failed\n- `.venv/bin/python -m landmap.trace status --edition 1930` prints 0 unchecked and 0 failed\n- `.venv/bin/python -m landmap.trace status` prints 0 unchecked and 0 failed for every edition not in 1854, 1873, 1886, 1894\n- the checks file of 1903, 1916, 1930 and every other checked edition lists the first area in areas_done\n- a bead note names the checker, which differs from every tracer and reader named in the checked lots\n- infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/checks/1903.json",
+          "data/checks/1916.json",
+          "data/checks/1930.json"
+        ],
+        "new_files": [
+          "data/checks/1903.json",
+          "data/checks/1916.json",
+          "data/checks/1930.json"
+        ]
+      }
+    },
+    {
+      "key": "red",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Red team the slice 1 evidence for #1",
+      "priority": 1,
+      "description": "You did none of this work. Try to show the evidence for slice 1 does not hold (infinite-source/RED-TEAM.md). For each acceptance item 1 to 21 of the spec, find its evidence (tests, bead notes, `make build` on the real store, the running map) and try to break it. Look hardest at: an owner shown that does not match its crop (open a sample of crops against the full sheet); fog over ground a saved, placed sheet covers; condominium parcels and the placeholder text; rule 8 slivers on the real data; any field about today's owners beyond name and unit; a name or line checked by the agent that read or traced it.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, infinite-source/RED-TEAM.md, docs/DATA.md, README.md\nTree: shared",
+      "acceptance_criteria": "- a verdict note on this bead names each acceptance item 1 to 21 and whether its evidence holds\n- each item whose evidence does not hold has a bug bead, named in the verdict note",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "labels": [
+        "role:red-team"
+      ]
+    },
+    {
+      "key": "product",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Product review of slice 1 on cases it was not built on",
+      "priority": 1,
+      "description": "Use the map the way a curious person would and file what is wrong (infinite-source/PRODUCT-REVIEW.md; spec PROJECT.md check 2). Run `make run` and use a desktop browser through the Claude in Chrome extension.\n- Pick one lot at random from the first transcribed area, excluding every lot named in a bead note, test or fixture; say how you excluded them. Show its owner card, every era, and Animated history at city zoom and at lot zoom, with screenshots; open each source and compare the name with the image.\n- Pick one condominium parcel at random the same way and open its card.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, infinite-source/PRODUCT-REVIEW.md, README.md\nTree: shared",
+      "acceptance_criteria": "- a note on this bead names the two cases, how each was picked, and the screenshot paths\n- each problem found is a bug bead, and the note lists them and the worst one in one line",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "labels": [
+        "role:product-reviewer"
+      ]
+    },
+    {
+      "key": "fresh",
+      "parent_key": "epic",
+      "type": "task",
+      "title": "Run slice 1 from a fresh clone on five random places, as John will",
+      "priority": 1,
+      "description": "Show slice 1 working, the way John will test it, on places nobody built it on (spec 'How it serves the product test'; acceptance 1; PROJECT.md check 2; infinite-source/strategy/PRODUCT-TEST.md). Change no code.\n- Clone the repo into your scratch folder and run only the README command.\n- Pick five addresses at random from the city's property data that no bead note, test or fixture names: one inside the first area, four outside it. For each: search it, step through every era, play Animated history, and open the source behind each owner shown.\n- Record for each address what each era shows and whether every owner matches its source, with screenshots. File a bug bead per problem.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, README.md, infinite-source/strategy/PRODUCT-TEST.md\nTree: shared",
+      "acceptance_criteria": "- the README command, run in a fresh clone, opens the map with no other step; a note quotes its output\n- a note lists the five addresses with an era-by-era result and screenshot paths\n- each address outside the first area shows its today's owner and shows 'not yet transcribed' in each past era whose placed sheets cover it\n- each problem found is a bug bead named in the note",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md"
+    }
+  ],
+  "edges": [
+    {
+      "from_key": "city",
+      "to_key": "setup",
+      "type": "blocks"
+    },
+    {
+      "from_key": "today",
+      "to_key": "city",
+      "type": "blocks"
+    },
+    {
+      "from_key": "eras",
+      "to_key": "today",
+      "type": "blocks"
+    },
+    {
+      "from_key": "index",
+      "to_key": "eras",
+      "type": "blocks"
+    },
+    {
+      "from_key": "art",
+      "to_key": "setup",
+      "type": "blocks"
+    },
+    {
+      "from_key": "shell",
+      "to_key": "index",
+      "type": "blocks"
+    },
+    {
+      "from_key": "shell",
+      "to_key": "art",
+      "type": "blocks"
+    },
+    {
+      "from_key": "search",
+      "to_key": "shell",
+      "type": "blocks"
+    },
+    {
+      "from_key": "card",
+      "to_key": "search",
+      "type": "blocks"
+    },
+    {
+      "from_key": "history",
+      "to_key": "card",
+      "type": "blocks"
+    },
+    {
+      "from_key": "atlas1",
+      "to_key": "city",
+      "type": "blocks"
+    },
+    {
+      "from_key": "atlas2",
+      "to_key": "atlas1",
+      "type": "blocks"
+    },
+    {
+      "from_key": "georef",
+      "to_key": "city",
+      "type": "blocks"
+    },
+    {
+      "from_key": "placeA",
+      "to_key": "atlas1",
+      "type": "blocks"
+    },
+    {
+      "from_key": "placeA",
+      "to_key": "georef",
+      "type": "blocks"
+    },
+    {
+      "from_key": "placeB",
+      "to_key": "atlas1",
+      "type": "blocks"
+    },
+    {
+      "from_key": "placeB",
+      "to_key": "georef",
+      "type": "blocks"
+    },
+    {
+      "from_key": "placeC",
+      "to_key": "atlas2",
+      "type": "blocks"
+    },
+    {
+      "from_key": "placeC",
+      "to_key": "georef",
+      "type": "blocks"
+    },
+    {
+      "from_key": "placeD",
+      "to_key": "atlas2",
+      "type": "blocks"
+    },
+    {
+      "from_key": "placeD",
+      "to_key": "georef",
+      "type": "blocks"
+    },
+    {
+      "from_key": "trace",
+      "to_key": "georef",
+      "type": "blocks"
+    },
+    {
+      "from_key": "transA",
+      "to_key": "trace",
+      "type": "blocks"
+    },
+    {
+      "from_key": "transA",
+      "to_key": "today",
+      "type": "blocks"
+    },
+    {
+      "from_key": "transA",
+      "to_key": "placeA",
+      "type": "blocks"
+    },
+    {
+      "from_key": "transB",
+      "to_key": "trace",
+      "type": "blocks"
+    },
+    {
+      "from_key": "transB",
+      "to_key": "today",
+      "type": "blocks"
+    },
+    {
+      "from_key": "transB",
+      "to_key": "placeB",
+      "type": "blocks"
+    },
+    {
+      "from_key": "transC",
+      "to_key": "trace",
+      "type": "blocks"
+    },
+    {
+      "from_key": "transC",
+      "to_key": "today",
+      "type": "blocks"
+    },
+    {
+      "from_key": "transC",
+      "to_key": "placeC",
+      "type": "blocks"
+    },
+    {
+      "from_key": "transD",
+      "to_key": "trace",
+      "type": "blocks"
+    },
+    {
+      "from_key": "transD",
+      "to_key": "today",
+      "type": "blocks"
+    },
+    {
+      "from_key": "transD",
+      "to_key": "placeD",
+      "type": "blocks"
+    },
+    {
+      "from_key": "checkAB",
+      "to_key": "transA",
+      "type": "blocks"
+    },
+    {
+      "from_key": "checkAB",
+      "to_key": "transB",
+      "type": "blocks"
+    },
+    {
+      "from_key": "checkCD",
+      "to_key": "transC",
+      "type": "blocks"
+    },
+    {
+      "from_key": "checkCD",
+      "to_key": "transD",
+      "type": "blocks"
+    },
+    {
+      "from_key": "red",
+      "to_key": "history",
+      "type": "blocks"
+    },
+    {
+      "from_key": "red",
+      "to_key": "checkAB",
+      "type": "blocks"
+    },
+    {
+      "from_key": "red",
+      "to_key": "checkCD",
+      "type": "blocks"
+    },
+    {
+      "from_key": "product",
+      "to_key": "history",
+      "type": "blocks"
+    },
+    {
+      "from_key": "product",
+      "to_key": "checkAB",
+      "type": "blocks"
+    },
+    {
+      "from_key": "product",
+      "to_key": "checkCD",
+      "type": "blocks"
+    },
+    {
+      "from_key": "fresh",
+      "to_key": "history",
+      "type": "blocks"
+    },
+    {
+      "from_key": "fresh",
+      "to_key": "checkAB",
+      "type": "blocks"
+    },
+    {
+      "from_key": "fresh",
+      "to_key": "checkCD",
+      "type": "blocks"
+    }
+  ]
+}
