@@ -1,0 +1,170 @@
+{
+  "sheet": "1930-p19",
+  "era": "1930",
+  "image": {
+    "width": 8792,
+    "height": 5414,
+    "sha256": "4cc595705c2d9d86883a3fb9a4cbcfa50277f54837dc25c037e193baf8a7688c"
+  },
+  "control_points": [
+    {
+      "px": 2911,
+      "py": 1143,
+      "x": 231979.605,
+      "y": 903481.042,
+      "intersection": "Irving St & Francis Ave",
+      "residual_m": 2.059
+    },
+    {
+      "px": 5472,
+      "py": 3434,
+      "x": 231989.005,
+      "y": 903035.086,
+      "intersection": "Kirkland St & Francis Ave",
+      "residual_m": 7.614
+    },
+    {
+      "px": 5728,
+      "py": 2860,
+      "x": 232066.101,
+      "y": 903057.354,
+      "intersection": "Kirkland St & Irving St",
+      "residual_m": 5.308
+    },
+    {
+      "px": 6572,
+      "py": 3996,
+      "x": 232042.647,
+      "y": 902873.965,
+      "intersection": "Irving St & Irving Ter",
+      "residual_m": 1.264
+    },
+    {
+      "px": 6414,
+      "py": 3751,
+      "x": 232050.267,
+      "y": 902917.213,
+      "intersection": "Irving St & Ashton Pl",
+      "residual_m": 5.092
+    },
+    {
+      "px": 4040,
+      "py": 1867,
+      "x": 232015.132,
+      "y": 903306.757,
+      "intersection": "Irving St & Bryant St",
+      "residual_m": 3.653
+    },
+    {
+      "px": 3636,
+      "py": 2328,
+      "x": 231925.765,
+      "y": 903309.232,
+      "intersection": "Francis Ave & Bryant St",
+      "residual_m": 7.936
+    },
+    {
+      "px": 1059,
+      "py": 3581,
+      "x": 231590.457,
+      "y": 903442.442,
+      "intersection": "Oxford St & Hammond St",
+      "residual_m": 3.779
+    },
+    {
+      "px": 6040,
+      "py": 2159,
+      "x": 232168.932,
+      "y": 903087.441,
+      "intersection": "Kirkland St & Trowbridge St",
+      "residual_m": 5.397
+    },
+    {
+      "px": 7425,
+      "py": 4081,
+      "x": 232115.39,
+      "y": 902786.082,
+      "intersection": "Trowbridge St & Cambridge St",
+      "residual_m": 4.794
+    },
+    {
+      "px": 6879,
+      "py": 4436,
+      "x": 232029.68,
+      "y": 902800.926,
+      "intersection": "Irving St & Cambridge St",
+      "residual_m": 5.52
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.08953177228133405,
+      -0.09229037838429562,
+      231822.52030251428,
+      -0.09641479517507133,
+      -0.08889680230531812,
+      903863.9882160084
+    ],
+    "to_pixel": [
+      5.265604120992529,
+      -5.476316990559052,
+      3729160.336250699,
+      -5.71383239963849,
+      -5.308983574754756,
+      6123194.779246496
+    ]
+  },
+  "residual_m": 5.144,
+  "neatline_px": [
+    [
+      1056,
+      371
+    ],
+    [
+      7967,
+      358
+    ],
+    [
+      7952,
+      5025
+    ],
+    [
+      1020,
+      4980
+    ],
+    [
+      1056,
+      371
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1128317,
+          42.3834185
+        ],
+        [
+          -71.1180583,
+          42.3797785
+        ],
+        [
+          -71.1106099,
+          42.3737005
+        ],
+        [
+          -71.1053408,
+          42.3774047
+        ],
+        [
+          -71.1128317,
+          42.3834185
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-0nt",
+  "placed_at": "2026-12-07"
+}

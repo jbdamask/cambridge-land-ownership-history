@@ -1,10 +1,12 @@
 """infinite-source/tools/land.py pushes a merge only when the fast tests pass on it, against a local bare remote."""
+import fcntl
 import json
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -18,7 +20,8 @@ def git(cwd, *args):
     return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, env=ENV, check=True).stdout.strip()
 
 
-class Land(unittest.TestCase):
+class Repo(unittest.TestCase):
+    """A work clone of a local bare remote, with land.py and the fast tests (`test -s ok`) committed on main."""
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.remote = self.tmp / "remote.git"
@@ -48,6 +51,8 @@ class Land(unittest.TestCase):
     def remote_head(self):
         return git(self.remote, "rev-parse", "main")
 
+
+class Land(Repo):
     def test_failing_tests_push_nothing_and_passing_tests_push(self):
         before = self.remote_head()
         (self.work / "ok").write_text("")  # the fast tests (`test -s ok`) now fail
@@ -106,6 +111,106 @@ class Land(unittest.TestCase):
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
         self.assertIn("running the fast tests on the merge: make test", r.stdout)
         self.assertEqual(self.remote_head(), before)
+
+
+class Batch(Repo):
+    """Landers queued behind the lock land together on one test run; a bad or conflicting one never lands."""
+
+    def setUp(self):
+        super().setUp()
+        self.runs = self.tmp / "runs"
+        self.config(f"echo run >> {self.runs} && test -s ok")
+        git(self.work, "commit", "-q", "-am", "count test runs")
+        git(self.work, "push", "-q", "origin", "HEAD:main")
+        self.queue = self.work / ".git" / "infinite-source-land-queue"
+
+    def tree(self, name, files):
+        path = self.tmp / name
+        git(self.work, "worktree", "add", "-q", "-b", name, str(path), "main")
+        for f, text in files.items():
+            (path / f).write_text(text)
+        git(path, "add", ".")
+        git(path, "commit", "-q", "-m", name)
+        return path
+
+    def queue_up(self, trees):
+        """Start one lander per tree while the test holds the lock, wait until all are queued, then let go."""
+        held = open(self.work / ".git" / "infinite-source-land.lock", "a+")
+        fcntl.flock(held, fcntl.LOCK_EX)
+        procs = []
+        try:
+            for t in trees:
+                procs.append(subprocess.Popen([sys.executable, str(t / "infinite-source/tools/land.py"), "--wait", "60"],
+                                              cwd=t, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=ENV))
+                deadline = time.time() + 20
+                while len(list(self.queue.glob("*.json"))) < len(procs) and time.time() < deadline:
+                    time.sleep(0.05)  # one at a time, so the queue order is the start order
+            self.assertEqual(len(list(self.queue.glob("*.json"))), len(trees))
+        finally:
+            fcntl.flock(held, fcntl.LOCK_UN)
+            held.close()
+        outs = [p.communicate(timeout=120)[0] for p in procs]
+        return [(p.returncode, o) for p, o in zip(procs, outs)]
+
+    def run_count(self):
+        return len(self.runs.read_text().splitlines()) if self.runs.exists() else 0
+
+    def on_main(self):
+        return git(self.remote, "ls-tree", "--name-only", "main").split()
+
+    def check_one_run_lands(self, n):
+        trees = [self.tree(f"b{i}", {f"f{i}": "x"}) for i in range(n)]
+        results = self.queue_up(trees)
+        out = "\n".join(o for _, o in results)
+        self.assertEqual([rc for rc, _ in results], [0] * n, out)
+        self.assertEqual(self.run_count(), 1, out)
+        self.assertEqual(out.count("landed in batch"), n - 1, out)
+        for i in range(n):
+            self.assertIn(f"f{i}", self.on_main())
+        self.assertEqual(list(self.queue.glob("*.json")), [])
+
+    def test_two_queued_landers_land_with_one_test_run(self):
+        self.check_one_run_lands(2)
+
+    def test_three_queued_landers_land_with_one_test_run(self):
+        self.check_one_run_lands(3)
+
+    def test_a_failing_member_never_lands_and_the_good_ones_still_do(self):
+        trees = [self.tree("good1", {"g1": "x"}), self.tree("bad", {"ok": ""}), self.tree("good2", {"g2": "x"})]
+        results = self.queue_up(trees)
+        out = "\n".join(o for _, o in results)
+        self.assertEqual([rc for rc, _ in results], [0, 1, 0], out)
+        self.assertIn("the batch failed its tests", out)
+        self.assertIn("g1", self.on_main())
+        self.assertIn("g2", self.on_main())
+        self.assertEqual(git(self.remote, "show", "main:ok"), "1")
+
+    def test_a_conflicting_member_is_skipped_and_left_to_its_lander(self):
+        trees = [self.tree("a", {"same": "a"}), self.tree("b", {"same": "b"}), self.tree("c", {"c": "x"})]
+        results = self.queue_up(trees)
+        out = "\n".join(o for _, o in results)
+        self.assertEqual(sorted(rc for rc, _ in results[:2]), [0, 2], out)
+        self.assertEqual(results[2][0], 0, out)
+        self.assertIn("it conflicts; its lander lands it alone", out)
+        self.assertIn("c", self.on_main())
+        self.assertEqual(self.run_count(), 1, out)
+
+    def test_a_dead_landers_queue_file_is_ignored(self):
+        ghost = self.tree("ghost", {"ghost": "x"})
+        dead = subprocess.Popen([sys.executable, "-c", "pass"])
+        dead.wait()
+        self.queue.mkdir(exist_ok=True)
+        stale = self.queue / f"0-{dead.pid}.json"
+        stale.write_text(json.dumps({"sha": git(ghost, "rev-parse", "HEAD"), "worktree": str(ghost), "pid": dead.pid}))
+        (self.work / "mine").write_text("y")
+        git(self.work, "add", "mine")
+        git(self.work, "commit", "-q", "-m", "mine")
+        r = self.land()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertNotIn("batch", r.stdout)
+        self.assertIn("mine", self.on_main())
+        self.assertNotIn("ghost", self.on_main())
+        self.assertFalse(stale.exists())
 
 
 class Detect(unittest.TestCase):

@@ -1,0 +1,153 @@
+{
+  "sheet": "1930-p35",
+  "era": "1930",
+  "image": {
+    "width": 8690,
+    "height": 5391,
+    "sha256": "e20bfddc455b92002186d7cee00a9af0803740234c3240238b99b563cf8c31f9"
+  },
+  "control_points": [
+    {
+      "px": 5705,
+      "py": 4173,
+      "x": 229670.95,
+      "y": 904040.711,
+      "intersection": "Concord Ave & Birch St",
+      "residual_m": 7.159
+    },
+    {
+      "px": 5881,
+      "py": 4214,
+      "x": 229737.26,
+      "y": 904001.52,
+      "intersection": "Concord Ave & Fern St",
+      "residual_m": 5.57
+    },
+    {
+      "px": 1835,
+      "py": 3910,
+      "x": 228226.199,
+      "y": 904546.543,
+      "intersection": "Concord Ave & Blanchard Rd",
+      "residual_m": 6.08
+    },
+    {
+      "px": 6762,
+      "py": 2660,
+      "x": 230242.991,
+      "y": 904483.202,
+      "intersection": "Sherman St & Bolton St",
+      "residual_m": 3.073
+    },
+    {
+      "px": 6250,
+      "py": 4348,
+      "x": 229868.69,
+      "y": 903923.732,
+      "intersection": "Concord Ave & Alpine St",
+      "residual_m": 7.313
+    },
+    {
+      "px": 6422,
+      "py": 4380,
+      "x": 229930.449,
+      "y": 903887.211,
+      "intersection": "Concord Ave & Chilton St",
+      "residual_m": 1.106
+    },
+    {
+      "px": 6121,
+      "py": 4850,
+      "x": 229759.529,
+      "y": 903738.361,
+      "intersection": "Vassal Ln & Alpine St",
+      "residual_m": 8.087
+    },
+    {
+      "px": 5753,
+      "py": 1931,
+      "x": 229951.33,
+      "y": 904862.947,
+      "intersection": "Clifton St & Rindge Ave",
+      "residual_m": 15.113
+    },
+    {
+      "px": 5451,
+      "py": 889,
+      "x": 229937.474,
+      "y": 905289.306,
+      "intersection": "Clifton St & Harvey St",
+      "residual_m": 8.869
+    },
+    {
+      "px": 5056,
+      "py": 646,
+      "x": 229801.49,
+      "y": 905415.591,
+      "intersection": "Whittemore Ave & Kimball St",
+      "residual_m": 5.854
+    },
+    {
+      "px": 4574,
+      "py": 727,
+      "x": 229604.839,
+      "y": 905432.12,
+      "intersection": "Whittemore Ave & Seagrave Rd",
+      "residual_m": 10.282
+    },
+    {
+      "px": 5764,
+      "py": 3811,
+      "x": 229746.562,
+      "y": 904167.295,
+      "intersection": "Bay State Rd & Birch St",
+      "residual_m": 7.228
+    },
+    {
+      "px": 3749,
+      "py": 3776,
+      "x": 228974.109,
+      "y": 904404.917,
+      "intersection": "Concord Ave & Moulton St",
+      "residual_m": 8.375
+    },
+    {
+      "px": 3195,
+      "py": 3781,
+      "x": 228764.492,
+      "y": 904459.352,
+      "intersection": "Concord Ave & Smith Pl",
+      "residual_m": 6.596
+    },
+    {
+      "px": 4905,
+      "py": 2055,
+      "x": 229596.524,
+      "y": 904903.227,
+      "intersection": "Rindge Ave & Alewife Brook Pkwy",
+      "residual_m": 6.493
+    }
+  ],
+  "neatline_px": [
+    [
+      928,
+      303
+    ],
+    [
+      7893,
+      295
+    ],
+    [
+      7943,
+      4953
+    ],
+    [
+      945,
+      4995
+    ],
+    [
+      928,
+      303
+    ]
+  ]
+}
