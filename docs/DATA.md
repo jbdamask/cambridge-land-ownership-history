@@ -498,9 +498,9 @@ Every fog lot and fog ground in every era, every condominium with no unit rows, 
 | `era` | string or null | Era id; null for a gap across eras |
 | `years` | list | `[first, last]`, integer years the gap covers. A lot or ground row takes its era's `year` from `build/eras.json` for both |
 | `lot` | string or null | For a lot gap, the lot id in its note id (a past lot id in an atlas era, today's lot id in a deed era, the map-lot ID in a city era, without a unit); else null |
-| `today_lots` | list of strings | Today's lot ids whose polygons overlap the geometry with area, computed in EPSG:26986, in order of lot id; empty when the geometry is null |
+| `today_lots` | list of strings | Today's lot ids whose polygons overlap the geometry with area: their intersection, computed in EPSG:26986, is larger than 1 m² (`MIN_OVERLAP_M2` in `landmap/gaps/sync.py`), so a lot that only shares a lot line with the geometry is not listed. In order of lot id; empty when the geometry is null |
 | `addresses` | list of strings | The `Address` values of `today_lots` in the newest property database (as `build/eras/today/lots.geojson` gives them), distinct, in the order of `today_lots` |
-| `neighborhoods` | list of strings | Today's neighborhoods (`city-neighborhoods`) the geometry overlaps with area, names as the saved copy spells them, in alphabetical order; empty when the geometry is null |
+| `neighborhoods` | list of strings | Today's neighborhoods (`city-neighborhoods`) the geometry overlaps with area (an intersection larger than 1 m², as for `today_lots`), names as the saved copy spells them, in alphabetical order; empty when the geometry is null |
 | `reason` | string | A code listed in `data/gaps/reasons.json` |
 | `searched` | list | Each source searched, `{"dataset", "sheet", "book", "page", "title", "url", "result"}`: `sheet` the sheet id or null; `book` and `page` the deed's, as the registry writes them, or null; `result` one sentence on what the search found, such as "The sheet covers the lot and writes no name on it." or "Name search for the grantor as grantee, 1951 to 2026: no deed found." A lot or ground row's list matches its fog note's `searched` (below), in the same order |
 | `might_exist` | list | Each place a record might still be found, `{"where", "what", "url", "checked"}`: `url` null when none is known; `checked` the date someone last looked there, or null |
@@ -556,7 +556,7 @@ So a ground gap keeps its id from one build to the next, and its fog note has th
 
 | Command | Reads | Writes |
 |---|---|---|
-| `sync` | `build/eras.json`; each era's `build/eras/<era>/lots.geojson` and `notes.json`; `build/eras/today/lots.geojson` for today's lots and addresses; `data/gaps/gaps.jsonl`, `reasons.json` and `where.json`; the saved `city-neighborhoods` copy in the source store | `data/gaps/gaps.jsonl` only |
+| `sync` | `build/eras.json`; each era's `build/eras/<era>/lots.geojson`, `notes.json`, `sources.json` and `owners.json`; `build/eras/today/lots.geojson` for today's lots and addresses; `data/gaps/gaps.jsonl`, `reasons.json` and `where.json`; `data/manifest/*.jsonl`, to find the saved `city-neighborhoods` copy and the manifest URLs a close names; `data/atlas/editions.json` and `data/sheets/<era>/<sheet>.json`, for a placed sheet's saved master copy (`landmap.build.sources.sheet_row`); `data/deeds/<deed id>.json`, for a deed's first page image; the saved `city-neighborhoods` copy in the source store | `data/gaps/gaps.jsonl` only |
 | `check` | the same build files and `data/gaps/` | Nothing |
 | `add <row file>` | the row file (one Feature, no `history`) and `data/gaps/` | `data/gaps/gaps.jsonl`: the row with its first `open` event |
 | `close <id> --how source_found --source <source id or URL>` | `data/gaps/gaps.jsonl` | `data/gaps/gaps.jsonl`: a `closed` event on that row |
