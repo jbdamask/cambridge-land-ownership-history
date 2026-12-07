@@ -203,7 +203,22 @@ function cityRow(dl, s, lot, unit) {
   }
 }
 
-function citySource(box, s, it) {
+function nameFrom(box, nf) {
+  // an owner read from owner text: the city row that spells the name for the same map-lot (docs/DATA.md
+  // "Owners read from owner text")
+  if (!nf) return;
+  box.append(el("p", "source-name-from", "This copy writes the owner's name and mailing address as one text. "
+    + "The owner shown is the name that text begins with, as this city row spells it for the same map-lot."));
+  box.append(el("h4", "source-copies", `The name: ${nf.title}`));
+  const dl = el("dl", "source-facts");
+  fact(dl, "Fiscal year", nf.fiscal_year);
+  fact(dl, "Map-lot", nf.map_lot);
+  fact(dl, "Owner", nf.name);
+  box.append(dl);
+  links(box, nf);
+}
+
+function citySource(box, s, it, sources) {
   const era = eraOf(s.era);
   const dl = el("dl", "source-facts");
   fact(dl, "Dataset", s.title);
@@ -213,6 +228,18 @@ function citySource(box, s, it) {
   const unit = it.unit && s.units ? s.units.find((u) => u.unit === it.unit) : null;
   cityRow(dl, s, lot, unit);
   box.append(dl);
+  if (unit) {
+    const us = sources[unit.source];
+    if (us && us.name_from) {
+      links(box, s);
+      nameFrom(box, us.name_from);
+      return;
+    }
+  } else if (s.name_from) {
+    links(box, s);
+    nameFrom(box, s.name_from);
+    return;
+  }
   if (s.units && !unit) {
     box.append(el("h4", null, "Every unit, as the city designates it"));
     const ul = el("ul", "source-units");
@@ -324,7 +351,7 @@ export async function show(it) {
   if (s) {
     if (s.kind === "atlas") await atlasSource(box, s);
     else if (s.kind === "deed") deedSource(box, s, it);
-    else citySource(box, s, it);
+    else citySource(box, s, it, sources);
   } else if (it.note && notes[it.note]) {
     noteBody(box, notes[it.note]);
   } else {

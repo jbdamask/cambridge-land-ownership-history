@@ -4,7 +4,8 @@ every unit owner, or fog with a note.
 
 Reads (docs/DATA.md "Past city eras"): for each era in data/city/eras.json, the parcels and property database
 copies it names (their manifest rows in data/manifest/city.jsonl), and, when `address_file` is set, the
-addresses of that other copy joined by `address_join`; data/city/mailing-contacts.json, data/city/not-lots.json,
+addresses of that other copy joined by `address_join`, and, when `owner_text` is set, that copy and its `names`
+copies; data/city/mailing-contacts.json, data/city/not-lots.json,
 data/gaps/reasons.json and data/areas/areas.geojson. Rows join to parcels by the era's `lot_id` header only:
 never by an account number or an address. A parcel polygon whose id is in not-lots.json (2014's street
 polygon) is left out, as in the today era.
@@ -14,6 +15,14 @@ value, tax, sale price, sale date or book and page (spec DECIDED on living owner
 row's address too, so a 2014 unit's address stays with its owner. A lot with no row whose id begins the
 row id (`pid`) of rows that join no parcel (such as the 2014 rows with GIS ID 0) says so in its note, so the gap
 log points the next researcher at them; those rows are still never joined.
+
+An era with `owner_text` (2014) also reads, for a lot the property copy has no row for, the rows of another
+copy whose owner field runs the owner's name and mailing address together (docs/DATA.md "Owners read from
+owner text"): a row's owner is the longest owner name that a `names` copy spells for the row's own map-lot,
+on a row whose last sale is before the era's `as_of`, and that the text begins with, ending at a space, a
+comma or the text's end. The name is kept as that copy spells it and its row becomes the source's
+`name_from`; the rest of the text, the mailing address, is never kept. A lot none of whose rows reads stays fog
+with the reason `no_owner_read`; so does a unit row that does not read, in the unit list.
 
 Writes (docs/DATA.md "Built files"): eras/<era>/lots.geojson, owners.json, sources.json and notes.json for
 each era.
@@ -25,6 +34,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime as dt
 import json
 import sys
 from pathlib import Path
@@ -34,6 +44,34 @@ from landmap.build import today as T
 
 ERAS = "city/eras.json"
 ROLES = ("lot_id", "pid", "building", "unit", "address", "property_class", "owner", "co_owner")
+TEXT_ROLES = ("file", "lot_id", "map_lot", "pid", "unit", "address", "property_class", "fiscal_year", "owners",
+              "condo_building_classes", "names")
+NAME_ROLES = ("dataset", "file", "map_lot", "owner", "pid", "fiscal_year", "sale_date", "sale_date_format", "no_value")
+NO_READ = "no_owner_read"  # code in REASONS
+READ = "\x00read"  # the key a text row's read owner is kept under: never a header, never written out
+NAME_FROM = "\x00name_from"  # the key of the name row a text row was read by
+
+
+def _unwrap(v: str | None) -> str | None:
+    """A cell the copy writes as a spreadsheet text formula, ="7-18", read as 7-18; any other cell as written."""
+    return v[2:-1] if v and len(v) >= 3 and v.startswith('="') and v.endswith('"') else v
+
+
+def _collapse(v: str) -> str:
+    return " ".join(v.split())
+
+
+def read_owner(text: str | None, names: dict[str, dict]) -> dict | None:
+    """The name record (from `names`, keyed by the name with runs of spaces collapsed) of the longest name that
+    the owner text begins with, ending at a space, a comma or the text's end; None when none does."""
+    if not text or not text.strip():
+        return None
+    t = _collapse(text)
+    best = None
+    for n in names:
+        if (t == n or t.startswith(n + " ") or t.startswith(n + ",")) and (best is None or len(n) > len(best)):
+            best = n
+    return names[best] if best is not None else None
 
 
 def _eras(data_dir: Path) -> list[dict]:
@@ -96,6 +134,177 @@ def _read_rows(store_dir: Path, manifest: list[dict], e: dict) -> tuple[dict, di
     return prop, by_lot
 
 
+def text_config(e: dict) -> dict | None:
+    """The era's `owner_text` from data/city/eras.json, or None; the build stops when it lacks a key."""
+    t = e.get("owner_text")
+    if t is None:
+        return None
+    missing = [k for k in TEXT_ROLES if k not in t]
+    missing += [f"names.{k}" for n in t.get("names") or [] for k in NAME_ROLES if k not in n]
+    if missing or not t.get("names"):
+        raise SystemExit(f"data/city/eras.json era {e['era']} owner_text lacks {', '.join(missing or ['names'])}")
+    return t
+
+
+def _text_rows(store_dir: Path, manifest: list[dict], e: dict, lots: set[str]) -> tuple[dict, dict[str, list[dict]]]:
+    """(the owner-text copy's manifest row, its rows whose lot id is in `lots`, grouped by lot id). Each row
+    keeps only the headers `owner_text` names, every cell read through `_unwrap`, the address with runs of
+    spaces collapsed as the 2020 era's address file is read."""
+    t = e["owner_text"]
+    trow = _row_for(manifest, e["property"]["dataset"], t["file"])
+    keep = [h for h in dict.fromkeys(t[k] for k in TEXT_ROLES[1:-2]) if h]
+    by_lot: dict[str, list[dict]] = {}
+    with open(store_dir / trow["store_path"], encoding="utf-8-sig", newline="") as f:
+        rd = csv.DictReader(f)
+        lacking = [h for h in keep if h not in (rd.fieldnames or [])]
+        if lacking:
+            raise SystemExit(f"{trow['store_path']} has no header {', '.join(lacking)}")
+        for r in rd:
+            lot = _unwrap(r[t["lot_id"]])
+            if lot in lots:
+                row = {h: _unwrap(r[h]) for h in keep}
+                if t["address"] and row[t["address"]]:
+                    row[t["address"]] = _collapse(row[t["address"]]) or None
+                by_lot.setdefault(lot, []).append(row)
+    return trow, by_lot
+
+
+def _names(store_dir: Path, manifest: list[dict], e: dict, map_lots: set[str]) -> dict[str, dict[str, dict]]:
+    """For each map-lot in `map_lots`, the owner names the `names` copies spell for it (runs of spaces collapsed)
+    with the record of the row that spells it. A row counts when its `map_lot` cell is that map-lot, its owner
+    cell is not empty or a `no_value` text, and, in a copy with a `sale_date` header, its sale date is before the
+    era's `as_of` (a row whose date does not read counts not). A name several rows spell keeps the first copy's
+    row in `names` order, then the row of the lowest fiscal year."""
+    as_of = dt.date.fromisoformat(e["as_of"])
+    out: dict[str, dict[str, dict]] = {}
+    rank: dict[tuple[str, str], tuple[int, int]] = {}
+    for order, n in enumerate(e["owner_text"]["names"]):
+        mrow = _row_for(manifest, n["dataset"], n["file"])
+        no_value = set(n["no_value"])
+        with open(store_dir / mrow["store_path"], encoding="utf-8-sig", newline="") as f:
+            rd = csv.reader(f)
+            head = next(rd)
+            ix = {h: i for i, h in enumerate(head)}
+            named = [n[k] for k in ("map_lot", "owner", "pid", "fiscal_year", "sale_date") if n[k]]
+            lacking = [h for h in named if h not in ix]
+            if lacking:
+                raise SystemExit(f"{mrow['store_path']} has no header {', '.join(lacking)}")
+
+            def cell(r: list[str], h: str | None) -> str | None:
+                return r[ix[h]] if h and ix[h] < len(r) else None
+
+            for r in rd:
+                ml = cell(r, n["map_lot"])
+                if ml not in map_lots:
+                    continue
+                name = cell(r, n["owner"])
+                if not name or not name.strip() or name in no_value:
+                    continue
+                if n["sale_date"]:
+                    try:
+                        if dt.datetime.strptime(cell(r, n["sale_date"]) or "", n["sale_date_format"]).date() >= as_of:
+                            continue
+                    except ValueError:
+                        continue
+                fy = cell(r, n["fiscal_year"]) or ""
+                fy = int(fy) if fy.isdigit() else int(e["fiscal_year"])
+                key, r_rank = _collapse(name), (order, fy)
+                if (ml, key) in rank and rank[(ml, key)] <= r_rank:
+                    continue
+                rank[(ml, key)] = r_rank
+                pid = cell(r, n["pid"])
+                out.setdefault(ml, {})[key] = {
+                    "dataset": mrow["dataset"], "title": mrow["title"], "url": mrow["url"],
+                    "store_path": mrow["store_path"], "fetched_at": mrow["fetched_at"], "fiscal_year": fy,
+                    "pid": pid if pid not in no_value else None, "map_lot": ml, "name": name}
+    return out
+
+
+def _searched(prop: dict, result: str) -> dict:
+    return {"dataset": prop["dataset"], "sheet": None, "query": None, "title": prop["title"], "url": prop["url"],
+            "store_path": prop["store_path"], "result": result}
+
+
+class _TextEra(T._Era):
+    """The era's reading of its owner-text copy: it writes into the era's own owners, sources and notes."""
+
+    def __init__(self, base: T._Era, prop: dict, cols: T.Columns, condo_classes: set[str], name_props: list[dict]):
+        super().__init__(prop, base.year, base.reasons, base.mailing, era=base.era, cols=cols, row_address=True)
+        self.owners, self.sources, self.notes, self._co = base.owners, base.sources, base.notes, base._co
+        self.base_prop = base.prop
+        self.condo_classes = condo_classes
+        self.name_props = [p for p in name_props if p["store_path"] != base.prop["store_path"]]
+
+    def _source(self, sid: str, row: dict | None, unit: str | None, name: str | None, co: str | None,
+                address: str | None = None) -> dict:
+        src = super()._source(sid, row, unit, name, co, address)
+        src["name_from"] = row.get(NAME_FROM) if row is not None and name is not None else None
+        return src
+
+    def _unread(self, nid: str, text: str, also_no_row: bool) -> None:
+        searched = [_searched(self.base_prop, self.reasons[T.NO_ROW])] if also_no_row else []
+        searched += [_searched(p, self.reasons[NO_READ]) for p in [self.prop] + self.name_props]
+        self.notes[nid] = {"id": nid, "era": self.era, "text": text, "reason": NO_READ, "searched": searched}
+
+    def text_lot(self, lot: str, rows: list[dict]) -> dict:
+        """A lot the era's property copy has no row for, from its owner-text rows: as any lot when one of its
+        rows (other than a condominium building's) reads, else fog with the reason no_owner_read."""
+        label = f"the city's {self.prop['title']}"
+        cls = self.cols.property_class
+        if not any(r.get(READ) for r in rows if r[cls] not in self.condo_classes):
+            props = self.lot(lot, [], self.condo_classes)
+            k = len(rows)
+            self._unread(props["note"], f"No owner found: the city's {self.base_prop['title']} has no row for map-lot "
+                         f"ID {lot}, and {label} has {k} row{'s' if k > 1 else ''} for it whose owner text, which "
+                         f"runs the owner's name and mailing address together, begins with no owner name a city "
+                         f"record spells for that map-lot.", also_no_row=True)
+            return props
+        props = self.lot(lot, rows, self.condo_classes)
+        if props["shade"] == "condo":
+            for u in self.sources[props["source"]]["units"]:
+                if u["name"] is None:
+                    self._unread(u["note"], f"No owner read: {label} has a row for unit {u['unit']} of map-lot ID "
+                                 f"{lot}, and its owner text, which runs the owner's name and mailing address "
+                                 f"together, begins with no owner name a city record spells for that unit.",
+                                 also_no_row=False)
+        return props
+
+
+class _CityEra(T._Era):
+    """A past city era: a lot its property copy has no row for is read from the owner-text copy, if any."""
+    text: _TextEra | None = None
+    text_rows: dict[str, list[dict]] = {}
+
+    def lot(self, lot: str, rows: list[dict], condo_classes: set[str]) -> dict:
+        if self.text is not None and not rows and self.text_rows.get(lot):
+            return self.text.text_lot(lot, self.text_rows[lot])
+        return super().lot(lot, rows, condo_classes)
+
+
+def _attach_text(era: _CityEra, e: dict, store_dir: Path, manifest: list[dict], lots: set[str]) -> None:
+    """Read the era's owner-text rows for `lots` (the lots with no property row) and hand them to `era`."""
+    t = text_config(e)
+    if t is None:
+        return
+    if not (era.reasons.get(NO_READ) or "").strip():
+        raise SystemExit(f"data/gaps/reasons.json gives no sentence for {NO_READ}")
+    trow, rows = _text_rows(store_dir, manifest, e, lots)
+    names = _names(store_dir, manifest, e, {r[t["map_lot"]] for rs in rows.values() for r in rs})
+    condo = set(t["condo_building_classes"])
+    for rs in rows.values():
+        for r in rs:
+            text = r.pop(t["owners"])  # the owner text is never kept: only the name read from it
+            rec = None if r[t["property_class"]] in condo else read_owner(text, names.get(r[t["map_lot"]], {}))
+            r[READ] = rec["name"] if rec else None
+            r[NAME_FROM] = rec
+    cols = T.Columns(lot_id=t["lot_id"], pid=t["pid"], unit=t["unit"], address=t["address"],
+                     property_class=t["property_class"], owner=READ, co_owner=None, map_lot=t["map_lot"],
+                     fiscal_year=t["fiscal_year"], repeat=t["pid"])
+    name_props = [_row_for(manifest, n["dataset"], n["file"]) for n in t["names"]]
+    era.text = _TextEra(era, trow, cols, condo, name_props)
+    era.text_rows = rows
+
+
 def _unjoined_hint(era: T._Era, lot: str, by_lot: dict[str, list[dict]], parcel_lots: set[str]) -> str | None:
     """A sentence naming the rows that join no parcel but whose row id begins this lot's id, or None."""
     c = era.cols
@@ -115,9 +324,12 @@ def build_era(e: dict, data_dir: Path, store_dir: Path, out_dir: Path, manifest:
     prop, by_lot = _read_rows(store_dir, manifest, e)
     parcels_row = _row_for(manifest, e["parcels"]["dataset"], e["parcels"]["file"])
     parcels = T._read_geojson_wgs84(store_dir / parcels_row["store_path"])
-    era = T._Era(prop, int(e["fiscal_year"]), reasons, mailing, era=e["era"], cols=cols, row_address=True)
+    era = _CityEra(prop, int(e["fiscal_year"]), reasons, mailing, era=e["era"], cols=cols, row_address=True)
+    lid = e["parcels"]["lot_id"]
+    no_row = {str(f["properties"].get(lid) or "") for f in parcels.get("features", [])} - set(by_lot) - skip
+    _attach_text(era, e, store_dir, manifest, no_row)
     feats = T.lot_features(era, parcels, by_lot, set(e["condo_building_classes"]), areas,
-                           lot_id=e["parcels"]["lot_id"], skip=skip)
+                           lot_id=lid, skip=skip)
     parcel_lots = {f["properties"]["lot"] for f in feats}
     for note in era.notes.values():
         if note["reason"] != T.NO_ROW:

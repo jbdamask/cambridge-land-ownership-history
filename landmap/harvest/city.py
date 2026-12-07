@@ -84,6 +84,11 @@ FILES = [
      f"{GIS}/Assessing/FY2015/FY2015_Parcels/ASSESSING_PropertyDatabase_FY2015.csv"),
     ("city-property-fy2015", "Assessing Parcels FY2015 README (City GIS repository)",
      f"{GIS}/Assessing/FY2015/FY2015_Parcels/README.md"),
+    # The GIS copy's Owners text runs owner and mailing address together; the 2014 era reads an owner from
+    # it only where a city row for the same map-lot spells the name, this dataset's among them (docs/DATA.md
+    # "Owners read from owner text"; saved 2026-12-07 for bead cambridge-land-ownership-history-i0u).
+    ("city-property-fy2016-fy2027", "Cambridge Property Database FY2016-FY2027 (CSV export, eey2-rv59)",
+     f"{PORTAL}/api/views/eey2-rv59/rows.csv?accessType=DOWNLOAD"),
     ("city-property-fy2021", "Cambridge Property Database FY2021 (CSV export, k3sc-zkk7)",
      f"{PORTAL}/api/views/k3sc-zkk7/rows.csv?accessType=DOWNLOAD"),
     ("city-property-fy2021", "Cambridge Property Database FY2021 (portal metadata, k3sc-zkk7)",
