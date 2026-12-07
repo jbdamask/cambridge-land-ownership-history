@@ -315,7 +315,7 @@ def test_fog_ground_keeps_the_id_of_its_open_gap_row(tmp_path, built):
     assert len(ground) >= 2
     kept, other = ground[0], ground[1]
     d = _copy_data(tmp_path)
-    (d / "gaps").mkdir()
+    (d / "gaps").mkdir(exist_ok=True)  # the fixture's gaps/ holds reasons.json and no log
     row = {"type": "Feature", "geometry": kept["geometry"], "properties": {
         "id": f"{era}:ground-0007", "scope": "ground", "era": era,
         "history": [{"date": "2026-12-07", "status": "open", "by": "test", "how": None, "sources": []}]}}

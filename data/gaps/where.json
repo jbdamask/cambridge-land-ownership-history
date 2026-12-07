@@ -23,6 +23,15 @@
       {"where": "Harvard Geospatial Library, 2008 Cambridge parcels", "what": "Lot lines for 2008, restricted to Harvard users", "url": "https://hgl.harvard.edu/catalog/harvard-cambridge09-parcels"},
       {"where": "Middlesex South Registry of Deeds, recorded land", "what": "Each lot's chain of title, read one lot at a time", "url": "https://www.masslandrecords.com/MiddlesexSouth/"}
     ],
+    "no_name_on_city_row": [
+      {"where": "City of Cambridge Assessing Department, by public records request", "what": "The year's owner of record for the lot", "url": null},
+      {"where": "Middlesex South Registry of Deeds, recorded land", "what": "The lot's deeds, found by the book and page a later year's city row gives", "url": "https://www.masslandrecords.com/MiddlesexSouth/"}
+    ],
+    "no_lot_line_on_sheet": [
+      {"where": "Digital Commonwealth, Atlas of the City of Cambridge", "what": "The same ground on an earlier or later edition's sheet, which may draw the lot line around the owner's name", "url": "https://www.digitalcommonwealth.org/search?q=%22atlas+of+the+city+of+cambridge%22"},
+      {"where": "Middlesex South Registry of Deeds, recorded land", "what": "A deed for the owner's ground recorded near the atlas year, whose description gives its bounds", "url": "https://www.masslandrecords.com/MiddlesexSouth/"},
+      {"where": "Middlesex South Registry of Deeds, paper indexes at the registry", "what": "The owner's name in the grantor and grantee indexes for the years around the atlas", "url": "https://massrods.com/middlesexsouth"}
+    ],
     "no_name_on_sheet": [
       {"where": "Digital Commonwealth, Atlas of the City of Cambridge", "what": "The same ground on an earlier or later edition's sheet, which may name the owner", "url": "https://www.digitalcommonwealth.org/search?q=%22atlas+of+the+city+of+cambridge%22"},
       {"where": "Middlesex South Registry of Deeds, recorded land", "what": "A deed for the lot recorded near the atlas year, opened by a book and page another deed cites", "url": "https://www.masslandrecords.com/MiddlesexSouth/"},
@@ -34,6 +43,10 @@
       {"where": "Leventhal Map and Education Center", "what": "Another copy of the edition, or a plate the catalog does not serve", "url": "https://collections.leventhalmap.org"},
       {"where": "Middlesex South Registry of Deeds, paper indexes at the registry", "what": "The grantor and grantee indexes for the years around the atlas", "url": "https://massrods.com/middlesexsouth"},
       {"where": "Cambridge Historical Commission, municipal ledgers and books", "what": "City ledgers of 1855 to 1941; whether any lists owners before 1930 is not confirmed", "url": "https://www.cambridgema.gov/-/media/Files/historicalcommission/pdf/findingaids/fa_Municipal_Ledgers_and_Books_new_link.pdf"}
+    ],
+    "no_unit_row": [
+      {"where": "City of Cambridge Assessing Department, by public records request", "what": "The year's assessment rows for the condominium's units", "url": null},
+      {"where": "Middlesex South Registry of Deeds, recorded land", "what": "The condominium's master deed and the deeds of its units", "url": "https://www.masslandrecords.com/MiddlesexSouth/"}
     ],
     "not_confirmed_online": [
       {"where": "Middlesex South Registry of Deeds, online search", "what": "The source itself, if the registry's site serves it", "url": "https://www.masslandrecords.com/MiddlesexSouth/"},
