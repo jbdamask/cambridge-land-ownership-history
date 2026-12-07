@@ -1,0 +1,194 @@
+{
+  "sheet": "1916-p22",
+  "era": "1916",
+  "image": {
+    "width": 8527,
+    "height": 5440,
+    "sha256": "0133eae8605422bafc3da8739ffe75db05e31014e90e23a0f3d484e7aa33dc2b"
+  },
+  "control_points": [
+    {
+      "px": 3770,
+      "py": 1272,
+      "x": 230830.869,
+      "y": 902926.321,
+      "intersection": "Hawthorn St & Brattle St",
+      "residual_m": 2.502
+    },
+    {
+      "px": 6090,
+      "py": 912,
+      "x": 231103.626,
+      "y": 902774.6,
+      "intersection": "Hilliard St & Brattle St",
+      "residual_m": 2.987
+    },
+    {
+      "px": 2150,
+      "py": 4222,
+      "x": 230424.896,
+      "y": 902754.312,
+      "intersection": "Sparks St & Mt Auburn St",
+      "residual_m": 6.297
+    },
+    {
+      "px": 6640,
+      "py": 2586,
+      "x": 231024.948,
+      "y": 902549.742,
+      "intersection": "University Rd & Bennett St",
+      "residual_m": 5.554
+    },
+    {
+      "px": 4330,
+      "py": 2780,
+      "x": 230768.22,
+      "y": 902725.807,
+      "intersection": "Hawthorn St & Mt Auburn St",
+      "residual_m": 1.857
+    },
+    {
+      "px": 6330,
+      "py": 2187,
+      "x": 231018.514,
+      "y": 902625.751,
+      "intersection": "Story St & Mt Auburn St",
+      "residual_m": 5.945
+    },
+    {
+      "px": 5787,
+      "py": 2318,
+      "x": 230954.283,
+      "y": 902657.221,
+      "intersection": "Hilliard St & Mt Auburn St",
+      "residual_m": 4.182
+    },
+    {
+      "px": 6630,
+      "py": 1035,
+      "x": 231151.132,
+      "y": 902710.964,
+      "intersection": "Story St & Brattle St",
+      "residual_m": 5.422
+    },
+    {
+      "px": 1962,
+      "py": 1727,
+      "x": 230607.395,
+      "y": 903032.513,
+      "intersection": "Brown St & Brattle St",
+      "residual_m": 0.682
+    },
+    {
+      "px": 1535,
+      "py": 3235,
+      "x": 230440.039,
+      "y": 902914.046,
+      "intersection": "Foster St & Sparks St",
+      "residual_m": 0.961
+    },
+    {
+      "px": 4515,
+      "py": 1000,
+      "x": 230928.354,
+      "y": 902893.759,
+      "intersection": "Ash St & Brattle St",
+      "residual_m": 2.614
+    },
+    {
+      "px": 4890,
+      "py": 2490,
+      "x": 230845.021,
+      "y": 902710.863,
+      "intersection": "Ash St & Mt Auburn St",
+      "residual_m": 3.632
+    },
+    {
+      "px": 2518,
+      "py": 1708,
+      "x": 230665.887,
+      "y": 902989.759,
+      "intersection": "Willard St & Brattle St",
+      "residual_m": 1.544
+    },
+    {
+      "px": 3330,
+      "py": 3525,
+      "x": 230602.744,
+      "y": 902740.456,
+      "intersection": "Willard St & Mt Auburn St",
+      "residual_m": 6.639
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.10379511637571086,
+      -0.08128072936262185,
+      230543.4406796429,
+      -0.08327546757337533,
+      -0.10279439976297843,
+      903373.4773187066
+    ],
+    "to_pixel": [
+      5.8952893079409625,
+      -4.656427037546764,
+      2847374.985111809,
+      -4.774260113078484,
+      -5.9482887698599916,
+      6474202.613636373
+    ]
+  },
+  "residual_m": 4.134,
+  "neatline_px": [
+    [
+      930,
+      440
+    ],
+    [
+      7845,
+      438
+    ],
+    [
+      7835,
+      5090
+    ],
+    [
+      942,
+      5082
+    ],
+    [
+      930,
+      440
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1283837,
+          42.3791629
+        ],
+        [
+          -71.132975,
+          42.3748728
+        ],
+        [
+          -71.1243268,
+          42.3696696
+        ],
+        [
+          -71.1196977,
+          42.3739521
+        ],
+        [
+          -71.1283837,
+          42.3791629
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-pfg",
+  "placed_at": "2026-12-07"
+}

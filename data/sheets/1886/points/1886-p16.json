@@ -1,0 +1,121 @@
+{
+  "sheet": "1886-p16",
+  "era": "1886",
+  "image": {
+    "width": 8778,
+    "height": 5496,
+    "sha256": "3fd881e3a1e9fb1d7238a26915b7de2431180315b7e036ddc4ca14cd6d79b436"
+  },
+  "control_points": [
+    {
+      "px": 3830,
+      "py": 4440,
+      "x": 232201.591,
+      "y": 901230.977,
+      "intersection": "Magazine St & Erie St",
+      "residual_m": 4.992
+    },
+    {
+      "px": 5233,
+      "py": 4448,
+      "x": 232319.561,
+      "y": 901136.659,
+      "intersection": "Pearl St & Erie St",
+      "residual_m": 2.184
+    },
+    {
+      "px": 6708,
+      "py": 294,
+      "x": 232707.819,
+      "y": 901390.516,
+      "intersection": "Brookline St & Auburn St",
+      "residual_m": 1.882
+    },
+    {
+      "px": 6705,
+      "py": 5142,
+      "x": 232400.717,
+      "y": 900977.617,
+      "intersection": "Brookline St & Hamilton St",
+      "residual_m": 2.679
+    },
+    {
+      "px": 2350,
+      "py": 2485,
+      "x": 232195.16,
+      "y": 901486.516,
+      "intersection": "Pleasant St & Upton St",
+      "residual_m": 1.401
+    },
+    {
+      "px": 5272,
+      "py": 3346,
+      "x": 232391.314,
+      "y": 901226.03,
+      "intersection": "Pearl St & Valentine St",
+      "residual_m": 0.991
+    },
+    {
+      "px": 6772,
+      "py": 2516,
+      "x": 232570.647,
+      "y": 901196.537,
+      "intersection": "Brookline St & Decatur St",
+      "residual_m": 1.767
+    },
+    {
+      "px": 2200,
+      "py": 4545,
+      "x": 232052.05,
+      "y": 901321.14,
+      "intersection": "Pleasant St & Fairmont St",
+      "residual_m": 2.831
+    },
+    {
+      "px": 6763,
+      "py": 1135,
+      "x": 232657.64,
+      "y": 901313.419,
+      "intersection": "Brookline St & Watson St",
+      "residual_m": 1.382
+    }
+  ],
+  "neatline_px": [
+    [
+      608,
+      425
+    ],
+    [
+      5180,
+      425
+    ],
+    [
+      5180,
+      170
+    ],
+    [
+      6800,
+      170
+    ],
+    [
+      6800,
+      425
+    ],
+    [
+      8370,
+      425
+    ],
+    [
+      8370,
+      5253
+    ],
+    [
+      608,
+      5253
+    ],
+    [
+      608,
+      425
+    ]
+  ]
+}
