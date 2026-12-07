@@ -20,15 +20,15 @@ A bead that finds this contract wrong creates a bead `discovered-from` itself to
 |---|---|---|
 | dataset id | `city-<dataset name>[-fy<year>]`, `atlas-<era>-<publisher>`, or `registry-<what>` for the Middlesex South Registry of Deeds | `city-parcels-fy2027`, `city-property-fy2027`, `city-parcels-fy2015`, `city-property-fy2021`, `city-boundary`, `city-streets`, `city-address-points`, `city-neighborhoods`, `atlas-1873-hopkins`, `atlas-1854-walling`, `registry-recorded`, `registry-registered`, `registry-plans`, `registry-search` |
 | era id | the edition's year as a string for an atlas era; the year of 1 January the era shows, for a deed era or a past city era; `today` for the newest city data | `1873`, `1940`, `2014`, `today` |
-| sheet id | `<era>-p<plate, zero-padded to 2>`; a sheet with no plate number uses its kind, such as `<era>-title`; a recorded plan is `plan-<plan book>-<plan number>` | `1873-p07`, `plan-123-45` |
-| past lot id | `<sheet id>-<serial, zero-padded to 4>` | `1873-p07-0012`, `plan-123-45-0002` |
-| name point id | `<sheet id>-n<serial, zero-padded to 4>` | `1873-p07-n0003` |
+| sheet id | `<era>-p<plate>`: a numbered plate zero-padded to 2, a lettered plate as its letter, not padded. A page with no plate number is `<era>-<kind>`, then `<era>-<kind>-2`, `-3` and so on in page order, except that the catalog's index map is always `<era>-index` (below). A recorded plan is `plan-<plan book>-<plan number>` | `1886-p07`, `1873-pA`, `1854-map`, `1873-title-2`, `plan-123-45` |
+| past lot id | `<sheet id>-<serial, zero-padded to 4>` | `1873-pG-0012`, `plan-123-45-0002` |
+| name point id | `<sheet id>-n<serial, zero-padded to 4>` | `1873-pG-n0003` |
 | today's lot id | the city's map-lot ID of the parcel (`ML` in the parcels, `GISID` in the property database). Not unique among parcel features: one id can name several polygons (below) | `14-1038` |
 | city era lot id | the map-lot ID in that year's parcels, as that copy spells it | `14-1038` |
 | deed id | `rec-<book>-<page>` for recorded land; `reg-<book>-<page>` for a registered land document; `cert-<certificate number>` for a Land Court certificate of title. Book, page and number as the registry writes them, with any `/` written `_` | `rec-70029-124`, `reg-1371-51`, `cert-123456` |
 | area id | lower-case words joined by hyphens, chosen by the bead that draws the area | `area-1` |
 | owner record id | `<era id>:<name exactly as spelled>` | `1873:<name as spelled>` |
-| source id | `<era id>:<lot id>`, with `:<unit>` added for a condominium unit. In a deed era the lot id is today's lot id, whose chain of title gives the owner. In a city era, a lot that is not a condominium but whose rows name more than one owner has `<era id>:<lot id>` for its first owner and `<era id>:<lot id>:<unit>` for each other, or `<era id>:<lot id>:<PID>` when that owner's row has no unit. A unit that repeats on one parcel gets `:<PID>` added to its later rows' ids | `1873:1873-p07-0012`, `today:14-1038:E`, `1950:14-1038`, `today:160-14:12633`, `today:268B-47:362:202278` |
+| source id | `<era id>:<lot id>`, with `:<unit>` added for a condominium unit. In a deed era the lot id is today's lot id, whose chain of title gives the owner. In a city era, a lot that is not a condominium but whose rows name more than one owner has `<era id>:<lot id>` for its first owner and `<era id>:<lot id>:<unit>` for each other, or `<era id>:<lot id>:<PID>` when that owner's row has no unit. A unit that repeats on one parcel gets `:<PID>` added to its later rows' ids | `1873:1873-pG-0012`, `today:14-1038:E`, `1950:14-1038`, `today:160-14:12633`, `today:268B-47:362:202278` |
 | note id | `<era id>:<lot id>` for a lot under fog or a condominium with no unit rows, `<era id>:ground-<serial, zero-padded to 4>` for fog over ground with no lot; the serial follows "Fog ground ids" below | `1854:ground-0001`, `1950:14-1038` |
 | gap id | the note id, for a lot or ground gap; `gap-` and lower-case words joined by hyphens, chosen by the agent that writes it, for a wider gap | `1854:ground-0001`, `gap-probate-after-1924` |
 
@@ -195,9 +195,11 @@ Every edition and map that names owners, the 1854 Walling map included, so the e
       "publisher": "G. M. Hopkins",
       "title": "<title as the catalog gives it>",
       "catalog_url": "<the edition's catalog page>",
+      "other_copies": ["<catalog page of another scan of this edition>"],
       "sheets": [
-        {"sheet": "1873-p07", "plate": "7", "kind": "map", "title": "<plate title>",
-         "image_url": "<full-resolution image URL>", "catalog_url": "<the sheet's catalog page>"}
+        {"sheet": "1873-pA", "plate": "A", "kind": "map", "title": "<plate title>",
+         "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/<image id>/full/full/0/default.png",
+         "catalog_url": "<the sheet's catalog page>"}
       ]
     }
   ]
@@ -205,6 +207,11 @@ Every edition and map that names owners, the 1854 Walling map included, so the e
 ```
 
 `kind` is `map`, `title`, `index` or `key`. Only `map` sheets are placed, traced and counted.
+
+- **`other_copies`** (optional): catalog URLs of other scans of the same edition, such as the State Library of Massachusetts scans, and for 1854 the Harvard georeferenced raster and the City GIS layer. They are listed so a reader can check a sheet against another scan; nothing is harvested or placed from them.
+- **`plate`** is a string, as the atlas prints it: `"7"` for a numbered plate, a letter for a lettered one (the 1873 Hopkins plates are lettered `A` to `R`, sheet ids `1873-pA` to `1873-pR`), and null for a page with no plate number.
+- **Pages with no plate number.** Title pages and business-notice pages have kind `title`; tables of contents, street indexes and the index map have kind `index`. Their sheet ids follow "Ids": `<era>-<kind>` for the first such page in page order, then `<era>-<kind>-2`, `-3`. The catalog's index map is always `<era>-index`, whatever its place in page order, so the table of contents before it is `<era>-index-2` (1873: `1873-title`, `1873-index-2` (contents), `1873-index` (index map), the plates, then `1873-title-2` to `1873-title-4` (business notices)). A single map with no plates, such as the 1854 Walling map, is `<era>-map`.
+- **`image_url`** is the IIIF lossless PNG at full size (`.../full/full/0/default.png`). The manifest row whose `url` equals it is the sheet's master copy, the one placed and traced. A sheet can have more than one manifest row: `1854-map` also has an earlier JPEG row (`.../full/full/0/default.jpg`). A tool that needs a sheet's saved copy takes the row whose `url` equals the sheet's `image_url`, never the first or last row with that `sheet`.
 
 ### Sheet placement: `data/sheets/<era>/<sheet id>.json`
 
@@ -263,17 +270,27 @@ A **lot** feature has a WGS84 Polygon geometry and these properties:
 
 A **name point** (a name the sheet writes with no drawn boundary around it) has a WGS84 Point geometry and properties `kind` (`name_point`), `id` (name point id), `sheet`, `point_px` (`[x, y]`), `reading`, `name`, `crop`, `crop_box_px` and `reader`.
 
-**Crops** are PNGs in `data/transcription/<era>/crops/`, cut at full resolution with no scaling from the saved scan at `crop_box_px`. They are generated from the store, so a re-cut must match byte for byte.
+A feature's `name`, `crop`, `crop_box_px` and `reader` are its latest reading's. Every reading, earlier ones included, is kept in `readings.jsonl` (below).
+
+**Readings** are kept in `data/transcription/<era>/readings.jsonl`, one line per reading of a lot or name point, appended by `name`, `no-name` and `name-point` and never edited, so a re-read lot or a deleted one keeps what each earlier reading saw:
+
+```json
+{"lot": "1873-pG-0012", "sheet": "1873-pG", "reading": 1, "name": "J. Brown", "crop": "data/transcription/1873/crops/1873-pG-0012-r1.png", "crop_box_px": [140, 240, 260, 270], "reader": "<agent name>", "date": "2026-12-07"}
+```
+
+`lot` is the lot id or the name point id; `name`, `crop` and `crop_box_px` are null for a no-name reading. A verdict in the checks file judges the reading with the same `lot` and `reading`, so the pair is one of check 3's stored cases: the name as read, the crop it was read from, and the checked answer. The feature in `lots.geojson` matches its latest line here.
+
+**Crops** are PNGs in `data/transcription/<era>/crops/`, cut at full resolution with no scaling from the saved scan at `crop_box_px`. They are generated from the store, so a re-cut must match byte for byte. `crops --check` cuts again every crop that `readings.jsonl` names, earlier readings' included, and exits 1 on any difference, on a crop in `crops/` that no reading names, and on a feature that disagrees with its latest reading.
 
 ### Checks: `data/checks/<era>.json`
 
-Every verdict ever given in the era, kept as check 3's stored cases, and the areas done.
+Every verdict ever given in the era, kept with the readings they judge (`readings.jsonl`, above) as check 3's stored cases, and the areas done.
 
 ```json
 {
   "era": "1873",
   "verdicts": [
-    {"lot": "1873-p07-0012", "reading": 1, "name": "pass", "line": "pass",
+    {"lot": "1873-pG-0012", "reading": 1, "name": "pass", "line": "pass",
      "checker": "<agent name>", "date": "2026-12-07", "note": "<what was compared>"}
   ],
   "areas_done": ["area-1"]
@@ -282,7 +299,7 @@ Every verdict ever given in the era, kept as check 3's stored cases, and the are
 
 `name` and `line` are `pass` or `fail`; `line` is null for a name point (its `id` goes in `lot`). Verdicts are appended, never edited. A lot counts by its latest verdict on its latest reading: the last verdict in the list whose `reading` equals the lot's `reading`. The checker is never the lot's tracer or reader. `areas_done` lists the areas whose every lot in this era passed; only the check beads add to it.
 
-Recorded plans (below) are checked the same way in `data/checks/plans.json`, with `"era": "plans"`, a verdict per plan lot, `name` null and `areas_done` empty.
+Recorded plans (below) are checked the same way in `data/checks/plans.json`, with `"era": "plans"`, a verdict per plan lot, `name` null and `areas_done` empty. A plan lot is never read, so its verdicts have `reading` 0 and judge the line only: `check <lot> --line pass|fail --note '...'`.
 
 ### Deed eras: `data/deeds/eras.json`
 
@@ -353,7 +370,7 @@ One file per today's lot whose chain is walked, written by the bead that walks i
 
 ### Recorded plans
 
-A plan a deed cites is harvested from the registry's plans (`registry-plans`), then placed and traced like an atlas sheet: placement in `data/sheets/plans/<sheet id>.json` (fields as for an atlas sheet, `era` `plans`), lots in `data/transcription/plans/lots.geojson` (fields as for atlas lots; `name` null, since a plan's lot is not an owner source), crops in `data/transcription/plans/crops/`. The plan's sheet id takes the plan's book (or year) and number as the deed writes them.
+A plan a deed cites is harvested from the registry's plans (`registry-plans`), then placed and traced like an atlas sheet: placement in `data/sheets/plans/<sheet id>.json` (fields as for an atlas sheet, `era` `plans`), lots in `data/transcription/plans/lots.geojson` (fields as for atlas lots; `name` null and `reading` 0, since a plan's lot is not an owner source: the tracing tool refuses `name`, `no-name` and `name-point` on a plan), crops in `data/transcription/plans/crops/`. The plan's sheet id takes the plan's book (or year) and number as the deed writes them.
 
 ### Deed and chain checks: `data/checks/deeds/<deed id>.json` and `data/checks/chains/<today's lot id>.json`
 
