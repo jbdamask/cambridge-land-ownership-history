@@ -1,0 +1,110 @@
+{
+  "deed": "reg-934-187",
+  "office": "registered",
+  "instrument": "deed",
+  "book": "934",
+  "page": "187",
+  "document": "553311",
+  "certificate": "112233",
+  "images": [
+    {
+      "store_path": "registry/registry-registered/reg-934-187/p01.png",
+      "sha256": "7b80dc5798903399db20ade53ae50acebbed403c4d0be2c6121fda37266c925a",
+      "image_page": 1
+    }
+  ],
+  "reading": 1,
+  "grantors": [
+    "Hollis D. Landcourt"
+  ],
+  "grantees": [
+    "Petra L. Registerly"
+  ],
+  "recorded": "1980-06-16",
+  "cites": [
+    {
+      "office": "registered",
+      "book": null,
+      "page": null,
+      "certificate": "98765"
+    }
+  ],
+  "premises": "same",
+  "plans": [],
+  "crops": {
+    "book_page": [
+      {
+        "path": "data/deeds/crops/reg-934-187-book_page-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          101,
+          200,
+          126
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/reg-934-187-recorded-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          160,
+          329,
+          182
+        ]
+      }
+    ],
+    "grantors": [
+      {
+        "path": "data/deeds/crops/reg-934-187-grantors-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          220,
+          200,
+          242
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/reg-934-187-grantees-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          340,
+          193,
+          366
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/reg-934-187-cites-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          400,
+          533,
+          426
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/reg-934-187-premises-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          460,
+          424,
+          486
+        ]
+      }
+    ]
+  },
+  "reader": "fixture-deed-reader",
+  "note": null
+}

@@ -1,0 +1,162 @@
+{
+  "sheet": "1894-p04",
+  "era": "1894",
+  "image": {
+    "width": 8152,
+    "height": 5187,
+    "sha256": "d844048ea65d8b223af23ffa267c238b4a04a7f4502fa296e87475ed8f019679"
+  },
+  "control_points": [
+    {
+      "px": 7072,
+      "py": 4765,
+      "x": 234567.645,
+      "y": 902136.448,
+      "intersection": "Third St & Spring St",
+      "residual_m": 2.337
+    },
+    {
+      "px": 7072,
+      "py": 2903,
+      "x": 234605.749,
+      "y": 902364.869,
+      "intersection": "Third St & Cambridge St",
+      "residual_m": 2.424
+    },
+    {
+      "px": 4890,
+      "py": 1655,
+      "x": 234360.308,
+      "y": 902560.432,
+      "intersection": "Fifth St & Winter St",
+      "residual_m": 3.045
+    },
+    {
+      "px": 3781,
+      "py": 4765,
+      "x": 234159.697,
+      "y": 902204.44,
+      "intersection": "Sixth St & Spring St",
+      "residual_m": 3.082
+    },
+    {
+      "px": 3781,
+      "py": 2903,
+      "x": 234198.392,
+      "y": 902433.452,
+      "intersection": "Sixth St & Cambridge St",
+      "residual_m": 2.351
+    },
+    {
+      "px": 2320,
+      "py": 2903,
+      "x": 234026.78,
+      "y": 902462.054,
+      "intersection": "Ninth St & Cambridge St",
+      "residual_m": 4.953
+    },
+    {
+      "px": 4890,
+      "py": 2295,
+      "x": 234347.738,
+      "y": 902488.282,
+      "intersection": "Fifth St & Gore St",
+      "residual_m": 3.778
+    },
+    {
+      "px": 4890,
+      "py": 4157,
+      "x": 234308.248,
+      "y": 902256.893,
+      "intersection": "Fifth St & Thorndike St",
+      "residual_m": 2.594
+    },
+    {
+      "px": 2320,
+      "py": 3549,
+      "x": 234012.034,
+      "y": 902384.562,
+      "intersection": "Ninth St & Otis St",
+      "residual_m": 3.271
+    },
+    {
+      "px": 2884,
+      "py": 2903,
+      "x": 234088.734,
+      "y": 902451.761,
+      "intersection": "Eighth St & Cambridge St",
+      "residual_m": 2.244
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.12234093621368741,
+      -0.02039265698559715,
+      233797.33962640326,
+      -0.020653685146982945,
+      -0.12252163350213142,
+      902866.8354313555
+    ],
+    "to_pixel": [
+      7.948908664699841,
+      -1.323526037772992,
+      -663465.3115358718,
+      -1.3398677975971471,
+      -7.937547767712467,
+      7479806.586620065
+    ]
+  },
+  "residual_m": 3.113,
+  "neatline_px": [
+    [
+      577,
+      326
+    ],
+    [
+      7724,
+      326
+    ],
+    [
+      7724,
+      4815
+    ],
+    [
+      577,
+      4815
+    ],
+    [
+      577,
+      326
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.0888603,
+          42.3751048
+        ],
+        [
+          -71.0900038,
+          42.3701573
+        ],
+        [
+          -71.0793972,
+          42.3687901
+        ],
+        [
+          -71.0782528,
+          42.3737375
+        ],
+        [
+          -71.0888603,
+          42.3751048
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-btu",
+  "placed_at": "2026-12-07"
+}
