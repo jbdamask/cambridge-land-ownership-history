@@ -1,0 +1,1870 @@
+{
+  "commit_message": "beads for #1: eras after 1930, the gap log, and atlas work split per edition (kdh)",
+  "nodes": [
+    {
+      "key": "pa1854",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Place the 1854 atlas sheets that cover area-1",
+      "priority": 1,
+      "description": "Place on the map every map sheet of the 1854 edition whose ground covers any part of area-1 in data/areas/areas.geojson, so the 1854 area-1 tracing can start (spec 'How a name gets onto the map' step 1; acceptance 5). This is on the critical path for John's test. The 1854 Walling map is one sheet, so this places the whole edition.\n\n• Find the covering sheets from the edition's index sheet in data/atlas/editions.json (kind index) or the sheet titles, and confirm on each sheet that it draws area-1's block (FY2027 map block 167, between Brattle St, Hilliard St, Mt Auburn St and Hawthorn St). Area-1 may straddle two sheets.\n• For each covering sheet: pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes data/sheets/1854/<sheet id>.json with control points, transform, residual in meters and footprint. A sheet with a residual over 15 m: add points, or note why (a street moved or vanished). A published georeferencing of a sheet (the Leventhal Map Center's, or for 1854 the Harvard copy) may show where to look, but every control point is matched to the city's street data, never copied.\n• Check that the union of the placed sheets' footprints covers the area-1 polygon. If no sheet of the edition covers part of it, write a LEAD: note naming the uncovered part and finish the rest.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json, data/areas/areas.geojson\nTree: worktree",
+      "acceptance_criteria": "• a bead note names each sheet placed for area-1 and its residual in meters\n• each sheet named has data/sheets/1854/<sheet id>.json with at least 4 control points and residual_m\n• a bead note quotes a check showing the union of those sheets' footprints covers the area-1 polygon (or a LEAD: note names the part no 1854 sheet covers)\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1854/"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "tr1854",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Trace and read area-1's owners in the 1854 atlas",
+      "priority": 1,
+      "description": "Trace lot lines and read past owners inside area-1 (data/areas/areas.geojson) on the placed 1854 sheets (spec 'How a name gets onto the map' steps 2 and 3; slice 1; acceptance 6).\n\n• Find the placed sheets covering area-1 (data/sheets/1854/); run .venv/bin/python -m landmap.trace extract 1854 --area area-1; open each candidate's tracing page; keep, correct or delete it; trace by hand any lot the extraction did not close. Trace only lines the sheet draws; never copy today's parcel lines (spec DECIDED).\n• Read the name written on each lot exactly as spelled: no expanding abbreviations, no guessing. A lot with no name on the sheet is marked no-name and stays fog with a note naming the sheet. A name the map writes with no drawn boundary around it is saved as a name point. If the edition draws no lot lines in the area at all, write a LEAD: note (how to show its names) and finish the rest.\n• A name you cannot read on the PNG is never guessed: write [?] for each letter you cannot read (docs/DATA.md 'Names as spelled'); when the whole name cannot be read, file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's master TIF past the reCAPTCHA (c2l).\n• Do not check your own work: a different agent checks every name and line in bead ck1854.\n• If the context runs low, note the next lot as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/trace/__main__.py, data/areas/areas.geojson, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.trace status --edition 1854` prints 0 untraced candidates, and traced = named + no-name\n• every named lot in data/transcription/1854/ has its crop file\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/transcription/1854/"
+        ],
+        "new_files": [
+          "data/transcription/1854/"
+        ]
+      }
+    },
+    {
+      "key": "ck1854",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Check every traced name and lot line in area-1 for 1854 against the atlas image",
+      "priority": 1,
+      "description": "Check every name and lot line traced for area-1 in the 1854 edition against the atlas image (spec 'How a name gets onto the map' step 4; acceptance 11; DECIDED: a different agent checks). You must not be the agent that traced or read them; the tool refuses if you are.\n\n• For each lot: open its tracing page and its crop (.venv/bin/python -m landmap.trace page <lot>); record the name verdict and the line verdict with check, with a note for every fail.\n• For each fail, create a bead discovered-from this one to re-trace or re-read that lot, by an agent other than you and the original tracer and reader; bd dep add this bead on it, note why, and stop. The next agent on this bead checks the new reading.\n• A name you cannot read on the PNG is never guessed: write [?] for each letter you cannot read (docs/DATA.md 'Names as spelled'); when the whole name cannot be read, file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's master TIF past the reCAPTCHA (c2l).\n• These verdicts are the stored cases PROJECT.md check 3 later compares against; the tool keeps every one.\n• When every area-1 lot passes, run area-done 1854 area-1; only then does the 1854 era show area-1's owners. If bead 'gapbuild' (make build ends with landmap.gaps check) has landed, run make build on the real store and .venv/bin/python -m landmap.gaps sync after your change, and commit data/gaps/gaps.jsonl with it (spec 'Kept in step with the fog').\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/trace/__main__.py, data/transcription/1854/\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.trace status --edition 1854` prints 0 unchecked and 0 failed\n• data/checks/1854.json lists area-1 in areas_done\n• a bead note names the checker, which differs from every tracer and reader named in the checked lots\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/checks/1854.json"
+        ],
+        "new_files": [
+          "data/checks/1854.json"
+        ]
+      },
+      "notes": "LEAD (copied from 9vc and mx1 by kdh): atlas sheets are lossless IIIF PNGs, not master TIFs (John's choice, c2l). If a name cannot be read on the PNG, do not guess: file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's TIF past the reCAPTCHA."
+    },
+    {
+      "key": "pa1873",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Place the 1873 atlas sheets that cover area-1",
+      "priority": 1,
+      "description": "Place on the map every map sheet of the 1873 edition whose ground covers any part of area-1 in data/areas/areas.geojson, so the 1873 area-1 tracing can start (spec 'How a name gets onto the map' step 1; acceptance 5). This is on the critical path for John's test. The edition's other sheets are placed by separate beads after this one, off the critical path.\n\n• Find the covering sheets from the edition's index sheet in data/atlas/editions.json (kind index) or the sheet titles, and confirm on each sheet that it draws area-1's block (FY2027 map block 167, between Brattle St, Hilliard St, Mt Auburn St and Hawthorn St). Area-1 may straddle two sheets.\n• For each covering sheet: pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes data/sheets/1873/<sheet id>.json with control points, transform, residual in meters and footprint. A sheet with a residual over 15 m: add points, or note why (a street moved or vanished). A published georeferencing of a sheet (the Leventhal Map Center's, or for 1854 the Harvard copy) may show where to look, but every control point is matched to the city's street data, never copied.\n• Check that the union of the placed sheets' footprints covers the area-1 polygon. If no sheet of the edition covers part of it, write a LEAD: note naming the uncovered part and finish the rest.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json, data/areas/areas.geojson\nTree: worktree",
+      "acceptance_criteria": "• a bead note names each sheet placed for area-1 and its residual in meters\n• each sheet named has data/sheets/1873/<sheet id>.json with at least 4 control points and residual_m\n• a bead note quotes a check showing the union of those sheets' footprints covers the area-1 polygon (or a LEAD: note names the part no 1873 sheet covers)\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1873/"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "pr1873a",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Place the 1873 atlas's other map sheets, 1st to last",
+      "priority": 2,
+      "description": "Place on the map the 1873 edition's map sheets in positions 1 to the last of its map sheets (kind map) in data/atlas/editions.json order, skipping any already placed (the area-1 sheets) (spec 'How a name gets onto the map' step 1: every sheet is placed whether or not its names are read; acceptance 5). Off the critical path: these sheets feed only 'not yet transcribed'.\n\n• For each sheet: pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes data/sheets/1873/<sheet id>.json with control points, transform, residual in meters and footprint. A sheet with a residual over 15 m: add points, or note why (a street moved or vanished). A published georeferencing of a sheet (the Leventhal Map Center's, or for 1854 the Harvard copy) may show where to look, but every control point is matched to the city's street data, never copied.\n• If the range is empty (the edition has fewer map sheets), close with 'no commit' and say so.\n• Work sheet by sheet. If the context runs low, note the next sheet id as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "• every map sheet in positions 1 to the last of the 1873 edition in data/atlas/editions.json has data/sheets/1873/<sheet id>.json with at least 4 control points and residual_m, and `.venv/bin/python -m landmap.georef status --edition 1873` counts it as placed\n• a bead note lists each sheet's residual in meters\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1873/"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "tr1873",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Trace and read area-1's owners in the 1873 atlas",
+      "priority": 1,
+      "description": "Trace lot lines and read past owners inside area-1 (data/areas/areas.geojson) on the placed 1873 sheets (spec 'How a name gets onto the map' steps 2 and 3; slice 1; acceptance 6).\n\n• Find the placed sheets covering area-1 (data/sheets/1873/); run .venv/bin/python -m landmap.trace extract 1873 --area area-1; open each candidate's tracing page; keep, correct or delete it; trace by hand any lot the extraction did not close. Trace only lines the sheet draws; never copy today's parcel lines (spec DECIDED).\n• Read the name written on each lot exactly as spelled: no expanding abbreviations, no guessing. A lot with no name on the sheet is marked no-name and stays fog with a note naming the sheet. A name the sheet writes with no drawn boundary around it is saved as a name point.\n• A name you cannot read on the PNG is never guessed: write [?] for each letter you cannot read (docs/DATA.md 'Names as spelled'); when the whole name cannot be read, file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's master TIF past the reCAPTCHA (c2l).\n• Do not check your own work: a different agent checks every name and line in bead ck1873.\n• If the context runs low, note the next lot as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/trace/__main__.py, data/areas/areas.geojson, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.trace status --edition 1873` prints 0 untraced candidates, and traced = named + no-name\n• every named lot in data/transcription/1873/ has its crop file\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/transcription/1873/"
+        ],
+        "new_files": [
+          "data/transcription/1873/"
+        ]
+      }
+    },
+    {
+      "key": "ck1873",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Check every traced name and lot line in area-1 for 1873 against the atlas image",
+      "priority": 1,
+      "description": "Check every name and lot line traced for area-1 in the 1873 edition against the atlas image (spec 'How a name gets onto the map' step 4; acceptance 11; DECIDED: a different agent checks). You must not be the agent that traced or read them; the tool refuses if you are.\n\n• For each lot: open its tracing page and its crop (.venv/bin/python -m landmap.trace page <lot>); record the name verdict and the line verdict with check, with a note for every fail.\n• For each fail, create a bead discovered-from this one to re-trace or re-read that lot, by an agent other than you and the original tracer and reader; bd dep add this bead on it, note why, and stop. The next agent on this bead checks the new reading.\n• A name you cannot read on the PNG is never guessed: write [?] for each letter you cannot read (docs/DATA.md 'Names as spelled'); when the whole name cannot be read, file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's master TIF past the reCAPTCHA (c2l).\n• These verdicts are the stored cases PROJECT.md check 3 later compares against; the tool keeps every one.\n• When every area-1 lot passes, run area-done 1873 area-1; only then does the 1873 era show area-1's owners. If bead 'gapbuild' (make build ends with landmap.gaps check) has landed, run make build on the real store and .venv/bin/python -m landmap.gaps sync after your change, and commit data/gaps/gaps.jsonl with it (spec 'Kept in step with the fog').\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/trace/__main__.py, data/transcription/1873/\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.trace status --edition 1873` prints 0 unchecked and 0 failed\n• data/checks/1873.json lists area-1 in areas_done\n• a bead note names the checker, which differs from every tracer and reader named in the checked lots\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/checks/1873.json"
+        ],
+        "new_files": [
+          "data/checks/1873.json"
+        ]
+      },
+      "notes": "LEAD (copied from 9vc and mx1 by kdh): atlas sheets are lossless IIIF PNGs, not master TIFs (John's choice, c2l). If a name cannot be read on the PNG, do not guess: file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's TIF past the reCAPTCHA."
+    },
+    {
+      "key": "pa1886",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Place the 1886 atlas sheets that cover area-1",
+      "priority": 1,
+      "description": "Place on the map every map sheet of the 1886 edition whose ground covers any part of area-1 in data/areas/areas.geojson, so the 1886 area-1 tracing can start (spec 'How a name gets onto the map' step 1; acceptance 5). This is on the critical path for John's test. The edition's other sheets are placed by separate beads after this one, off the critical path.\n\n• Find the covering sheets from the edition's index sheet in data/atlas/editions.json (kind index) or the sheet titles, and confirm on each sheet that it draws area-1's block (FY2027 map block 167, between Brattle St, Hilliard St, Mt Auburn St and Hawthorn St). Area-1 may straddle two sheets.\n• For each covering sheet: pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes data/sheets/1886/<sheet id>.json with control points, transform, residual in meters and footprint. A sheet with a residual over 15 m: add points, or note why (a street moved or vanished). A published georeferencing of a sheet (the Leventhal Map Center's, or for 1854 the Harvard copy) may show where to look, but every control point is matched to the city's street data, never copied.\n• Check that the union of the placed sheets' footprints covers the area-1 polygon. If no sheet of the edition covers part of it, write a LEAD: note naming the uncovered part and finish the rest.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json, data/areas/areas.geojson\nTree: worktree",
+      "acceptance_criteria": "• a bead note names each sheet placed for area-1 and its residual in meters\n• each sheet named has data/sheets/1886/<sheet id>.json with at least 4 control points and residual_m\n• a bead note quotes a check showing the union of those sheets' footprints covers the area-1 polygon (or a LEAD: note names the part no 1886 sheet covers)\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1886/"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "pr1886a",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Place the 1886 atlas's other map sheets, 1st to 15th",
+      "priority": 2,
+      "description": "Place on the map the 1886 edition's map sheets in positions 1 to 15 of its map sheets (kind map) in data/atlas/editions.json order, skipping any already placed (the area-1 sheets) (spec 'How a name gets onto the map' step 1: every sheet is placed whether or not its names are read; acceptance 5). Off the critical path: these sheets feed only 'not yet transcribed'.\n\n• For each sheet: pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes data/sheets/1886/<sheet id>.json with control points, transform, residual in meters and footprint. A sheet with a residual over 15 m: add points, or note why (a street moved or vanished). A published georeferencing of a sheet (the Leventhal Map Center's, or for 1854 the Harvard copy) may show where to look, but every control point is matched to the city's street data, never copied.\n• If the range is empty (the edition has fewer map sheets), close with 'no commit' and say so.\n• Work sheet by sheet. If the context runs low, note the next sheet id as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "• every map sheet in positions 1 to 15 of the 1886 edition in data/atlas/editions.json has data/sheets/1886/<sheet id>.json with at least 4 control points and residual_m, and `.venv/bin/python -m landmap.georef status --edition 1886` counts it as placed\n• a bead note lists each sheet's residual in meters\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1886/"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "pr1886b",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Place the 1886 atlas's other map sheets, 16th to last",
+      "priority": 2,
+      "description": "Place on the map the 1886 edition's map sheets in positions 16 to the last of its map sheets (kind map) in data/atlas/editions.json order, skipping any already placed (the area-1 sheets) (spec 'How a name gets onto the map' step 1: every sheet is placed whether or not its names are read; acceptance 5). Off the critical path: these sheets feed only 'not yet transcribed'.\n\n• For each sheet: pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes data/sheets/1886/<sheet id>.json with control points, transform, residual in meters and footprint. A sheet with a residual over 15 m: add points, or note why (a street moved or vanished). A published georeferencing of a sheet (the Leventhal Map Center's, or for 1854 the Harvard copy) may show where to look, but every control point is matched to the city's street data, never copied.\n• If the range is empty (the edition has fewer map sheets), close with 'no commit' and say so.\n• Work sheet by sheet. If the context runs low, note the next sheet id as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "• every map sheet in positions 16 to the last of the 1886 edition in data/atlas/editions.json has data/sheets/1886/<sheet id>.json with at least 4 control points and residual_m, and `.venv/bin/python -m landmap.georef status --edition 1886` counts it as placed\n• a bead note lists each sheet's residual in meters\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1886/"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "tr1886",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Trace and read area-1's owners in the 1886 atlas",
+      "priority": 1,
+      "description": "Trace lot lines and read past owners inside area-1 (data/areas/areas.geojson) on the placed 1886 sheets (spec 'How a name gets onto the map' steps 2 and 3; slice 1; acceptance 6).\n\n• Find the placed sheets covering area-1 (data/sheets/1886/); run .venv/bin/python -m landmap.trace extract 1886 --area area-1; open each candidate's tracing page; keep, correct or delete it; trace by hand any lot the extraction did not close. Trace only lines the sheet draws; never copy today's parcel lines (spec DECIDED).\n• Read the name written on each lot exactly as spelled: no expanding abbreviations, no guessing. A lot with no name on the sheet is marked no-name and stays fog with a note naming the sheet. A name the sheet writes with no drawn boundary around it is saved as a name point.\n• A name you cannot read on the PNG is never guessed: write [?] for each letter you cannot read (docs/DATA.md 'Names as spelled'); when the whole name cannot be read, file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's master TIF past the reCAPTCHA (c2l).\n• Do not check your own work: a different agent checks every name and line in bead ck1886.\n• If the context runs low, note the next lot as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/trace/__main__.py, data/areas/areas.geojson, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.trace status --edition 1886` prints 0 untraced candidates, and traced = named + no-name\n• every named lot in data/transcription/1886/ has its crop file\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/transcription/1886/"
+        ],
+        "new_files": [
+          "data/transcription/1886/"
+        ]
+      }
+    },
+    {
+      "key": "ck1886",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Check every traced name and lot line in area-1 for 1886 against the atlas image",
+      "priority": 1,
+      "description": "Check every name and lot line traced for area-1 in the 1886 edition against the atlas image (spec 'How a name gets onto the map' step 4; acceptance 11; DECIDED: a different agent checks). You must not be the agent that traced or read them; the tool refuses if you are.\n\n• For each lot: open its tracing page and its crop (.venv/bin/python -m landmap.trace page <lot>); record the name verdict and the line verdict with check, with a note for every fail.\n• For each fail, create a bead discovered-from this one to re-trace or re-read that lot, by an agent other than you and the original tracer and reader; bd dep add this bead on it, note why, and stop. The next agent on this bead checks the new reading.\n• A name you cannot read on the PNG is never guessed: write [?] for each letter you cannot read (docs/DATA.md 'Names as spelled'); when the whole name cannot be read, file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's master TIF past the reCAPTCHA (c2l).\n• These verdicts are the stored cases PROJECT.md check 3 later compares against; the tool keeps every one.\n• When every area-1 lot passes, run area-done 1886 area-1; only then does the 1886 era show area-1's owners. If bead 'gapbuild' (make build ends with landmap.gaps check) has landed, run make build on the real store and .venv/bin/python -m landmap.gaps sync after your change, and commit data/gaps/gaps.jsonl with it (spec 'Kept in step with the fog').\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/trace/__main__.py, data/transcription/1886/\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.trace status --edition 1886` prints 0 unchecked and 0 failed\n• data/checks/1886.json lists area-1 in areas_done\n• a bead note names the checker, which differs from every tracer and reader named in the checked lots\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/checks/1886.json"
+        ],
+        "new_files": [
+          "data/checks/1886.json"
+        ]
+      },
+      "notes": "LEAD (copied from 9vc and mx1 by kdh): atlas sheets are lossless IIIF PNGs, not master TIFs (John's choice, c2l). If a name cannot be read on the PNG, do not guess: file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's TIF past the reCAPTCHA."
+    },
+    {
+      "key": "pa1894",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Place the 1894 atlas sheets that cover area-1",
+      "priority": 1,
+      "description": "Place on the map every map sheet of the 1894 edition whose ground covers any part of area-1 in data/areas/areas.geojson, so the 1894 area-1 tracing can start (spec 'How a name gets onto the map' step 1; acceptance 5). This is on the critical path for John's test. The edition's other sheets are placed by separate beads after this one, off the critical path.\n\n• Find the covering sheets from the edition's index sheet in data/atlas/editions.json (kind index) or the sheet titles, and confirm on each sheet that it draws area-1's block (FY2027 map block 167, between Brattle St, Hilliard St, Mt Auburn St and Hawthorn St). Area-1 may straddle two sheets.\n• For each covering sheet: pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes data/sheets/1894/<sheet id>.json with control points, transform, residual in meters and footprint. A sheet with a residual over 15 m: add points, or note why (a street moved or vanished). A published georeferencing of a sheet (the Leventhal Map Center's, or for 1854 the Harvard copy) may show where to look, but every control point is matched to the city's street data, never copied.\n• Check that the union of the placed sheets' footprints covers the area-1 polygon. If no sheet of the edition covers part of it, write a LEAD: note naming the uncovered part and finish the rest.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json, data/areas/areas.geojson\nTree: worktree",
+      "acceptance_criteria": "• a bead note names each sheet placed for area-1 and its residual in meters\n• each sheet named has data/sheets/1894/<sheet id>.json with at least 4 control points and residual_m\n• a bead note quotes a check showing the union of those sheets' footprints covers the area-1 polygon (or a LEAD: note names the part no 1894 sheet covers)\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1894/"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "pr1894a",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Place the 1894 atlas's other map sheets, 1st to 16th",
+      "priority": 2,
+      "description": "Place on the map the 1894 edition's map sheets in positions 1 to 16 of its map sheets (kind map) in data/atlas/editions.json order, skipping any already placed (the area-1 sheets) (spec 'How a name gets onto the map' step 1: every sheet is placed whether or not its names are read; acceptance 5). Off the critical path: these sheets feed only 'not yet transcribed'.\n\n• For each sheet: pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes data/sheets/1894/<sheet id>.json with control points, transform, residual in meters and footprint. A sheet with a residual over 15 m: add points, or note why (a street moved or vanished). A published georeferencing of a sheet (the Leventhal Map Center's, or for 1854 the Harvard copy) may show where to look, but every control point is matched to the city's street data, never copied.\n• If the range is empty (the edition has fewer map sheets), close with 'no commit' and say so.\n• Work sheet by sheet. If the context runs low, note the next sheet id as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "• every map sheet in positions 1 to 16 of the 1894 edition in data/atlas/editions.json has data/sheets/1894/<sheet id>.json with at least 4 control points and residual_m, and `.venv/bin/python -m landmap.georef status --edition 1894` counts it as placed\n• a bead note lists each sheet's residual in meters\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1894/"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "pr1894b",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Place the 1894 atlas's other map sheets, 17th to last",
+      "priority": 2,
+      "description": "Place on the map the 1894 edition's map sheets in positions 17 to the last of its map sheets (kind map) in data/atlas/editions.json order, skipping any already placed (the area-1 sheets) (spec 'How a name gets onto the map' step 1: every sheet is placed whether or not its names are read; acceptance 5). Off the critical path: these sheets feed only 'not yet transcribed'.\n\n• For each sheet: pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes data/sheets/1894/<sheet id>.json with control points, transform, residual in meters and footprint. A sheet with a residual over 15 m: add points, or note why (a street moved or vanished). A published georeferencing of a sheet (the Leventhal Map Center's, or for 1854 the Harvard copy) may show where to look, but every control point is matched to the city's street data, never copied.\n• If the range is empty (the edition has fewer map sheets), close with 'no commit' and say so.\n• Work sheet by sheet. If the context runs low, note the next sheet id as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "• every map sheet in positions 17 to the last of the 1894 edition in data/atlas/editions.json has data/sheets/1894/<sheet id>.json with at least 4 control points and residual_m, and `.venv/bin/python -m landmap.georef status --edition 1894` counts it as placed\n• a bead note lists each sheet's residual in meters\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1894/"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "tr1894",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Trace and read area-1's owners in the 1894 atlas",
+      "priority": 1,
+      "description": "Trace lot lines and read past owners inside area-1 (data/areas/areas.geojson) on the placed 1894 sheets (spec 'How a name gets onto the map' steps 2 and 3; slice 1; acceptance 6).\n\n• Find the placed sheets covering area-1 (data/sheets/1894/); run .venv/bin/python -m landmap.trace extract 1894 --area area-1; open each candidate's tracing page; keep, correct or delete it; trace by hand any lot the extraction did not close. Trace only lines the sheet draws; never copy today's parcel lines (spec DECIDED).\n• Read the name written on each lot exactly as spelled: no expanding abbreviations, no guessing. A lot with no name on the sheet is marked no-name and stays fog with a note naming the sheet. A name the sheet writes with no drawn boundary around it is saved as a name point.\n• A name you cannot read on the PNG is never guessed: write [?] for each letter you cannot read (docs/DATA.md 'Names as spelled'); when the whole name cannot be read, file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's master TIF past the reCAPTCHA (c2l).\n• Do not check your own work: a different agent checks every name and line in bead ck1894.\n• If the context runs low, note the next lot as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/trace/__main__.py, data/areas/areas.geojson, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.trace status --edition 1894` prints 0 untraced candidates, and traced = named + no-name\n• every named lot in data/transcription/1894/ has its crop file\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/transcription/1894/"
+        ],
+        "new_files": [
+          "data/transcription/1894/"
+        ]
+      }
+    },
+    {
+      "key": "ck1894",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Check every traced name and lot line in area-1 for 1894 against the atlas image",
+      "priority": 1,
+      "description": "Check every name and lot line traced for area-1 in the 1894 edition against the atlas image (spec 'How a name gets onto the map' step 4; acceptance 11; DECIDED: a different agent checks). You must not be the agent that traced or read them; the tool refuses if you are.\n\n• For each lot: open its tracing page and its crop (.venv/bin/python -m landmap.trace page <lot>); record the name verdict and the line verdict with check, with a note for every fail.\n• For each fail, create a bead discovered-from this one to re-trace or re-read that lot, by an agent other than you and the original tracer and reader; bd dep add this bead on it, note why, and stop. The next agent on this bead checks the new reading.\n• A name you cannot read on the PNG is never guessed: write [?] for each letter you cannot read (docs/DATA.md 'Names as spelled'); when the whole name cannot be read, file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's master TIF past the reCAPTCHA (c2l).\n• These verdicts are the stored cases PROJECT.md check 3 later compares against; the tool keeps every one.\n• When every area-1 lot passes, run area-done 1894 area-1; only then does the 1894 era show area-1's owners. If bead 'gapbuild' (make build ends with landmap.gaps check) has landed, run make build on the real store and .venv/bin/python -m landmap.gaps sync after your change, and commit data/gaps/gaps.jsonl with it (spec 'Kept in step with the fog').\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/trace/__main__.py, data/transcription/1894/\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.trace status --edition 1894` prints 0 unchecked and 0 failed\n• data/checks/1894.json lists area-1 in areas_done\n• a bead note names the checker, which differs from every tracer and reader named in the checked lots\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/checks/1894.json"
+        ],
+        "new_files": [
+          "data/checks/1894.json"
+        ]
+      },
+      "notes": "LEAD (copied from 9vc and mx1 by kdh): atlas sheets are lossless IIIF PNGs, not master TIFs (John's choice, c2l). If a name cannot be read on the PNG, do not guess: file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's TIF past the reCAPTCHA."
+    },
+    {
+      "key": "pa1903",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Place the 1903 atlas sheets that cover area-1",
+      "priority": 1,
+      "description": "Place on the map every map sheet of the 1903 edition whose ground covers any part of area-1 in data/areas/areas.geojson, so the 1903 area-1 tracing can start (spec 'How a name gets onto the map' step 1; acceptance 5). This is on the critical path for John's test. The edition's other sheets are placed by separate beads after this one, off the critical path.\n\n• Find the covering sheets from the edition's index sheet in data/atlas/editions.json (kind index) or the sheet titles, and confirm on each sheet that it draws area-1's block (FY2027 map block 167, between Brattle St, Hilliard St, Mt Auburn St and Hawthorn St). Area-1 may straddle two sheets.\n• For each covering sheet: pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes data/sheets/1903/<sheet id>.json with control points, transform, residual in meters and footprint. A sheet with a residual over 15 m: add points, or note why (a street moved or vanished). A published georeferencing of a sheet (the Leventhal Map Center's, or for 1854 the Harvard copy) may show where to look, but every control point is matched to the city's street data, never copied.\n• Check that the union of the placed sheets' footprints covers the area-1 polygon. If no sheet of the edition covers part of it, write a LEAD: note naming the uncovered part and finish the rest.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json, data/areas/areas.geojson\nTree: worktree",
+      "acceptance_criteria": "• a bead note names each sheet placed for area-1 and its residual in meters\n• each sheet named has data/sheets/1903/<sheet id>.json with at least 4 control points and residual_m\n• a bead note quotes a check showing the union of those sheets' footprints covers the area-1 polygon (or a LEAD: note names the part no 1903 sheet covers)\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1903/"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "pr1903a",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Place the 1903 atlas's other map sheets, 1st to 18th",
+      "priority": 2,
+      "description": "Place on the map the 1903 edition's map sheets in positions 1 to 18 of its map sheets (kind map) in data/atlas/editions.json order, skipping any already placed (the area-1 sheets) (spec 'How a name gets onto the map' step 1: every sheet is placed whether or not its names are read; acceptance 5). Off the critical path: these sheets feed only 'not yet transcribed'.\n\n• For each sheet: pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes data/sheets/1903/<sheet id>.json with control points, transform, residual in meters and footprint. A sheet with a residual over 15 m: add points, or note why (a street moved or vanished). A published georeferencing of a sheet (the Leventhal Map Center's, or for 1854 the Harvard copy) may show where to look, but every control point is matched to the city's street data, never copied.\n• If the range is empty (the edition has fewer map sheets), close with 'no commit' and say so.\n• Work sheet by sheet. If the context runs low, note the next sheet id as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "• every map sheet in positions 1 to 18 of the 1903 edition in data/atlas/editions.json has data/sheets/1903/<sheet id>.json with at least 4 control points and residual_m, and `.venv/bin/python -m landmap.georef status --edition 1903` counts it as placed\n• a bead note lists each sheet's residual in meters\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1903/"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "pr1903b",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Place the 1903 atlas's other map sheets, 19th to last",
+      "priority": 2,
+      "description": "Place on the map the 1903 edition's map sheets in positions 19 to the last of its map sheets (kind map) in data/atlas/editions.json order, skipping any already placed (the area-1 sheets) (spec 'How a name gets onto the map' step 1: every sheet is placed whether or not its names are read; acceptance 5). Off the critical path: these sheets feed only 'not yet transcribed'.\n\n• For each sheet: pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes data/sheets/1903/<sheet id>.json with control points, transform, residual in meters and footprint. A sheet with a residual over 15 m: add points, or note why (a street moved or vanished). A published georeferencing of a sheet (the Leventhal Map Center's, or for 1854 the Harvard copy) may show where to look, but every control point is matched to the city's street data, never copied.\n• If the range is empty (the edition has fewer map sheets), close with 'no commit' and say so.\n• Work sheet by sheet. If the context runs low, note the next sheet id as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "• every map sheet in positions 19 to the last of the 1903 edition in data/atlas/editions.json has data/sheets/1903/<sheet id>.json with at least 4 control points and residual_m, and `.venv/bin/python -m landmap.georef status --edition 1903` counts it as placed\n• a bead note lists each sheet's residual in meters\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1903/"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "tr1903",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Trace and read area-1's owners in the 1903 atlas",
+      "priority": 1,
+      "description": "Trace lot lines and read past owners inside area-1 (data/areas/areas.geojson) on the placed 1903 sheets (spec 'How a name gets onto the map' steps 2 and 3; slice 1; acceptance 6).\n\n• Find the placed sheets covering area-1 (data/sheets/1903/); run .venv/bin/python -m landmap.trace extract 1903 --area area-1; open each candidate's tracing page; keep, correct or delete it; trace by hand any lot the extraction did not close. Trace only lines the sheet draws; never copy today's parcel lines (spec DECIDED).\n• Read the name written on each lot exactly as spelled: no expanding abbreviations, no guessing. A lot with no name on the sheet is marked no-name and stays fog with a note naming the sheet. A name the sheet writes with no drawn boundary around it is saved as a name point.\n• A name you cannot read on the PNG is never guessed: write [?] for each letter you cannot read (docs/DATA.md 'Names as spelled'); when the whole name cannot be read, file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's master TIF past the reCAPTCHA (c2l).\n• Do not check your own work: a different agent checks every name and line in bead ck1903.\n• If the context runs low, note the next lot as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/trace/__main__.py, data/areas/areas.geojson, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.trace status --edition 1903` prints 0 untraced candidates, and traced = named + no-name\n• every named lot in data/transcription/1903/ has its crop file\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/transcription/1903/"
+        ],
+        "new_files": [
+          "data/transcription/1903/"
+        ]
+      }
+    },
+    {
+      "key": "ck1903",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Check every traced name and lot line in area-1 for 1903 against the atlas image",
+      "priority": 1,
+      "description": "Check every name and lot line traced for area-1 in the 1903 edition against the atlas image (spec 'How a name gets onto the map' step 4; acceptance 11; DECIDED: a different agent checks). You must not be the agent that traced or read them; the tool refuses if you are.\n\n• For each lot: open its tracing page and its crop (.venv/bin/python -m landmap.trace page <lot>); record the name verdict and the line verdict with check, with a note for every fail.\n• For each fail, create a bead discovered-from this one to re-trace or re-read that lot, by an agent other than you and the original tracer and reader; bd dep add this bead on it, note why, and stop. The next agent on this bead checks the new reading.\n• A name you cannot read on the PNG is never guessed: write [?] for each letter you cannot read (docs/DATA.md 'Names as spelled'); when the whole name cannot be read, file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's master TIF past the reCAPTCHA (c2l).\n• These verdicts are the stored cases PROJECT.md check 3 later compares against; the tool keeps every one.\n• When every area-1 lot passes, run area-done 1903 area-1; only then does the 1903 era show area-1's owners. If bead 'gapbuild' (make build ends with landmap.gaps check) has landed, run make build on the real store and .venv/bin/python -m landmap.gaps sync after your change, and commit data/gaps/gaps.jsonl with it (spec 'Kept in step with the fog').\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/trace/__main__.py, data/transcription/1903/\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.trace status --edition 1903` prints 0 unchecked and 0 failed\n• data/checks/1903.json lists area-1 in areas_done\n• a bead note names the checker, which differs from every tracer and reader named in the checked lots\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/checks/1903.json"
+        ],
+        "new_files": [
+          "data/checks/1903.json"
+        ]
+      },
+      "notes": "LEAD (copied from 9vc and mx1 by kdh): atlas sheets are lossless IIIF PNGs, not master TIFs (John's choice, c2l). If a name cannot be read on the PNG, do not guess: file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's TIF past the reCAPTCHA."
+    },
+    {
+      "key": "pa1916",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Place the 1916 atlas sheets that cover area-1",
+      "priority": 1,
+      "description": "Place on the map every map sheet of the 1916 edition whose ground covers any part of area-1 in data/areas/areas.geojson, so the 1916 area-1 tracing can start (spec 'How a name gets onto the map' step 1; acceptance 5). This is on the critical path for John's test. The edition's other sheets are placed by separate beads after this one, off the critical path.\n\n• Find the covering sheets from the edition's index sheet in data/atlas/editions.json (kind index) or the sheet titles, and confirm on each sheet that it draws area-1's block (FY2027 map block 167, between Brattle St, Hilliard St, Mt Auburn St and Hawthorn St). Area-1 may straddle two sheets.\n• For each covering sheet: pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes data/sheets/1916/<sheet id>.json with control points, transform, residual in meters and footprint. A sheet with a residual over 15 m: add points, or note why (a street moved or vanished). A published georeferencing of a sheet (the Leventhal Map Center's, or for 1854 the Harvard copy) may show where to look, but every control point is matched to the city's street data, never copied.\n• Check that the union of the placed sheets' footprints covers the area-1 polygon. If no sheet of the edition covers part of it, write a LEAD: note naming the uncovered part and finish the rest.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json, data/areas/areas.geojson\nTree: worktree",
+      "acceptance_criteria": "• a bead note names each sheet placed for area-1 and its residual in meters\n• each sheet named has data/sheets/1916/<sheet id>.json with at least 4 control points and residual_m\n• a bead note quotes a check showing the union of those sheets' footprints covers the area-1 polygon (or a LEAD: note names the part no 1916 sheet covers)\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1916/"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "pr1916a",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Place the 1916 atlas's other map sheets, 1st to 18th",
+      "priority": 2,
+      "description": "Place on the map the 1916 edition's map sheets in positions 1 to 18 of its map sheets (kind map) in data/atlas/editions.json order, skipping any already placed (the area-1 sheets) (spec 'How a name gets onto the map' step 1: every sheet is placed whether or not its names are read; acceptance 5). Off the critical path: these sheets feed only 'not yet transcribed'.\n\n• For each sheet: pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes data/sheets/1916/<sheet id>.json with control points, transform, residual in meters and footprint. A sheet with a residual over 15 m: add points, or note why (a street moved or vanished). A published georeferencing of a sheet (the Leventhal Map Center's, or for 1854 the Harvard copy) may show where to look, but every control point is matched to the city's street data, never copied.\n• If the range is empty (the edition has fewer map sheets), close with 'no commit' and say so.\n• Work sheet by sheet. If the context runs low, note the next sheet id as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "• every map sheet in positions 1 to 18 of the 1916 edition in data/atlas/editions.json has data/sheets/1916/<sheet id>.json with at least 4 control points and residual_m, and `.venv/bin/python -m landmap.georef status --edition 1916` counts it as placed\n• a bead note lists each sheet's residual in meters\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1916/"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "pr1916b",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Place the 1916 atlas's other map sheets, 19th to last",
+      "priority": 2,
+      "description": "Place on the map the 1916 edition's map sheets in positions 19 to the last of its map sheets (kind map) in data/atlas/editions.json order, skipping any already placed (the area-1 sheets) (spec 'How a name gets onto the map' step 1: every sheet is placed whether or not its names are read; acceptance 5). Off the critical path: these sheets feed only 'not yet transcribed'.\n\n• For each sheet: pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes data/sheets/1916/<sheet id>.json with control points, transform, residual in meters and footprint. A sheet with a residual over 15 m: add points, or note why (a street moved or vanished). A published georeferencing of a sheet (the Leventhal Map Center's, or for 1854 the Harvard copy) may show where to look, but every control point is matched to the city's street data, never copied.\n• If the range is empty (the edition has fewer map sheets), close with 'no commit' and say so.\n• Work sheet by sheet. If the context runs low, note the next sheet id as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "• every map sheet in positions 19 to the last of the 1916 edition in data/atlas/editions.json has data/sheets/1916/<sheet id>.json with at least 4 control points and residual_m, and `.venv/bin/python -m landmap.georef status --edition 1916` counts it as placed\n• a bead note lists each sheet's residual in meters\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1916/"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "tr1916",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Trace and read area-1's owners in the 1916 atlas",
+      "priority": 1,
+      "description": "Trace lot lines and read past owners inside area-1 (data/areas/areas.geojson) on the placed 1916 sheets (spec 'How a name gets onto the map' steps 2 and 3; slice 1; acceptance 6).\n\n• Find the placed sheets covering area-1 (data/sheets/1916/); run .venv/bin/python -m landmap.trace extract 1916 --area area-1; open each candidate's tracing page; keep, correct or delete it; trace by hand any lot the extraction did not close. Trace only lines the sheet draws; never copy today's parcel lines (spec DECIDED).\n• Read the name written on each lot exactly as spelled: no expanding abbreviations, no guessing. A lot with no name on the sheet is marked no-name and stays fog with a note naming the sheet. A name the sheet writes with no drawn boundary around it is saved as a name point.\n• A name you cannot read on the PNG is never guessed: write [?] for each letter you cannot read (docs/DATA.md 'Names as spelled'); when the whole name cannot be read, file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's master TIF past the reCAPTCHA (c2l).\n• Do not check your own work: a different agent checks every name and line in bead ck1916.\n• If the context runs low, note the next lot as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/trace/__main__.py, data/areas/areas.geojson, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.trace status --edition 1916` prints 0 untraced candidates, and traced = named + no-name\n• every named lot in data/transcription/1916/ has its crop file\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/transcription/1916/"
+        ],
+        "new_files": [
+          "data/transcription/1916/"
+        ]
+      }
+    },
+    {
+      "key": "ck1916",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Check every traced name and lot line in area-1 for 1916 against the atlas image",
+      "priority": 1,
+      "description": "Check every name and lot line traced for area-1 in the 1916 edition against the atlas image (spec 'How a name gets onto the map' step 4; acceptance 11; DECIDED: a different agent checks). You must not be the agent that traced or read them; the tool refuses if you are.\n\n• For each lot: open its tracing page and its crop (.venv/bin/python -m landmap.trace page <lot>); record the name verdict and the line verdict with check, with a note for every fail.\n• For each fail, create a bead discovered-from this one to re-trace or re-read that lot, by an agent other than you and the original tracer and reader; bd dep add this bead on it, note why, and stop. The next agent on this bead checks the new reading.\n• A name you cannot read on the PNG is never guessed: write [?] for each letter you cannot read (docs/DATA.md 'Names as spelled'); when the whole name cannot be read, file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's master TIF past the reCAPTCHA (c2l).\n• These verdicts are the stored cases PROJECT.md check 3 later compares against; the tool keeps every one.\n• When every area-1 lot passes, run area-done 1916 area-1; only then does the 1916 era show area-1's owners. If bead 'gapbuild' (make build ends with landmap.gaps check) has landed, run make build on the real store and .venv/bin/python -m landmap.gaps sync after your change, and commit data/gaps/gaps.jsonl with it (spec 'Kept in step with the fog').\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/trace/__main__.py, data/transcription/1916/\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.trace status --edition 1916` prints 0 unchecked and 0 failed\n• data/checks/1916.json lists area-1 in areas_done\n• a bead note names the checker, which differs from every tracer and reader named in the checked lots\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/checks/1916.json"
+        ],
+        "new_files": [
+          "data/checks/1916.json"
+        ]
+      },
+      "notes": "LEAD (copied from 9vc and mx1 by kdh): atlas sheets are lossless IIIF PNGs, not master TIFs (John's choice, c2l). If a name cannot be read on the PNG, do not guess: file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's TIF past the reCAPTCHA."
+    },
+    {
+      "key": "pa1930",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Place the 1930 atlas sheets that cover area-1",
+      "priority": 1,
+      "description": "Place on the map every map sheet of the 1930 edition whose ground covers any part of area-1 in data/areas/areas.geojson, so the 1930 area-1 tracing can start (spec 'How a name gets onto the map' step 1; acceptance 5). This is on the critical path for John's test. The edition's other sheets are placed by separate beads after this one, off the critical path.\n\n• Find the covering sheets from the edition's index sheet in data/atlas/editions.json (kind index) or the sheet titles, and confirm on each sheet that it draws area-1's block (FY2027 map block 167, between Brattle St, Hilliard St, Mt Auburn St and Hawthorn St). Area-1 may straddle two sheets.\n• For each covering sheet: pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes data/sheets/1930/<sheet id>.json with control points, transform, residual in meters and footprint. A sheet with a residual over 15 m: add points, or note why (a street moved or vanished). A published georeferencing of a sheet (the Leventhal Map Center's, or for 1854 the Harvard copy) may show where to look, but every control point is matched to the city's street data, never copied.\n• Check that the union of the placed sheets' footprints covers the area-1 polygon. If no sheet of the edition covers part of it, write a LEAD: note naming the uncovered part and finish the rest.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json, data/areas/areas.geojson\nTree: worktree",
+      "acceptance_criteria": "• a bead note names each sheet placed for area-1 and its residual in meters\n• each sheet named has data/sheets/1930/<sheet id>.json with at least 4 control points and residual_m\n• a bead note quotes a check showing the union of those sheets' footprints covers the area-1 polygon (or a LEAD: note names the part no 1930 sheet covers)\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1930/"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "pr1930a",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Place the 1930 atlas's other map sheets, 1st to 18th",
+      "priority": 2,
+      "description": "Place on the map the 1930 edition's map sheets in positions 1 to 18 of its map sheets (kind map) in data/atlas/editions.json order, skipping any already placed (the area-1 sheets) (spec 'How a name gets onto the map' step 1: every sheet is placed whether or not its names are read; acceptance 5). Off the critical path: these sheets feed only 'not yet transcribed'.\n\n• For each sheet: pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes data/sheets/1930/<sheet id>.json with control points, transform, residual in meters and footprint. A sheet with a residual over 15 m: add points, or note why (a street moved or vanished). A published georeferencing of a sheet (the Leventhal Map Center's, or for 1854 the Harvard copy) may show where to look, but every control point is matched to the city's street data, never copied.\n• If the range is empty (the edition has fewer map sheets), close with 'no commit' and say so.\n• Work sheet by sheet. If the context runs low, note the next sheet id as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "• every map sheet in positions 1 to 18 of the 1930 edition in data/atlas/editions.json has data/sheets/1930/<sheet id>.json with at least 4 control points and residual_m, and `.venv/bin/python -m landmap.georef status --edition 1930` counts it as placed\n• a bead note lists each sheet's residual in meters\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1930/"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "pr1930b",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Place the 1930 atlas's other map sheets, 19th to last",
+      "priority": 2,
+      "description": "Place on the map the 1930 edition's map sheets in positions 19 to the last of its map sheets (kind map) in data/atlas/editions.json order, skipping any already placed (the area-1 sheets) (spec 'How a name gets onto the map' step 1: every sheet is placed whether or not its names are read; acceptance 5). Off the critical path: these sheets feed only 'not yet transcribed'.\n\n• For each sheet: pick at least 6 control points spread over the sheet (never fewer than 4, and note why when fewer than 6), at street intersections that still exist in the city's street data; mark the neatline; fit; this writes data/sheets/1930/<sheet id>.json with control points, transform, residual in meters and footprint. A sheet with a residual over 15 m: add points, or note why (a street moved or vanished). A published georeferencing of a sheet (the Leventhal Map Center's, or for 1854 the Harvard copy) may show where to look, but every control point is matched to the city's street data, never copied.\n• If the range is empty (the edition has fewer map sheets), close with 'no commit' and say so.\n• Work sheet by sheet. If the context runs low, note the next sheet id as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/georef/__main__.py, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "• every map sheet in positions 19 to the last of the 1930 edition in data/atlas/editions.json has data/sheets/1930/<sheet id>.json with at least 4 control points and residual_m, and `.venv/bin/python -m landmap.georef status --edition 1930` counts it as placed\n• a bead note lists each sheet's residual in meters\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/1930/"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "tr1930",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Trace and read area-1's owners in the 1930 atlas",
+      "priority": 1,
+      "description": "Trace lot lines and read past owners inside area-1 (data/areas/areas.geojson) on the placed 1930 sheets (spec 'How a name gets onto the map' steps 2 and 3; slice 1; acceptance 6).\n\n• Find the placed sheets covering area-1 (data/sheets/1930/); run .venv/bin/python -m landmap.trace extract 1930 --area area-1; open each candidate's tracing page; keep, correct or delete it; trace by hand any lot the extraction did not close. Trace only lines the sheet draws; never copy today's parcel lines (spec DECIDED).\n• Read the name written on each lot exactly as spelled: no expanding abbreviations, no guessing. A lot with no name on the sheet is marked no-name and stays fog with a note naming the sheet. A name the sheet writes with no drawn boundary around it is saved as a name point.\n• A name you cannot read on the PNG is never guessed: write [?] for each letter you cannot read (docs/DATA.md 'Names as spelled'); when the whole name cannot be read, file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's master TIF past the reCAPTCHA (c2l).\n• Do not check your own work: a different agent checks every name and line in bead ck1930.\n• If the context runs low, note the next lot as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/trace/__main__.py, data/areas/areas.geojson, data/atlas/editions.json\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.trace status --edition 1930` prints 0 untraced candidates, and traced = named + no-name\n• every named lot in data/transcription/1930/ has its crop file\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/transcription/1930/"
+        ],
+        "new_files": [
+          "data/transcription/1930/"
+        ]
+      }
+    },
+    {
+      "key": "ck1930",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Check every traced name and lot line in area-1 for 1930 against the atlas image",
+      "priority": 1,
+      "description": "Check every name and lot line traced for area-1 in the 1930 edition against the atlas image (spec 'How a name gets onto the map' step 4; acceptance 11; DECIDED: a different agent checks). You must not be the agent that traced or read them; the tool refuses if you are.\n\n• For each lot: open its tracing page and its crop (.venv/bin/python -m landmap.trace page <lot>); record the name verdict and the line verdict with check, with a note for every fail.\n• For each fail, create a bead discovered-from this one to re-trace or re-read that lot, by an agent other than you and the original tracer and reader; bd dep add this bead on it, note why, and stop. The next agent on this bead checks the new reading.\n• A name you cannot read on the PNG is never guessed: write [?] for each letter you cannot read (docs/DATA.md 'Names as spelled'); when the whole name cannot be read, file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's master TIF past the reCAPTCHA (c2l).\n• These verdicts are the stored cases PROJECT.md check 3 later compares against; the tool keeps every one.\n• When every area-1 lot passes, run area-done 1930 area-1; only then does the 1930 era show area-1's owners. If bead 'gapbuild' (make build ends with landmap.gaps check) has landed, run make build on the real store and .venv/bin/python -m landmap.gaps sync after your change, and commit data/gaps/gaps.jsonl with it (spec 'Kept in step with the fog').\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/trace/__main__.py, data/transcription/1930/\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.trace status --edition 1930` prints 0 unchecked and 0 failed\n• data/checks/1930.json lists area-1 in areas_done\n• a bead note names the checker, which differs from every tracer and reader named in the checked lots\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/checks/1930.json"
+        ],
+        "new_files": [
+          "data/checks/1930.json"
+        ]
+      },
+      "notes": "LEAD (copied from 9vc and mx1 by kdh): atlas sheets are lossless IIIF PNGs, not master TIFs (John's choice, c2l). If a name cannot be read on the PNG, do not guess: file a bead labelled needs-lead naming the sheet and crop, so John can fetch that sheet's TIF past the reCAPTCHA."
+    },
+    {
+      "key": "cityh",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Harvest the 2014 and 2020 city data and today's neighborhoods once",
+      "priority": 1,
+      "description": "Save once, through landmap.store (curl, at most one request every 5 seconds), the four copies the 2014 and 2020 eras need and the city's neighborhood boundaries (spec sources table, 'Eras', 'The gap log' Neighborhoods; docs/DATA.md 'Past city eras', 'Neighborhoods'; acceptance 26 and 29).\n\n• city-property-fy2015 (Cambridge Property Database FY2015, https://data.cambridgema.gov/d/crnm-mw9n, the portal's CSV export), city-parcels-fy2015 (ASSESSING_ParcelsFY2015, City GIS), city-property-fy2021 (https://data.cambridgema.gov/d/k3sc-zkk7) and city-parcels-fy2021 (ASSESSING_ParcelsFY2021); and city-neighborhoods (Boundary/CDD_Neighborhoods/BOUNDARY_CDDNeighborhoods.geojson in github.com/cambridgegis/cambridgegis_data). Rows go to data/manifest/city.jsonl.\n• Write data/city/eras.json for 2014 and 2020 exactly as docs/DATA.md 'Past city eras' gives it, each header spelled as its saved copy spells it, with condo_building_classes and a note with counts. If a copy lacks a column a rule needs (no unit column, so no unit owners), create a bead discovered-from this one to settle that era's rule; the build never fills a value in.\n• Record in docs/DATA.md what it asks the saving bead to record: each copy's counts and coordinate system, and the neighborhoods' name field as the copy spells it, its feature count and coordinate system.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/store.py, landmap/harvest/city.py, data/manifest/city.jsonl\nTree: worktree",
+      "acceptance_criteria": "• data/manifest/city.jsonl has a row for each of city-property-fy2015, city-parcels-fy2015, city-property-fy2021, city-parcels-fy2021 and city-neighborhoods\n• `.venv/bin/python -m landmap.store verify` prints 0 mismatches\n• data/city/eras.json lists eras 2014 and 2020 with every header key filled from its saved copy, or null with the reason in note\n• docs/DATA.md names the neighborhoods' name field and gives each new copy's counts\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/manifest/city.jsonl",
+          "data/city/eras.json",
+          "docs/DATA.md",
+          "landmap/harvest/city.py"
+        ],
+        "new_files": [
+          "data/city/eras.json"
+        ]
+      }
+    },
+    {
+      "key": "eralist",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Era list from every source: atlas, deed and city eras with kind, as_of and fiscal year",
+      "priority": 1,
+      "description": "Make build/eras.json list every era from 1854 to today (spec 'Eras'; docs/DATA.md 'Deed eras' and Built files 'eras.json'; acceptance 4): the atlas editions (data/atlas/editions.json), the deed eras (data/deeds/eras.json, which this bead writes), the past city eras (data/city/eras.json, when present) and today, in year order, each with kind (atlas, deed or city), label, dataset, title, as_of and fiscal_year. No year is written in code; an absent file adds no eras.\n\n• landmap/build/eras.py writes the list; it does not build the deed or city eras' lots (beads deedb and cityb do).\n• data/deeds/eras.json: 1940, 1950, 1960, 1970, 1980, 1990 and 2000, each as_of 1 January, as DATA.md gives it.\n• Fixture: tests/fixtures/data/deeds/eras.json (two deed eras) and tests/fixtures/data/city/eras.json (2014 and 2020; bead cityb adds their fixture copies).\n• tests/test_era_list.py.\nRead: infinite-source/specs/1-cambridge-ownership-map.md 'Eras', docs/DATA.md, landmap/build/eras.py, landmap/build/today.py\nTree: worktree",
+      "acceptance_criteria": "• make test exits 0 and includes tests/test_era_list.py\n• that test shows the fixture's build/eras.json listing 1854, 1873, the fixture's deed eras, 2014, 2020 and today in year order, each with kind atlas, deed or city as DATA.md gives it\n• data/deeds/eras.json lists 1940, 1950, 1960, 1970, 1980, 1990 and 2000\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "landmap/build/eras.py",
+          "data/deeds/eras.json",
+          "tests/fixtures/data/deeds/eras.json",
+          "tests/fixtures/data/city/eras.json",
+          "tests/test_era_list.py"
+        ],
+        "new_files": [
+          "data/deeds/eras.json",
+          "tests/fixtures/data/deeds/eras.json",
+          "tests/fixtures/data/city/eras.json",
+          "tests/test_era_list.py"
+        ]
+      }
+    },
+    {
+      "key": "cityb",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Build the 2014 and 2020 eras from the city's FY2015 and FY2021 data",
+      "priority": 1,
+      "description": "landmap/build/city_eras.py builds each era in data/city/eras.json the way landmap/build/today.py builds today (spec 'Eras', 'Condominiums'; docs/DATA.md 'Past city eras', Built files, 'Build interface'; acceptance 26): lot lines from that year's parcels; each parcel's owner from that year's property database by the lot id header; the condominium shade and every unit owner by condo_building_classes; fog with a note (reason from data/gaps/reasons.json and a result sentence) for a parcel with no owner row. Keep only the fields its property keys name: no owner address, value, sale price, sale date or book and page. Share code with today.py by factoring it, without changing today's output (tests/test_today.py still passes).\n\n• Fixture: cuts of the FY2015 and FY2021 copies over the fixture block in tests/fixtures/store/city/ (about 20 parcels each, a condominium if that year marks any, a parcel with no owner row), their rows in tests/fixtures/data/manifest/city.jsonl, and the fixture's data/city/eras.json entries filled in.\n• tests/test_city_eras.py.\n• `.venv/bin/python -m landmap.build.city_eras --report` prints, per era, parcels, owners, condominiums, units and fog.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/build/today.py, landmap/build/sources.py, data/city/eras.json, tests/test_today.py\nTree: worktree",
+      "acceptance_criteria": "• make test exits 0 and includes tests/test_city_eras.py, which shows every fixture parcel in 2014 and 2020 with an owner (source naming dataset, fiscal year and fetch date), the condominium shade with its unit owners, or fog with a note, and no owner address, value, sale or book and page field in the built files\n• on the real store the report prints for 2014 and for 2020 a parcel count equal to owners + condominiums + fog (quoted in a bead note)\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "landmap/build/city_eras.py",
+          "landmap/build/today.py",
+          "tests/test_city_eras.py",
+          "tests/fixtures/store/city/",
+          "tests/fixtures/data/manifest/city.jsonl",
+          "tests/fixtures/data/city/eras.json"
+        ],
+        "new_files": [
+          "landmap/build/city_eras.py",
+          "tests/test_city_eras.py"
+        ]
+      }
+    },
+    {
+      "key": "gaptool",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Gap log tool: landmap.gaps add, close, list and check; reasons.json, where.json and the seven starting rows",
+      "priority": 1,
+      "description": "Build landmap.gaps (spec 'The gap log'; docs/DATA.md 'Gap log'; acceptance 29), all but sync (bead gapsync).\n\n• data/gaps/reasons.json with the eight codes the spec names, one sentence each; if another bead created it first, keep its codes and add the missing ones.\n• data/gaps/where.json: for each reason, the places a record might still be, with links, from the spec's sources table and its 'Checked and not used' list.\n• landmap/gaps/__main__.py: add, close, list and check as DATA.md 'Commands' gives them; check takes the build folder as an option (default build/).\n• The seven wider rows the spec lists under 'The gap log', each written with add into data/gaps/gaps.jsonl.\n• tests/test_gaps.py on tests/fixtures/gaps/ (a fog lot, a fog ground, a closed row and a lot that shows an owner): check passes on it and fails on each broken case DATA.md lists; add refuses lot and ground rows and an id already used; close refuses lot and ground rows; list groups by era then today's neighborhood, with --era, --neighborhood, --closed and --json, and runs with no build and no store. tests/test_gaps_history.py reads the git history of data/gaps/gaps.jsonl and fails if a gap id from an earlier commit is gone or a row's history was changed rather than added to.\nRead: infinite-source/specs/1-cambridge-ownership-map.md 'The gap log', docs/DATA.md 'Ids', 'Gap log' and 'eras/<era>/notes.json', Makefile\nTree: worktree",
+      "acceptance_criteria": "• make test exits 0 and includes tests/test_gaps.py and tests/test_gaps_history.py\n• data/gaps/gaps.jsonl holds the seven rows the spec lists, each open\n• `.venv/bin/python -m landmap.gaps list`, run with no build/ folder and no source store, exits 0 and prints the seven rows (quoted in a bead note)\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "landmap/gaps/__init__.py",
+          "landmap/gaps/__main__.py",
+          "data/gaps/gaps.jsonl",
+          "data/gaps/reasons.json",
+          "data/gaps/where.json",
+          "tests/test_gaps.py",
+          "tests/test_gaps_history.py",
+          "tests/fixtures/gaps/"
+        ],
+        "new_files": [
+          "landmap/gaps/__init__.py",
+          "landmap/gaps/__main__.py",
+          "data/gaps/gaps.jsonl",
+          "data/gaps/reasons.json",
+          "data/gaps/where.json",
+          "tests/test_gaps.py",
+          "tests/test_gaps_history.py",
+          "tests/fixtures/gaps/"
+        ]
+      }
+    },
+    {
+      "key": "gapsync",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "landmap.gaps sync: open and close lot and ground rows from the built eras, with today's lots and neighborhoods",
+      "priority": 2,
+      "description": "Add sync to landmap.gaps as docs/DATA.md 'Commands' gives it (spec 'Kept in step with the fog'; acceptance 29): open a row for each fog lot or fog ground with no open row, from its note, data/gaps/where.json and the saved city-neighborhoods copy (name field as DATA.md records it); refresh each open lot and ground row's geometry, today_lots, addresses, neighborhoods and searched; close each that is no longer fog with owner_shown, sheet_placed, deed_found or lot_retraced and its sources; never touch a wider row.\n\n• Fixture: a small neighborhoods copy in tests/fixtures/store/city/ with its row in tests/fixtures/data/manifest/city.jsonl, and build fixtures for five cases: a new fog lot (opens), a fog lot now showing an owner (closes owner_shown), fog ground now under a placed sheet (closes sheet_placed), a lot no longer drawn (closes lot_retraced) and a closed row whose fog returns (a new open event).\n• tests/test_gaps_sync.py.\nRead: infinite-source/specs/1-cambridge-ownership-map.md 'The gap log', docs/DATA.md 'Gap log', landmap/gaps/__main__.py, tests/test_gaps.py\nTree: worktree",
+      "acceptance_criteria": "• make test exits 0 and includes tests/test_gaps_sync.py with each of the five cases\n• after sync on the fixture, `.venv/bin/python -m landmap.gaps check` exits 0 (shown by the test)\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "landmap/gaps/__main__.py",
+          "landmap/gaps/sync.py",
+          "tests/test_gaps_sync.py",
+          "tests/fixtures/gaps/",
+          "tests/fixtures/store/city/",
+          "tests/fixtures/data/manifest/city.jsonl"
+        ],
+        "new_files": [
+          "landmap/gaps/sync.py",
+          "tests/test_gaps_sync.py"
+        ]
+      }
+    },
+    {
+      "key": "gapsheets",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Gap log: a sheet_missing row for each atlas plate no catalog serves",
+      "priority": 2,
+      "description": "For each edition in data/atlas/editions.json, compare the plates its plate numbers or index sheet show with the sheets the catalogs serve (spec 'The gap log', Wider gaps: 'A harvest bead adds a sheet_missing row'; acceptance 29). For each plate no catalog serves, write a sheet_missing row with .venv/bin/python -m landmap.gaps add: scope source, era the edition, searched listing each catalog searched with its result, might_exist from data/gaps/where.json. The catalog pages are already saved (data/manifest/atlas-catalog.jsonl); fetch nothing twice.\nRead: infinite-source/specs/1-cambridge-ownership-map.md 'The gap log', docs/DATA.md 'Gap log', data/atlas/editions.json, data/manifest/atlas-catalog.jsonl\nTree: worktree",
+      "acceptance_criteria": "• a bead note lists, per edition, the plates shown and the plates served\n• each plate shown and not served has an open sheet_missing row that `.venv/bin/python -m landmap.gaps list --era <year>` prints (or the note says none is missing)\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/gaps/gaps.jsonl"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "gapbuild",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "make build ends with landmap.gaps check; the first sync of the real eras",
+      "priority": 2,
+      "description": "Make the build fail when the gap log and the fog disagree (spec 'Kept in step with the fog'; docs/DATA.md 'Build interface'; acceptance 29): the Makefile's build target runs .venv/bin/python -m landmap.gaps check after landmap.build. Then run make build on the real store and .venv/bin/python -m landmap.gaps sync, and commit data/gaps/gaps.jsonl.\nRead: infinite-source/specs/1-cambridge-ownership-map.md 'The gap log', docs/DATA.md 'Gap log', Makefile, landmap/gaps/__main__.py\nTree: worktree",
+      "acceptance_criteria": "• the Makefile's build target ends with the gaps check\n• after the sync, make build on the real store exits 0 (its output quoted in a bead note, with the number of rows sync opened)\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "Makefile",
+          "data/gaps/gaps.jsonl"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "deedtool",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Chain of title tool: start, read, link, end, line, check-deed, check-chain, status and validate",
+      "priority": 1,
+      "description": "Build the tool agents use to walk, read and check chains of title, as landmap.trace does for atlas names (spec 'Owners after 1930: the chain of title' steps 1 to 5 and 9; docs/DATA.md 'Source store' registry paths, 'Manifest', 'Deeds', 'Chains of title', 'Deed and chain checks'; acceptance 24, 25, 28).\n\n• landmap/store.py add: take --deed, --image-page and --query for registry copies, saved at the registry store paths DATA.md gives, rows in data/manifest/registry-<today's lot id>.jsonl; a registry page is looked up by deed and image page, a search by query, before any fetch.\n• landmap/deeds/__main__.py: start <lot> (data/chains/<lot>.json from the newest property database's PIDs and BookPage as written); view <deed id> [--page n] [--box x0 y0 x1 y1] (a page PNG with a pixel grid in the agent's scratch folder); read <deed id> with each field and a --crop per field (writes data/deeds/<deed id>.json, cuts crops into data/deeds/crops/, raises reading, reader from BEADS_ACTOR); link <lot> <deed id> --found-by ... --from ... --searched ...; end <lot> --reason ... --note ...; line <lot> --2014 <lot> | --1930 <lot> | --plan <deed id> <plan lot>; check-deed <deed id> with a verdict per field, refusing the deed's reader; check-chain <lot>, refusing the walker and whoever set the lines; status [--area <id>] per lot: links, end reason, deeds read, counted, failed and unchecked, chain verdicts; validate (exit 1 on any key in data/deeds/ or data/chains/ that DATA.md does not list, so no price, mortgage or address is ever stored); crops --check (re-cuts every deed crop from the store, exit 1 on a difference, skips when the store is absent).\n• Who set the lines is recorded: add a lines_by field to docs/DATA.md 'Chains of title' and write it.\n• Deed crops are generated files: a row in infinite-source/GENERATED.json running the crops check.\n• tests/test_deeds_tool.py on tests/fixtures/deeds/ (a synthetic page image).\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/store.py, landmap/trace/__main__.py, infinite-source/TEAM.md 'Generated files'\nTree: worktree",
+      "acceptance_criteria": "• make test exits 0 and includes tests/test_deeds_tool.py, which shows check-deed refusing the reader, check-chain refusing the walker and the lines' author, and validate failing on a file with a price key\n• `python3 infinite-source/tools/generated.py check` exits 0 with the deed crops row\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "landmap/store.py",
+          "landmap/deeds/__init__.py",
+          "landmap/deeds/__main__.py",
+          "tests/test_deeds_tool.py",
+          "tests/fixtures/deeds/",
+          "infinite-source/GENERATED.json",
+          "docs/DATA.md",
+          "tests/test_store.py"
+        ],
+        "new_files": [
+          "landmap/deeds/__init__.py",
+          "landmap/deeds/__main__.py",
+          "tests/test_deeds_tool.py",
+          "tests/fixtures/deeds/"
+        ]
+      }
+    },
+    {
+      "key": "deedb",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Build the deed eras 1940 to 2000, chains.json and links.json, with the acceptance 23, 24, 27 and 28 tests",
+      "priority": 1,
+      "description": "landmap/build/deeds.py builds each deed era lot by lot as docs/DATA.md 'A deed era, lot by lot' gives it (spec 'Owners after 1930: the chain of title' steps 6 to 9 and the paragraph after them; acceptance 12, 23, 24, 27, 28): the grantee of the latest counted deed recorded on or before as_of, with the line from line_2014, line_1930 or plan_lots by DATA.md's rule; 'not yet transcribed' (with registry book_page and deed) where a deed or line is missing and outside the transcribed areas; fog with a note listing every deed opened and every search page (reason chain_stops) where the chain ends with no online link. It writes build/chains.json, build/links.json (links a counted deed in force across several eras makes, plus data/links/), the deed page web copies, and the deed eras in build/areas.geojson done_in, with source records through landmap.build.sources.\n\n• Fixture: tests/fixtures/data/deeds/, tests/fixtures/data/chains/, tests/fixtures/data/checks/deeds/, tests/fixtures/data/checks/chains/, page images in tests/fixtures/store/registry/ with their manifest rows: a chain ending before 1930 whose owners change across the fixture's deed eras, one borrowing line_2014, one plan lot, one deed that does not count yet, and one chain ending no_online_link.\n• Tests: tests/test_deed_eras.py (acceptance 23), tests/test_chain_links.py (acceptance 24: fails if a link neither is cited nor records how it was found, or a deed era owner lacks a deed source with a manifest entry), tests/test_deed_lines.py (acceptance 27), tests/test_deed_fields.py (acceptance 28: fails on any key beyond those DATA.md lists in a deed era's sources.json, lots.geojson, owners.json or in chains.json).\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md, landmap/build/eras.py, landmap/build/sources.py, landmap/build/today.py\nTree: worktree",
+      "acceptance_criteria": "• make test exits 0 and includes tests/test_deed_eras.py, tests/test_chain_links.py, tests/test_deed_lines.py and tests/test_deed_fields.py\n• building the fixture writes build/chains.json, build/links.json and build/eras/<deed era>/ files for each fixture deed era\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "landmap/build/deeds.py",
+          "tests/test_deed_eras.py",
+          "tests/test_chain_links.py",
+          "tests/test_deed_lines.py",
+          "tests/test_deed_fields.py",
+          "tests/fixtures/data/deeds/",
+          "tests/fixtures/data/chains/",
+          "tests/fixtures/data/checks/deeds/",
+          "tests/fixtures/data/checks/chains/",
+          "tests/fixtures/store/registry/"
+        ],
+        "new_files": [
+          "landmap/build/deeds.py",
+          "tests/test_deed_eras.py",
+          "tests/test_chain_links.py",
+          "tests/test_deed_lines.py",
+          "tests/test_deed_fields.py",
+          "tests/fixtures/data/chains/",
+          "tests/fixtures/data/checks/deeds/",
+          "tests/fixtures/data/checks/chains/",
+          "tests/fixtures/store/registry/"
+        ]
+      }
+    },
+    {
+      "key": "walk1",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Walk and read the chains of title of area-1's lots 1 to 13",
+      "priority": 1,
+      "description": "Walk each lot's chain of title back from today's last deed and read every deed in it (spec 'Owners after 1930: the chain of title' steps 1 to 4 and 8; docs/DATA.md 'Ids', 'Source store', 'Manifest', 'Deeds', 'Chains of title'; acceptance 23, 24). Lots: positions 1 to 13 of area-1's lots in the order .venv/bin/python -m landmap.deeds status --area area-1 lists them.\n\n• For each lot: landmap.deeds start <lot>; open the deed its BookPage names at https://www.masslandrecords.com/MiddlesexSouth/ (search by book and page); save each page image once through landmap.store add with its deed id and image page; read it with landmap.deeds read: grantors and grantees as spelled, recording date, book and page, the deeds it cites, premises (same, changed or unclear) and the recorded plans it cites, a crop for each. Never transcribe the price, a mortgage or any party's address, and end a crop before the price.\n• Follow the cited book and page. Where a deed cites none, search the grantor as grantee by name (1951 on) or in the 1896 to 1973 grantor index, save each results page, and record the link with landmap.deeds link and its found_by and searched pages. A registered parcel follows its certificates of title.\n• Stop at the first deed recorded before 1930-01-01 (end before_1930), or where no online record names the next link (end no_online_link, every search saved).\n• A condominium parcel starts from one unit's deed, follows it to the master deed and then the building's chain; unit owners after the master deed are a later loop.\n• Before opening a deed, look it up in data/deeds/ and every manifest on main: a deed already read for another lot is linked, never fetched or read again.\n• The site: try curl once on one page image; where refused, use the Claude in Chrome extension at a person's pace, never faster than one request every 5 seconds. Note which fetched it. Walk beads run one after another because they share one browser and one site.\n• The first time an index's limit stops a walk, add an index_stops row with .venv/bin/python -m landmap.gaps add.\n• A letter you cannot read is [?]; never guess. Do not check your own readings: bead dc1 does.\n• If the context runs low, note the next lot and deed as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md 'Owners after 1930: the chain of title', docs/DATA.md, landmap/deeds/__main__.py, landmap/store.py\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.deeds status --area area-1` shows each lot in positions 1 to 13 with an end reason set and every deed in its chain read\n• `.venv/bin/python -m landmap.store verify` prints 0 mismatches and every saved page image has a row in data/manifest/registry-<lot>.jsonl\n• `.venv/bin/python -m landmap.deeds validate` exits 0\n• a bead note per lot gives its number of links and its end reason, and one note says whether curl or Chrome fetched the registry\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/deeds/",
+          "data/chains/",
+          "data/manifest/"
+        ],
+        "new_files": [
+          "data/deeds/",
+          "data/chains/"
+        ]
+      }
+    },
+    {
+      "key": "dc1",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Check every deed read for area-1's lots 1 to 13",
+      "priority": 1,
+      "description": "Check every deed read in the chains of area-1's lots in positions 1 to 13 against its page image and crops (spec step 5; docs/DATA.md 'Deed and chain checks'; acceptance 25). You must not be the agent that read it; the tool refuses if you are.\n\n• Check the deeds first saved for these lots (their page images' manifest rows are in these lots' data/manifest/registry-<lot>.jsonl); a deed first saved for another group's lot is that group's check bead's.\n• For each unchecked deed: landmap.deeds view its pages and crops; record each field's verdict with landmap.deeds check-deed, with a note for every fail. Check too that no crop shows a price.\n• For each fail, create a bead discovered-from this one to re-read that deed, by an agent other than you and its reader; bd dep add this bead on it, note why, and stop. The next agent on this bead checks the new reading.\nRead: infinite-source/specs/1-cambridge-ownership-map.md 'Owners after 1930: the chain of title', docs/DATA.md 'Deeds' and 'Deed and chain checks', landmap/deeds/__main__.py\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.deeds status --area area-1` prints 0 unchecked and 0 failed deeds for the lots in positions 1 to 13\n• a bead note names the checker, which differs from the reader of every deed checked\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/checks/deeds/"
+        ],
+        "new_files": [
+          "data/checks/deeds/"
+        ]
+      }
+    },
+    {
+      "key": "walk2",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Walk and read the chains of title of area-1's lots 14 to 26",
+      "priority": 1,
+      "description": "Walk each lot's chain of title back from today's last deed and read every deed in it (spec 'Owners after 1930: the chain of title' steps 1 to 4 and 8; docs/DATA.md 'Ids', 'Source store', 'Manifest', 'Deeds', 'Chains of title'; acceptance 23, 24). Lots: positions 14 to 26 of area-1's lots in the order .venv/bin/python -m landmap.deeds status --area area-1 lists them.\n\n• For each lot: landmap.deeds start <lot>; open the deed its BookPage names at https://www.masslandrecords.com/MiddlesexSouth/ (search by book and page); save each page image once through landmap.store add with its deed id and image page; read it with landmap.deeds read: grantors and grantees as spelled, recording date, book and page, the deeds it cites, premises (same, changed or unclear) and the recorded plans it cites, a crop for each. Never transcribe the price, a mortgage or any party's address, and end a crop before the price.\n• Follow the cited book and page. Where a deed cites none, search the grantor as grantee by name (1951 on) or in the 1896 to 1973 grantor index, save each results page, and record the link with landmap.deeds link and its found_by and searched pages. A registered parcel follows its certificates of title.\n• Stop at the first deed recorded before 1930-01-01 (end before_1930), or where no online record names the next link (end no_online_link, every search saved).\n• A condominium parcel starts from one unit's deed, follows it to the master deed and then the building's chain; unit owners after the master deed are a later loop.\n• Before opening a deed, look it up in data/deeds/ and every manifest on main: a deed already read for another lot is linked, never fetched or read again.\n• The site: try curl once on one page image; where refused, use the Claude in Chrome extension at a person's pace, never faster than one request every 5 seconds. Note which fetched it. Walk beads run one after another because they share one browser and one site.\n• The first time an index's limit stops a walk, add an index_stops row with .venv/bin/python -m landmap.gaps add.\n• A letter you cannot read is [?]; never guess. Do not check your own readings: bead dc2 does.\n• If the context runs low, note the next lot and deed as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md 'Owners after 1930: the chain of title', docs/DATA.md, landmap/deeds/__main__.py, landmap/store.py\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.deeds status --area area-1` shows each lot in positions 14 to 26 with an end reason set and every deed in its chain read\n• `.venv/bin/python -m landmap.store verify` prints 0 mismatches and every saved page image has a row in data/manifest/registry-<lot>.jsonl\n• `.venv/bin/python -m landmap.deeds validate` exits 0\n• a bead note per lot gives its number of links and its end reason, and one note says whether curl or Chrome fetched the registry\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/deeds/",
+          "data/chains/",
+          "data/manifest/"
+        ],
+        "new_files": [
+          "data/deeds/",
+          "data/chains/"
+        ]
+      }
+    },
+    {
+      "key": "dc2",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Check every deed read for area-1's lots 14 to 26",
+      "priority": 1,
+      "description": "Check every deed read in the chains of area-1's lots in positions 14 to 26 against its page image and crops (spec step 5; docs/DATA.md 'Deed and chain checks'; acceptance 25). You must not be the agent that read it; the tool refuses if you are.\n\n• Check the deeds first saved for these lots (their page images' manifest rows are in these lots' data/manifest/registry-<lot>.jsonl); a deed first saved for another group's lot is that group's check bead's.\n• For each unchecked deed: landmap.deeds view its pages and crops; record each field's verdict with landmap.deeds check-deed, with a note for every fail. Check too that no crop shows a price.\n• For each fail, create a bead discovered-from this one to re-read that deed, by an agent other than you and its reader; bd dep add this bead on it, note why, and stop. The next agent on this bead checks the new reading.\nRead: infinite-source/specs/1-cambridge-ownership-map.md 'Owners after 1930: the chain of title', docs/DATA.md 'Deeds' and 'Deed and chain checks', landmap/deeds/__main__.py\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.deeds status --area area-1` prints 0 unchecked and 0 failed deeds for the lots in positions 14 to 26\n• a bead note names the checker, which differs from the reader of every deed checked\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/checks/deeds/"
+        ],
+        "new_files": [
+          "data/checks/deeds/"
+        ]
+      }
+    },
+    {
+      "key": "walk3",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Walk and read the chains of title of area-1's lots 27 to 38",
+      "priority": 1,
+      "description": "Walk each lot's chain of title back from today's last deed and read every deed in it (spec 'Owners after 1930: the chain of title' steps 1 to 4 and 8; docs/DATA.md 'Ids', 'Source store', 'Manifest', 'Deeds', 'Chains of title'; acceptance 23, 24). Lots: positions 27 to 38 of area-1's lots in the order .venv/bin/python -m landmap.deeds status --area area-1 lists them.\n\n• For each lot: landmap.deeds start <lot>; open the deed its BookPage names at https://www.masslandrecords.com/MiddlesexSouth/ (search by book and page); save each page image once through landmap.store add with its deed id and image page; read it with landmap.deeds read: grantors and grantees as spelled, recording date, book and page, the deeds it cites, premises (same, changed or unclear) and the recorded plans it cites, a crop for each. Never transcribe the price, a mortgage or any party's address, and end a crop before the price.\n• Follow the cited book and page. Where a deed cites none, search the grantor as grantee by name (1951 on) or in the 1896 to 1973 grantor index, save each results page, and record the link with landmap.deeds link and its found_by and searched pages. A registered parcel follows its certificates of title.\n• Stop at the first deed recorded before 1930-01-01 (end before_1930), or where no online record names the next link (end no_online_link, every search saved).\n• A condominium parcel starts from one unit's deed, follows it to the master deed and then the building's chain; unit owners after the master deed are a later loop.\n• Before opening a deed, look it up in data/deeds/ and every manifest on main: a deed already read for another lot is linked, never fetched or read again.\n• The site: try curl once on one page image; where refused, use the Claude in Chrome extension at a person's pace, never faster than one request every 5 seconds. Note which fetched it. Walk beads run one after another because they share one browser and one site.\n• The first time an index's limit stops a walk, add an index_stops row with .venv/bin/python -m landmap.gaps add.\n• A letter you cannot read is [?]; never guess. Do not check your own readings: bead dc3 does.\n• If the context runs low, note the next lot and deed as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md 'Owners after 1930: the chain of title', docs/DATA.md, landmap/deeds/__main__.py, landmap/store.py\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.deeds status --area area-1` shows each lot in positions 27 to 38 with an end reason set and every deed in its chain read\n• `.venv/bin/python -m landmap.store verify` prints 0 mismatches and every saved page image has a row in data/manifest/registry-<lot>.jsonl\n• `.venv/bin/python -m landmap.deeds validate` exits 0\n• a bead note per lot gives its number of links and its end reason, and one note says whether curl or Chrome fetched the registry\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/deeds/",
+          "data/chains/",
+          "data/manifest/"
+        ],
+        "new_files": [
+          "data/deeds/",
+          "data/chains/"
+        ]
+      }
+    },
+    {
+      "key": "dc3",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Check every deed read for area-1's lots 27 to 38",
+      "priority": 1,
+      "description": "Check every deed read in the chains of area-1's lots in positions 27 to 38 against its page image and crops (spec step 5; docs/DATA.md 'Deed and chain checks'; acceptance 25). You must not be the agent that read it; the tool refuses if you are.\n\n• Check the deeds first saved for these lots (their page images' manifest rows are in these lots' data/manifest/registry-<lot>.jsonl); a deed first saved for another group's lot is that group's check bead's.\n• For each unchecked deed: landmap.deeds view its pages and crops; record each field's verdict with landmap.deeds check-deed, with a note for every fail. Check too that no crop shows a price.\n• For each fail, create a bead discovered-from this one to re-read that deed, by an agent other than you and its reader; bd dep add this bead on it, note why, and stop. The next agent on this bead checks the new reading.\nRead: infinite-source/specs/1-cambridge-ownership-map.md 'Owners after 1930: the chain of title', docs/DATA.md 'Deeds' and 'Deed and chain checks', landmap/deeds/__main__.py\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.deeds status --area area-1` prints 0 unchecked and 0 failed deeds for the lots in positions 27 to 38\n• a bead note names the checker, which differs from the reader of every deed checked\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/checks/deeds/"
+        ],
+        "new_files": [
+          "data/checks/deeds/"
+        ]
+      }
+    },
+    {
+      "key": "walk4",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Walk and read the chains of title of area-1's lots 39 to 50",
+      "priority": 1,
+      "description": "Walk each lot's chain of title back from today's last deed and read every deed in it (spec 'Owners after 1930: the chain of title' steps 1 to 4 and 8; docs/DATA.md 'Ids', 'Source store', 'Manifest', 'Deeds', 'Chains of title'; acceptance 23, 24). Lots: positions 39 to 50 of area-1's lots in the order .venv/bin/python -m landmap.deeds status --area area-1 lists them.\n\n• For each lot: landmap.deeds start <lot>; open the deed its BookPage names at https://www.masslandrecords.com/MiddlesexSouth/ (search by book and page); save each page image once through landmap.store add with its deed id and image page; read it with landmap.deeds read: grantors and grantees as spelled, recording date, book and page, the deeds it cites, premises (same, changed or unclear) and the recorded plans it cites, a crop for each. Never transcribe the price, a mortgage or any party's address, and end a crop before the price.\n• Follow the cited book and page. Where a deed cites none, search the grantor as grantee by name (1951 on) or in the 1896 to 1973 grantor index, save each results page, and record the link with landmap.deeds link and its found_by and searched pages. A registered parcel follows its certificates of title.\n• Stop at the first deed recorded before 1930-01-01 (end before_1930), or where no online record names the next link (end no_online_link, every search saved).\n• A condominium parcel starts from one unit's deed, follows it to the master deed and then the building's chain; unit owners after the master deed are a later loop.\n• Before opening a deed, look it up in data/deeds/ and every manifest on main: a deed already read for another lot is linked, never fetched or read again.\n• The site: try curl once on one page image; where refused, use the Claude in Chrome extension at a person's pace, never faster than one request every 5 seconds. Note which fetched it. Walk beads run one after another because they share one browser and one site.\n• The first time an index's limit stops a walk, add an index_stops row with .venv/bin/python -m landmap.gaps add.\n• A letter you cannot read is [?]; never guess. Do not check your own readings: bead dc4 does.\n• If the context runs low, note the next lot and deed as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md 'Owners after 1930: the chain of title', docs/DATA.md, landmap/deeds/__main__.py, landmap/store.py\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.deeds status --area area-1` shows each lot in positions 39 to 50 with an end reason set and every deed in its chain read\n• `.venv/bin/python -m landmap.store verify` prints 0 mismatches and every saved page image has a row in data/manifest/registry-<lot>.jsonl\n• `.venv/bin/python -m landmap.deeds validate` exits 0\n• a bead note per lot gives its number of links and its end reason, and one note says whether curl or Chrome fetched the registry\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/deeds/",
+          "data/chains/",
+          "data/manifest/"
+        ],
+        "new_files": [
+          "data/deeds/",
+          "data/chains/"
+        ]
+      }
+    },
+    {
+      "key": "dc4",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Check every deed read for area-1's lots 39 to 50",
+      "priority": 1,
+      "description": "Check every deed read in the chains of area-1's lots in positions 39 to 50 against its page image and crops (spec step 5; docs/DATA.md 'Deed and chain checks'; acceptance 25). You must not be the agent that read it; the tool refuses if you are.\n\n• Check the deeds first saved for these lots (their page images' manifest rows are in these lots' data/manifest/registry-<lot>.jsonl); a deed first saved for another group's lot is that group's check bead's.\n• For each unchecked deed: landmap.deeds view its pages and crops; record each field's verdict with landmap.deeds check-deed, with a note for every fail. Check too that no crop shows a price.\n• For each fail, create a bead discovered-from this one to re-read that deed, by an agent other than you and its reader; bd dep add this bead on it, note why, and stop. The next agent on this bead checks the new reading.\nRead: infinite-source/specs/1-cambridge-ownership-map.md 'Owners after 1930: the chain of title', docs/DATA.md 'Deeds' and 'Deed and chain checks', landmap/deeds/__main__.py\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.deeds status --area area-1` prints 0 unchecked and 0 failed deeds for the lots in positions 39 to 50\n• a bead note names the checker, which differs from the reader of every deed checked\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/checks/deeds/"
+        ],
+        "new_files": [
+          "data/checks/deeds/"
+        ]
+      }
+    },
+    {
+      "key": "walk5",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Walk and read the chains of title of area-1's lots 51 to the last",
+      "priority": 1,
+      "description": "Walk each lot's chain of title back from today's last deed and read every deed in it (spec 'Owners after 1930: the chain of title' steps 1 to 4 and 8; docs/DATA.md 'Ids', 'Source store', 'Manifest', 'Deeds', 'Chains of title'; acceptance 23, 24). Lots: positions 51 to the last of area-1's lots in the order .venv/bin/python -m landmap.deeds status --area area-1 lists them.\n\n• For each lot: landmap.deeds start <lot>; open the deed its BookPage names at https://www.masslandrecords.com/MiddlesexSouth/ (search by book and page); save each page image once through landmap.store add with its deed id and image page; read it with landmap.deeds read: grantors and grantees as spelled, recording date, book and page, the deeds it cites, premises (same, changed or unclear) and the recorded plans it cites, a crop for each. Never transcribe the price, a mortgage or any party's address, and end a crop before the price.\n• Follow the cited book and page. Where a deed cites none, search the grantor as grantee by name (1951 on) or in the 1896 to 1973 grantor index, save each results page, and record the link with landmap.deeds link and its found_by and searched pages. A registered parcel follows its certificates of title.\n• Stop at the first deed recorded before 1930-01-01 (end before_1930), or where no online record names the next link (end no_online_link, every search saved).\n• A condominium parcel starts from one unit's deed, follows it to the master deed and then the building's chain; unit owners after the master deed are a later loop.\n• Before opening a deed, look it up in data/deeds/ and every manifest on main: a deed already read for another lot is linked, never fetched or read again.\n• The site: try curl once on one page image; where refused, use the Claude in Chrome extension at a person's pace, never faster than one request every 5 seconds. Note which fetched it. Walk beads run one after another because they share one browser and one site.\n• The first time an index's limit stops a walk, add an index_stops row with .venv/bin/python -m landmap.gaps add.\n• A letter you cannot read is [?]; never guess. Do not check your own readings: bead dc5 does.\n• If the context runs low, note the next lot and deed as the resume step and unclaim.\nRead: infinite-source/specs/1-cambridge-ownership-map.md 'Owners after 1930: the chain of title', docs/DATA.md, landmap/deeds/__main__.py, landmap/store.py\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.deeds status --area area-1` shows each lot in positions 51 to the last with an end reason set and every deed in its chain read\n• `.venv/bin/python -m landmap.store verify` prints 0 mismatches and every saved page image has a row in data/manifest/registry-<lot>.jsonl\n• `.venv/bin/python -m landmap.deeds validate` exits 0\n• a bead note per lot gives its number of links and its end reason, and one note says whether curl or Chrome fetched the registry\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/deeds/",
+          "data/chains/",
+          "data/manifest/"
+        ],
+        "new_files": [
+          "data/deeds/",
+          "data/chains/"
+        ]
+      }
+    },
+    {
+      "key": "dc5",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Check every deed read for area-1's lots 51 to the last",
+      "priority": 1,
+      "description": "Check every deed read in the chains of area-1's lots in positions 51 to the last against its page image and crops (spec step 5; docs/DATA.md 'Deed and chain checks'; acceptance 25). You must not be the agent that read it; the tool refuses if you are.\n\n• Check the deeds first saved for these lots (their page images' manifest rows are in these lots' data/manifest/registry-<lot>.jsonl); a deed first saved for another group's lot is that group's check bead's.\n• For each unchecked deed: landmap.deeds view its pages and crops; record each field's verdict with landmap.deeds check-deed, with a note for every fail. Check too that no crop shows a price.\n• For each fail, create a bead discovered-from this one to re-read that deed, by an agent other than you and its reader; bd dep add this bead on it, note why, and stop. The next agent on this bead checks the new reading.\nRead: infinite-source/specs/1-cambridge-ownership-map.md 'Owners after 1930: the chain of title', docs/DATA.md 'Deeds' and 'Deed and chain checks', landmap/deeds/__main__.py\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.deeds status --area area-1` prints 0 unchecked and 0 failed deeds for the lots in positions 51 to the last\n• a bead note names the checker, which differs from the reader of every deed checked\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/checks/deeds/"
+        ],
+        "new_files": [
+          "data/checks/deeds/"
+        ]
+      }
+    },
+    {
+      "key": "lines",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Set each area-1 chain's lot line source: the 2014 parcel, the traced 1930 lot or a recorded plan",
+      "priority": 1,
+      "description": "For each area-1 chain, record with landmap.deeds line which lot a deed era may borrow its line from (spec step 7 and DECIDED on lot lines; docs/DATA.md 'Chains of title' and 'A deed era, lot by lot'; acceptance 27):\n• line_2014: the FY2015 parcel (city-parcels-fy2015) that is the chain's premises, when the deeds back from 2014 describe the same premises.\n• line_1930: the traced 1930 lot (data/transcription/1930/lots.geojson) that is the chain's premises at its oldest link, when every deed from there on describes the same premises.\n• Where neither covers a deed in force in some deed era and that deed cites a recorded plan, list the plan in a note for bead plans.\n• Never today's parcel line, and never a line no source draws. Do not check your own work: bead chainck does.\nRead: infinite-source/specs/1-cambridge-ownership-map.md 'Owners after 1930: the chain of title', docs/DATA.md, landmap/deeds/__main__.py, data/chains/, data/deeds/, data/transcription/1930/lots.geojson, data/city/eras.json\nTree: worktree",
+      "acceptance_criteria": "• every area-1 file in data/chains/ has line_2014 and line_1930 set or null\n• a bead note gives, per lot, which line applies and why, and lists the recorded plans needed (or none)\n• `.venv/bin/python -m landmap.deeds validate` exits 0\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/chains/"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "plans",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Harvest, place and trace the recorded plans area-1's chains need, and set plan_lots",
+      "priority": 2,
+      "description": "For each plan bead lines listed (spec step 7; docs/DATA.md 'Recorded plans'; acceptance 27): save its images once from the registry's plans office (registry-plans, the same way the walks fetched the registry), place it with landmap.georef as a sheet in era plans (data/sheets/plans/), trace its lots with landmap.trace (data/transcription/plans/, name null), and set each chain's plan_lots with landmap.deeds line --plan. If the georef or trace tool needs a change for plan sheets (era plans, sheet ids plan-<book>-<number>), make it with a test. If bead lines listed no plan, close with 'no commit: no plan needed'. Do not check your own tracing: bead planck does.\nRead: infinite-source/specs/1-cambridge-ownership-map.md, docs/DATA.md 'Recorded plans', landmap/georef/__main__.py, landmap/trace/__main__.py, landmap/deeds/__main__.py\nTree: worktree",
+      "acceptance_criteria": "• every plan bead lines listed has data/sheets/plans/<sheet id>.json with at least 4 control points and residual_m, and traced lots in data/transcription/plans/lots.geojson\n• each chain that needs a plan lot names it in plan_lots, and `.venv/bin/python -m landmap.deeds validate` exits 0\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/sheets/plans/",
+          "data/transcription/plans/",
+          "data/chains/",
+          "data/manifest/"
+        ],
+        "new_files": [
+          "data/sheets/plans/",
+          "data/transcription/plans/"
+        ]
+      }
+    },
+    {
+      "key": "planck",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Check every traced recorded-plan lot against the plan image",
+      "priority": 2,
+      "description": "Check each lot traced on a recorded plan against the placed plan (spec step 7 and 'How a name gets onto the map' step 4; docs/DATA.md 'Checks': data/checks/plans.json, name null; acceptance 27). You must not be the agent that traced it; the tool refuses if you are. For each fail, create a bead discovered-from this one to re-trace that lot by another agent; bd dep add this bead on it, note why, and stop.\nRead: docs/DATA.md 'Checks' and 'Recorded plans', landmap/trace/__main__.py, data/transcription/plans/\nTree: worktree",
+      "acceptance_criteria": "• every lot in data/transcription/plans/lots.geojson has a passing latest verdict in data/checks/plans.json (or bead plans traced none)\n• a bead note names the checker, which differs from every tracer of a checked lot\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/checks/plans.json"
+        ],
+        "new_files": [
+          "data/checks/plans.json"
+        ]
+      }
+    },
+    {
+      "key": "chainck",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Check every area-1 chain's links and lot lines",
+      "priority": 1,
+      "description": "For each area-1 chain, check each link whose found_by is not cited against its saved search pages, and line_2014, line_1930 and plan_lots against the deeds' descriptions (docs/DATA.md 'Deed and chain checks'; acceptance 24, 25, 27); record with landmap.deeds check-chain. The tool refuses the walker and whoever set the lines. For each fail, create a bead discovered-from this one to fix that chain by an agent other than its walker; bd dep add this bead on it, note why, and stop. If bead 'gapbuild' (make build ends with landmap.gaps check) has landed, run make build on the real store and .venv/bin/python -m landmap.gaps sync after your change, and commit data/gaps/gaps.jsonl with it (spec 'Kept in step with the fog').\nRead: infinite-source/specs/1-cambridge-ownership-map.md 'Owners after 1930: the chain of title', docs/DATA.md 'Chains of title' and 'Deed and chain checks', landmap/deeds/__main__.py\nTree: worktree",
+      "acceptance_criteria": "• `.venv/bin/python -m landmap.deeds status --area area-1` prints 0 unchecked and 0 failed chains, and 0 unchecked and 0 failed deeds\n• a bead note names the checker, which differs from every walker and lines author\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/checks/chains/"
+        ],
+        "new_files": [
+          "data/checks/chains/"
+        ]
+      }
+    },
+    {
+      "key": "cardchain",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Owner card: deed era rows, 2014 and 2020 rows, and the chain of title list",
+      "priority": 1,
+      "description": "Fill web/js/card.js and web/js/sources.js for the eras after 1930 (spec 'What the user sees' Owner card; docs/DATA.md 'chains.json', 'sources.json', 'lots.geojson'; acceptance 8, 23, 24, 27): a deed era row shows the grantee as spelled with the deed's book and page and name crop; or 'not yet transcribed' naming the registry and the lot's last deed book and page; or fog listing the deeds opened and the searches. Its source opens the deed's page image in the source panel with the original URL, and names the source of the lot line (2014 parcel, 1930 lot or plan) and the deeds that make it the same premises. Below the eras, for a lot whose chain has been read, every deed newest first: recording date, grantor, grantee, book and page, each opening its page image in the panel. 2014 and 2020 rows show the city dataset, fiscal year and date like today's. Never a price, mortgage or any other party detail.\n• tests/browser/test_card_chain.py on the fixture.\nRead: infinite-source/specs/1-cambridge-ownership-map.md 'What the user sees', docs/DATA.md, web/js/card.js, web/js/sources.js, tests/browser/conftest.py, tests/browser/test_card.py\nTree: worktree",
+      "acceptance_criteria": "• make test exits 0 and includes tests/browser/test_card_chain.py, which shows a fixture deed era row with its book, page and crop; the chain listed newest first with each deed opening in the panel; a deed era 'not yet transcribed' row naming the registry and book and page; and a 2014 row naming its dataset\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "web/js/card.js",
+          "web/js/sources.js",
+          "tests/browser/test_card_chain.py"
+        ],
+        "new_files": [
+          "tests/browser/test_card_chain.py"
+        ]
+      }
+    },
+    {
+      "key": "gapend",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Sync the gap log once area-1's eras are done",
+      "priority": 2,
+      "description": "After every area-1 check and every sheet is placed, run make build on the real store and .venv/bin/python -m landmap.gaps sync, and commit data/gaps/gaps.jsonl, so every fog lot and fog ground in every era has its open row and every one filled is closed with its source (spec 'The gap log'; acceptance 29).\nRead: infinite-source/specs/1-cambridge-ownership-map.md 'The gap log', docs/DATA.md 'Gap log'\nTree: worktree",
+      "acceptance_criteria": "• make build on the real store exits 0, its gaps check passing (quoted in a bead note)\n• tests/test_gaps_history.py passes on the commit\n• a bead note quotes the headings and counts `.venv/bin/python -m landmap.gaps list` prints\n• infinite-source/tools/land.py landed it (fast tests passed on the merge)",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [
+          "data/gaps/gaps.jsonl"
+        ],
+        "new_files": []
+      }
+    },
+    {
+      "key": "later",
+      "parent_id": "cambridge-land-ownership-history-arm",
+      "type": "task",
+      "title": "Plan the next loop after slice 1: the rest of area-1's plate (acceptance 22)",
+      "priority": 3,
+      "description": "Once slice 1's end checks are done, add beads under epic arm for the next loop as the spec's 'Later loops' says: the rest of area-1's plate in every atlas era (trace and read, then check, per edition), the chain of title of each of today's lots on it, and landmap.gaps sync; each loop ends with the product test. Acceptance 22 holds only when every plate is done; this bead plans one plate.\nRead: infinite-source/specs/1-cambridge-ownership-map.md 'Later loops' and 'Acceptance', .beads/plans/1-delta.json, infinite-source/TEAM.md 'Work tracking'\nTree: shared",
+      "acceptance_criteria": "• beads for the next plate exist under the epic with Read: lists and checkable acceptance, listed in a bead note\n• `bd dep cycles` finds none",
+      "external_ref": "gh-1",
+      "spec_id": "infinite-source/specs/1-cambridge-ownership-map.md",
+      "metadata": {
+        "files": [],
+        "new_files": []
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from_key": "pa1854",
+      "to_id": "cambridge-land-ownership-history-0ni",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pa1854",
+      "to_id": "cambridge-land-ownership-history-bgk",
+      "type": "blocks"
+    },
+    {
+      "from_key": "tr1854",
+      "to_key": "pa1854",
+      "type": "blocks"
+    },
+    {
+      "from_key": "tr1854",
+      "to_id": "cambridge-land-ownership-history-94e",
+      "type": "blocks"
+    },
+    {
+      "from_key": "ck1854",
+      "to_key": "tr1854",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pa1873",
+      "to_id": "cambridge-land-ownership-history-0ni",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pa1873",
+      "to_id": "cambridge-land-ownership-history-bgk",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1873a",
+      "to_key": "pa1873",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1873a",
+      "to_id": "cambridge-land-ownership-history-0ni",
+      "type": "blocks"
+    },
+    {
+      "from_key": "tr1873",
+      "to_key": "pa1873",
+      "type": "blocks"
+    },
+    {
+      "from_key": "tr1873",
+      "to_id": "cambridge-land-ownership-history-94e",
+      "type": "blocks"
+    },
+    {
+      "from_key": "ck1873",
+      "to_key": "tr1873",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pa1886",
+      "to_id": "cambridge-land-ownership-history-0ni",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pa1886",
+      "to_id": "cambridge-land-ownership-history-bgk",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1886a",
+      "to_key": "pa1886",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1886a",
+      "to_id": "cambridge-land-ownership-history-0ni",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1886b",
+      "to_key": "pa1886",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1886b",
+      "to_id": "cambridge-land-ownership-history-0ni",
+      "type": "blocks"
+    },
+    {
+      "from_key": "tr1886",
+      "to_key": "pa1886",
+      "type": "blocks"
+    },
+    {
+      "from_key": "tr1886",
+      "to_id": "cambridge-land-ownership-history-94e",
+      "type": "blocks"
+    },
+    {
+      "from_key": "ck1886",
+      "to_key": "tr1886",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pa1894",
+      "to_id": "cambridge-land-ownership-history-0ni",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pa1894",
+      "to_id": "cambridge-land-ownership-history-bgk",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1894a",
+      "to_key": "pa1894",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1894a",
+      "to_id": "cambridge-land-ownership-history-0ni",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1894b",
+      "to_key": "pa1894",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1894b",
+      "to_id": "cambridge-land-ownership-history-0ni",
+      "type": "blocks"
+    },
+    {
+      "from_key": "tr1894",
+      "to_key": "pa1894",
+      "type": "blocks"
+    },
+    {
+      "from_key": "tr1894",
+      "to_id": "cambridge-land-ownership-history-94e",
+      "type": "blocks"
+    },
+    {
+      "from_key": "ck1894",
+      "to_key": "tr1894",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pa1903",
+      "to_id": "cambridge-land-ownership-history-beb",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pa1903",
+      "to_id": "cambridge-land-ownership-history-bgk",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1903a",
+      "to_key": "pa1903",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1903a",
+      "to_id": "cambridge-land-ownership-history-beb",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1903b",
+      "to_key": "pa1903",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1903b",
+      "to_id": "cambridge-land-ownership-history-beb",
+      "type": "blocks"
+    },
+    {
+      "from_key": "tr1903",
+      "to_key": "pa1903",
+      "type": "blocks"
+    },
+    {
+      "from_key": "tr1903",
+      "to_id": "cambridge-land-ownership-history-94e",
+      "type": "blocks"
+    },
+    {
+      "from_key": "ck1903",
+      "to_key": "tr1903",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pa1916",
+      "to_id": "cambridge-land-ownership-history-beb",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pa1916",
+      "to_id": "cambridge-land-ownership-history-bgk",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1916a",
+      "to_key": "pa1916",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1916a",
+      "to_id": "cambridge-land-ownership-history-beb",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1916b",
+      "to_key": "pa1916",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1916b",
+      "to_id": "cambridge-land-ownership-history-beb",
+      "type": "blocks"
+    },
+    {
+      "from_key": "tr1916",
+      "to_key": "pa1916",
+      "type": "blocks"
+    },
+    {
+      "from_key": "tr1916",
+      "to_id": "cambridge-land-ownership-history-94e",
+      "type": "blocks"
+    },
+    {
+      "from_key": "ck1916",
+      "to_key": "tr1916",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pa1930",
+      "to_id": "cambridge-land-ownership-history-beb",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pa1930",
+      "to_id": "cambridge-land-ownership-history-bgk",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1930a",
+      "to_key": "pa1930",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1930a",
+      "to_id": "cambridge-land-ownership-history-beb",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1930b",
+      "to_key": "pa1930",
+      "type": "blocks"
+    },
+    {
+      "from_key": "pr1930b",
+      "to_id": "cambridge-land-ownership-history-beb",
+      "type": "blocks"
+    },
+    {
+      "from_key": "tr1930",
+      "to_key": "pa1930",
+      "type": "blocks"
+    },
+    {
+      "from_key": "tr1930",
+      "to_id": "cambridge-land-ownership-history-94e",
+      "type": "blocks"
+    },
+    {
+      "from_key": "ck1930",
+      "to_key": "tr1930",
+      "type": "blocks"
+    },
+    {
+      "from_key": "eralist",
+      "to_id": "cambridge-land-ownership-history-xhi",
+      "type": "blocks"
+    },
+    {
+      "from_key": "cityb",
+      "to_key": "cityh",
+      "type": "blocks"
+    },
+    {
+      "from_key": "cityb",
+      "to_key": "eralist",
+      "type": "blocks"
+    },
+    {
+      "from_key": "cityb",
+      "to_id": "cambridge-land-ownership-history-gs2",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapsync",
+      "to_key": "gaptool",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapsync",
+      "to_key": "cityh",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapsync",
+      "to_key": "cityb",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapsheets",
+      "to_key": "gaptool",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapsheets",
+      "to_id": "cambridge-land-ownership-history-0ni",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapsheets",
+      "to_id": "cambridge-land-ownership-history-beb",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapbuild",
+      "to_key": "gapsync",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapbuild",
+      "to_key": "gapsheets",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapbuild",
+      "to_id": "cambridge-land-ownership-history-sc3",
+      "type": "blocks"
+    },
+    {
+      "from_key": "deedtool",
+      "to_id": "cambridge-land-ownership-history-arm.3",
+      "type": "blocks"
+    },
+    {
+      "from_key": "deedtool",
+      "to_id": "cambridge-land-ownership-history-94e",
+      "type": "blocks"
+    },
+    {
+      "from_key": "deedb",
+      "to_key": "eralist",
+      "type": "blocks"
+    },
+    {
+      "from_key": "deedb",
+      "to_key": "gaptool",
+      "type": "blocks"
+    },
+    {
+      "from_key": "walk1",
+      "to_key": "deedtool",
+      "type": "blocks"
+    },
+    {
+      "from_key": "walk1",
+      "to_key": "gaptool",
+      "type": "blocks"
+    },
+    {
+      "from_key": "dc1",
+      "to_key": "walk1",
+      "type": "blocks"
+    },
+    {
+      "from_key": "walk2",
+      "to_key": "walk1",
+      "type": "blocks"
+    },
+    {
+      "from_key": "dc2",
+      "to_key": "walk2",
+      "type": "blocks"
+    },
+    {
+      "from_key": "walk3",
+      "to_key": "walk2",
+      "type": "blocks"
+    },
+    {
+      "from_key": "dc3",
+      "to_key": "walk3",
+      "type": "blocks"
+    },
+    {
+      "from_key": "walk4",
+      "to_key": "walk3",
+      "type": "blocks"
+    },
+    {
+      "from_key": "dc4",
+      "to_key": "walk4",
+      "type": "blocks"
+    },
+    {
+      "from_key": "walk5",
+      "to_key": "walk4",
+      "type": "blocks"
+    },
+    {
+      "from_key": "dc5",
+      "to_key": "walk5",
+      "type": "blocks"
+    },
+    {
+      "from_key": "lines",
+      "to_key": "walk5",
+      "type": "blocks"
+    },
+    {
+      "from_key": "lines",
+      "to_key": "cityh",
+      "type": "blocks"
+    },
+    {
+      "from_key": "lines",
+      "to_key": "tr1930",
+      "type": "blocks"
+    },
+    {
+      "from_key": "plans",
+      "to_key": "lines",
+      "type": "blocks"
+    },
+    {
+      "from_key": "planck",
+      "to_key": "plans",
+      "type": "blocks"
+    },
+    {
+      "from_key": "chainck",
+      "to_key": "lines",
+      "type": "blocks"
+    },
+    {
+      "from_key": "chainck",
+      "to_key": "plans",
+      "type": "blocks"
+    },
+    {
+      "from_key": "chainck",
+      "to_key": "dc1",
+      "type": "blocks"
+    },
+    {
+      "from_key": "chainck",
+      "to_key": "dc2",
+      "type": "blocks"
+    },
+    {
+      "from_key": "chainck",
+      "to_key": "dc3",
+      "type": "blocks"
+    },
+    {
+      "from_key": "chainck",
+      "to_key": "dc4",
+      "type": "blocks"
+    },
+    {
+      "from_key": "chainck",
+      "to_key": "dc5",
+      "type": "blocks"
+    },
+    {
+      "from_key": "cardchain",
+      "to_key": "deedb",
+      "type": "blocks"
+    },
+    {
+      "from_key": "cardchain",
+      "to_id": "cambridge-land-ownership-history-eia",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "gapbuild",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "gapsheets",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "chainck",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "planck",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "cityb",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "ck1854",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "ck1873",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "ck1886",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "ck1894",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "ck1903",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "ck1916",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "ck1930",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "pr1873a",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "pr1886a",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "pr1886b",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "pr1894a",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "pr1894b",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "pr1903a",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "pr1903b",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "pr1916a",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "pr1916b",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "pr1930a",
+      "type": "blocks"
+    },
+    {
+      "from_key": "gapend",
+      "to_key": "pr1930b",
+      "type": "blocks"
+    },
+    {
+      "from_key": "later",
+      "to_id": "cambridge-land-ownership-history-6n8",
+      "type": "blocks"
+    },
+    {
+      "from_key": "later",
+      "to_id": "cambridge-land-ownership-history-3d3",
+      "type": "blocks"
+    },
+    {
+      "from_key": "later",
+      "to_id": "cambridge-land-ownership-history-0b0",
+      "type": "blocks"
+    }
+  ],
+  "created": {
+    "by": "e-cambridge-land-ownership-history-kdh",
+    "date": "2026-12-07",
+    "ids": {
+      "cardchain": "cambridge-land-ownership-history-8k4",
+      "chainck": "cambridge-land-ownership-history-hrv",
+      "cityb": "cambridge-land-ownership-history-3e1",
+      "cityh": "cambridge-land-ownership-history-wwf",
+      "ck1854": "cambridge-land-ownership-history-6u9",
+      "ck1873": "cambridge-land-ownership-history-cux",
+      "ck1886": "cambridge-land-ownership-history-8i8",
+      "ck1894": "cambridge-land-ownership-history-z1l",
+      "ck1903": "cambridge-land-ownership-history-cf8",
+      "ck1916": "cambridge-land-ownership-history-s9k",
+      "ck1930": "cambridge-land-ownership-history-d8k",
+      "dc1": "cambridge-land-ownership-history-9hi",
+      "dc2": "cambridge-land-ownership-history-i2t",
+      "dc3": "cambridge-land-ownership-history-7ju",
+      "dc4": "cambridge-land-ownership-history-h6y",
+      "dc5": "cambridge-land-ownership-history-d0x",
+      "deedb": "cambridge-land-ownership-history-67h",
+      "deedtool": "cambridge-land-ownership-history-wqb",
+      "eralist": "cambridge-land-ownership-history-36y",
+      "gapbuild": "cambridge-land-ownership-history-uh6",
+      "gapend": "cambridge-land-ownership-history-cab",
+      "gapsheets": "cambridge-land-ownership-history-wlz",
+      "gapsync": "cambridge-land-ownership-history-9d0",
+      "gaptool": "cambridge-land-ownership-history-4dj",
+      "later": "cambridge-land-ownership-history-qj6",
+      "lines": "cambridge-land-ownership-history-7f2",
+      "pa1854": "cambridge-land-ownership-history-1ln",
+      "pa1873": "cambridge-land-ownership-history-1wy",
+      "pa1886": "cambridge-land-ownership-history-fuo",
+      "pa1894": "cambridge-land-ownership-history-6f5",
+      "pa1903": "cambridge-land-ownership-history-nlg",
+      "pa1916": "cambridge-land-ownership-history-pfg",
+      "pa1930": "cambridge-land-ownership-history-ws8",
+      "planck": "cambridge-land-ownership-history-hk4",
+      "plans": "cambridge-land-ownership-history-u5j",
+      "pr1873a": "cambridge-land-ownership-history-7pb",
+      "pr1886a": "cambridge-land-ownership-history-n11",
+      "pr1886b": "cambridge-land-ownership-history-j0u",
+      "pr1894a": "cambridge-land-ownership-history-btu",
+      "pr1894b": "cambridge-land-ownership-history-3mi",
+      "pr1903a": "cambridge-land-ownership-history-n3h",
+      "pr1903b": "cambridge-land-ownership-history-8ev",
+      "pr1916a": "cambridge-land-ownership-history-cwd",
+      "pr1916b": "cambridge-land-ownership-history-i7k",
+      "pr1930a": "cambridge-land-ownership-history-3xa",
+      "pr1930b": "cambridge-land-ownership-history-0nt",
+      "tr1854": "cambridge-land-ownership-history-9gp",
+      "tr1873": "cambridge-land-ownership-history-bao",
+      "tr1886": "cambridge-land-ownership-history-e5s",
+      "tr1894": "cambridge-land-ownership-history-74g",
+      "tr1903": "cambridge-land-ownership-history-99y",
+      "tr1916": "cambridge-land-ownership-history-9an",
+      "tr1930": "cambridge-land-ownership-history-00j",
+      "walk1": "cambridge-land-ownership-history-nxd",
+      "walk2": "cambridge-land-ownership-history-ejc",
+      "walk3": "cambridge-land-ownership-history-ckt",
+      "walk4": "cambridge-land-ownership-history-9ur",
+      "walk5": "cambridge-land-ownership-history-6c0"
+    },
+    "also_created": {
+      "cambridge-land-ownership-history-arm.4": "Add the 2014, 2020 and deed eras to the one build command (after sc3, 3e1, 67h; blocks 99r, uh6)",
+      "cambridge-land-ownership-history-arm.5": "Create the place, trace and check beads for each partial map zj9 makes an era (after zj9; blocks 6n8)"
+    },
+    "closed_superseded": [
+      "cambridge-land-ownership-history-9ws",
+      "cambridge-land-ownership-history-231",
+      "cambridge-land-ownership-history-j4l",
+      "cambridge-land-ownership-history-swf",
+      "cambridge-land-ownership-history-8dz",
+      "cambridge-land-ownership-history-10m",
+      "cambridge-land-ownership-history-inp",
+      "cambridge-land-ownership-history-o4a",
+      "cambridge-land-ownership-history-9vc",
+      "cambridge-land-ownership-history-mx1"
+    ],
+    "existing_changed": {
+      "cambridge-land-ownership-history-99r": "era stepper and banner: every era kind (acceptance 4); now waits on arm.4",
+      "cambridge-land-ownership-history-6n8": "red team items 1-21 and 23-29; waits on the per-edition checks, hrv, hk4, 8k4, cab, arm.5 and every sheet-placing bead",
+      "cambridge-land-ownership-history-3d3": "also deed eras, chain of title, 2014 and 2020; waits on the per-edition checks, hrv, 8k4",
+      "cambridge-land-ownership-history-0b0": "outside area-1: 2014, 2020, today, and not yet transcribed in atlas and deed eras; waits on the per-edition checks, hrv, 8k4 and every sheet-placing bead",
+      "cambridge-land-ownership-history-gs2": "moved under arm; waits on 4dj",
+      "cambridge-land-ownership-history-arm": "acceptance set to the spec's items 1-29"
+    },
+    "reverted": {
+      "cambridge-land-ownership-history-sc3": "claimed before kdh's edit; restored",
+      "cambridge-land-ownership-history-zj9": "claimed before kdh's edit; restored"
+    }
+  }
+}

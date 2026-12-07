@@ -1,0 +1,1955 @@
+{
+  "editions": [
+    {
+      "era": "1854",
+      "year": 1854,
+      "dataset": "atlas-1854-walling",
+      "publisher": "Geo. L. Dix",
+      "title": "Map of the city of Cambridge, Middlesex County, Massachusetts",
+      "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:1257bc83d",
+      "sheets": [
+        {
+          "sheet": "1854-map",
+          "plate": null,
+          "kind": "map",
+          "title": "Map of the city of Cambridge, Middlesex County, Massachusetts",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:1257bc84p/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:1257bc83d"
+        }
+      ],
+      "other_copies": [
+        "https://geo.nyu.edu/catalog/harvard-matwn-3764-c2-1854-w3-1",
+        "https://www.cambridgema.gov/gis/gisdatadictionary/images/historical_cambridge_maps/walling1854"
+      ]
+    },
+    {
+      "era": "1873",
+      "year": 1873,
+      "dataset": "atlas-1873-hopkins",
+      "publisher": "G. M. Hopkins & Co.",
+      "title": "Atlas of the city of Cambridge, Middlesex Co., Massachusetts",
+      "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:tt44pw432",
+      "sheets": [
+        {
+          "sheet": "1873-title",
+          "plate": null,
+          "kind": "title",
+          "title": "Title page",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv61w/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:tt44pw432"
+        },
+        {
+          "sheet": "1873-index-2",
+          "plate": null,
+          "kind": "index",
+          "title": "Table of contents",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv625/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:tt44pw432"
+        },
+        {
+          "sheet": "1873-index",
+          "plate": null,
+          "kind": "index",
+          "title": "Outline & index map of the city of Cambridge, Massachusetts",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv67j/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv668"
+        },
+        {
+          "sheet": "1873-pA",
+          "plate": "A",
+          "kind": "map",
+          "title": "Part of the first ward, Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv693/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv68t"
+        },
+        {
+          "sheet": "1873-pB",
+          "plate": "B",
+          "kind": "map",
+          "title": "Part of the first ward, Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv714/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv70v"
+        },
+        {
+          "sheet": "1873-pC",
+          "plate": "C",
+          "kind": "map",
+          "title": "Part of the first ward, Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv73p/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv72d"
+        },
+        {
+          "sheet": "1873-pD",
+          "plate": "D",
+          "kind": "map",
+          "title": "Part of the first ward, Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv757/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv74z"
+        },
+        {
+          "sheet": "1873-pE",
+          "plate": "E",
+          "kind": "map",
+          "title": "Part of the first ward, Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv77s/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv76h"
+        },
+        {
+          "sheet": "1873-pF",
+          "plate": "F",
+          "kind": "map",
+          "title": "Part of the fifth ward, Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv79b/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv782"
+        },
+        {
+          "sheet": "1873-pG",
+          "plate": "G",
+          "kind": "map",
+          "title": "Part of the fifth ward, Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv81c/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv803"
+        },
+        {
+          "sheet": "1873-pH",
+          "plate": "H",
+          "kind": "map",
+          "title": "Part of the fifth ward, Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv83x/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv82n"
+        },
+        {
+          "sheet": "1873-pI",
+          "plate": "I",
+          "kind": "map",
+          "title": "Part of the fifth ward, Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv85g/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv846"
+        },
+        {
+          "sheet": "1873-pJ",
+          "plate": "J",
+          "kind": "map",
+          "title": "Part of the second ward, Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv871/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv86r"
+        },
+        {
+          "sheet": "1873-pK",
+          "plate": "K",
+          "kind": "map",
+          "title": "Part of the second ward, Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv89k/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv889"
+        },
+        {
+          "sheet": "1873-pL",
+          "plate": "L",
+          "kind": "map",
+          "title": "Part of the second ward, Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv91m/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv90b"
+        },
+        {
+          "sheet": "1873-pM",
+          "plate": "M",
+          "kind": "map",
+          "title": "Part of the fourth ward, Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv935/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv92w"
+        },
+        {
+          "sheet": "1873-pN",
+          "plate": "N",
+          "kind": "map",
+          "title": "Part of the fourth ward, Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv95q/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv94f"
+        },
+        {
+          "sheet": "1873-pO",
+          "plate": "O",
+          "kind": "map",
+          "title": "Part of the fourth ward, Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv978/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv960"
+        },
+        {
+          "sheet": "1873-pP",
+          "plate": "P",
+          "kind": "map",
+          "title": "Part of the third ward, Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv99t/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv98j"
+        },
+        {
+          "sheet": "1873-pQ",
+          "plate": "Q",
+          "kind": "map",
+          "title": "Part of the third ward, Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw01n/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw00c"
+        },
+        {
+          "sheet": "1873-pR",
+          "plate": "R",
+          "kind": "map",
+          "title": "Part of the third ward, Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw036/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw02x"
+        },
+        {
+          "sheet": "1873-title-2",
+          "plate": null,
+          "kind": "title",
+          "title": "Business notices",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv63f/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:tt44pw432"
+        },
+        {
+          "sheet": "1873-title-3",
+          "plate": null,
+          "kind": "title",
+          "title": "Business notices, continued",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv64q/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:tt44pw432"
+        },
+        {
+          "sheet": "1873-title-4",
+          "plate": null,
+          "kind": "title",
+          "title": "Business notices, continued",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv650/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:tt44pw432"
+        }
+      ],
+      "other_copies": [
+        "https://www.digitalcommonwealth.org/search/commonwealth:2j62vt42v"
+      ]
+    },
+    {
+      "era": "1886",
+      "year": 1886,
+      "dataset": "atlas-1886-hopkins",
+      "publisher": "G. M. Hopkins & Co.",
+      "title": "Atlas of the city of Cambridge, Massachusetts",
+      "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:tt44pw45m",
+      "sheets": [
+        {
+          "sheet": "1886-title",
+          "plate": null,
+          "kind": "title",
+          "title": "Title page",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw05r/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:tt44pw45m"
+        },
+        {
+          "sheet": "1886-index",
+          "plate": null,
+          "kind": "index",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw079/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw061"
+        },
+        {
+          "sheet": "1886-p01",
+          "plate": "1",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw09v/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw08k"
+        },
+        {
+          "sheet": "1886-p02",
+          "plate": "2",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw11w/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw10m"
+        },
+        {
+          "sheet": "1886-p03",
+          "plate": "3",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw13f/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw125"
+        },
+        {
+          "sheet": "1886-p04",
+          "plate": "4",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw150/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw14q"
+        },
+        {
+          "sheet": "1886-p05",
+          "plate": "5",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw17j/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw168"
+        },
+        {
+          "sheet": "1886-p06",
+          "plate": "6",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw193/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw18t"
+        },
+        {
+          "sheet": "1886-p07",
+          "plate": "7",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw214/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw20v"
+        },
+        {
+          "sheet": "1886-p08",
+          "plate": "8",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw23p/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw22d"
+        },
+        {
+          "sheet": "1886-p09",
+          "plate": "9",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw257/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw24z"
+        },
+        {
+          "sheet": "1886-p10",
+          "plate": "10",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw27s/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw26h"
+        },
+        {
+          "sheet": "1886-p11",
+          "plate": "11",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw29b/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw282"
+        },
+        {
+          "sheet": "1886-p12",
+          "plate": "12",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw31c/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw303"
+        },
+        {
+          "sheet": "1886-p13",
+          "plate": "13",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw33x/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw32n"
+        },
+        {
+          "sheet": "1886-p14",
+          "plate": "14",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw35g/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw346"
+        },
+        {
+          "sheet": "1886-p15",
+          "plate": "15",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw371/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw36r"
+        },
+        {
+          "sheet": "1886-p16",
+          "plate": "16",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw39k/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw389"
+        },
+        {
+          "sheet": "1886-p17",
+          "plate": "17",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw41m/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw40b"
+        },
+        {
+          "sheet": "1886-p18",
+          "plate": "18",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw435/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw42w"
+        },
+        {
+          "sheet": "1886-p19",
+          "plate": "19",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw45q/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw44f"
+        },
+        {
+          "sheet": "1886-p20",
+          "plate": "20",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw478/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw460"
+        },
+        {
+          "sheet": "1886-p21",
+          "plate": "21",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw49t/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw48j"
+        },
+        {
+          "sheet": "1886-p22",
+          "plate": "22",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw51v/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw50k"
+        },
+        {
+          "sheet": "1886-p23",
+          "plate": "23",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw53d/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw524"
+        },
+        {
+          "sheet": "1886-p24",
+          "plate": "24",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw55z/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw54p"
+        },
+        {
+          "sheet": "1886-p25",
+          "plate": "25",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw57h/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw567"
+        },
+        {
+          "sheet": "1886-p26",
+          "plate": "26",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw592/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw58s"
+        },
+        {
+          "sheet": "1886-p27",
+          "plate": "27",
+          "kind": "map",
+          "title": "Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xw613/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xw60t"
+        }
+      ],
+      "other_copies": [
+        "https://www.digitalcommonwealth.org/search/commonwealth:th83pn196"
+      ]
+    },
+    {
+      "era": "1894",
+      "year": 1894,
+      "dataset": "atlas-1894-bromley",
+      "publisher": "G. W. Bromley & Co.",
+      "title": "Atlas of the city of Cambridge, Massachusetts",
+      "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:tt44pw475",
+      "sheets": [
+        {
+          "sheet": "1894-title",
+          "plate": null,
+          "kind": "title",
+          "title": "Title page",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xr67x/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:tt44pw475"
+        },
+        {
+          "sheet": "1894-index-2",
+          "plate": null,
+          "kind": "index",
+          "title": "Street index",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xr686/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:tt44pw475"
+        },
+        {
+          "sheet": "1894-index",
+          "plate": null,
+          "kind": "index",
+          "title": "Outline & index map of the city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xr707/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xr69g"
+        },
+        {
+          "sheet": "1894-p01",
+          "plate": "1",
+          "kind": "map",
+          "title": "Part of wards 2 & 3, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xr72s/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xr71h"
+        },
+        {
+          "sheet": "1894-p02",
+          "plate": "2",
+          "kind": "map",
+          "title": "Part of ward 3, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xr74b/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xr732"
+        },
+        {
+          "sheet": "1894-p03",
+          "plate": "3",
+          "kind": "map",
+          "title": "Part of ward 3, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xr76w/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xr75m"
+        },
+        {
+          "sheet": "1894-p04",
+          "plate": "4",
+          "kind": "map",
+          "title": "Part of wards 2 & 3, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xr78f/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xr775"
+        },
+        {
+          "sheet": "1894-p05",
+          "plate": "5",
+          "kind": "map",
+          "title": "Part of wards 2 & 3, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xr80g/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xr79q"
+        },
+        {
+          "sheet": "1894-p06",
+          "plate": "6",
+          "kind": "map",
+          "title": "Part of ward 2, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xr821/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xr81r"
+        },
+        {
+          "sheet": "1894-p07",
+          "plate": "7",
+          "kind": "map",
+          "title": "Part of ward 2, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xr84k/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xr839"
+        },
+        {
+          "sheet": "1894-p08",
+          "plate": "8",
+          "kind": "map",
+          "title": "Part of wards 2 & 4, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xr864/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xr85v"
+        },
+        {
+          "sheet": "1894-p09",
+          "plate": "9",
+          "kind": "map",
+          "title": "Part of ward 4, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xr88p/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xr87d"
+        },
+        {
+          "sheet": "1894-p10",
+          "plate": "10",
+          "kind": "map",
+          "title": "Part of ward 4, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xr90q/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xr89z"
+        },
+        {
+          "sheet": "1894-p11",
+          "plate": "11",
+          "kind": "map",
+          "title": "Part of ward 4, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xr928/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xr910"
+        },
+        {
+          "sheet": "1894-p12",
+          "plate": "12",
+          "kind": "map",
+          "title": "Part of ward 4, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xr94t/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xr93j"
+        },
+        {
+          "sheet": "1894-p13",
+          "plate": "13",
+          "kind": "map",
+          "title": "Part of wards 1 & 4, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xr96c/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xr953"
+        },
+        {
+          "sheet": "1894-p14",
+          "plate": "14",
+          "kind": "map",
+          "title": "Part of ward 4, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xr98x/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xr97n"
+        },
+        {
+          "sheet": "1894-p15",
+          "plate": "15",
+          "kind": "map",
+          "title": "Part of wards 2 & 4, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs00r/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xr996"
+        },
+        {
+          "sheet": "1894-p16",
+          "plate": "16",
+          "kind": "map",
+          "title": "Part of ward 2, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs029/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs011"
+        },
+        {
+          "sheet": "1894-p17",
+          "plate": "17",
+          "kind": "map",
+          "title": "Part of wards 1 & 2, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs04v/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs03k"
+        },
+        {
+          "sheet": "1894-p18",
+          "plate": "18",
+          "kind": "map",
+          "title": "Part of wards 1 2 & 4, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs06d/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs054"
+        },
+        {
+          "sheet": "1894-p19",
+          "plate": "19",
+          "kind": "map",
+          "title": "Part of ward 1, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs08z/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs07p"
+        },
+        {
+          "sheet": "1894-p20",
+          "plate": "20",
+          "kind": "map",
+          "title": "Part of ward 1, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs100/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs097"
+        },
+        {
+          "sheet": "1894-p21",
+          "plate": "21",
+          "kind": "map",
+          "title": "Part of ward 1, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs12j/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs118"
+        },
+        {
+          "sheet": "1894-p22",
+          "plate": "22",
+          "kind": "map",
+          "title": "Part of ward 1, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs143/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs13t"
+        },
+        {
+          "sheet": "1894-p23",
+          "plate": "23",
+          "kind": "map",
+          "title": "Part of wards 1 & 5, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs16n/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs15c"
+        },
+        {
+          "sheet": "1894-p24",
+          "plate": "24",
+          "kind": "map",
+          "title": "Part of wards 1 & 5, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs186/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs17x"
+        },
+        {
+          "sheet": "1894-p25",
+          "plate": "25",
+          "kind": "map",
+          "title": "Part of ward 5, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs207/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs19g"
+        },
+        {
+          "sheet": "1894-p26",
+          "plate": "26",
+          "kind": "map",
+          "title": "Part of ward 5, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs22s/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs21h"
+        },
+        {
+          "sheet": "1894-p27",
+          "plate": "27",
+          "kind": "map",
+          "title": "Part of ward 5, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs24b/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs232"
+        },
+        {
+          "sheet": "1894-p28",
+          "plate": "28",
+          "kind": "map",
+          "title": "Part of ward 5, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs26w/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs25m"
+        },
+        {
+          "sheet": "1894-p29",
+          "plate": "29",
+          "kind": "map",
+          "title": "Part of wards 1 & 5, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs28f/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs275"
+        },
+        {
+          "sheet": "1894-p30",
+          "plate": "30",
+          "kind": "map",
+          "title": "Part of ward 1, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs30g/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs29q"
+        },
+        {
+          "sheet": "1894-p31",
+          "plate": "31",
+          "kind": "map",
+          "title": "Part of ward 1, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs321/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs31r"
+        },
+        {
+          "sheet": "1894-p32",
+          "plate": "32",
+          "kind": "map",
+          "title": "Plan of land in Cambridge laying out the land of the Charles River Embankment Co. and others made from the design of Frederic H. Viaux",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs34k/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs339"
+        }
+      ],
+      "other_copies": [
+        "https://www.digitalcommonwealth.org/search/commonwealth:1544fb90t"
+      ]
+    },
+    {
+      "era": "1900",
+      "year": 1900,
+      "dataset": "atlas-1900-stadly",
+      "publisher": "Geo. W. Stadly & Co.",
+      "title": "Atlas of Middlesex County, volume 1 (Cambridge pages)",
+      "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+      "sheets": [
+        {
+          "sheet": "1900-title",
+          "plate": null,
+          "kind": "title",
+          "title": "Title page, Atlas of Middlesex County, volume 1",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:ft84ck59k/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 2
+        },
+        {
+          "sheet": "1900-index-2",
+          "plate": null,
+          "kind": "index",
+          "title": "Street index (Cambridge first)",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:5q47vh35h/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 3
+        },
+        {
+          "sheet": "1900-index-3",
+          "plate": null,
+          "kind": "index",
+          "title": "Street index, continued",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:37723982f/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 4
+        },
+        {
+          "sheet": "1900-index",
+          "plate": null,
+          "kind": "index",
+          "title": "Index map to the cities of Cambridge & Somerville, the towns of Arlington, Belmont and Watertown",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:nc583h140/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 6
+        },
+        {
+          "sheet": "1900-key",
+          "plate": null,
+          "kind": "key",
+          "title": "Names of property owners in Cambridge plate No. 2",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:x920js628/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 7
+        },
+        {
+          "sheet": "1900-p02",
+          "plate": "2",
+          "kind": "map",
+          "title": "Cambridge plate 2",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:1c18h806w/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 8
+        },
+        {
+          "sheet": "1900-key-2",
+          "plate": null,
+          "kind": "key",
+          "title": "Names of property owners in Cambridge plate No. 3",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:1544fj13z/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 9
+        },
+        {
+          "sheet": "1900-p03",
+          "plate": "3",
+          "kind": "map",
+          "title": "Cambridge plate 3",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:4t64kg31s/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 10
+        },
+        {
+          "sheet": "1900-key-3",
+          "plate": null,
+          "kind": "key",
+          "title": "Names of property owners in Cambridge plate No. 4",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:8c97pk635/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 11
+        },
+        {
+          "sheet": "1900-p04",
+          "plate": "4",
+          "kind": "map",
+          "title": "Cambridge plate 4",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:f7626724w/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 12
+        },
+        {
+          "sheet": "1900-key-4",
+          "plate": null,
+          "kind": "key",
+          "title": "Names of property owners in Cambridge plate No. 5",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:2b88t779f/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 13
+        },
+        {
+          "sheet": "1900-p05",
+          "plate": "5",
+          "kind": "map",
+          "title": "Cambridge plate 5",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:pg15f923v/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 14
+        },
+        {
+          "sheet": "1900-key-5",
+          "plate": null,
+          "kind": "key",
+          "title": "Names of property owners in Cambridge plate No. 6",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:n2970v38s/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 15
+        },
+        {
+          "sheet": "1900-p06",
+          "plate": "6",
+          "kind": "map",
+          "title": "Cambridge plate 6",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:0g3579532/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 16
+        },
+        {
+          "sheet": "1900-key-6",
+          "plate": null,
+          "kind": "key",
+          "title": "Names of property owners in Cambridge plate No. 7",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:1z40pp69w/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 17
+        },
+        {
+          "sheet": "1900-p07",
+          "plate": "7",
+          "kind": "map",
+          "title": "Cambridge plate 7",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:4m90hs00n/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 18
+        },
+        {
+          "sheet": "1900-key-7",
+          "plate": null,
+          "kind": "key",
+          "title": "Names of property owners in Cambridge plate No. 8",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:tb09n119z/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 19
+        },
+        {
+          "sheet": "1900-p08",
+          "plate": "8",
+          "kind": "map",
+          "title": "Cambridge plate 8",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:wh249p168/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 20
+        },
+        {
+          "sheet": "1900-key-8",
+          "plate": null,
+          "kind": "key",
+          "title": "Names of property owners in Cambridge plate No. 9",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:n2970v392/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 21
+        },
+        {
+          "sheet": "1900-p09",
+          "plate": "9",
+          "kind": "map",
+          "title": "Cambridge plate 9",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:r7820926b/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 22
+        },
+        {
+          "sheet": "1900-key-9",
+          "plate": null,
+          "kind": "key",
+          "title": "Names of property owners in Cambridge plate No. 10",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:mw22z0648/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 23
+        },
+        {
+          "sheet": "1900-p10",
+          "plate": "10",
+          "kind": "map",
+          "title": "Cambridge plate 10",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:2n49wz73t/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 24
+        },
+        {
+          "sheet": "1900-key-10",
+          "plate": null,
+          "kind": "key",
+          "title": "Names of property owners in Cambridge plate No. 11",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:34852c03b/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 25
+        },
+        {
+          "sheet": "1900-p11",
+          "plate": "11",
+          "kind": "map",
+          "title": "Cambridge plate 11",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:b5647n043/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 26
+        },
+        {
+          "sheet": "1900-key-11",
+          "plate": null,
+          "kind": "key",
+          "title": "Names of property owners in Cambridge plate No. 11, continued (right page: Somerville plate No. 12)",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:6d572r75g/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:4j03gv46v",
+          "page": 27
+        }
+      ],
+      "other_copies": [
+        "https://www.digitalcommonwealth.org/search/commonwealth:zg64x938j"
+      ]
+    },
+    {
+      "era": "1903",
+      "year": 1903,
+      "dataset": "atlas-1903-bromley",
+      "publisher": "G. W. Bromley & Co.",
+      "title": "Atlas of the city of Cambridge, Massachusetts",
+      "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:tt44pw717",
+      "sheets": [
+        {
+          "sheet": "1903-title",
+          "plate": null,
+          "kind": "title",
+          "title": "Title page",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs364/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:tt44pw717"
+        },
+        {
+          "sheet": "1903-index-2",
+          "plate": null,
+          "kind": "index",
+          "title": "Street index",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs37d/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:tt44pw717"
+        },
+        {
+          "sheet": "1903-index",
+          "plate": null,
+          "kind": "index",
+          "title": "Outline and index map of the city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs39z/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs38p"
+        },
+        {
+          "sheet": "1903-p01",
+          "plate": "1",
+          "kind": "map",
+          "title": "Part of ward 4, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs410/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs40q"
+        },
+        {
+          "sheet": "1903-p02",
+          "plate": "2",
+          "kind": "map",
+          "title": "Part of wards 4 & 6, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs43j/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs428"
+        },
+        {
+          "sheet": "1903-p03",
+          "plate": "3",
+          "kind": "map",
+          "title": "Part of ward 6, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs453/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs44t"
+        },
+        {
+          "sheet": "1903-p04",
+          "plate": "4",
+          "kind": "map",
+          "title": "Part of wards 6 & 7, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs47n/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs46c"
+        },
+        {
+          "sheet": "1903-p05",
+          "plate": "5",
+          "kind": "map",
+          "title": "Part of wards 6 & 7, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs496/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs48x"
+        },
+        {
+          "sheet": "1903-p06",
+          "plate": "6",
+          "kind": "map",
+          "title": "Part of wards 6 & 7, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs517/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs50z"
+        },
+        {
+          "sheet": "1903-p07",
+          "plate": "7",
+          "kind": "map",
+          "title": "Part of wards 4 & 6, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs53s/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs52h"
+        },
+        {
+          "sheet": "1903-p08",
+          "plate": "8",
+          "kind": "map",
+          "title": "Part of wards 4, 5 & 6, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs55b/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs542"
+        },
+        {
+          "sheet": "1903-p09",
+          "plate": "9",
+          "kind": "map",
+          "title": "Part of wards 2, 3 & 4, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs57w/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs56m"
+        },
+        {
+          "sheet": "1903-p10",
+          "plate": "10",
+          "kind": "map",
+          "title": "Part of wards 1 & 2, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs59f/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs585"
+        },
+        {
+          "sheet": "1903-p11",
+          "plate": "11",
+          "kind": "map",
+          "title": "Part of ward 1, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs61g/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs606"
+        },
+        {
+          "sheet": "1903-p12",
+          "plate": "12",
+          "kind": "map",
+          "title": "Part of wards 1, 2 & 3, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs631/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs62r"
+        },
+        {
+          "sheet": "1903-p13",
+          "plate": "13",
+          "kind": "map",
+          "title": "Part of wards 3 & 5, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs65k/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs649"
+        },
+        {
+          "sheet": "1903-p14",
+          "plate": "14",
+          "kind": "map",
+          "title": "Part of wards 5 & 8, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs674/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs66v"
+        },
+        {
+          "sheet": "1903-p15",
+          "plate": "15",
+          "kind": "map",
+          "title": "Part of wards 5, 7 & 8, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs69p/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs68d"
+        },
+        {
+          "sheet": "1903-p16",
+          "plate": "16",
+          "kind": "map",
+          "title": "Part of wards 7 & 8, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs71q/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs70f"
+        },
+        {
+          "sheet": "1903-p17",
+          "plate": "17",
+          "kind": "map",
+          "title": "Part of wards 8 & 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs738/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs720"
+        },
+        {
+          "sheet": "1903-p18",
+          "plate": "18",
+          "kind": "map",
+          "title": "Part of ward 8, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs75t/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs74j"
+        },
+        {
+          "sheet": "1903-p19",
+          "plate": "19",
+          "kind": "map",
+          "title": "Part of ward 8, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs77c/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs763"
+        },
+        {
+          "sheet": "1903-p20",
+          "plate": "20",
+          "kind": "map",
+          "title": "Part of wards 8, 9 & 10, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs79x/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs78n"
+        },
+        {
+          "sheet": "1903-p21",
+          "plate": "21",
+          "kind": "map",
+          "title": "Part of ward 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs81z/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs80p"
+        },
+        {
+          "sheet": "1903-p22",
+          "plate": "22",
+          "kind": "map",
+          "title": "Part of ward 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs83h/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs827"
+        },
+        {
+          "sheet": "1903-p23",
+          "plate": "23",
+          "kind": "map",
+          "title": "Part of ward 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs852/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs84s"
+        },
+        {
+          "sheet": "1903-p24",
+          "plate": "24",
+          "kind": "map",
+          "title": "Part of wards 9 & 10, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs87m/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs86b"
+        },
+        {
+          "sheet": "1903-p25",
+          "plate": "25",
+          "kind": "map",
+          "title": "Part of wards 9 & 10, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs895/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs88w"
+        },
+        {
+          "sheet": "1903-p26",
+          "plate": "26",
+          "kind": "map",
+          "title": "Part of wards 10 & 11, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs916/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs90x"
+        },
+        {
+          "sheet": "1903-p27",
+          "plate": "27",
+          "kind": "map",
+          "title": "Part of wards 10 & 11, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs93r/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs92g"
+        },
+        {
+          "sheet": "1903-p28",
+          "plate": "28",
+          "kind": "map",
+          "title": "Part of wards 10 & 11, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs959/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs941"
+        },
+        {
+          "sheet": "1903-p29",
+          "plate": "29",
+          "kind": "map",
+          "title": "Part of ward 11, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs97v/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs96k"
+        },
+        {
+          "sheet": "1903-p30",
+          "plate": "30",
+          "kind": "map",
+          "title": "Part of ward 11, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xs99d/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xs984"
+        },
+        {
+          "sheet": "1903-p31",
+          "plate": "31",
+          "kind": "map",
+          "title": "Part of ward 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt017/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt00z"
+        },
+        {
+          "sheet": "1903-p32",
+          "plate": "32",
+          "kind": "map",
+          "title": "Part of ward 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt03s/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt02h"
+        },
+        {
+          "sheet": "1903-p33",
+          "plate": "33",
+          "kind": "map",
+          "title": "Part of ward 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt05b/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt042"
+        },
+        {
+          "sheet": "1903-p34",
+          "plate": "34",
+          "kind": "map",
+          "title": "Part of ward 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt07w/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt06m"
+        },
+        {
+          "sheet": "1903-p35",
+          "plate": "35",
+          "kind": "map",
+          "title": "Part of wards 9, 10 & 11, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt09f/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt085"
+        }
+      ],
+      "other_copies": [
+        "https://www.digitalcommonwealth.org/search/commonwealth:db78x255k"
+      ]
+    },
+    {
+      "era": "1916",
+      "year": 1916,
+      "dataset": "atlas-1916-bromley",
+      "publisher": "G. W. Bromley & Co.",
+      "title": "Atlas of the city of Cambridge, Massachusetts",
+      "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:tt44pw49q",
+      "sheets": [
+        {
+          "sheet": "1916-title",
+          "plate": null,
+          "kind": "title",
+          "title": "Title page",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt11g/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:tt44pw49q"
+        },
+        {
+          "sheet": "1916-index-2",
+          "plate": null,
+          "kind": "index",
+          "title": "Street index",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt12r/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:tt44pw49q"
+        },
+        {
+          "sheet": "1916-index",
+          "plate": null,
+          "kind": "index",
+          "title": "Outline and index map of the city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt149/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt131"
+        },
+        {
+          "sheet": "1916-p01",
+          "plate": "1",
+          "kind": "map",
+          "title": "Part of ward 4, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt16v/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt15k"
+        },
+        {
+          "sheet": "1916-p02",
+          "plate": "2",
+          "kind": "map",
+          "title": "Part of wards 4 & 6, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt18d/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt174"
+        },
+        {
+          "sheet": "1916-p03",
+          "plate": "3",
+          "kind": "map",
+          "title": "Part of ward 6, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt20f/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt19p"
+        },
+        {
+          "sheet": "1916-p04",
+          "plate": "4",
+          "kind": "map",
+          "title": "Part of wards 6 & 7, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt220/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt21q"
+        },
+        {
+          "sheet": "1916-p05",
+          "plate": "5",
+          "kind": "map",
+          "title": "Part of wards 6 & 7, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt24j/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt238"
+        },
+        {
+          "sheet": "1916-p06",
+          "plate": "6",
+          "kind": "map",
+          "title": "Part of wards 6 & 7, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt263/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt25t"
+        },
+        {
+          "sheet": "1916-p07",
+          "plate": "7",
+          "kind": "map",
+          "title": "Part of wards 4 & 6, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt28n/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt27c"
+        },
+        {
+          "sheet": "1916-p08",
+          "plate": "8",
+          "kind": "map",
+          "title": "Part of wards 4, 5 & 6, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt30p/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt29x"
+        },
+        {
+          "sheet": "1916-p09",
+          "plate": "9",
+          "kind": "map",
+          "title": "Part of wards 2, 3 & 4, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt327/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt31z"
+        },
+        {
+          "sheet": "1916-p10",
+          "plate": "10",
+          "kind": "map",
+          "title": "Part of wards 1 & 2, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt34s/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt33h"
+        },
+        {
+          "sheet": "1916-p11",
+          "plate": "11",
+          "kind": "map",
+          "title": "Part of ward 1, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt36b/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt352"
+        },
+        {
+          "sheet": "1916-p12",
+          "plate": "12",
+          "kind": "map",
+          "title": "Part of wards 1, 2 & 3, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt38w/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt37m"
+        },
+        {
+          "sheet": "1916-p13",
+          "plate": "13",
+          "kind": "map",
+          "title": "Part of wards 3 & 5, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt40x/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt395"
+        },
+        {
+          "sheet": "1916-p14",
+          "plate": "14",
+          "kind": "map",
+          "title": "Part of wards 5 & 8, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt42g/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt416"
+        },
+        {
+          "sheet": "1916-p15",
+          "plate": "15",
+          "kind": "map",
+          "title": "Part of wards 4, 7 & 8, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt441/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt43r"
+        },
+        {
+          "sheet": "1916-p16",
+          "plate": "16",
+          "kind": "map",
+          "title": "Part of wards 7 & 8, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt46k/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt459"
+        },
+        {
+          "sheet": "1916-p17",
+          "plate": "17",
+          "kind": "map",
+          "title": "Part of wards 8 & 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt484/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt47v"
+        },
+        {
+          "sheet": "1916-p18",
+          "plate": "18",
+          "kind": "map",
+          "title": "Part of ward 8, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt505/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt49d"
+        },
+        {
+          "sheet": "1916-p19",
+          "plate": "19",
+          "kind": "map",
+          "title": "Part of ward 8, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt52q/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt51f"
+        },
+        {
+          "sheet": "1916-p20",
+          "plate": "20",
+          "kind": "map",
+          "title": "Part of wards 8, 9 & 10, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt548/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt530"
+        },
+        {
+          "sheet": "1916-p21",
+          "plate": "21",
+          "kind": "map",
+          "title": "Part of ward 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt56t/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt55j"
+        },
+        {
+          "sheet": "1916-p22",
+          "plate": "22",
+          "kind": "map",
+          "title": "Part of ward 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt58c/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt573"
+        },
+        {
+          "sheet": "1916-p23",
+          "plate": "23",
+          "kind": "map",
+          "title": "Part of ward 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt60d/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt59n"
+        },
+        {
+          "sheet": "1916-p24",
+          "plate": "24",
+          "kind": "map",
+          "title": "Part of wards 9 & 10, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt62z/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt61p"
+        },
+        {
+          "sheet": "1916-p25",
+          "plate": "25",
+          "kind": "map",
+          "title": "Part of wards 9 & 10, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt64h/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt637"
+        },
+        {
+          "sheet": "1916-p26",
+          "plate": "26",
+          "kind": "map",
+          "title": "Part of wards 10 & 11, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt662/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt65s"
+        },
+        {
+          "sheet": "1916-p27",
+          "plate": "27",
+          "kind": "map",
+          "title": "Part of wards 10 & 11, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt68m/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt67b"
+        },
+        {
+          "sheet": "1916-p28",
+          "plate": "28",
+          "kind": "map",
+          "title": "Part of wards 10 & 11, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt70n/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt69w"
+        },
+        {
+          "sheet": "1916-p29",
+          "plate": "29",
+          "kind": "map",
+          "title": "Part of ward 11, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt726/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt71x"
+        },
+        {
+          "sheet": "1916-p30",
+          "plate": "30",
+          "kind": "map",
+          "title": "Part of ward 11, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt74r/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt73g"
+        },
+        {
+          "sheet": "1916-p31",
+          "plate": "31",
+          "kind": "map",
+          "title": "Part of ward 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt769/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt751"
+        },
+        {
+          "sheet": "1916-p32",
+          "plate": "32",
+          "kind": "map",
+          "title": "Part of ward 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt78v/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt77k"
+        },
+        {
+          "sheet": "1916-p33",
+          "plate": "33",
+          "kind": "map",
+          "title": "Part of ward 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt80w/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt794"
+        },
+        {
+          "sheet": "1916-p34",
+          "plate": "34",
+          "kind": "map",
+          "title": "Part of ward 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt82f/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt815"
+        },
+        {
+          "sheet": "1916-p35",
+          "plate": "35",
+          "kind": "map",
+          "title": "Part of wards 9, 10 & 11, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt840/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt83q"
+        }
+      ],
+      "other_copies": [
+        "https://www.digitalcommonwealth.org/search/commonwealth:2b88t248d"
+      ]
+    },
+    {
+      "era": "1930",
+      "year": 1930,
+      "dataset": "atlas-1930-bromley",
+      "publisher": "G. W. Bromley & Co.",
+      "title": "Atlas of the city of Cambridge, Massachusetts",
+      "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:tt44pw51r",
+      "sheets": [
+        {
+          "sheet": "1930-title",
+          "plate": null,
+          "kind": "title",
+          "title": "Title page",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt86j/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:tt44pw51r"
+        },
+        {
+          "sheet": "1930-index-2",
+          "plate": null,
+          "kind": "index",
+          "title": "Street index",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt87t/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:tt44pw51r"
+        },
+        {
+          "sheet": "1930-index",
+          "plate": null,
+          "kind": "index",
+          "title": "Outline and index map of the city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt89c/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt883"
+        },
+        {
+          "sheet": "1930-p01",
+          "plate": "1",
+          "kind": "map",
+          "title": "Part of ward 2, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt91d/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt904"
+        },
+        {
+          "sheet": "1930-p02",
+          "plate": "2",
+          "kind": "map",
+          "title": "Part of wards 2 & 5, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt93z/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt92p"
+        },
+        {
+          "sheet": "1930-p03",
+          "plate": "3",
+          "kind": "map",
+          "title": "Part of ward 5, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt95h/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt947"
+        },
+        {
+          "sheet": "1930-p04",
+          "plate": "4",
+          "kind": "map",
+          "title": "Part of wards 5 & 6, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt972/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt96s"
+        },
+        {
+          "sheet": "1930-p05",
+          "plate": "5",
+          "kind": "map",
+          "title": "Part of wards 5 & 6, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xt99m/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xt98b"
+        },
+        {
+          "sheet": "1930-p06",
+          "plate": "6",
+          "kind": "map",
+          "title": "Part of wards 2 4 5 & 6, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv01f/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv005"
+        },
+        {
+          "sheet": "1930-p07",
+          "plate": "7",
+          "kind": "map",
+          "title": "Part of ward 2, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv030/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv02q"
+        },
+        {
+          "sheet": "1930-p08",
+          "plate": "8",
+          "kind": "map",
+          "title": "Part of wards 2 3 & 4, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv05j/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv048"
+        },
+        {
+          "sheet": "1930-p09",
+          "plate": "9",
+          "kind": "map",
+          "title": "Part of wards 1 & 2, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv073/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv06t"
+        },
+        {
+          "sheet": "1930-p10",
+          "plate": "10",
+          "kind": "map",
+          "title": "Part of ward 1, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv09n/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv08c"
+        },
+        {
+          "sheet": "1930-p11",
+          "plate": "11",
+          "kind": "map",
+          "title": "Part of ward 1, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv11p/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv10d"
+        },
+        {
+          "sheet": "1930-p12",
+          "plate": "12",
+          "kind": "map",
+          "title": "Part of ward 1, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv137/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv12z"
+        },
+        {
+          "sheet": "1930-p13",
+          "plate": "13",
+          "kind": "map",
+          "title": "Part of wards 1 & 3, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv15s/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv14h"
+        },
+        {
+          "sheet": "1930-p14",
+          "plate": "14",
+          "kind": "map",
+          "title": "Part of wards 3 & 7, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv17b/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv162"
+        },
+        {
+          "sheet": "1930-p15",
+          "plate": "15",
+          "kind": "map",
+          "title": "Part of wards 4 & 6, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv19w/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv18m"
+        },
+        {
+          "sheet": "1930-p16",
+          "plate": "16",
+          "kind": "map",
+          "title": "Part of ward 6, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv21x/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv20n"
+        },
+        {
+          "sheet": "1930-p17",
+          "plate": "17",
+          "kind": "map",
+          "title": "Part of wards 4, 6, 7 & 8, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv23g/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv226"
+        },
+        {
+          "sheet": "1930-p18",
+          "plate": "18",
+          "kind": "map",
+          "title": "Part of wards 4 & 7, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv251/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv24r"
+        },
+        {
+          "sheet": "1930-p19",
+          "plate": "19",
+          "kind": "map",
+          "title": "Part of ward 7, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv27k/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv269"
+        },
+        {
+          "sheet": "1930-p20",
+          "plate": "20",
+          "kind": "map",
+          "title": "Part of wards 7 & 8, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv294/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv28v"
+        },
+        {
+          "sheet": "1930-p21",
+          "plate": "21",
+          "kind": "map",
+          "title": "Part of ward 8, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv315/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv30w"
+        },
+        {
+          "sheet": "1930-p22",
+          "plate": "22",
+          "kind": "map",
+          "title": "Part of ward 8, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv33q/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv32f"
+        },
+        {
+          "sheet": "1930-p23",
+          "plate": "23",
+          "kind": "map",
+          "title": "Part of ward 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv358/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv340"
+        },
+        {
+          "sheet": "1930-p24",
+          "plate": "24",
+          "kind": "map",
+          "title": "Part of wards 8 9 & 10, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv37t/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv36j"
+        },
+        {
+          "sheet": "1930-p25",
+          "plate": "25",
+          "kind": "map",
+          "title": "Part of wards 9 & 10, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv39c/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv383"
+        },
+        {
+          "sheet": "1930-p26",
+          "plate": "26",
+          "kind": "map",
+          "title": "Part of wards 7 8 & 10, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv41d/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv404"
+        },
+        {
+          "sheet": "1930-p27",
+          "plate": "27",
+          "kind": "map",
+          "title": "Part of wards 10 & 11, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv43z/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv42p"
+        },
+        {
+          "sheet": "1930-p28",
+          "plate": "28",
+          "kind": "map",
+          "title": "Part of wards 10 & 11, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv45h/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv447"
+        },
+        {
+          "sheet": "1930-p29",
+          "plate": "29",
+          "kind": "map",
+          "title": "Part of ward 11, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv472/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv46s"
+        },
+        {
+          "sheet": "1930-p30",
+          "plate": "30",
+          "kind": "map",
+          "title": "Part of ward 11, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv49m/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv48b"
+        },
+        {
+          "sheet": "1930-p31",
+          "plate": "31",
+          "kind": "map",
+          "title": "Part of ward 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv51n/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv50c"
+        },
+        {
+          "sheet": "1930-p32",
+          "plate": "32",
+          "kind": "map",
+          "title": "Part of ward 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv536/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv52x"
+        },
+        {
+          "sheet": "1930-p33",
+          "plate": "33",
+          "kind": "map",
+          "title": "Part of ward 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv55r/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv54g"
+        },
+        {
+          "sheet": "1930-p34",
+          "plate": "34",
+          "kind": "map",
+          "title": "Part of ward 9, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv579/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv561"
+        },
+        {
+          "sheet": "1930-p35",
+          "plate": "35",
+          "kind": "map",
+          "title": "Part of wards 9 10 & 11, city of Cambridge",
+          "image_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54xv59v/full/full/0/default.png",
+          "catalog_url": "https://www.digitalcommonwealth.org/search/commonwealth:9g54xv58k"
+        }
+      ]
+    }
+  ]
+}
