@@ -23,6 +23,9 @@ owners).
 A non-condominium parcel whose rows name more than one owner lists them all in the lot's `owners`; `owner`
 and `source` are the first (rows without a unit first, then file order).
 
+The era logic (`_Era`, `lot_features`, `write_era`, `report`) is shared with landmap.build.city_eras, which
+builds the 2014 and 2020 eras the same way from headers named in data/city/eras.json (`Columns`).
+
 CLI:
   .venv/bin/python -m landmap.build.today [--report] [--data DIR] [--store DIR] [--out DIR]
 """
@@ -33,6 +36,7 @@ import csv
 import json
 import re
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -99,12 +103,13 @@ def _to_map(geoms: list) -> list:
     return [shapely.transform(g, lambda c: np.column_stack(t.transform(c[:, 0], c[:, 1]))) for g in geoms]
 
 
-def _read_property(p: Path) -> dict[str, list[dict]]:
-    """Rows grouped by GISID, in file order. Header names are read as the saved copy spells them."""
+def _read_property(p: Path, lot_id: str = "GISID") -> dict[str, list[dict]]:
+    """Rows grouped by their lot id header (GISID for today), in file order. Header names are read as the
+    saved copy spells them; a copy with no byte order mark reads the same under utf-8-sig."""
     by_lot: dict[str, list[dict]] = {}
     with open(p, encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
-            by_lot.setdefault(row["GISID"], []).append(row)
+            by_lot.setdefault(row[lot_id], []).append(row)
     return by_lot
 
 
@@ -124,35 +129,78 @@ def mailing_contact(v: str | None, prefixes: tuple[str, ...]) -> bool:
 
 
 # ---- building --------------------------------------------------------------
+@dataclass(frozen=True)
+class Columns:
+    """Which header of a property database copy plays each part (docs/DATA.md "Past city eras"), spelled as
+    the saved copy spells it; None when the copy has no such column. The defaults are the today era's."""
+    lot_id: str = "GISID"
+    pid: str | None = "PID"
+    unit: str | None = "Unit"
+    address: str | None = "Address"
+    property_class: str = "PropertyClass"
+    owner: str = "Owner_Name"
+    co_owner: str | None = "Owner_CoOwnerName"
+    map_lot: str | None = "MapLot"
+    fiscal_year: str | None = "YearOfAssessment"
+    repeat: str = "PID"  # the header added to a repeated source id ("Ids" in docs/DATA.md)
+    no_value: frozenset = frozenset()  # cell texts read as empty in every column kept
+    unit_classes: frozenset | None = None  # condo_units.classes: a row of one of these classes is a unit row
+    unit_from: str | None = None  # condo_units.unit: the header holding a unit row's unit
+
+
 class _Era:
-    def __init__(self, prop: dict, year: int, reasons: dict[str, str], mailing: tuple[str, ...] = ()):
+    def __init__(self, prop: dict, year: int, reasons: dict[str, str], mailing: tuple[str, ...] = (),
+                 era: str = ERA, cols: Columns = Columns(), row_address: bool = False):
         self.prop = prop  # the property database's manifest row
-        self.year = year
+        self.year = year  # the fiscal year, when a row gives none
         self.reasons = reasons  # reason code -> sentence, from data/gaps/reasons.json
         self.mailing = mailing  # mailing-contact prefixes (mailing_prefixes)
+        self.era = era
+        self.cols = cols
+        self.row_address = row_address  # source records keep their row's address (the past city eras)
         self.owners: dict[str, dict] = {}
         self.sources: dict[str, dict] = {}
         self.notes: dict[str, dict] = {}
         self._co: dict[str, set] = {}
 
-    def _source(self, sid: str, row: dict | None, unit: str | None, name: str | None, co: str | None) -> dict:
-        fy = (row or {}).get("YearOfAssessment", "")
+    def _cell(self, row: dict | None, header: str | None) -> str | None:
+        """A cell as written, or None when the copy has no such column or the cell holds a no-value text."""
+        if header is None or row is None:
+            return None
+        v = row.get(header)
+        return None if v in self.cols.no_value else v
+
+    def _unit(self, row: dict) -> str | None:
+        """The row's unit as the city designates it, or None for a row that is not a unit."""
+        c = self.cols
+        if c.unit_classes is not None:
+            return _blank(self._cell(row, c.unit_from)) if row.get(c.property_class) in c.unit_classes else None
+        return _blank(self._cell(row, c.unit))
+
+    def _address(self, row: dict | None) -> str | None:
+        return _blank(self._cell(row, self.cols.address))
+
+    def _source(self, sid: str, row: dict | None, unit: str | None, name: str | None, co: str | None,
+                address: str | None = None) -> dict:
+        fy = self._cell(row, self.cols.fiscal_year) or ""
         src = {
             "id": sid,
             "kind": "city",
-            "era": ERA,
+            "era": self.era,
             "dataset": self.prop["dataset"],
             "title": self.prop["title"],
             "url": self.prop["url"],
             "store_path": self.prop["store_path"],
             "fetched_at": self.prop["fetched_at"],
             "fiscal_year": int(fy) if fy.isdigit() else self.year,
-            "pid": (row or {}).get("PID"),
-            "map_lot": (row or {}).get("MapLot"),
+            "pid": self._cell(row, self.cols.pid),
+            "map_lot": self._cell(row, self.cols.map_lot),
             "unit": unit,
             "name": name,
             "co_owner": co,
         }
+        if self.row_address:
+            src["address"] = address
         self.sources[sid] = src
         return src
 
@@ -160,12 +208,18 @@ class _Era:
         """An owner or co-owner field as the city spells it, or None when empty or a mailing contact."""
         return None if mailing_contact(v, self.mailing) else _blank(v)
 
+    def _owner_of(self, row: dict) -> str | None:
+        return self._person(self._cell(row, self.cols.owner))
+
+    def _co_owner_of(self, row: dict) -> str | None:
+        return self._person(self._cell(row, self.cols.co_owner))
+
     def _unique(self, sid: str, row: dict) -> str:
-        return sid if sid not in self.sources else f"{sid}:{row['PID']}"
+        return sid if sid not in self.sources else f"{sid}:{row[self.cols.repeat]}"
 
     def _owner(self, name: str, co: str | None, sid: str, lot: str, unit: str | None) -> str:
-        oid = f"{ERA}:{name}"
-        rec = self.owners.setdefault(oid, {"id": oid, "era": ERA, "name": name, "co_owner": None,
+        oid = f"{self.era}:{name}"
+        rec = self.owners.setdefault(oid, {"id": oid, "era": self.era, "name": name, "co_owner": None,
                                            "lots": [], "units": [], "sources": [], "color_index": None})
         self._co.setdefault(oid, set()).add(co)
         if unit is None:
@@ -177,36 +231,46 @@ class _Era:
         return oid
 
     def _note(self, lot: str, text: str, reason: str, nid: str | None = None) -> str:
-        nid = nid or f"{ERA}:{lot}"
-        self.notes[nid] = {"id": nid, "era": ERA, "text": text, "reason": reason, "searched": [{
+        nid = nid or f"{self.era}:{lot}"
+        self.notes[nid] = {"id": nid, "era": self.era, "text": text, "reason": reason, "searched": [{
             "dataset": self.prop["dataset"], "sheet": None, "query": None,
             "title": self.prop["title"], "url": self.prop["url"], "store_path": self.prop["store_path"],
             "result": self.reasons[reason]}]}
         return nid
 
     def lot(self, lot: str, rows: list[dict], condo_classes: set[str]) -> dict:
-        """The lot's properties (without area), recording its owners, sources and notes."""
+        """The lot's properties (without area), recording its owners, sources and notes.
+
+        A condominium is a lot with a row of a `condo_classes` class (its building row); or, in an era whose
+        copy marks units but no building (`Columns.unit_classes`), a lot with rows, every one a unit row,
+        whose source record is its first unit row and whose address is null (a unit's address is not the
+        building's)."""
         base = {"kind": "lot", "lot": lot, "shade": None, "owner": None, "owners": [], "color_index": None,
                 "source": None, "note": None, "sheets": [], "area": None, "address": None}
         label = f"the city's {self.prop['title']}"
+        cls = self.cols.property_class
+        uc = self.cols.unit_classes
 
-        if any(r["PropertyClass"] in condo_classes for r in rows):
-            bldg = next(r for r in rows if r["PropertyClass"] in condo_classes)
-            sid = f"{ERA}:{lot}"
-            src = self._source(sid, bldg, None, None, None)
+        bldg = next((r for r in rows if r[cls] in condo_classes), None)
+        units_only = uc is not None and bool(rows) and all(r[cls] in uc for r in rows)
+        if bldg is not None or units_only:
+            sid = f"{self.era}:{lot}"
+            head = bldg if bldg is not None else rows[0]
+            address = self._address(bldg) if bldg is not None else None
+            src = self._source(sid, head, None, None, None, address)
             units = []
             for r in rows:
-                unit = _blank(r["Unit"])
-                if unit is None or r["PropertyClass"] in condo_classes:
+                unit = self._unit(r)
+                if unit is None or r[cls] in condo_classes:
                     continue
-                name = self._person(r["Owner_Name"])
-                co = self._person(r["Owner_CoOwnerName"])
+                name = self._owner_of(r)
+                co = self._co_owner_of(r)
                 usid = self._unique(f"{sid}:{unit}", r)
-                self._source(usid, r, unit, name, co)
+                self._source(usid, r, unit, name, co, self._address(r))
                 note = None
                 if name is None:
                     # Listed with no owner named, never dropped; its note id is its source id.
-                    what = ("names only a mailing contact, not an owner" if _blank(r["Owner_Name"])
+                    what = ("names only a mailing contact, not an owner" if _blank(self._cell(r, self.cols.owner))
                             else "is empty")
                     note = self._note(lot, f"No owner named: {label} has a row for unit {unit} of map-lot ID "
                                            f"{lot}, and its owner field {what}.", NO_UNIT_NAME, nid=usid)
@@ -214,37 +278,38 @@ class _Era:
                     self._owner(name, co, usid, lot, unit)
                 units.append({"unit": unit, "name": name, "co_owner": co, "source": usid, "note": note})
             src["units"] = units
-            base.update(shade="condo", source=sid, address=_blank(bldg["Address"]))
+            base.update(shade="condo", source=sid, address=address)
             if not units:
                 base["note"] = self._note(lot, f"No unit owners found: {label} marks map-lot ID {lot} as a "
                                                f"condominium building but has no unit row for it.", NO_UNIT)
             return base
 
-        named = [r for r in rows if self._person(r["Owner_Name"])]
+        named = [r for r in rows if self._owner_of(r)]
         if not named:
             if not rows:
                 why, reason = "has no row for", NO_ROW
-            elif any(_blank(r["Owner_Name"]) for r in rows):
+            elif any(_blank(self._cell(r, self.cols.owner)) for r in rows):
                 why, reason = "names only a mailing contact, not an owner, on its rows for", NO_NAME
             else:
                 why, reason = "names no owner on any row for", NO_NAME
             base.update(shade="fog", note=self._note(lot, f"No owner found: {label} {why} map-lot ID {lot}.", reason))
             return base
 
-        named.sort(key=lambda r: 1 if _blank(r["Unit"]) else 0)  # stable: rows without a unit first
+        named.sort(key=lambda r: 1 if self._unit(r) else 0)  # stable: rows without a unit first
         seen: dict[tuple, str] = {}
         for r in named:
-            name, co, unit = r["Owner_Name"], self._person(r["Owner_CoOwnerName"]), _blank(r["Unit"])
+            name, co, unit = self._cell(r, self.cols.owner), self._co_owner_of(r), self._unit(r)
             if (name, co) in seen:
                 continue
-            sid = f"{ERA}:{lot}" if not seen else self._unique(f"{ERA}:{lot}:{unit or r['PID']}", r)
-            self._source(sid, r, unit, name, co)
+            sid = (f"{self.era}:{lot}" if not seen
+                   else self._unique(f"{self.era}:{lot}:{unit or self._cell(r, self.cols.pid)}", r))
+            self._source(sid, r, unit, name, co, self._address(r))
             seen[(name, co)] = self._owner(name, co, sid, lot, None)
             if base["owner"] is None:
                 base.update(owner=seen[(name, co)], source=sid)
         base["owners"] = list(dict.fromkeys(seen.values()))
-        first = next((r for r in rows if not _blank(r["Unit"])), rows[0])
-        base.update(shade="owner", address=_blank(first["Address"]))
+        first = next((r for r in rows if not self._unit(r)), rows[0])
+        base.update(shade="owner", address=self._address(first))
         return base
 
     def finish(self) -> None:
@@ -283,6 +348,36 @@ def _write_json(p: Path, obj) -> None:
     p.write_text(json.dumps(obj, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def lot_features(era: _Era, parcels: dict, by_lot: dict[str, list[dict]], condo_classes: set[str],
+                 areas: list[tuple[str, object]], lot_id: str = "ML") -> list[dict]:
+    """One feature per parcel polygon, each lot id's properties made once (several polygons can share an
+    id), with the area its representative point lies in."""
+    feats = [f for f in parcels.get("features", []) if f.get("geometry")]
+    points = []
+    if areas and feats:
+        points = [g.representative_point() for g in _to_map([shape(f["geometry"]) for f in feats])]
+    done: dict[str, dict] = {}
+    out_feats = []
+    for i, f in enumerate(feats):
+        lot = str(f["properties"].get(lot_id) or "")
+        if lot not in done:
+            done[lot] = era.lot(lot, by_lot.get(lot, []), condo_classes)
+        props = dict(done[lot])
+        if areas:
+            props["area"] = next((aid for aid, g in areas if g.contains(points[i])), None)
+        out_feats.append({"type": "Feature", "properties": props, "geometry": f["geometry"]})
+    era.finish()
+    return out_feats
+
+
+def write_era(out_dir: Path, era: _Era, out_feats: list[dict]) -> None:
+    d = Path(out_dir) / "eras" / era.era
+    _write_json(d / "lots.geojson", {"type": "FeatureCollection", "features": out_feats})
+    _write_json(d / "owners.json", era.owners)
+    _write_json(d / "sources.json", era.sources)
+    _write_json(d / "notes.json", era.notes)
+
+
 def build(data_dir: Path, store_dir: Path, out_dir: Path) -> None:
     data_dir, store_dir, out_dir = Path(data_dir), Path(store_dir), Path(out_dir)
     rows = _read_jsonl(data_dir / MANIFEST)
@@ -294,24 +389,8 @@ def build(data_dir: Path, store_dir: Path, out_dir: Path) -> None:
 
     by_lot = _read_property(store_dir / prop["store_path"])
     parcels = _read_geojson_wgs84(store_dir / parcels_row["store_path"])
-    feats = [f for f in parcels.get("features", []) if f.get("geometry")]
-    areas = _areas(data_dir)
-    points = []
-    if areas and feats:
-        points = [g.representative_point() for g in _to_map([shape(f["geometry"]) for f in feats])]
-
     era = _Era(prop, year, _reasons(data_dir), mailing_prefixes(data_dir))
-    done: dict[str, dict] = {}
-    out_feats = []
-    for i, f in enumerate(feats):
-        lot = str(f["properties"].get("ML") or "")
-        if lot not in done:
-            done[lot] = era.lot(lot, by_lot.get(lot, []), condo_classes)
-        props = dict(done[lot])
-        if areas:
-            props["area"] = next((aid for aid, g in areas if g.contains(points[i])), None)
-        out_feats.append({"type": "Feature", "properties": props, "geometry": f["geometry"]})
-    era.finish()
+    out_feats = lot_features(era, parcels, by_lot, condo_classes, _areas(data_dir))
 
     boundary = _read_geojson_wgs84(store_dir / boundary_row["store_path"])
     outline = [f for f in boundary.get("features", []) if f.get("geometry")]
@@ -322,17 +401,13 @@ def build(data_dir: Path, store_dir: Path, out_dir: Path) -> None:
     _write_json(out_dir / "city.geojson", {"type": "FeatureCollection", "features": [
         {"type": "Feature", "properties": {"dataset": boundary_row["dataset"]}, "geometry": geom}]})
 
-    d = out_dir / "eras" / ERA
-    _write_json(d / "lots.geojson", {"type": "FeatureCollection", "features": out_feats})
-    _write_json(d / "owners.json", era.owners)
-    _write_json(d / "sources.json", era.sources)
-    _write_json(d / "notes.json", era.notes)
+    write_era(out_dir, era, out_feats)
 
 
 # ---- report ----------------------------------------------------------------
-def report(data_dir: Path, out_dir: Path) -> dict:
-    """Counts read back from the built files."""
-    d = Path(out_dir) / "eras" / ERA
+def report(data_dir: Path, out_dir: Path, era: str = ERA) -> dict:
+    """Counts read back from one city era's built files."""
+    d = Path(out_dir) / "eras" / era
     lots = json.loads((d / "lots.geojson").read_text(encoding="utf-8"))["features"]
     sources = json.loads((d / "sources.json").read_text(encoding="utf-8"))
     owners = json.loads((d / "owners.json").read_text(encoding="utf-8"))
@@ -353,8 +428,8 @@ def report(data_dir: Path, out_dir: Path) -> dict:
         "owners": shades.count("owner"),
         "condominiums": shades.count("condo"),
         "fog": shades.count("fog"),
-        "units": sum(len(sources[f"{ERA}:{lot}"].get("units", [])) for lot in condo_lots),
-        "units_with_no_owner_named": sum(1 for lot in condo_lots for u in sources[f"{ERA}:{lot}"].get("units", [])
+        "units": sum(len(sources[f"{era}:{lot}"].get("units", [])) for lot in condo_lots),
+        "units_with_no_owner_named": sum(1 for lot in condo_lots for u in sources[f"{era}:{lot}"].get("units", [])
                                          if u["name"] is None),
         "owner_records": len(owners),
         "parcels_with_several_owners": sum(1 for f in lots if len(f["properties"]["owners"]) > 1),

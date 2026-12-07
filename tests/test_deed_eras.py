@@ -212,6 +212,36 @@ def test_city_book_page_and_cited_links_need_no_links_verdict(deeds_data_copy, t
         assert p["shade"] == "owner" and srcs[era][p["source"]]["deed"] == deed, (era, lot)
 
 
+def test_chains_json_lists_a_deed_reached_by_an_unchecked_search_link_as_pending(deeds_data_copy, tmp_path):
+    # docs/DATA.md "chains.json": the first link a search found that the chain's last verdict has not passed,
+    # and every link older than it, leave `deeds` for `pending` and the chain shows no end
+    _chain_verdict(deeds_data_copy, "168-51", links="fail")
+    _chain_verdict(deeds_data_copy, "168-48", links=None)  # not yet checked waits the same as failed
+    _chain_verdict(deeds_data_copy, "168-47", links="fail")  # city_book_page and cited links only
+    out = build_deeds(deeds_data_copy, tmp_path / "out")
+    built = _load(out / "chains.json")
+    for lot, cut in (("168-51", 1), ("168-48", 2), ("168-47", None)):
+        links = _load(DATA / "chains" / f"{lot}.json")["links"]
+        cut = len(links) if cut is None else cut
+        assert cut == len(links) or links[cut]["found_by"] in ("name_search", "grantor_index", "certificate")
+        counted = [x for x in links if _counted(x["deed"], deeds_data_copy)]
+        c = built[lot]
+        assert [d["deed"] for d in c["deeds"]] == [x["deed"] for x in counted if links.index(x) < cut], lot
+        assert [(d["deed"], d["found_by"], d["from"]) for d in c["pending"]] == \
+            [(x["deed"], x["found_by"], x["from"]) for x in counted if links.index(x) >= cut], lot
+        for d in c["pending"]:
+            assert d["source"] is None and d["images"] and all((out / i).is_file() for i in d["images"])
+    assert [d["deed"] for d in built["168-51"]["pending"]] == ["rec-9800-77"]
+    assert [d["found_by"] for d in built["168-48"]["pending"]] == ["grantor_index"]
+    assert built["168-51"]["end"]["reason"] is None and built["168-48"]["end"]["reason"] is None
+    assert built["168-47"]["pending"] == [] and built["168-47"]["end"]["reason"] == "before_1930"
+    # once the verdict passes the links, the deeds return to the chain
+    _chain_verdict(deeds_data_copy, "168-51", links="pass")
+    again = _load(build_deeds(deeds_data_copy, tmp_path / "again") / "chains.json")["168-51"]
+    assert again["pending"] == [] and "rec-9800-77" in [d["deed"] for d in again["deeds"]]
+    assert again["end"]["reason"] == "no_online_link"
+
+
 def test_a_link_not_yet_read_holds_every_era_it_might_be_in_force_in(deeds_data_copy, tmp_path):
     (deeds_data_copy / "deeds" / "rec-24000-100.json").unlink()
     out = build_deeds(deeds_data_copy, tmp_path / "out")
