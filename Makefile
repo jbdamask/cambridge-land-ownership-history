@@ -5,7 +5,7 @@
 PY := .venv/bin/python
 STAMP := .venv/.requirements.stamp
 
-.PHONY: venv test build run crops crops-check
+.PHONY: venv test build run live crops crops-check
 
 venv: $(STAMP)
 
@@ -26,6 +26,11 @@ build: venv
 
 run: build
 	$(PY) -m landmap.serve --open
+
+# A map that rebuilds itself as work lands on main, from its own checkout under
+# ~/.cambridge-land-ownership-history/live/ (landmap/live.py); the open page picks up each new build.
+live: venv
+	$(PY) -m landmap.live --open
 
 # Name crops in data/transcription/<era>/crops/ are cut from the saved scans in the source store
 # (infinite-source/GENERATED.json). crops-check exits 1 when one differs from a fresh cut, and

@@ -17,6 +17,8 @@
 //   view() / moveTo(view)      the map's {center: [lon, lat], zoom}; moveTo jumps there without animation
 //   lotsOf(era)                resolves to that era's built lots FeatureCollection (empty when not built)
 //   settled()                  resolves when the era on show is drawn and the map is idle
+//   reload()                   a new build landed (live.js): fetches the built files again and redraws the
+//                              era on show in place; the view, the era, the highlights and the territory stay
 //   LOT_ZOOM                   the zoom level at and above which lot lines replace hex tiles
 //   map()                      the MapLibre map, for tests
 
@@ -38,6 +40,8 @@ let showing = null; // {era, promise}
 let highlightIds = [];
 let territoryOwner = null;
 const clickHandlers = [];
+const areaMarkers = [];
+let generation = 0; // reload() adds one, so a draw begun on the build before it is dropped
 
 // ---------- theme ----------
 
@@ -378,6 +382,7 @@ function applyFilters() {
 
 function addAreaLabels() {
   // HTML labels, so no glyph server is needed; each sits above its area's northernmost corner
+  for (const m of areaMarkers.splice(0)) m.remove();
   for (const f of app.areas.features) {
     const rings = f.geometry.type === "Polygon" ? [f.geometry.coordinates[0]]
       : f.geometry.coordinates.map((p) => p[0]);
@@ -388,7 +393,7 @@ function addAreaLabels() {
     el.className = "area-label";
     el.dataset.area = f.properties.id;
     el.textContent = f.properties.label;
-    new maplibregl.Marker({element: el, anchor: "bottom", offset: [0, -4]}).setLngLat(top).addTo(mapObj);
+    areaMarkers.push(new maplibregl.Marker({element: el, anchor: "bottom", offset: [0, -4]}).setLngLat(top).addTo(mapObj));
   }
 }
 
@@ -468,9 +473,10 @@ export async function init(a) {
 
 function show(era) {
   if (showing && showing.era === era) return showing.promise;
+  const gen = generation;
   const promise = (async () => {
     const d = await eraData(era);
-    if (app.state.get().era !== era) return; // a later step won
+    if (app.state.get().era !== era || gen !== generation) return; // a later step or a reload won
     current = d;
     mapObj.getSource("lots").setData(d.lots);
     mapObj.getSource("hex").setData(d.hex);
@@ -482,6 +488,28 @@ function show(era) {
   })();
   showing = {era, promise};
   return promise;
+}
+
+export async function reload() {
+  generation += 1;
+  eras.clear();
+  const [city, areas, gridFC] = await Promise.all([
+    fetchJSON(`${app.build}city.geojson`), fetchJSON(`${app.build}areas.geojson`), fetchJSON(`${app.build}hex/grid.geojson`)]);
+  if (city) {
+    app.city = city;
+    mapObj.getSource("city").setData(city);
+  }
+  if (areas) {
+    app.areas = areas;
+    mapObj.getSource("areas").setData(areas);
+    addAreaLabels();
+  }
+  if (gridFC) {
+    grid = gridFC;
+    gridIndex = null;
+  }
+  showing = null;
+  await show(app.state.get().era);
 }
 
 export function setEra(era) {

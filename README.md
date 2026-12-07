@@ -29,6 +29,7 @@ The first run also downloads the headless Chromium the browser tests use.
 |---|---|
 | `make build` | Builds the map's files into `build/` without opening the map |
 | `make test` | Runs the tests, browser tests included |
+| `make live` | Serves a map that rebuilds itself from its own checkout of main every time new work lands there (checked every 2 minutes); an open page picks up each new build within 30 seconds, keeping its era and view, and names the change for a few seconds. A build that fails leaves the last good one on show |
 | `.venv/bin/python -m landmap.serve --open --port 8800` | Serves the map already built, starting from another port |
 
 Where each data file comes from and what it holds is in docs/DATA.md; the map's own art and name are in docs/ART.md.
