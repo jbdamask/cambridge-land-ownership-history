@@ -2640,12 +2640,8 @@
             4628
           ],
           [
-            3208,
-            4621
-          ],
-          [
-            3209,
-            4603
+            3201,
+            4617
           ],
           [
             3233,
@@ -2656,7 +2652,7 @@
         "name": null,
         "crop": null,
         "crop_box_px": null,
-        "tracer": "e-cambridge-land-ownership-history-9gp",
+        "tracer": "e-cambridge-land-ownership-history-arm-23",
         "reader": "e-cambridge-land-ownership-history-9gp"
       },
       "geometry": {
@@ -2668,12 +2664,8 @@
               42.3745961
             ],
             [
-              -71.1253267,
-              42.3744159
-            ],
-            [
-              -71.1253369,
-              42.3742936
+              -71.1254002,
+              42.3743219
             ],
             [
               -71.1251738,

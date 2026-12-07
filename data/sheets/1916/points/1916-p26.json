@@ -1,0 +1,177 @@
+{
+  "sheet": "1916-p26",
+  "era": "1916",
+  "image": {
+    "width": 8471,
+    "height": 5390,
+    "sha256": "806333475320ad75e919defb1d07ef4fe4ca7b23c53938412d212e1078ff47e3"
+  },
+  "control_points": [
+    {
+      "px": 1060,
+      "py": 373,
+      "x": 230719.428,
+      "y": 904049.819,
+      "intersection": "Raymond St & Upland Rd",
+      "residual_m": 3.526
+    },
+    {
+      "px": 1060,
+      "py": 860,
+      "x": 230746.449,
+      "y": 903989.346,
+      "intersection": "Raymond St & Bellevue Ave",
+      "residual_m": 4.087
+    },
+    {
+      "px": 1973,
+      "py": 373,
+      "x": 230829.583,
+      "y": 904098.511,
+      "intersection": "Upland Rd & Avon Hill St",
+      "residual_m": 4.236
+    },
+    {
+      "px": 2903,
+      "py": 373,
+      "x": 230942.307,
+      "y": 904143.938,
+      "intersection": "Upland Rd & Washington Ave",
+      "residual_m": 5.14
+    },
+    {
+      "px": 1145,
+      "py": 3555,
+      "x": 230889.854,
+      "y": 903666.014,
+      "intersection": "Linnaean St & Raymond St",
+      "residual_m": 1.76
+    },
+    {
+      "px": 2031,
+      "py": 3385,
+      "x": 230993.078,
+      "y": 903731.534,
+      "intersection": "Linnaean St & Avon Hill St",
+      "residual_m": 3.235
+    },
+    {
+      "px": 2937,
+      "py": 3251,
+      "x": 231096.503,
+      "y": 903797.249,
+      "intersection": "Linnaean St & Washington Ave",
+      "residual_m": 2.338
+    },
+    {
+      "px": 3607,
+      "py": 3186,
+      "x": 231178.25,
+      "y": 903841.884,
+      "intersection": "Linnaean St & Agassiz St",
+      "residual_m": 0.498
+    },
+    {
+      "px": 4848,
+      "py": 3331,
+      "x": 231341.749,
+      "y": 903888.201,
+      "intersection": "Massachusetts Ave & Linnaean St",
+      "residual_m": 1.583
+    },
+    {
+      "px": 4985,
+      "py": 2975,
+      "x": 231346.202,
+      "y": 903944.614,
+      "intersection": "Massachusetts Ave & Forest St",
+      "residual_m": 8.306
+    },
+    {
+      "px": 2160,
+      "py": 4607,
+      "x": 231072.451,
+      "y": 903592.779,
+      "intersection": "Martin St & Avon St",
+      "residual_m": 2.159
+    },
+    {
+      "px": 5880,
+      "py": 704,
+      "x": 231338.384,
+      "y": 904254.882,
+      "intersection": "Massachusetts Ave & Upland Rd",
+      "residual_m": 6.29
+    },
+    {
+      "px": 5949,
+      "py": 3483,
+      "x": 231492.972,
+      "y": 903932.736,
+      "intersection": "Forest St & Frost St",
+      "residual_m": 8.185
+    },
+    {
+      "px": 6789,
+      "py": 3908,
+      "x": 231609.458,
+      "y": 903923.433,
+      "intersection": "Oxford St & Forest St",
+      "residual_m": 2.988
+    },
+    {
+      "px": 6572,
+      "py": 4602,
+      "x": 231613.518,
+      "y": 903828.719,
+      "intersection": "Oxford St & Prentiss St",
+      "residual_m": 7.132
+    },
+    {
+      "px": 3797,
+      "py": 1626,
+      "x": 231118.177,
+      "y": 904040.019,
+      "intersection": "Arlington St & Walnut Ave",
+      "residual_m": 4.606
+    },
+    {
+      "px": 2912,
+      "py": 1533,
+      "x": 231005.55,
+      "y": 904001.422,
+      "intersection": "Washington Ave & Arlington St",
+      "residual_m": 3.616
+    },
+    {
+      "px": 5500,
+      "py": 2018,
+      "x": 231355.702,
+      "y": 904077.726,
+      "intersection": "Massachusetts Ave & Arlington St",
+      "residual_m": 4.321
+    }
+  ],
+  "neatline_px": [
+    [
+      952,
+      408
+    ],
+    [
+      7836,
+      408
+    ],
+    [
+      7837,
+      5037
+    ],
+    [
+      953,
+      5043
+    ],
+    [
+      952,
+      408
+    ]
+  ]
+}

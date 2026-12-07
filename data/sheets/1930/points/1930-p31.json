@@ -1,0 +1,137 @@
+{
+  "sheet": "1930-p31",
+  "era": "1930",
+  "image": {
+    "width": 8735,
+    "height": 5381,
+    "sha256": "60f2c4da3d07897f46b2cea69960262a48e3fe949e99e3ceacc51b7d6c339222"
+  },
+  "control_points": [
+    {
+      "px": 912,
+      "py": 1848,
+      "x": 229669.167,
+      "y": 902933.742,
+      "intersection": "Brattle St & Lexington Ave",
+      "residual_m": 1.047
+    },
+    {
+      "px": 908,
+      "py": 2671,
+      "x": 229773.284,
+      "y": 902961.455,
+      "intersection": "Brattle St & Lakeview Ave",
+      "residual_m": 0.241
+    },
+    {
+      "px": 905,
+      "py": 3446,
+      "x": 229870.372,
+      "y": 902987.086,
+      "intersection": "Brattle St & Fayerweather St",
+      "residual_m": 0.643
+    },
+    {
+      "px": 4672,
+      "py": 1900,
+      "x": 229541.3,
+      "y": 903415.029,
+      "intersection": "Huron Ave & Lexington Ave",
+      "residual_m": 1.639
+    },
+    {
+      "px": 4660,
+      "py": 2740,
+      "x": 229645.317,
+      "y": 903442.741,
+      "intersection": "Huron Ave & Lakeview Ave",
+      "residual_m": 1.718
+    },
+    {
+      "px": 4684,
+      "py": 1249,
+      "x": 229455.99,
+      "y": 903392.367,
+      "intersection": "Huron Ave & Grozier Rd",
+      "residual_m": 0.845
+    },
+    {
+      "px": 6755,
+      "py": 1950,
+      "x": 229470.239,
+      "y": 903682.839,
+      "intersection": "Lexington Ave & Worthington St",
+      "residual_m": 3.072
+    },
+    {
+      "px": 6750,
+      "py": 2720,
+      "x": 229573.96,
+      "y": 903709.759,
+      "intersection": "Lakeview Ave & Worthington St",
+      "residual_m": 2.945
+    },
+    {
+      "px": 5180,
+      "py": 3548,
+      "x": 229728.552,
+      "y": 903538.939,
+      "intersection": "Standish St & Malcolm Rd",
+      "residual_m": 2.484
+    },
+    {
+      "px": 4700,
+      "py": 490,
+      "x": 229358.009,
+      "y": 903366.236,
+      "intersection": "Larch Rd & Huron Ave",
+      "residual_m": 0.55
+    },
+    {
+      "px": 3499,
+      "py": 3964,
+      "x": 229841.77,
+      "y": 903336.448,
+      "intersection": "Fayerweather St & Gurney St",
+      "residual_m": 0.996
+    },
+    {
+      "px": 6988,
+      "py": 3586,
+      "x": 229673.822,
+      "y": 903764.589,
+      "intersection": "Standish St & Vassal Ln",
+      "residual_m": 2.972
+    },
+    {
+      "px": 6377,
+      "py": 4657,
+      "x": 229825.737,
+      "y": 903723.911,
+      "intersection": "Chilton St & Vassal Ln #1",
+      "residual_m": 0.976
+    }
+  ],
+  "neatline_px": [
+    [
+      925,
+      305
+    ],
+    [
+      7900,
+      305
+    ],
+    [
+      7895,
+      4945
+    ],
+    [
+      932,
+      4965
+    ],
+    [
+      925,
+      305
+    ]
+  ]
+}

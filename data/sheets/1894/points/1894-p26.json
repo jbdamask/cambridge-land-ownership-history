@@ -1,0 +1,145 @@
+{
+  "sheet": "1894-p26",
+  "era": "1894",
+  "image": {
+    "width": 8164,
+    "height": 5222,
+    "sha256": "8d31a26470eb386f24c7cfb33f9a76540e1ab6c989723ac8af1b7c500d74acea"
+  },
+  "control_points": [
+    {
+      "px": 575,
+      "py": 3891,
+      "x": 230668.56,
+      "y": 904165.612,
+      "intersection": "Raymond St & Walden St",
+      "residual_m": 3.002
+    },
+    {
+      "px": 558,
+      "py": 2551,
+      "x": 230602.942,
+      "y": 904318.519,
+      "intersection": "Raymond St & Hubbard Ave",
+      "residual_m": 3.58
+    },
+    {
+      "px": 5884,
+      "py": 1188,
+      "x": 231150.736,
+      "y": 904720.334,
+      "intersection": "Orchard St & Tenney St",
+      "residual_m": 0.864
+    },
+    {
+      "px": 1723,
+      "py": 3878,
+      "x": 230796.229,
+      "y": 904219.449,
+      "intersection": "Walden St & Vincent St",
+      "residual_m": 1.892
+    },
+    {
+      "px": 6791,
+      "py": 3830,
+      "x": 231380.05,
+      "y": 904463.607,
+      "intersection": "Orchard St & Davenport St",
+      "residual_m": 2.599
+    },
+    {
+      "px": 2729,
+      "py": 1985,
+      "x": 230820.972,
+      "y": 904480.334,
+      "intersection": "Cogswell Ave & Mead St",
+      "residual_m": 3.369
+    },
+    {
+      "px": 2255,
+      "py": 3603,
+      "x": 230842.845,
+      "y": 904270.915,
+      "intersection": "Walden St & Mt Pleasant St",
+      "residual_m": 5.376
+    },
+    {
+      "px": 6125,
+      "py": 1834,
+      "x": 231205.862,
+      "y": 904661.249,
+      "intersection": "Blake St & Orchard St",
+      "residual_m": 4.323
+    },
+    {
+      "px": 4774,
+      "py": 1890,
+      "x": 231058.004,
+      "y": 904585.241,
+      "intersection": "Massachusetts Ave & Hadley St",
+      "residual_m": 4.07
+    },
+    {
+      "px": 5749,
+      "py": 3531,
+      "x": 231248.321,
+      "y": 904443.813,
+      "intersection": "Massachusetts Ave & Allen St",
+      "residual_m": 3.676
+    }
+  ],
+  "neatline_px": [
+    [
+      703,
+      373
+    ],
+    [
+      7623,
+      362
+    ],
+    [
+      7623,
+      4815
+    ],
+    [
+      7300,
+      4815
+    ],
+    [
+      7300,
+      5000
+    ],
+    [
+      5900,
+      5000
+    ],
+    [
+      5900,
+      4815
+    ],
+    [
+      4800,
+      4815
+    ],
+    [
+      4800,
+      5020
+    ],
+    [
+      500,
+      5020
+    ],
+    [
+      500,
+      1150
+    ],
+    [
+      703,
+      1150
+    ],
+    [
+      703,
+      373
+    ]
+  ]
+}
