@@ -1,0 +1,137 @@
+{
+  "sheet": "1916-p31",
+  "era": "1916",
+  "image": {
+    "width": 8461,
+    "height": 5386,
+    "sha256": "1151cbb379542d0913babbeb999bd594a5f5bd999a1613c41694feee3722755f"
+  },
+  "control_points": [
+    {
+      "px": 961,
+      "py": 1998,
+      "x": 229669.167,
+      "y": 902933.742,
+      "intersection": "Lexington Ave & Brattle St",
+      "residual_m": 1.924
+    },
+    {
+      "px": 955,
+      "py": 2809,
+      "x": 229773.284,
+      "y": 902961.455,
+      "intersection": "Lakeview Ave & Brattle St",
+      "residual_m": 1.285
+    },
+    {
+      "px": 937,
+      "py": 3580,
+      "x": 229870.372,
+      "y": 902987.086,
+      "intersection": "Fayerweather St & Brattle St",
+      "residual_m": 2.164
+    },
+    {
+      "px": 4680,
+      "py": 1984,
+      "x": 229541.3,
+      "y": 903415.029,
+      "intersection": "Huron Ave & Lexington Ave",
+      "residual_m": 1.472
+    },
+    {
+      "px": 4680,
+      "py": 2789,
+      "x": 229645.317,
+      "y": 903442.741,
+      "intersection": "Huron Ave & Lakeview Ave",
+      "residual_m": 1.548
+    },
+    {
+      "px": 6764,
+      "py": 1968,
+      "x": 229470.239,
+      "y": 903682.839,
+      "intersection": "Lexington Ave & Worthington St",
+      "residual_m": 0.992
+    },
+    {
+      "px": 6770,
+      "py": 2780,
+      "x": 229573.96,
+      "y": 903709.759,
+      "intersection": "Lakeview Ave & Worthington St",
+      "residual_m": 0.871
+    },
+    {
+      "px": 5230,
+      "py": 2780,
+      "x": 229626.91,
+      "y": 903511.821,
+      "intersection": "Lakeview Ave & Malcolm Rd",
+      "residual_m": 0.983
+    },
+    {
+      "px": 5236,
+      "py": 3584,
+      "x": 229728.552,
+      "y": 903538.939,
+      "intersection": "Standish St & Malcolm Rd",
+      "residual_m": 0.438
+    },
+    {
+      "px": 6980,
+      "py": 3584,
+      "x": 229673.822,
+      "y": 903764.589,
+      "intersection": "Standish St & Vassal Ln",
+      "residual_m": 3.57
+    },
+    {
+      "px": 4664,
+      "py": 3904,
+      "x": 229784.665,
+      "y": 903476.489,
+      "intersection": "Huron Ave & Gurney St",
+      "residual_m": 3.613
+    },
+    {
+      "px": 4600,
+      "py": 4492,
+      "x": 229865.822,
+      "y": 903485.593,
+      "intersection": "Huron Ave & Fayerweather St",
+      "residual_m": 2.02
+    },
+    {
+      "px": 4683,
+      "py": 538,
+      "x": 229358.009,
+      "y": 903366.236,
+      "intersection": "Huron Ave & Larch Rd",
+      "residual_m": 0.408
+    }
+  ],
+  "neatline_px": [
+    [
+      987,
+      413
+    ],
+    [
+      7863,
+      407
+    ],
+    [
+      7893,
+      5041
+    ],
+    [
+      1003,
+      5070
+    ],
+    [
+      987,
+      413
+    ]
+  ]
+}

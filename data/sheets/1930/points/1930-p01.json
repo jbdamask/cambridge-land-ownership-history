@@ -1,0 +1,97 @@
+{
+  "sheet": "1930-p01",
+  "era": "1930",
+  "image": {
+    "width": 8666,
+    "height": 5424,
+    "sha256": "3bc49eab249e6212b9050ccbbba88feba48553dea7cc7affafe6f0db638900e1"
+  },
+  "control_points": [
+    {
+      "px": 1986,
+      "py": 3688,
+      "x": 233969.675,
+      "y": 901138.738,
+      "intersection": "Ames St & Amherst St",
+      "residual_m": 2.771
+    },
+    {
+      "px": 4293,
+      "py": 3688,
+      "x": 234236.891,
+      "y": 901261.46,
+      "intersection": "Amherst St & Wadsworth St",
+      "residual_m": 6.218
+    },
+    {
+      "px": 1530,
+      "py": 1125,
+      "x": 233779.556,
+      "y": 901437.726,
+      "intersection": "Main St & Vassar St",
+      "residual_m": 2.221
+    },
+    {
+      "px": 4770,
+      "py": 2500,
+      "x": 234241.542,
+      "y": 901435.251,
+      "intersection": "Broadway & Third St",
+      "residual_m": 3.408
+    },
+    {
+      "px": 4660,
+      "py": 2900,
+      "x": 234248.867,
+      "y": 901382.798,
+      "intersection": "Main St & Wadsworth St",
+      "residual_m": 4.412
+    },
+    {
+      "px": 3575,
+      "py": 3688,
+      "x": 234157.122,
+      "y": 901224.149,
+      "intersection": "Amherst St & Hayward St",
+      "residual_m": 0.542
+    },
+    {
+      "px": 2495,
+      "py": 1650,
+      "x": 233925.239,
+      "y": 901423.967,
+      "intersection": "Main St & Ames St",
+      "residual_m": 3.723
+    },
+    {
+      "px": 3450,
+      "py": 740,
+      "x": 233986.202,
+      "y": 901579.943,
+      "intersection": "Ames St & Broadway",
+      "residual_m": 5.544
+    }
+  ],
+  "neatline_px": [
+    [
+      903,
+      416
+    ],
+    [
+      7886,
+      414
+    ],
+    [
+      7888,
+      5076
+    ],
+    [
+      905,
+      5128
+    ],
+    [
+      903,
+      416
+    ]
+  ]
+}
