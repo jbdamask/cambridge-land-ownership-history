@@ -1,0 +1,110 @@
+{
+  "deed": "rec-25494-271",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "25494",
+  "page": "271",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-25494-271/p01.png",
+      "sha256": "46fc13348c13368ee0fb31a505d58859957169132e455c10201b6130c6886cda",
+      "image_page": 1
+    }
+  ],
+  "reading": 1,
+  "grantors": [
+    "Mabel F. Grantwell"
+  ],
+  "grantees": [
+    "Norris T. Deedmore"
+  ],
+  "recorded": "1973-04-17",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "6100",
+      "page": "12",
+      "certificate": null
+    }
+  ],
+  "premises": "changed",
+  "plans": [],
+  "crops": {
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-25494-271-book_page-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          101,
+          220,
+          126
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-25494-271-recorded-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          160,
+          329,
+          182
+        ]
+      }
+    ],
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-25494-271-grantors-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          221,
+          196,
+          242
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-25494-271-grantees-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          340,
+          202,
+          362
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-25494-271-cites-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          400,
+          515,
+          426
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-25494-271-premises-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          460,
+          454,
+          486
+        ]
+      }
+    ]
+  },
+  "reader": "fixture-deed-reader",
+  "note": null
+}

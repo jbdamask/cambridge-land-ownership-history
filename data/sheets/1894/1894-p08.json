@@ -1,0 +1,178 @@
+{
+  "sheet": "1894-p08",
+  "era": "1894",
+  "image": {
+    "width": 8158,
+    "height": 5199,
+    "sha256": "79af41c3b0cc197cc4323929840c47d4d941c61a4855660954abb06abfbe3215"
+  },
+  "control_points": [
+    {
+      "px": 989,
+      "py": 4001,
+      "x": 232966.4,
+      "y": 901515.703,
+      "intersection": "Main St & Columbia St",
+      "residual_m": 5.22
+    },
+    {
+      "px": 4570,
+      "py": 2300,
+      "x": 233474.533,
+      "y": 901465.634,
+      "intersection": "Main St & Portland St",
+      "residual_m": 10.296
+    },
+    {
+      "px": 501,
+      "py": 595,
+      "x": 233124.28,
+      "y": 901910.402,
+      "intersection": "Columbia St & Harvard St",
+      "residual_m": 9.196
+    },
+    {
+      "px": 990,
+      "py": 560,
+      "x": 233171.092,
+      "y": 901891.696,
+      "intersection": "Harvard St & Pine St",
+      "residual_m": 3.786
+    },
+    {
+      "px": 2337,
+      "py": 3438,
+      "x": 233155.059,
+      "y": 901496.711,
+      "intersection": "Main St & Cherry St",
+      "residual_m": 3.966
+    },
+    {
+      "px": 4580,
+      "py": 1434,
+      "x": 233513.328,
+      "y": 901566.879,
+      "intersection": "Portland St & Washington St",
+      "residual_m": 6.626
+    },
+    {
+      "px": 1282,
+      "py": 2008,
+      "x": 233121.016,
+      "y": 901712.266,
+      "intersection": "Pine St & Washington St",
+      "residual_m": 2.907
+    },
+    {
+      "px": 760,
+      "py": 2182,
+      "x": 233050.647,
+      "y": 901733.346,
+      "intersection": "Columbia St & Washington St",
+      "residual_m": 3.803
+    },
+    {
+      "px": 1544,
+      "py": 555,
+      "x": 233234.335,
+      "y": 901857.056,
+      "intersection": "Harvard St & Cherry St",
+      "residual_m": 3.031
+    },
+    {
+      "px": 2398,
+      "py": 1750,
+      "x": 233256.701,
+      "y": 901674.459,
+      "intersection": "Windsor St & Washington St",
+      "residual_m": 4.15
+    },
+    {
+      "px": 1823,
+      "py": 1889,
+      "x": 233189.105,
+      "y": 901693.164,
+      "intersection": "Cherry St & Washington St",
+      "residual_m": 1.721
+    },
+    {
+      "px": 2848,
+      "py": 3208,
+      "x": 233221.865,
+      "y": 901490.377,
+      "intersection": "Main St & Windsor St",
+      "residual_m": 4.643
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.11074988482971684,
+      -0.059395918164257884,
+      233097.6856415177,
+      -0.06413722176360377,
+      -0.10740220360612251,
+      902012.9950320435
+    ],
+    "to_pixel": [
+      6.834042962016188,
+      -3.778330344541322,
+      1815105.3372738166,
+      -4.083429979192049,
+      -7.049060248527937,
+      7310183.0460767
+    ]
+  },
+  "residual_m": 5.52,
+  "neatline_px": [
+    [
+      540,
+      336
+    ],
+    [
+      7660,
+      336
+    ],
+    [
+      7660,
+      4815
+    ],
+    [
+      540,
+      4815
+    ],
+    [
+      540,
+      336
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.0976978,
+          42.3672792
+        ],
+        [
+          -71.1009548,
+          42.3629597
+        ],
+        [
+          -71.091409,
+          42.3588149
+        ],
+        [
+          -71.0881515,
+          42.3631342
+        ],
+        [
+          -71.0976978,
+          42.3672792
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-btu",
+  "placed_at": "2026-12-07"
+}
