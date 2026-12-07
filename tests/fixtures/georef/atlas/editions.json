@@ -1,0 +1,64 @@
+{
+  "editions": [
+    {
+      "era": "1901",
+      "year": 1901,
+      "dataset": "atlas-1901-test",
+      "publisher": "Test Publisher",
+      "title": "Test atlas 1901",
+      "catalog_url": "https://example.org/1901",
+      "sheets": [
+        {
+          "sheet": "1901-title",
+          "plate": null,
+          "kind": "title",
+          "title": "Test 1901-title",
+          "image_url": "https://example.org/1901-title.png",
+          "catalog_url": "https://example.org/1901-title"
+        },
+        {
+          "sheet": "1901-p01",
+          "plate": "1",
+          "kind": "map",
+          "title": "Test 1901-p01",
+          "image_url": "https://example.org/1901-p01.png",
+          "catalog_url": "https://example.org/1901-p01"
+        },
+        {
+          "sheet": "1901-p02",
+          "plate": "2",
+          "kind": "map",
+          "title": "Test 1901-p02",
+          "image_url": "https://example.org/1901-p02.png",
+          "catalog_url": "https://example.org/1901-p02"
+        },
+        {
+          "sheet": "1901-p03",
+          "plate": "3",
+          "kind": "map",
+          "title": "Test 1901-p03",
+          "image_url": "https://example.org/1901-p03.png",
+          "catalog_url": "https://example.org/1901-p03"
+        }
+      ]
+    },
+    {
+      "era": "1902",
+      "year": 1902,
+      "dataset": "atlas-1902-test",
+      "publisher": "Test Publisher",
+      "title": "Test atlas 1902",
+      "catalog_url": "https://example.org/1902",
+      "sheets": [
+        {
+          "sheet": "1902-p01",
+          "plate": "1",
+          "kind": "map",
+          "title": "Test 1902-p01",
+          "image_url": "https://example.org/1902-p01.png",
+          "catalog_url": "https://example.org/1902-p01"
+        }
+      ]
+    }
+  ]
+}
