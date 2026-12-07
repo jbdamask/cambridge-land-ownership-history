@@ -3,6 +3,8 @@ and 5, acceptance 12 and 33), and one color for a linked owner (colors).
 
 The fixture's today copy is copied and changed in a temp store so it holds every case acceptance 33 names:
 a linked pair, a renaming on one deed, the same name on a new deed, and a row whose book and page names no deed.
+Its FY2021 and GIS FY2015 copies are changed too for the 2014 cases (bead arm.43): a 2014 owner row linked to
+2020 through the GIS FY2015 row for its map-lot, a renaming on that same deed, and a row whose GIS deed differs.
 """
 import csv
 import json
@@ -18,6 +20,8 @@ DATA = FIX / "data"
 STORE = FIX / "store"
 TODAY = "city/city-property-fy2027/ASSESSING_PropertyDatabase_FY2027.csv"
 FY2021 = "city/city-property-fy2021/Cambridge_Property_Database_FY2021.csv"
+FY2015 = "city/city-property-fy2015/Cambridge_Property_Database_FY2015.csv"
+GIS2015 = "city/city-property-fy2015/ASSESSING_PropertyDatabase_FY2015.csv"
 
 
 def _load(p: Path):
@@ -52,6 +56,10 @@ RENAMED = "13187"    # 168-59: renamed here on the same deed
 NEW_DEED = "13189"   # 168-64: same name, new deed here
 SPACED = "13177"     # 168-47: same deed, written with spaces here
 NO_DEED = "13154"    # 168-20: same name, book and page "/" in both
+# 2014 rows (GIS FY2015 PID: map-lot, the portal FY2015 row's Account Number), on the FY2021 copy too.
+LINK14 = "20980"     # 254-100-41C: same name in 2014 and 2020, GIS 43148/ 500 and FY2021 43148/500
+RENAMED14 = "20978"  # 254-100-41A: renamed in FY2021 on the GIS row's deed
+DEED14 = "20979"     # 254-100-41B: same name, the GIS row cites another deed than FY2021's
 
 
 @pytest.fixture(scope="module")
@@ -64,6 +72,9 @@ def built(tmp_path_factory):
     _edit(p, {RENAMED: {"Owner_Name": old[RENAMED]["Owner_Name"] + " TRUST"},
               NEW_DEED: {"BookPage": "99999/1"},
               SPACED: {"BookPage": f"{book}/  {page}"}})
+    _edit(store / GIS2015, {DEED14: {"Book/Page": '="11111/ 1"'}})
+    _edit(store / FY2021, {RENAMED14: {"Book/Page": "37646/004", "Owner_Name": "BURNS, VIRGINIA, TRUSTEE"},
+                           DEED14: {"Book/Page": "22222/2"}})
     out = tmp_path_factory.mktemp("build")
     today.build(DATA, store, out)
     city_eras.build(DATA, store, out)
@@ -76,16 +87,23 @@ def built(tmp_path_factory):
             "owners": {e: _load(out / "eras" / e / "owners.json") for e in ("2014", "2020", "today")}}
 
 
-def _linked_pids(built) -> set[str]:
-    return {r["pid"] for x in built["links"] for r in x["source"]["rows"]}
+def _pair(built, a: str, b: str) -> list[dict]:
+    return [x for x in built["links"] if x["source"]["eras"] == [a, b]]
+
+
+def _linked_pids(built, a: str = "2020", b: str = "today") -> set[str]:
+    return {r["pid"] for x in _pair(built, a, b) for r in x["source"]["rows"]}
+
+
+def test_links_join_only_consecutive_city_eras(built):
+    assert {tuple(x["source"]["eras"]) for x in built["links"]} == {("2014", "2020"), ("2020", "today")}
 
 
 def test_a_row_naming_the_same_owner_by_the_same_deed_links_the_two_years(built):
     pids = _linked_pids(built)
     assert {SAME, UNIT, SPACED} <= pids
-    for x in built["links"]:
+    for x in _pair(built, "2020", "today"):
         a, b = x["owners"]
-        assert x["source"]["eras"] == ["2020", "today"]
         assert built["owners"]["2020"][a]["name"] == built["owners"]["today"][b]["name"]
 
 
@@ -98,14 +116,61 @@ def test_a_renaming_a_new_deed_and_a_row_naming_no_deed_link_nothing(built):
         assert f"2020:{name}" in built["owners"]["2020"] and f"today:{name}" in built["owners"]["today"]
 
 
-def test_the_2014_copy_cites_no_deed_so_2014_links_to_nothing(built):
-    assert not [x for x in built["links"] if "2014" in x["source"]["eras"]]
-    assert not [s for s in built["sources"]["2014"].values() if s.get("links")]
+def _account(store: Path, pid: str) -> dict:
+    """The portal FY2015 row (whose owners the 2014 era shows) for the GIS FY2015 row `pid`, by map-lot."""
+    ml = _row(store / GIS2015, pid)["Map/Lot"][2:-1]
+    return next(r for r in _rows(store / FY2015)[1] if r["Account Number"] == ml)
+
+
+def test_a_2014_owner_links_to_2020_by_the_deed_its_gis_row_cites(built):
+    """Bead arm.43: the 2014 portal copy cites no deed; the GIS copy's row for the same map-lot does."""
+    store = built["store"]
+    links = _pair(built, "2014", "2020")
+    assert _linked_pids(built, "2014", "2020") == {LINK14}
+    (x,) = links
+    (r,) = x["source"]["rows"]
+    gis, later, portal = _row(store / GIS2015, LINK14), _row(store / FY2021, LINK14), _account(store, LINK14)
+    name = portal["Owner Name"]
+    assert x["owners"] == [f"2014:{name}", f"2020:{name}"] and later["Owner_Name"] == name
+    # the link's sources: the 2014 owner row, the GIS FY2015 row and the 2020 row
+    sa, sb = built["sources"]["2014"][r["sources"][0]], built["sources"]["2020"][r["sources"][1]]
+    assert sa["pid"] == portal["Account Number"] and sa["name"] == name
+    assert sb["pid"] == LINK14 and sb["name"] == name
+    via = r["via"]
+    assert via["era"] == "2014" and via["store_path"] == GIS2015 and via["pid"] == LINK14
+    copy = x["source"]["deeds_copy"]
+    assert copy["era"] == "2014" and copy["store_path"] == GIS2015 and copy["url"] and copy["title"]
+    assert via["map_lot"] == portal["Account Number"] and via["book_page"] == gis["Book/Page"][2:-1].strip()
+    assert "".join(via["book_page"].split()) == "".join(later["Book/Page"].split())
+    assert r["book_page"] == later["Book/Page"]  # as the newer list writes it
+    assert {"era": "2020", "source": r["sources"][1], "pid": LINK14, "book_page": r["book_page"], "via": via} \
+        in sa["links"]
+    assert {"era": "2014", "source": r["sources"][0], "pid": LINK14, "book_page": r["book_page"], "via": via} \
+        in sb["links"]
+
+
+def test_a_2014_renaming_on_the_same_deed_and_a_different_gis_deed_link_nothing(built):
+    store = built["store"]
+    pids = _linked_pids(built, "2014", "2020")
+    assert not {RENAMED14, DEED14} & pids
+    # renamed: the GIS row and the FY2021 row cite one deed, under two names
+    gis, later = _row(store / GIS2015, RENAMED14), _row(store / FY2021, RENAMED14)
+    assert "".join(gis["Book/Page"][2:-1].split()) == "".join(later["Book/Page"].split())
+    assert _account(store, RENAMED14)["Owner Name"] != later["Owner_Name"]
+    # another deed: one name in both lists, but the GIS row's deed is not the FY2021 row's
+    gis, later = _row(store / GIS2015, DEED14), _row(store / FY2021, DEED14)
+    name = _account(store, DEED14)["Owner Name"]
+    assert name == later["Owner_Name"] and f"2014:{name}" in built["owners"]["2014"]
+    assert "".join(gis["Book/Page"][2:-1].split()) != "".join(later["Book/Page"].split())
+    # the only 2014 source records carrying a link are those the 2020 records link back to
+    linked14 = {s["id"] for s in built["sources"]["2014"].values() if s.get("links")}
+    assert linked14 == {lk["source"] for s in built["sources"]["2020"].values() for lk in s.get("links", [])
+                        if lk["era"] == "2014"} and len(linked14) == 1
 
 
 def test_each_link_names_both_city_rows_and_the_deed_they_cite(built):
     assert built["links"]
-    for x in built["links"]:
+    for x in _pair(built, "2020", "today"):
         assert x["source"]["kind"] == "city" and x["note"]
         for r in x["source"]["rows"]:
             sa, sb = (built["sources"][e][sid] for e, sid in zip(x["source"]["eras"], r["sources"]))
