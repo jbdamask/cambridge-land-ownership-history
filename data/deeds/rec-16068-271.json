@@ -1,0 +1,133 @@
+{
+  "deed": "rec-16068-271",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "16068",
+  "page": "271",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-16068-271/p01.tif",
+      "sha256": "334b21799111da03284820bc08fd9f1e76f6a0546f8cf2578301f9c061286e03",
+      "image_page": 1
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-16068-271/p02.tif",
+      "sha256": "b992db399bc47d136297482c228e732af31ee662893fad331c3e5caff4a56ad6",
+      "image_page": 2
+    }
+  ],
+  "reading": 2,
+  "grantors": [
+    "Stephen B. Kemble",
+    "Naomi S. Kemble"
+  ],
+  "grantees": [
+    "Stephen A. Sohn"
+  ],
+  "recorded": "1985-03-25",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "13924",
+      "page": "291",
+      "certificate": null
+    }
+  ],
+  "premises": "same",
+  "plans": [
+    {
+      "sheet": "plan-1980-301",
+      "as_written": "Plan No. 301 of 1980 in Book 13924, Page 291"
+    }
+  ],
+  "crops": {
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-16068-271-grantors-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          465,
+          388,
+          1330,
+          442
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-16068-271-grantees-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          400,
+          476,
+          925,
+          522
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-16068-271-recorded-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          150,
+          380,
+          330,
+          790
+        ]
+      }
+    ],
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-16068-271-book_page-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          1380,
+          180,
+          1930,
+          255
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-16068-271-cites-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          300,
+          1880,
+          1750,
+          1990
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-16068-271-premises-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          300,
+          590,
+          1750,
+          1530
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "path": "data/deeds/crops/rec-16068-271-plans-1-r2.png",
+        "image_page": 1,
+        "box_px": [
+          300,
+          755,
+          1750,
+          950
+        ]
+      }
+    ]
+  },
+  "reader": "e-cambridge-land-ownership-history-nxd-2",
+  "note": "Lot B on the 1980 plan, 8 1/2 Ash Street Place. The grantee's A. is written in by hand above the line between Stephen and Sohn. Recording date from the margin register stamp (03/25/85), read rotated. Title: deed dated March 19, 1980, Book 13924 Page 291."
+}

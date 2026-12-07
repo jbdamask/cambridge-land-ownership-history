@@ -1,0 +1,150 @@
+{
+  "deed": "rec-26760-393",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "26760",
+  "page": "393",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-26760-393/p01.tif",
+      "sha256": "8de1b3a4666ee89ae1c39cd5667d1c5fa36ad4dd9440a77b2a8c1252dfa161be",
+      "image_page": 1
+    },
+    {
+      "store_path": "registry/registry-recorded/rec-26760-393/p02.tif",
+      "sha256": "b450491ef0aa4fca70d4aa888ea0e6b265f150de41ee2894f642acbeb33b9cec",
+      "image_page": 2
+    }
+  ],
+  "reading": 1,
+  "grantors": [
+    "Brenda S. Engel",
+    "Monroe Engel"
+  ],
+  "grantees": [
+    "Richard F. Tuck",
+    "Anne O. Malcolm"
+  ],
+  "recorded": "1996-10-21",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "8497",
+      "page": "540",
+      "certificate": null
+    },
+    {
+      "office": "recorded",
+      "book": "24163",
+      "page": "545",
+      "certificate": null
+    }
+  ],
+  "premises": "same",
+  "plans": [
+    {
+      "sheet": "plan-7757-215",
+      "as_written": "plan by Everett M. Brooks Co., Civil Engineers, dated June 13, 1951, and duly recorded with Middlesex South District Registry of Deeds, in Book 7757, Page 215"
+    }
+  ],
+  "crops": {
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-26760-393-grantors-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          215,
+          310,
+          1000,
+          362
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-26760-393-grantees-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          1060,
+          382,
+          1560,
+          422
+        ]
+      },
+      {
+        "path": "data/deeds/crops/rec-26760-393-grantees-2-r1.png",
+        "image_page": 1,
+        "box_px": [
+          215,
+          418,
+          1460,
+          458
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-26760-393-recorded-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          510,
+          1380,
+          730,
+          1590
+        ]
+      }
+    ],
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-26760-393-book_page-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          690,
+          20,
+          960,
+          90
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-26760-393-cites-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          215,
+          1030,
+          1560,
+          1250
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-26760-393-premises-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          215,
+          420,
+          1560,
+          1010
+        ]
+      }
+    ],
+    "plans": [
+      {
+        "path": "data/deeds/crops/rec-26760-393-plans-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          215,
+          510,
+          1560,
+          625
+        ]
+      }
+    ]
+  },
+  "reader": "e-cambridge-land-ownership-history-nxd-2",
+  "note": "17 Hilliard Street. Meaning the premises conveyed to Brenda S. Engel by deed of John L. Saltonstall, Jr. and Margaret B. Saltonstall dated June 20, 1955, Book 8497 Page 540; see also the deed of Brenda S. Engel to the grantors dated January 7, 1994, Book 24163 Page 545. Recording date from the register stamp (10/21/96)."
+}

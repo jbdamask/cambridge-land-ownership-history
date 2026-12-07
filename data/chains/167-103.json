@@ -8,15 +8,7 @@
     "book_page": [],
     "unit_deed": "rec-34993-359"
   },
-  "links": [
-    {
-      "deed": "rec-15641-546",
-      "found_by": "cited",
-      "from": "rec-34993-359",
-      "searched": [],
-      "note": null
-    }
-  ],
+  "links": [],
   "end": {
     "reason": null,
     "note": null,
