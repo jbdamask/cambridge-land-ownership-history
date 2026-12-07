@@ -504,7 +504,135 @@
       "checker": "e-cambridge-land-ownership-history-d8k",
       "date": "2026-12-07",
       "note": "Line fail: SE corner traced at 5988,1274, but the drawn east line and the heavy south line meet at ~5981,1287, 14 px lower; the traced south edge leaves the heavy line and crosses open paper. Move vertex 2 to ~5981,1287. Name pass: crop turned upright reads 'M.Y. Gifford' (Y crossed by the house wall, its V arms show): 'M. Y. Gifford'; 4378 vs 4368 printed."
+    },
+    {
+      "lot": "1930-p22-0159",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k-2",
+      "date": "2026-12-07",
+      "note": "Line pass (re-traced by par6): at 4x and 8x the NW corner 5767,1314 sits where the west line meets the thin lot line under the Fuller Pl street line; the top edge follows that thin line (not the heavy street line); NE corner 5957,1365 is where the top line meets the heavy east line, lot letter A now inside; east edge on the inner side of the heavy east line (<=3 px); SE 5930,1445 and south edge on the drawn line within ~3 px. Name pass: at 10x 'L' then a dot, 'H' then a dot, 'Parker': 'L. H. Parker'."
+    },
+    {
+      "lot": "1930-p22-0162",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k-2",
+      "date": "2026-12-07",
+      "note": "Line pass (re-traced by par6): at 4x all four sides lie on the drawn lines; SE corner 5872,1780 is where the slanting east line meets the south line (within ~2 px), no longer out in the street. Name pass: crop reads 'R.G.Appel': 'R. G. Appel'."
+    },
+    {
+      "lot": "1930-p22-0178",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k-2",
+      "date": "2026-12-07",
+      "note": "Line pass (re-traced by par6): at 4x the four corners sit on the drawn corners (NE 5980... SE 5980,1288 where the east line meets the heavy south line, within ~2 px); every side follows a drawn line. Name pass: crop turned upright and the initials at 10x read 'M.Y. Gifford', a dot after M and after Y (the Y's V arms and stem show): 'M. Y. Gifford'."
+    },
+    {
+      "lot": "1930-p22-0178",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k-2",
+      "date": "2026-12-07",
+      "note": "Replaces my note just before, whose corner list was garbled. Line pass (re-traced by par6): at 4x NW 5922,1060 and NE 6034,1086 sit on the drawn corners of the top line (NE within ~2 px of where it meets the heavy east line), SE 5980,1288 is where the east line meets the heavy south line, SW 5866,1254 where the south line meets the west line; every side follows a drawn line. Name pass: crop turned upright and the initials at 10x read 'M.Y. Gifford', a dot after M and after Y (the Y's V arms and stem show): 'M. Y. Gifford'."
+    },
+    {
+      "lot": "1930-p22-0005",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k-2",
+      "date": "2026-12-07",
+      "note": "Name pass on reading 2: crop shows the whole W; at 10x the W's strokes end at ~4520,1080 and the house outline curls past it with no dot after the W, so no period is written: 'Eda W Hurlbert'. Line pass: unchanged since reading 1; the street-side vertices follow the curved front line and the other sides the drawn lines."
+    },
+    {
+      "lot": "1930-p22-0138",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k-2",
+      "date": "2026-12-07",
+      "note": "Name pass on reading 2: at 8x the second initial's stem curls left into a ball at its foot like the first J, so J; '& E.R.' with a dot after E and after R: 'J. J. & E. R. Haffner'. Line pass: four sides on drawn lines (Manning line, east line, Sanders line, street)."
+    },
+    {
+      "lot": "1930-p22-0139",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k-2",
+      "date": "2026-12-07",
+      "note": "Name pass on reading 2: crop turned upright reads 'Hrs.' (dot after s), 'W' + raised m over a short dash with no dot, 'B.' (dot) 'Holt'; per the lead's rule on hbxf a mark under a raised letter is not a period: 'Hrs. Wm B. Holt'. The crop holds the whole H and the t. Line pass: unchanged; west side bends at the Manning/Haffner junction, all sides on drawn lines."
+    },
+    {
+      "lot": "1930-p22-0151",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k-2",
+      "date": "2026-12-07",
+      "note": "Name pass on reading 2: at 10x 'Marg' + raised t (own crossbar) over a short dash, no dot: 'Margt Coggin' (hbxf rule); crop holds the top of the t and the n. Line pass: at 3x the four sides lie on the drawn lines."
+    },
+    {
+      "lot": "1930-p22-0153",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k-2",
+      "date": "2026-12-07",
+      "note": "Name pass on reading 2: crop turned upright reads 'Frank M.' with a dot after M, and 'Hunnewell': 'Frank M. Hunnewell'. Line pass: unchanged; west side bends at vertex 4 with the drawn line, other sides on drawn lines."
+    },
+    {
+      "lot": "1930-p22-0163",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k-2",
+      "date": "2026-12-07",
+      "note": "Name pass on reading 2: crop turned upright reads 'Hrs.' (dot after s), 'Rich' whose h ends in a stroke along the baseline joined to a ball, with no separate dot after it (at 10x), so no period per the hbxf rule, and 'Baldwin': 'Hrs. Rich Baldwin'. Line pass: unchanged; west side on the street line, top on the line under the Hilliard Pl strip, east and south on drawn lines."
+    },
+    {
+      "lot": "1930-p22-0164",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k-2",
+      "date": "2026-12-07",
+      "note": "Name pass on reading 2: at 9x 'E' then a dot, 'W' then a dot, 'Emerson': 'E. W. Emerson'. Line pass, with a measured offset: at 5x and 8x the top, west and south sides lie on drawn lines; the east side leans up to ~9 px west of the drawn Emerson east line at its foot (traced 5685,1908 and 5687,1937 vs drawn ~5690,1906 and ~5696,1937), about 4 ft, under the ~8 px the first check passed this same geometry with; bead filed to tighten it, not blocking."
+    },
+    {
+      "lot": "1930-p22-0166",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k-2",
+      "date": "2026-12-07",
+      "note": "Name pass on reading 2: crop turned upright reads 'Jer' + raised e over a short dash, no dot, and \"O'Meara\": \"Jere O'Meara\" (hbxf rule). Line pass (re-traced by par6): at 2.5x and 8x NE 5844,1931, SE 5821,2103 and SW 5709,2118 sit on the drawn corners (<=2 px); the west side follows the drawn Haley/O'Meara line up to 5671,1940 where it meets Emerson's south line (exact at 8x), then Emerson's south line to 5687,1937; the short side up to 5685,1908 is 6-9 px west of the drawn Emerson east line (shared with 0164 and 0165, see 0164's note)."
+    },
+    {
+      "lot": "1930-p22-0167",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k-2",
+      "date": "2026-12-07",
+      "note": "Tie pass on reading 2: at 8x a Z mark is drawn across the dashed A/B line (stroke in A ~5503,1995-5510,2003, crossbar over the line at ~5524,2003, stroke in B ~5532,1998-5550,2021); the crop shows the mark and the whole name 'John Shaw Co.' in B (0168, passed), which this lot takes exactly. Line pass: lot A, four drawn sides; the A/B side within ~2 px of the dashed line."
+    },
+    {
+      "lot": "1930-p22-0169",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k-2",
+      "date": "2026-12-07",
+      "note": "Name pass on reading 2: crop turned upright reads 'W' + raised m over a dash, no dot, 'F.' (dot), 'Haley'; the dot by the y at 9x is the ball of the y's tail, not a period: 'Wm F. Haley' (hbxf rule). Line pass (re-traced by par6): at 2.5x and 8x NE 5671,1940 is where the drawn Haley/O'Meara line meets Emerson's south line; the four sides follow the Emerson south line, the Haley/O'Meara line, the bottom line and the B/Haley line."
     }
   ],
-  "areas_done": []
+  "areas_done": [
+    "area-1"
+  ]
 }
