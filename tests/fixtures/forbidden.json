@@ -1,0 +1,21 @@
+{
+  "note": "Text that must never appear in built output or in code (spec check 1, acceptance 3). Kept here, in data, so the code scan for it does not find it in the test itself.",
+  "placeholder_owner_texts": [
+    "Condominium Building - See Individual Unit Records for Additional Information"
+  ],
+  "owner_fields_never_kept": [
+    "Owner_Address",
+    "Owner_Address2",
+    "Owner_City",
+    "Owner_State",
+    "Owner_Zip",
+    "AssessedValue",
+    "BuildingValue",
+    "LandValue",
+    "PreviousAssessedValue",
+    "PropertyTaxAmount",
+    "SalePrice",
+    "SaleDate",
+    "BookPage"
+  ]
+}
