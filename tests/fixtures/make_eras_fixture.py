@@ -8,6 +8,8 @@ What it holds (bead cambridge-land-ownership-history-xhi):
   (fog); one over most of a today's parcel and one sliver neighbor whose overlap with that parcel covers
   at least 10% of it but vanishes when shrunk by the sheet's placement error (the rule 8 case); and one
   whose spelling also appears in 1854.
+  1873 also holds one name point (a name written with no lot line around it), read and checked, on ground
+  in the area that no lot covers (bead cambridge-land-ownership-history-g3e).
 - 1854 has one lot, traced and checked, inside the fixture area but with no area done in 1854, so its
   ground shows "not yet transcribed".
 Every owner name here is invented; none is in the city's data. The lot shapes are drawn from today's
@@ -51,7 +53,9 @@ NAMES = {  # invented spellings; the 1873 and 1854 lots over the same parcel sha
     "main": "Jas. Exampleby",
     "sliver": "Hon. Z. Sampleton",
     "other": "Mrs. Q. Fixture",
+    "point": "Wid. R. Pointwell",  # the 1873 name point's
 }
+POINT_CLEAR_M = 8.0  # the name point lies at least this far from every 1873 lot
 
 
 def sha(p: Path) -> str:
@@ -205,6 +209,24 @@ def main() -> None:
                 "name": name, "crop": f"data/transcription/{era}/crops/{lot}-r1.png" if name else None,
                 "crop_box_px": box, "tracer": "fixture-tracer", "reader": "fixture-reader"}})
 
+        if era == "1873":  # a name written on bare ground in the area, with no lot line around it
+            lots_union = unary_union([g for _, g, _ in by_era[era]])
+            spot = area.difference(lots_union.buffer(POINT_CLEAR_M)).representative_point()
+            px, py = (round(float(v)) for v in fitted.map_to_pixel(spot.x, spot.y))
+            item = f"{sheet}-n0001"
+            name = NAMES["point"]
+            dr.text((px, py), name, fill=(40, 30, 20), font=fnt, anchor="mm")
+            x0, y0, x1, y1 = dr.textbbox((px, py), name, font=fnt, anchor="mm")
+            box = [int(x0) - 4, int(y0) - 4, int(x1) + 4, int(y1) + 4]
+            crops.append((item, box))
+            x, y = fitted.pixel_to_map(px, py)
+            lon, lat = F.to_wgs84(float(x), float(y))
+            feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [
+                round(float(lon), 7), round(float(lat), 7)]}, "properties": {
+                "kind": "name_point", "id": item, "sheet": sheet, "point_px": [px, py], "reading": 1, "name": name,
+                "crop": f"data/transcription/{era}/crops/{item}-r1.png", "crop_box_px": box,
+                "reader": "fixture-reader"}})
+
         ip = STORE / f"atlas-{era}" / dataset / f"{sheet}.png"
         ip.parent.mkdir(parents=True)
         im.save(ip, optimize=True)
@@ -214,7 +236,7 @@ def main() -> None:
             im.crop(tuple(box)).save(cd / f"{lot}-r1.png", optimize=True)
         write(DATA / "transcription" / era / "lots.geojson", {"type": "FeatureCollection", "features": feats})
         (DATA / "transcription" / era / "readings.jsonl").write_text("".join(json.dumps({
-            "lot": f["properties"]["lot"], "sheet": sheet, "reading": 1, "name": f["properties"]["name"],
+            "lot": item_id(f), "sheet": sheet, "reading": 1, "name": f["properties"]["name"],
             "crop": f["properties"]["crop"], "crop_box_px": f["properties"]["crop_box_px"],
             "reader": f["properties"]["reader"], "date": CHECKED}) + "\n" for f in feats), encoding="utf-8")
 
@@ -230,7 +252,8 @@ def main() -> None:
             "neatline_px": neat, "footprint": F.footprint(fitted, neat),
             "placed_by": "fixture", "placed_at": CHECKED})
 
-        verdicts = [{"lot": f["properties"]["lot"], "reading": 1, "name": "pass", "line": "pass",
+        verdicts = [{"lot": item_id(f), "reading": 1, "name": "pass",
+                     "line": "pass" if f["properties"]["kind"] == "lot" else None,
                      "checker": "fixture-checker", "date": CHECKED, "note": "Fixture verdict."} for f in feats]
         write(DATA / "checks" / f"{era}.json", {"era": era, "verdicts": verdicts,
                                                  "areas_done": [area_id] if era == "1873" else []})
@@ -239,6 +262,11 @@ def main() -> None:
                          "sheets": [{"sheet": sheet, "plate": "1", "kind": "map", "title": f"Fixture plate 1, {era}",
                                      "image_url": row["url"], "catalog_url": f"https://example.org/fixture/{sheet}"}]})
     write(DATA / "atlas" / "editions.json", {"editions": editions})
+
+
+def item_id(f: dict) -> str:
+    """A lot's id, or a name point's (docs/DATA.md "Transcription")."""
+    return f["properties"].get("lot") or f["properties"]["id"]
 
 
 def write(p: Path, obj) -> None:
