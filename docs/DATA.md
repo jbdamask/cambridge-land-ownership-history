@@ -280,7 +280,7 @@ A map becomes an era when it prints owners' names on Cambridge lots, whether it 
 - **Same year as a whole-city atlas.** A map naming owners in the year of a whole-city atlas edition is not a new era: its sheets are added to that edition's `sheets` (with the map's own `catalog_url`), and its names are a second source in that era.
 - **Era ids.** As for every edition, the era id is the year (`1841`, `1850`, `1879`), and a second era in one year takes `<year>b` (see "Ids").
 
-The partial eras so far: 1841 (Map of Fresh Pond, Geo. A. Parker: the proprietors' division lines across the pond), 1850 (Plan of the Craigie Estate, F. E. White: the abutters' names around the sale lots) and 1879 (Plan of Fresh Pond and surroundings, W. S. Barbour, plate I: owners around Fresh Pond and in North Cambridge, part of it in Belmont until 1880). The 1841 map makes 1841 the first era.
+The partial eras so far: 1841 (Map of Fresh Pond, Geo. A. Parker: the proprietors' division lines across the pond), 1850 (Plan of the Craigie Estate, F. E. White: the abutters' names around the sale lots) and 1879 (Plan of Fresh Pond and surroundings, W. S. Barbour, plate I: owners around Fresh Pond and in North Cambridge, part of it in Belmont until 1880; the report's plates II to VI are boring sections and water-level charts that name no owners, bead arm.12). The 1841 map makes 1841 the first era.
 
 ### Sheet placement: `data/sheets/<era>/<sheet id>.json`
 
@@ -290,9 +290,9 @@ One file per placed sheet, written by the georeferencing tool.
 |---|---|---|
 | `sheet`, `era` | string | Ids |
 | `image` | object | `width`, `height` in pixels and `sha256` of the saved copy placed |
-| `control_points` | list | Each `{"px": x, "py": y, "x": easting, "y": northing, "intersection": "<street> & <street>", "residual_m": n}`; `x`, `y` in EPSG:26986 meters |
+| `control_points` | list | Each `{"px": x, "py": y, "x": easting, "y": northing, "intersection": "<street> & <street>", "residual_m": n}`, or a point taken from a placed sheet (below); `x`, `y` in EPSG:26986 meters |
 | `transform` | object | `kind` (`affine` or `poly2`), `to_map` and `to_pixel` coefficients (below) |
-| `residual_m` | number | Root mean square of the control points' residuals, in meters: the sheet's placement error |
+| `residual_m` | number | Root mean square of the control points' `residual_m`, in meters: the sheet's placement error |
 | `neatline_px` | list | The map's border on the sheet, a closed ring of `[x, y]` pixels |
 | `footprint` | GeoJSON Polygon | The neatline mapped to WGS84 |
 | `placed_by`, `placed_at` | string | Agent name and date |
@@ -301,9 +301,21 @@ Coefficients: for `affine`, 6 numbers `[a, b, c, d, e, f]` with `X = a·px + b·
 
 The transform kind is chosen by leave-one-out error, the root mean square of each control point's miss when the fit is made from the other points. An affine is always fitted. A `poly2` is tried when there are at least 6 points and kept only when its leave-one-out error is lower than the affine's. Comparing in-sample residuals instead would always pick `poly2`, which fits 6 points exactly and would report a placement error of 0 m. `fit --kind affine|poly2` forces a kind. See the docstring of `landmap/georef/fit.py`.
 
+**Points taken from a placed sheet.** A sheet that shows too few of today's street intersections (the 1841 Map of Fresh Pond draws the pond, the turnpike and a few houses) takes control points from features it shares with a sheet already placed: a building, a shore's tip, a road meeting a railroad (lead's decision on bead y93). `add-sheet-point <sheet> <px> <py> --from <placed sheet> <fpx> <fpy> --feature '<what>'` adds one; its `x`, `y` are the placed sheet's placement at `fpx`, `fpy`. Such a point has, instead of `intersection`:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `feature` | string | What both sheets draw at the point |
+| `from_sheet` | string | The placed sheet its map coordinates came from |
+| `from_px`, `from_py` | number | The feature's pixel on that sheet |
+| `from_residual_m` | number | That sheet's placement error (its `residual_m`) |
+| `miss_m` | number | After a fit: how far the fit misses the point, in meters |
+
+Its `residual_m` is `miss_m` plus `from_residual_m`: the placed sheet's own error is added, never hidden, so a sheet placed this way is never shown as surer than the sheet it leaned on. A street point's `residual_m` is its miss alone. `fit` takes each such point's `x`, `y` and `from_residual_m` again from the placed sheet's current placement, so placing that sheet again carries through. `fit --max-error M` writes no placement when the placement error is over `M` meters, only the points' errors into the points file; the sheet then stays unplaced, and a partial era with no placed sheet stays fog ("Partial eras").
+
 #### Points file: `data/sheets/<era>/points/<sheet id>.json`
 
-The georeferencing tool keeps a sheet's control points and neatline here while they are picked, before the fit, and after it. `add-point`, `drop-point` and `neatline` edit it; `fit` reads it, writes the placement above, and writes the fitted residuals back into it.
+The georeferencing tool keeps a sheet's control points and neatline here while they are picked, before the fit, and after it. `add-point`, `add-sheet-point`, `drop-point` and `neatline` edit it; `fit` reads it, writes the placement above, and writes the fitted residuals back into it.
 
 | Field | Type | Meaning |
 |---|---|---|
@@ -335,7 +347,10 @@ A **lot** feature has a WGS84 Polygon geometry and these properties:
 | `name` | string or null | The owner as spelled, with `[?]` for each letter that cannot be read; null when the sheet writes no name on the lot |
 | `crop` | string or null | Path of the name crop, `data/transcription/<era>/crops/<lot id>-r<reading>.png` |
 | `crop_box_px` | list or null | `[x0, y0, x1, y1]` on the sheet the crop was cut from |
+| `key` | object, only on a name read from a key list | `{"sheet", "crop", "crop_box_px"}`: the key page, the crop of its row that names the owner (`data/transcription/<era>/crops/<lot id>-r<reading>-key.png`), and that crop's box on the key page. Absent otherwise |
 | `tracer`, `reader` | string or null | Agent names, from `BEADS_ACTOR` |
+
+**A name read from a key list.** An atlas that prints its owners in a list rather than on the lot (the 1900 Stadly atlas: each plate's lots carry a house number and an area in square feet, and the key page "Names of property owners in Cambridge plate No. N", kind `key`, lists street side, house number, owner and area) is read with `name <lot> '<as the row spells it>' --box <the lot's printed number on the plate> --key <key sheet> --key-box <the row>`. A lot takes a row only when the street side and the house number both match what the plate prints on the lot and the row's area agrees with the area printed there. With anything less (no number on the lot, two rows that fit, an area that disagrees) the lot is read `no-name`, and the reader's bead note names the candidate row. A name printed on the plate's face takes precedence over the list and is read as on any other sheet, with no `--key`. Such a reading has two crops: `crop` (the lot's printed number, on the lot's own sheet) and `key.crop` (the row, on the key page); the checker compares the name with the row and the row's number and area with the plate's. The key page must be a sheet of the lot's own edition with kind `key`; it is never placed, so `--key-box` is checked against the saved scan's size.
 
 A **name point** (a name the sheet writes with no drawn boundary around it) has a WGS84 Point geometry and properties `kind` (`name_point`), `id` (name point id), `sheet`, `point_px` (`[x, y]`), `reading`, `name`, `crop`, `crop_box_px` and `reader`.
 
@@ -347,9 +362,9 @@ A feature's `name`, `crop`, `crop_box_px` and `reader` are its latest reading's.
 {"lot": "1873-pG-0012", "sheet": "1873-pG", "reading": 1, "name": "J. Brown", "crop": "data/transcription/1873/crops/1873-pG-0012-r1.png", "crop_box_px": [140, 240, 260, 270], "reader": "<agent name>", "date": "2026-12-07"}
 ```
 
-`lot` is the lot id or the name point id; `name`, `crop` and `crop_box_px` are null for a no-name reading. A verdict in the checks file judges the reading with the same `lot` and `reading`, so the pair is one of check 3's stored cases: the name as read, the crop it was read from, and the checked answer. The feature in `lots.geojson` matches its latest line here.
+`lot` is the lot id or the name point id; `name`, `crop` and `crop_box_px` are null for a no-name reading. A name read from a key list also has `key`, as in the feature; `sheet` stays the lot's own sheet. A verdict in the checks file judges the reading with the same `lot` and `reading`, so the pair is one of check 3's stored cases: the name as read, the crop it was read from, and the checked answer. The feature in `lots.geojson` matches its latest line here.
 
-**Crops** are PNGs in `data/transcription/<era>/crops/`, cut at full resolution with no scaling from the saved scan at `crop_box_px`. They are generated from the store, so a re-cut must match byte for byte. `crops --check` cuts again every crop that `readings.jsonl` names, earlier readings' included, and exits 1 on any difference, on a crop in `crops/` that no reading names, and on a feature that disagrees with its latest reading.
+**Crops** are PNGs in `data/transcription/<era>/crops/`, cut at full resolution with no scaling from the saved scan at `crop_box_px`. They are generated from the store, so a re-cut must match byte for byte. `crops --check` cuts again every crop that `readings.jsonl` names, earlier readings' included, and a key-list reading's row from its key page at `key.crop_box_px`, and exits 1 on any difference, on a crop in `crops/` that no reading names, and on a feature that disagrees with its latest reading.
 
 ### Checks: `data/checks/<era>.json`
 
