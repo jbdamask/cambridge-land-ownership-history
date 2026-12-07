@@ -6,7 +6,7 @@ A bead that finds this contract wrong creates a bead `discovered-from` itself to
 
 ## Rules for every file
 
-- **Coordinates.** Files the browser reads, and every committed polygon or point, are in WGS84 (EPSG:4326), GeoJSON order `[longitude, latitude]`. Areas, distances, overlaps, buffers and hex tiles are computed in Massachusetts State Plane Mainland meters (EPSG:26986). Read each file's declared coordinate system and convert, never assume. The City GIS GeoJSON copies saved on 2026-12-07 (parcels, city boundary, street centerlines, address points) have no `crs` member and hold WGS84 `[longitude, latitude]`, the GeoJSON default. A copy that declares another system in a `crs` member, such as Massachusetts State Plane Mainland US feet (EPSG:2249), is converted from that system.
+- **Coordinates.** Files the browser reads, and every committed polygon or point, are in WGS84 (EPSG:4326), GeoJSON order `[longitude, latitude]`. Areas, distances, overlaps, buffers and hex tiles are computed in Massachusetts State Plane Mainland meters (EPSG:26986). Read each file's declared coordinate system and convert, never assume. The City GIS GeoJSON copies saved on 2026-12-07 (parcels for FY2015, FY2021, FY2026 and FY2027, city boundary, street centerlines, address points, neighborhoods) have no `crs` member and hold WGS84 `[longitude, latitude]`, the GeoJSON default. A copy that declares another system in a `crs` member, such as Massachusetts State Plane Mainland US feet (EPSG:2249), is converted from that system.
 - **Sheet pixels.** A pixel position on an atlas sheet is `[x, y]` in the full-resolution saved copy named by its manifest row (matched by sha256): origin at the top-left corner, x to the right, y down.
 - **Times and dates.** `fetched_at` and other times are ISO 8601 in UTC, such as `2026-12-07T13:05:00Z`. Dates are `YYYY-MM-DD`.
 - **Text.** Files are UTF-8. Committed JSON and GeoJSON files are indented with 2 spaces and end with a newline, so diffs stay readable. Built files under `build/` are written compact (no indentation, separators `,` and `:`) and end with a newline: they are git-ignored, never diffed, and the browser downloads them (the today era's `lots.geojson` is 19.8 MB at indent 2 and 9.3 MB compact). A `.jsonl` file holds one JSON object per line.
@@ -139,16 +139,18 @@ The build keeps no other owner field: not `Owner_Address`, `Owner_Address2`, `Ow
 | `BldgID` | The city's building ID (missing on 479 points) |
 | geometry | The point; the build reads the geometry, not `lat` and `lon`, which differ from it by up to about 1 meter |
 
-**Neighborhoods**, `city-neighborhoods`: `BOUNDARY_CDDNeighborhoods.geojson` from the City GIS repository (github.com/cambridgegis/cambridgegis_data, `Boundary/CDD_Neighborhoods/`; listed there on 2026-12-07, not yet saved). Today's neighborhood boundaries, read only by `landmap.gaps sync` to file each gap under today's neighborhoods in every era (spec "The gap log"). The bead that saves it adds its manifest row to `city.jsonl` and records here which field holds the neighborhood's name, spelled as the saved copy spells it, with the feature count and coordinate system; until then no code names that field.
+**Neighborhoods**, `city-neighborhoods`: `BOUNDARY_CDDNeighborhoods.geojson` from the City GIS repository (github.com/cambridgegis/cambridgegis_data, `Boundary/CDD_Neighborhoods/`), saved on 2026-12-07 with its `README.md`. Today's neighborhood boundaries, read only by `landmap.gaps sync` to file each gap under today's neighborhoods in every era (spec "The gap log"). 13 features, all Polygon, WGS84 with no `crs` member. Properties: `NAME`, `N_HOOD` (the number 1 to 13), `Webpage` and `GlobalID`.
 
 | Field | Read for |
 |---|---|
-| `<the name field, as the saved copy spells it>` | The neighborhood's name, written into a gap row's `neighborhoods` exactly as the copy spells it |
+| `NAME` | The neighborhood's name, written into a gap row's `neighborhoods` exactly as the copy spells it |
 | geometry | The neighborhood's boundary |
+
+The names are the GeoJSON's `NAME` values, which differ from the descriptions of `N_HOOD` in the saved `README.md` (the GeoJSON has `The Port`, `Area 2/MIT`, `Neighborhood Nine` and `West Cambridge` where the README describes `The Port/Area IV`, `MIT/Area 2`, `Neighborhood 9` and `Neighborhood 10`). Only `NAME` is read.
 
 ### Past city eras: `data/city/eras.json`
 
-The 2014 and 2020 eras, one entry each, so the era list and every header name come from data. Neither era's copies were saved on 2026-12-07; the bead that saves them writes their entries, spelling each header exactly as its saved copy does, and records the counts here.
+The 2014 and 2020 eras, one entry each, so the era list and every header name come from data. Each header is spelled exactly as its saved copy spells it. All four copies were saved on 2026-12-07 by `landmap.harvest.city`, the property databases as the portal's CSV export with the portal's metadata (`crnm-mw9n.json`, `k3sc-zkk7.json`) beside them, the parcels from the City GIS repository (`Assessing/FY2015/FY2015_Parcels/`, `Assessing/FY2021/FY2021_Parcels/`) with their `.md` data dictionaries.
 
 | Era | Owners | Lot lines |
 |---|---|---|
@@ -180,6 +182,20 @@ The 2014 and 2020 eras, one entry each, so the era list and every header name co
 - `condo_building_classes` lists the property class values that mark a condominium building in that copy; the `today` era keeps `data/city/condo-classes.json`.
 - The build keeps from these copies only the fields their `property` keys name: no owner address, value, tax, sale price, sale date or book and page.
 - If a copy lacks a column a rule needs (no `unit` column, so no unit owners to list), the saving bead creates a bead `discovered-from` itself to settle that era's rule; the build never fills a value in.
+
+What the saved copies hold (counts from the 2026-12-07 copies; `data/city/eras.json` gives each era's full note):
+
+| Copy | File | Counts | Coordinate system |
+|---|---|---|---|
+| `city-parcels-fy2015` | `ASSESSING_ParcelsFY2015.geojson` | 13,079 features (13,067 Polygon, 12 MultiPolygon); 13,005 distinct `ML`; properties `MAP`, `LOT`, `ML`, `LOC_ID`, `UYEAR`, `GlobalID` (no `POLY_TYPE`) | WGS84, no `crs` member |
+| `city-property-fy2015` | `Cambridge_Property_Database_FY2015.csv` | 25,612 rows; 12,343 distinct `GIS ID` other than `0`, 12,332 of them in the FY2015 parcels; 52 rows with `GIS ID` `0` and 1 fragment row that join to no parcel | (no geometry) |
+| `city-parcels-fy2021` | `ASSESSING_ParcelsFY2021.geojson` | 12,981 features (12,946 Polygon, 35 MultiPolygon); 12,913 distinct `ML`; properties as FY2027 plus `SOURCE` and `last_edited_date` | WGS84, no `crs` member |
+| `city-property-fy2021` | `Cambridge_Property_Database_FY2021.csv` | 29,394 rows, `YearOfAssessment` `2021` on every row; 12,903 distinct `GISID`, 12,868 of them in the FY2021 parcels | (no geometry) |
+
+Neither CSV starts with a byte order mark. What each era lacks:
+
+- **2014 (FY2015).** No unit column and no row that marks a condominium building: units are rows whose `Building Type` is `CondoUnit` (14,256) or `Comm Condo` (326), over 2,167 parcels, with the unit inside `Account Number` (`<GIS ID>-<unit>`) and after `#` in `Location`. So `unit` is null and `condo_building_classes` is empty, and the 2014 condominium rule, with what the `GIS ID` `0` rows show, is settled by bead cambridge-land-ownership-history-qi7. The owner is the CSV header `Owner Name`, which the portal API names `grantee`; the API's `owner_s_name` is the CSV's `Owner's Name2`, the co-owner line (1,876 of its 9,067 values start `C/O`, `ATTN` or `%`). `Account Number` plays the PID role.
+- **2020 (FY2021).** No address column, though the data dictionary saved beside the parcels lists `Address`; so `address` is null. The copy writes the text `None` for no value (`Unit` on 14,185 rows, `Owner_CoOwnerName` on 16,579, `Owner_Name` on 1). Both are settled by bead cambridge-land-ownership-history-i9u. `CONDO-BLDG` marks 2,827 rows over 2,377 parcels. No saved FY2021 copy states its assessment date; `as_of` `2020-01-01` is the spec's Eras table.
 
 ### Atlas editions: `data/atlas/editions.json`
 
