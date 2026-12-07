@@ -1,0 +1,510 @@
+{
+  "era": "1930",
+  "verdicts": [
+    {
+      "lot": "1930-p22-0006",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'John E. O'Hara et al'. Line: five drawn sides to Ash St and the Mt Auburn St frontage; traced 10000 sq ft vs 10,233 printed (areas from the sheet's affine transform)."
+    },
+    {
+      "lot": "1930-p22-0007",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'R.G.&A.H. Appel' ('&' printed as the italic ampersand): 'R. G. & A. H. Appel'. Line: Fuller Pl lots' rear line, Fuller lot's line, street line; 9557 vs 9693 printed."
+    },
+    {
+      "lot": "1930-p22-0009",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Eliz. H. Brooks' (z then period). Line: four drawn sides, Hurlbert, Ash St, 0011, Blodgett; 7770 vs 8400 printed."
+    },
+    {
+      "lot": "1930-p22-0010",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Caroline Smith'. Line: four drawn sides, Acacia St to Volkman; 7087 vs 7293 printed."
+    },
+    {
+      "lot": "1930-p22-0011",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop (text up the page) reads 'Eliz. H. Brooks'. Line: four drawn sides at Ash and Acacia corner; 5150 vs 4800 printed."
+    },
+    {
+      "lot": "1930-p22-0129",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Maud A.B. Vosburgh': 'Maud A. B. Vosburgh'. Line: four drawn sides; 10727 vs 10,816 printed."
+    },
+    {
+      "lot": "1930-p22-0130",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop (up the page) reads 'Thomas Hadley'. Line: drawn sides, vertex 2 at the Hurlbert/Brooks junction; 14504 vs 15,080 printed."
+    },
+    {
+      "lot": "1930-p22-0131",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'E.H.Wyeth': 'E. H. Wyeth'. Line: top on the Vosburgh line; the 14/16 line runs under both houses, seen either side of them (4217,1475 and 4050,1540); 4138 vs 4399 printed. The short line under 'E.H.' stops at the house: not a lot line."
+    },
+    {
+      "lot": "1930-p22-0132",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'M.L.Fernald' (n touched by the house edge): 'M. L. Fernald'. Line: shares the 14/16 line with 0131; 4464 vs 4258 printed."
+    },
+    {
+      "lot": "1930-p22-0133",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop (up the page) reads 'K.S. Usher': 'K. S. Usher'. Line: lot A, four drawn sides; 4118 vs 4132 printed."
+    },
+    {
+      "lot": "1930-p22-0134",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop turned upright reads 'J. Mendenthal': between the second n and the h is a short t stem joined to the n, apart from the house wall it meets; one l at the end. Kept as printed, not corrected to Mendenhall. Line: lot B, four drawn sides; 3746 vs 3348 printed."
+    },
+    {
+      "lot": "1930-p22-0135",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Hrs. Mary D. Blodgett' (Hrs. = heirs, as 1886 'Hrs. of D. L. Brown'; H matches the H of 'H.B.' elsewhere, not the M of 'Mary'); the tick above the period is the s's terminal. Line: five drawn sides; 11470 vs 11,757 printed."
+    },
+    {
+      "lot": "1930-p22-0136",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop turned upright reads 'R.W.&C.O. Cones' with a clear n between o and e: 'R. W. & C. O. Cones'. Line: four drawn sides; 4228 sq ft (printed area partly under the house)."
+    },
+    {
+      "lot": "1930-p22-0137",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Rose E. Manning'. Line: four drawn sides; 5008 vs 4832 printed."
+    },
+    {
+      "lot": "1930-p22-0139",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop turned upright reads 'Hrs. W' + raised m over a short dash + ' B. Holt'; written 'Hrs. Wm. B. Holt' (the reading writes the dash under a raised letter as '.', see the bead filed on that rule). Line: west side bends at the Manning/Haffner junction; 6866 sq ft, no printed area seen."
+    },
+    {
+      "lot": "1930-p22-0140",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Geo.G.Wilson': 'Geo. G. Wilson'. Line: four drawn sides; 6840 vs 7344 printed."
+    },
+    {
+      "lot": "1930-p22-0141",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Charlotte Volkman'. Line: four drawn sides to Ash St; 5388 vs 4995 printed."
+    },
+    {
+      "lot": "1930-p22-0142",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Harvey N. Davis'. Line: drawn sides, west corner at the Sanders blue-washed lot; 12213 vs 12,726 printed."
+    },
+    {
+      "lot": "1930-p22-0143",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Addie R. Sanders et al'. Line: the black line outside the blue wash, ten sides with the jog; 5605 vs 6010 printed."
+    },
+    {
+      "lot": "1930-p22-0144",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'C.F.&I.B. Br?no' with the third letter of the surname crossed by the lot line; '[?]' there is honest. Line: L-shaped as drawn: the strip above lot B's top line belongs to this lot (no line closes it), the line meets Sanders' line at 4537,2187; corner 4470,2230 within ~5 px of the drawn corner; 3606 vs 3366 printed."
+    },
+    {
+      "lot": "1930-p22-0145",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'R.A. Waring': 'R. A. Waring'. Line: house part + lot B + strip to Hawthorn St, as drawn; 2782 vs 2798 printed in the strip."
+    },
+    {
+      "lot": "1930-p22-0146",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop (up the page) reads 'D.L.Bolger': 'D. L. Bolger'. Line: drawn sides between lot B, lot C and Durgin; 3182 vs 2837 printed."
+    },
+    {
+      "lot": "1930-p22-0147",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop (up the page) reads 'M.V.Durgin': 'M. V. Durgin'. Line: four drawn sides with the brown outbuilding inside; 3212 vs 3183 printed."
+    },
+    {
+      "lot": "1930-p22-0148",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop turned upright reads 'Agnes' + an initial crowded by '2208' and the house line, I or J (cannot tell), + '. Donaldson': '[?]' is honest. Line: lot A, four drawn sides; 2468 vs 2208 printed."
+    },
+    {
+      "lot": "1930-p22-0149",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Mary E. 2388 Martin': 'Mary E. Martin'. Line: lot B, four drawn sides; 2180 vs 2388 printed."
+    },
+    {
+      "lot": "1930-p22-0150",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop (up the page) reads 'E.F.Conroy': 'E. F. Conroy'. Line: lot C, drawn sides to the Bolger line; 3005 vs 3256 printed."
+    },
+    {
+      "lot": "1930-p22-0151",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Marg' + raised t over a short dash + ' Coggin'; written 'Margt. Coggin' (dash as '.', see the rule bead). Line: four drawn sides; 4296 vs 4428 printed."
+    },
+    {
+      "lot": "1930-p22-0152",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Louise P. Brown'. Line: four drawn sides; 5044 vs 5109 printed."
+    },
+    {
+      "lot": "1930-p22-0154",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop turned upright reads 'Harriet' + initial + '. Kemble'; the initial ends in a straight foot crossing it (more like I than J), but '[?]' is honest. Line: four drawn sides; 6081 vs 6612 printed."
+    },
+    {
+      "lot": "1930-p22-0155",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop (up the page) reads 'Ellen Snyder'. Line: four drawn sides; 3313 vs 3725 printed."
+    },
+    {
+      "lot": "1930-p22-0156",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop (up the page) reads 'Julia Dunham'. Line: Ash St Pl line on top, wedge to the Fuller lot; 6476 vs 6500 printed."
+    },
+    {
+      "lot": "1930-p22-0157",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'R.G.Appel': 'R. G. Appel'. Line: top on the thin lot line below the heavy Fuller Pl line (house numbers 5 and 3 sit in the street between them, as elsewhere on the sheet); lot D; 3770 vs 3132 printed (+20%) though all four sides follow drawn lines."
+    },
+    {
+      "lot": "1930-p22-0158",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'M.S. Nickerson et al': 'M. S. Nickerson et al'. Line: as 0157, four drawn sides; 3503 vs 2936 printed (+19%)."
+    },
+    {
+      "lot": "1930-p22-0160",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Hrs. H. B. Parker' (the crop's left edge clips the first H's left serif; both stems and the bar show). Line: lot B, east edge within ~5 px of the heavy east line; 3589 vs 3331 printed."
+    },
+    {
+      "lot": "1930-p22-0161",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Edith D. Fuller'. Line: south side on the dashed line, strip below is the Hilliard Pl way; 7966 vs 7989 printed."
+    },
+    {
+      "lot": "1930-p22-0165",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'E.H. Gilman': 'E. H. Gilman'. Line: four drawn sides, east edge within ~3 px of the street line; 3962 vs 3876 printed."
+    },
+    {
+      "lot": "1930-p22-0168",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop turned upright reads 'John Shaw Co.', all of it east of the A/B line (lot B). Line: A/B line 5517,1968 to 5556,2153 followed; 2869 vs 2495 printed."
+    },
+    {
+      "lot": "1930-p22-0170",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Grace B. Hall'. Line: drawn sides, jog at the Brown/Hunnewell corner; 9873 vs 9984 printed."
+    },
+    {
+      "lot": "1930-p22-0171",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop (up the page) reads 'Hrs. John P. Delaney'. Line: L-shaped around 0172 with the strip between Hall's south line and Lawrence's north line, as drawn; 8219 vs 7727 printed."
+    },
+    {
+      "lot": "1930-p22-0172",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop turned upright reads 'H.I.S. Lawrence'; the I has flat hairline serifs at both ends (no J curl): 'H. I. S. Lawrence'. Line: four drawn sides; 5035 vs 5162 printed."
+    },
+    {
+      "lot": "1930-p22-0173",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop (up the page) reads 'R.H.&E.A. Wambolt': 'R. H. & E. A. Wambolt'. Line: drawn sides along Hall, Lawrence, Fuller, Baldwin and the 2407 lot; 16776 vs 16,666 printed."
+    },
+    {
+      "lot": "1930-p22-0174",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop holds 'Radcliffe College', lettered across 0174 (R a d), 0175, 0176 and 0177: the name of every lot it crosses (DATA.md 'Names as printed'). Line: lot B, four drawn sides; 17483 vs 18,119 printed."
+    },
+    {
+      "lot": "1930-p22-0175",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop holds 'Radcliffe College' (c l i f f e C, o on the line). Line: curved street line on the north, east line, Ash St Pl north side and the dashed arc; lot C letter at the SW corner; 75170 vs 75,476 printed."
+    },
+    {
+      "lot": "1930-p22-0176",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Crop holds 'Radcliffe College' (l l e g). Line: drawn sides, lot A letter inside at the south; 23591 vs 24,541 printed."
+    },
+    {
+      "lot": "1930-p22-0177",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Confirmed for 00j: the only lettering of the name inside 0177 is the final 'e' of College (the g's bowl just touches the line); with 6125 and lot letter B. Name crosses the line, so 'Radcliffe College'. Line: four drawn sides; 5954 vs 6125 printed."
+    },
+    {
+      "lot": "1930-p22-0005",
+      "reading": 1,
+      "name": "fail",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Name fail: crop 4405,1060,4600,1175 cuts off the top of the W and shows no period after it; at 8x the W runs straight into the house outline and no period can be seen, so 'Eda W.' adds a period the crop does not show (DATA.md: no missing period is added). Re-read with a box taking in the whole W (from y ~1040) and write the period only if one is printed. 'Hurlbert' is right. Line pass: drawn sides with the rounded Ash St corner; 10334 vs 10,196 printed."
+    },
+    {
+      "lot": "1930-p22-0138",
+      "reading": 1,
+      "name": "fail",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Name fail: the second initial is J, not I. At 8x its foot curls left into a ball terminal exactly like the first J; this sheet's I's (0144 '&I.B.', 0172 'H.I.S.') end in a flat hairline serif. The sheet reads 'J. J. & E. R. Haffner' (0143's crop shows the same). Line pass: four drawn sides; 6272 vs 6563 printed."
+    },
+    {
+      "lot": "1930-p22-0153",
+      "reading": 1,
+      "name": "fail",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Name fail on the crop: box 5150,1500,5272,1705 holds 'Frank' (k clipped) and 'Hunnewell' but not 'M.', which is printed above its top edge, so the crop does not show the name as read. The sheet does read 'Frank M. Hunnewell'; re-read with a box taking in 'M.'. Line pass: four drawn sides, pink buildings inside; 6336 vs 6610 printed."
+    },
+    {
+      "lot": "1930-p22-0163",
+      "reading": 1,
+      "name": "fail",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Name fail on the crop: box 5475,1810,5550,1970 cuts 'Rich.' lengthwise (its left half lies west of x 5475), so the crop does not show it. The sheet reads 'Hrs. Rich' + raised h over a dash + ' Baldwin'; re-read with a box from x ~5455. Line pass: four drawn sides, top on the solid line under the Hilliard Pl strip; 4315 vs 5284 printed (-18%) though every side follows a drawn line."
+    },
+    {
+      "lot": "1930-p22-0164",
+      "reading": 1,
+      "name": "fail",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Name fail on the crop: box 5615,1790,5680,1945 clips the left side of 'E.W.' so the initials cannot be confirmed from the crop. The sheet reads 'E.W. Emerson'; re-read with a box from x ~5600. Line pass: drawn sides; SE corner within ~8 px; 3003 vs 3565 printed (-16%)."
+    },
+    {
+      "lot": "1930-p22-0167",
+      "reading": 1,
+      "name": "fail",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Reading fail: read no-name, but a Z-shaped mark is drawn across the A/B line at about 5495-5545, 1985-2025, joining this lot (A, 2407) to 0168 (B, 'John Shaw Co.'): a tie mark. Under bead pkn's DECIDED rule a tie mark carries the neighbour's name; re-read with tie once that command lands. Line pass: lot A, four drawn sides; 2554 vs 2407 printed."
+    },
+    {
+      "lot": "1930-p22-0159",
+      "reading": 1,
+      "name": "pass",
+      "line": "fail",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Line fail: NE corner traced at 5935,1355, but the lot's top line meets the heavy east line at ~5958,1365, 23 px east; the traced east edge runs through open paper and leaves the lot letter A (5937-5955, 1367-1385) outside the lot. Move vertex 1 to ~5958,1365 (south corner 5930,1445 is within ~5 px). Name pass: crop reads 'L.H. Parker': 'L. H. Parker'; 3014 vs 3300 printed (the missing wedge is ~230 sq ft)."
+    },
+    {
+      "lot": "1930-p22-0162",
+      "reading": 1,
+      "name": "pass",
+      "line": "fail",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Line fail: the traced east edge is vertical at x 5888, but the drawn east line slants from ~5890,1662 to the SE corner at ~5873,1781, so the traced SE corner 5888,1780 sits 15 px out in the street. Move vertex 2 to ~5873,1781. Name pass: crop reads 'R.G.Appel': 'R. G. Appel'; 4364 vs 4491 printed."
+    },
+    {
+      "lot": "1930-p22-0166",
+      "reading": 1,
+      "name": "pass",
+      "line": "fail",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Line fail: the drawn Haley/O'Meara line runs from ~5671,1940 (on Emerson's south line) to ~5710,2122; the traced west edge runs from 5687,1937 to 5709,2118, up to 15 px east of it, through the 'e' of 'Jere.'. Move vertex 4 to ~5671,1940 and keep a vertex at Emerson's SE corner (~5687-5695,1937) so the edge follows Emerson's south line. Name pass: 'Jer' + raised e over a short dash + ' O'Meara', written 'Jere. O'Meara' (dash as '.', see the rule bead); 4843 vs 4360 printed."
+    },
+    {
+      "lot": "1930-p22-0169",
+      "reading": 1,
+      "name": "pass",
+      "line": "fail",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Line fail: NE corner traced at 5687,1937; the drawn corner where the Haley/O'Meara line meets Emerson's south line is ~5671,1940, so the east edge (shared with 0166) gives O'Meara's 'e' of 'Jere.' to this lot. Move vertex 1 to ~5671,1940. Name pass: crop turned upright reads 'W' + raised m over a dash + 'F. Haley': 'Wm. F. Haley'; 3121 vs 3040 printed."
+    },
+    {
+      "lot": "1930-p22-0178",
+      "reading": 1,
+      "name": "pass",
+      "line": "fail",
+      "checker": "e-cambridge-land-ownership-history-d8k",
+      "date": "2026-12-07",
+      "note": "Line fail: SE corner traced at 5988,1274, but the drawn east line and the heavy south line meet at ~5981,1287, 14 px lower; the traced south edge leaves the heavy line and crosses open paper. Move vertex 2 to ~5981,1287. Name pass: crop turned upright reads 'M.Y. Gifford' (Y crossed by the house wall, its V arms show): 'M. Y. Gifford'; 4378 vs 4368 printed."
+    }
+  ],
+  "areas_done": []
+}
