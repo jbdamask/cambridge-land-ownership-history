@@ -1,0 +1,547 @@
+// The map: hex tiles at city zoom, lot lines at lot zoom, territory borders, the city outline and the
+// transcribed areas. Everything it draws comes from build/ (docs/DATA.md "Built files"); every color and
+// texture comes from web/theme.css. No basemap and no tiles from anywhere else.
+//
+// Hooks for the other modules, so they never edit this file or index.html:
+//   init(app)                  creates the map in #map, fits the whole city outline and shows app.state's era
+//   setEra(era)                sets the era on show; resolves once its lots and tiles are drawn
+//   highlightLots(ids)         outlines the lots of the era on show whose `lot` is in ids, at every zoom;
+//                              [] clears; returns their bbox [w, s, e, n] or null
+//   fitTo(bbox)                fits the map to [w, s, e, n]
+//   showTerritory(era, owner)  shows that era and outlines every lot and hex tile of that owner record id;
+//                              fits the map to it and returns its bbox, or null; owner null clears
+//   onLotClick(handler)        handler({point: [lon, lat], zoom: "city" | "lot", mapZoom, era, lot, feature})
+//                              on every click on the map. lot is the properties of the lot, ground or name
+//                              point under the click in the era on show (a lot before ground), or null;
+//                              feature is that GeoJSON feature. Returns an unsubscribe function
+//   view() / moveTo(view)      the map's {center: [lon, lat], zoom}; moveTo jumps there without animation
+//   lotsOf(era)                resolves to that era's built lots FeatureCollection (empty when not built)
+//   settled()                  resolves when the era on show is drawn and the map is idle
+//   LOT_ZOOM                   the zoom level at and above which lot lines replace hex tiles
+//   map()                      the MapLibre map, for tests
+
+import * as maplibregl from "../vendor/maplibre/maplibre-gl.mjs";
+
+export const LOT_ZOOM = 16;
+const SEP = "\u001f"; // joins owner record ids in the owners_key property, so a filter can match one exactly
+const SHADES = ["fog", "not_yet_transcribed", "condo"];
+const EMPTY = {type: "FeatureCollection", features: []};
+const CITY_PADDING = {top: 100, bottom: 96, left: 24, right: 24};
+
+let app = null;
+let mapObj = null;
+let grid = EMPTY;
+let gridIndex = null;
+const eras = new Map(); // era id -> Promise of {era, built, lots, boxes, hex, borders}
+let current = null; // the drawn era's data
+let showing = null; // {era, promise}
+let highlightIds = [];
+let territoryOwner = null;
+const clickHandlers = [];
+
+// ---------- theme ----------
+
+function css(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+function cssUrl(name) {
+  const m = css(name).match(/url\(\s*["']?([^"')]+)["']?\s*\)/);
+  if (!m) return null;
+  // a url() in a custom property is written relative to web/theme.css
+  const sheet = [...document.styleSheets].find((s) => s.href && s.href.endsWith("/theme.css"));
+  return new URL(m[1], sheet ? sheet.href : document.baseURI).href;
+}
+
+async function imageData(url, width) {
+  const img = new Image();
+  img.src = url;
+  await img.decode();
+  const w0 = img.naturalWidth || 32;
+  const h0 = img.naturalHeight || 32;
+  const w = width || w0;
+  const h = Math.max(1, Math.round((w * h0) / w0));
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(img, 0, 0, w, h);
+  return ctx.getImageData(0, 0, w, h);
+}
+
+function ownerColor() {
+  const size = parseInt(css("--owner-palette-size"), 10) || 24;
+  const stops = [];
+  for (let i = 0; i < size; i++) stops.push(i, css(`--owner-${i}`));
+  return ["match", ["coalesce", ["get", "color_index"], -1], ...stops, css("--ink-soft")];
+}
+
+// ---------- data ----------
+
+async function fetchJSON(path) {
+  const r = await fetch(path);
+  if (!r.ok) return null;
+  return r.json();
+}
+
+function bboxOfCoords(coords, box = [Infinity, Infinity, -Infinity, -Infinity]) {
+  if (typeof coords[0] === "number") {
+    box[0] = Math.min(box[0], coords[0]);
+    box[1] = Math.min(box[1], coords[1]);
+    box[2] = Math.max(box[2], coords[0]);
+    box[3] = Math.max(box[3], coords[1]);
+  } else {
+    for (const c of coords) bboxOfCoords(c, box);
+  }
+  return box;
+}
+
+function union(a, b) {
+  if (!a) return b;
+  if (!b) return a;
+  return [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])];
+}
+
+function prepareLots(fc) {
+  const features = (fc && fc.features) || [];
+  const boxes = [];
+  for (const f of features) {
+    const p = f.properties || (f.properties = {});
+    p.owners_key = SEP + (p.owners || []).join(SEP) + SEP;
+    boxes.push(f.geometry ? bboxOfCoords(f.geometry.coordinates) : null);
+  }
+  return {lots: {type: "FeatureCollection", features}, boxes};
+}
+
+function hexFeatures(hex) {
+  const features = [];
+  for (const f of grid.features) {
+    const h = hex[f.properties.hex];
+    if (h) features.push({type: "Feature", geometry: f.geometry, properties: {hex: f.properties.hex, ...h}});
+  }
+  return {type: "FeatureCollection", features};
+}
+
+function ringOf(f) {
+  // the hex ring, counter-clockwise, without the closing point
+  const ring = f.geometry.coordinates[0].slice(0, -1);
+  let area = 0;
+  for (let i = 0; i < ring.length; i++) {
+    const [x1, y1] = ring[i];
+    const [x2, y2] = ring[(i + 1) % ring.length];
+    area += x1 * y2 - x2 * y1;
+  }
+  return area < 0 ? ring.reverse() : ring;
+}
+
+function centerOf(ring) {
+  let x = 0;
+  let y = 0;
+  for (const p of ring) {
+    x += p[0];
+    y += p[1];
+  }
+  return [x / ring.length, y / ring.length];
+}
+
+function buildGridIndex() {
+  // hex tile centers in a coarse hash, to find the tile across each edge
+  const cell = 0.0005;
+  const index = new Map();
+  const rings = new Map();
+  for (const f of grid.features) {
+    const ring = ringOf(f);
+    const c = centerOf(ring);
+    rings.set(f.properties.hex, {ring, center: c});
+    const k = `${Math.round(c[0] / cell)},${Math.round(c[1] / cell)}`;
+    if (!index.has(k)) index.set(k, []);
+    index.get(k).push({hex: f.properties.hex, center: c});
+  }
+  const near = (p) => {
+    const i = Math.round(p[0] / cell);
+    const j = Math.round(p[1] / cell);
+    let best = null;
+    let bestD = Infinity;
+    for (let di = -1; di <= 1; di++) {
+      for (let dj = -1; dj <= 1; dj++) {
+        for (const t of index.get(`${i + di},${j + dj}`) || []) {
+          const dx = (t.center[0] - p[0]) * Math.cos((p[1] * Math.PI) / 180);
+          const dy = t.center[1] - p[1];
+          const d = dx * dx + dy * dy;
+          if (d < bestD) {
+            bestD = d;
+            best = t.hex;
+          }
+        }
+      }
+    }
+    // within about 15 m of the expected center
+    return bestD < (15 / 111320) ** 2 ? best : null;
+  };
+  // for each tile, the tile across each of its edges (or null)
+  const across = new Map();
+  for (const [hex, {ring, center}] of rings) {
+    across.set(hex, ring.map((a, i) => {
+      const b = ring[(i + 1) % ring.length];
+      const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      return near([2 * m[0] - center[0], 2 * m[1] - center[1]]);
+    }));
+  }
+  return {rings, across};
+}
+
+function territoryEdges(hexFC) {
+  // the borders of each owner's territory: every hex tile edge whose far side is another owner, a shade or
+  // nothing, as runs of edges in ring order, counter-clockwise so a negative line-offset falls inside
+  if (!gridIndex) gridIndex = buildGridIndex();
+  const side = new Map();
+  for (const f of hexFC.features) {
+    const p = f.properties;
+    side.set(p.hex, p.shade === "owner" ? `owner${SEP}${p.owner}` : `shade${SEP}${p.shade}`);
+  }
+  const features = [];
+  for (const f of hexFC.features) {
+    const p = f.properties;
+    if (p.shade !== "owner") continue;
+    const g = gridIndex.rings.get(p.hex);
+    const nbrs = gridIndex.across.get(p.hex);
+    if (!g || !nbrs) continue;
+    const mine = side.get(p.hex);
+    const border = nbrs.map((n) => !n || side.get(n) !== mine);
+    const n = border.length;
+    if (border.every((b) => !b)) continue;
+    // start just after a non-border edge so each run is whole
+    let start = border.every((b) => b) ? 0 : (border.findIndex((b, i) => !b && border[(i + 1) % n]) + 1) % n;
+    let run = null;
+    for (let k = 0; k < n; k++) {
+      const i = (start + k) % n;
+      if (border[i]) {
+        if (!run) run = [g.ring[i]];
+        run.push(g.ring[(i + 1) % n]);
+      } else if (run) {
+        features.push(edgeFeature(run, p));
+        run = null;
+      }
+    }
+    if (run) features.push(edgeFeature(run, p));
+  }
+  return {type: "FeatureCollection", features};
+}
+
+function edgeFeature(coords, p) {
+  return {type: "Feature", geometry: {type: "LineString", coordinates: coords},
+    properties: {hex: p.hex, owner: p.owner, color_index: p.color_index}};
+}
+
+export function lotsOf(era) {
+  if (!eras.has(era)) {
+    eras.set(era, (async () => {
+      const base = `${app.build}eras/${encodeURIComponent(era)}/`;
+      const [lotsRaw, hex] = await Promise.all([fetchJSON(base + "lots.geojson"), fetchJSON(base + "hex.json")]);
+      const {lots, boxes} = prepareLots(lotsRaw);
+      const hexFC = hexFeatures(hex || {});
+      return {era, built: Boolean(lotsRaw), lots, boxes, hex: hexFC, borders: territoryEdges(hexFC)};
+    })());
+  }
+  return eras.get(era).then((d) => d.lots);
+}
+
+function eraData(era) {
+  return lotsOf(era).then(() => eras.get(era));
+}
+
+// ---------- point in polygon ----------
+
+function inRing(pt, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < ((xj - xi) * (pt[1] - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+function inPolygon(pt, rings) {
+  if (!inRing(pt, rings[0])) return false;
+  for (let k = 1; k < rings.length; k++) if (inRing(pt, rings[k])) return false;
+  return true;
+}
+
+function contains(feature, pt) {
+  const g = feature.geometry;
+  if (!g) return false;
+  if (g.type === "Polygon") return inPolygon(pt, g.coordinates);
+  if (g.type === "MultiPolygon") return g.coordinates.some((poly) => inPolygon(pt, poly));
+  return false;
+}
+
+function lotAt(pt) {
+  if (!current) return null;
+  let ground = null;
+  const {features} = current.lots;
+  for (let i = 0; i < features.length; i++) {
+    const b = current.boxes[i];
+    if (!b || pt[0] < b[0] || pt[0] > b[2] || pt[1] < b[1] || pt[1] > b[3]) continue;
+    const f = features[i];
+    if (!contains(f, pt)) continue;
+    if (f.properties.kind === "lot") return f;
+    if (!ground) ground = f;
+  }
+  return ground;
+}
+
+// ---------- layers ----------
+
+function shadeFilter(extra) {
+  return ["all", ["in", ["get", "shade"], ["literal", SHADES]], ...(extra ? [extra] : [])];
+}
+
+function addLayers() {
+  const m = mapObj;
+  const ink = css("--ink");
+  const color = ownerColor();
+  const pattern = ["match", ["get", "shade"], "fog", "tex-fog", "not_yet_transcribed", "tex-not-yet-transcribed",
+    "condo", "tex-condominium", ""];
+  const hidden = ["==", ["get", "kind"], "__none__"];
+
+  m.addSource("city", {type: "geojson", data: app.city});
+  m.addSource("hex", {type: "geojson", data: EMPTY});
+  m.addSource("hex-borders", {type: "geojson", data: EMPTY});
+  m.addSource("lots", {type: "geojson", data: EMPTY});
+  m.addSource("areas", {type: "geojson", data: app.areas});
+
+  m.addLayer({id: "city-ground", type: "fill", source: "city", paint: {"fill-color": css("--parchment")}});
+
+  // city zoom: hex tiles
+  m.addLayer({id: "hex-fill", type: "fill", source: "hex", maxzoom: LOT_ZOOM,
+    filter: ["==", ["get", "shade"], "owner"], paint: {"fill-color": color, "fill-opacity": 0.92}});
+  m.addLayer({id: "hex-texture", type: "fill", source: "hex", maxzoom: LOT_ZOOM,
+    filter: shadeFilter(), paint: {"fill-pattern": pattern}});
+  m.addLayer({id: "hex-bevel", type: "line", source: "hex", maxzoom: LOT_ZOOM,
+    paint: {"line-color": css("--highlight"), "line-width": 1.5, "line-offset": -1.5, "line-opacity": 0.35}});
+  m.addLayer({id: "hex-rim", type: "line", source: "hex", maxzoom: LOT_ZOOM,
+    paint: {"line-color": ink, "line-width": 0.6, "line-opacity": 0.45}});
+  const borderWidth = parseFloat(css("--territory-border-width")) || 6;
+  m.addLayer({id: "hex-border-color", type: "line", source: "hex-borders", maxzoom: LOT_ZOOM,
+    layout: {"line-join": "round", "line-cap": "round"},
+    paint: {"line-color": color, "line-width": borderWidth, "line-offset": -borderWidth / 2}});
+  m.addLayer({id: "hex-border", type: "line", source: "hex-borders", maxzoom: LOT_ZOOM,
+    layout: {"line-join": "round"},
+    paint: {"line-pattern": "territory-border", "line-width": borderWidth, "line-offset": -borderWidth / 2}});
+
+  // lot zoom: lot lines
+  m.addLayer({id: "lot-fill", type: "fill", source: "lots", minzoom: LOT_ZOOM,
+    filter: ["all", ["!=", ["get", "kind"], "name_point"], ["==", ["get", "shade"], "owner"]],
+    paint: {"fill-color": color, "fill-opacity": 0.85}});
+  m.addLayer({id: "lot-texture", type: "fill", source: "lots", minzoom: LOT_ZOOM,
+    filter: shadeFilter(["!=", ["get", "kind"], "name_point"]), paint: {"fill-pattern": pattern}});
+  m.addLayer({id: "lot-line", type: "line", source: "lots", minzoom: LOT_ZOOM,
+    filter: ["==", ["get", "kind"], "lot"],
+    paint: {"line-color": css("--lot-line-ink"), "line-width": parseFloat(css("--lot-line-width")) || 1}});
+  m.addLayer({id: "name-points", type: "circle", source: "lots", minzoom: LOT_ZOOM,
+    filter: ["==", ["get", "kind"], "name_point"],
+    paint: {"circle-color": color, "circle-radius": 6, "circle-stroke-color": ink, "circle-stroke-width": 1.5}});
+
+  // every zoom: the city outline and the transcribed areas (rule 7)
+  m.addLayer({id: "city-outline", type: "line", source: "city", paint: {"line-color": ink, "line-width": 3}});
+  m.addLayer({id: "area-halo", type: "line", source: "areas",
+    paint: {"line-color": css("--highlight"), "line-width": 5, "line-opacity": 0.9}});
+  m.addLayer({id: "area-outline", type: "line", source: "areas",
+    paint: {"line-color": ink, "line-width": 2.5, "line-dasharray": [3, 1.5]}});
+
+  // what the search and the card point at
+  m.addLayer({id: "territory-hex", type: "line", source: "hex", maxzoom: LOT_ZOOM, filter: hidden,
+    paint: {"line-color": css("--highlight"), "line-width": 3}});
+  m.addLayer({id: "territory-lot", type: "line", source: "lots", filter: hidden,
+    paint: {"line-color": css("--highlight"), "line-width": 3}});
+  m.addLayer({id: "lot-highlight-casing", type: "line", source: "lots", filter: hidden,
+    paint: {"line-color": ink, "line-width": 5}});
+  m.addLayer({id: "lot-highlight", type: "line", source: "lots", filter: hidden,
+    paint: {"line-color": css("--highlight"), "line-width": 2.5}});
+}
+
+function applyFilters() {
+  const m = mapObj;
+  const none = ["==", ["get", "kind"], "__none__"];
+  const lotIn = highlightIds.length ? ["in", ["get", "lot"], ["literal", highlightIds]] : none;
+  m.setFilter("lot-highlight", lotIn);
+  m.setFilter("lot-highlight-casing", lotIn);
+  if (territoryOwner) {
+    m.setFilter("territory-lot", ["in", SEP + territoryOwner + SEP, ["get", "owners_key"]]);
+    m.setFilter("territory-hex", ["==", ["get", "owner"], territoryOwner]);
+  } else {
+    m.setFilter("territory-lot", none);
+    m.setFilter("territory-hex", none);
+  }
+}
+
+function addAreaLabels() {
+  // HTML labels, so no glyph server is needed; each sits above its area's northernmost corner
+  for (const f of app.areas.features) {
+    const rings = f.geometry.type === "Polygon" ? [f.geometry.coordinates[0]]
+      : f.geometry.coordinates.map((p) => p[0]);
+    let top = null;
+    for (const ring of rings) for (const p of ring) if (!top || p[1] > top[1]) top = p;
+    if (!top) continue;
+    const el = document.createElement("div");
+    el.className = "area-label";
+    el.dataset.area = f.properties.id;
+    el.textContent = f.properties.label;
+    new maplibregl.Marker({element: el, anchor: "bottom", offset: [0, -4]}).setLngLat(top).addTo(mapObj);
+  }
+}
+
+function updateZoom() {
+  const zoom = mapObj.getZoom() >= LOT_ZOOM ? "lot" : "city";
+  document.body.dataset.zoom = zoom;
+  app.state.set({zoom});
+}
+
+function idle() {
+  return new Promise((resolve) => {
+    mapObj.once("idle", resolve);
+    mapObj.triggerRepaint();
+  });
+}
+
+// ---------- hooks ----------
+
+export async function init(a) {
+  app = a;
+  const [city, areas, gridFC] = await Promise.all([
+    fetchJSON(`${app.build}city.geojson`), fetchJSON(`${app.build}areas.geojson`), fetchJSON(`${app.build}hex/grid.geojson`)]);
+  app.city = city || EMPTY;
+  app.areas = areas || EMPTY;
+  grid = gridFC || EMPTY;
+  const box = app.city.features.length ? bboxOfCoords(app.city.features.map((f) => f.geometry.coordinates)) : null;
+  app.cityBbox = box;
+
+  mapObj = new maplibregl.Map({
+    container: "map",
+    style: {version: 8, sources: {}, layers: [
+      {id: "background", type: "background", paint: {"background-color": css("--parchment-dark")}}]},
+    bounds: box ? [[box[0], box[1]], [box[2], box[3]]] : undefined,
+    fitBoundsOptions: {padding: CITY_PADDING},
+    minZoom: 10,
+    maxZoom: 20,
+    keyboard: false, // the arrow keys step the era
+    attributionControl: false,
+    dragRotate: false,
+    pitchWithRotate: false,
+  });
+  mapObj.touchZoomRotate.disableRotation();
+  mapObj.addControl(new maplibregl.NavigationControl({showCompass: false}), "bottom-right");
+  await new Promise((resolve) => mapObj.once("load", resolve));
+
+  const textures = [["tex-fog", "--shade-fog-texture", 128], ["tex-not-yet-transcribed", "--shade-not-yet-transcribed-texture"],
+    ["tex-condominium", "--shade-condominium-texture"], ["territory-border", "--territory-border-pattern"]];
+  for (const [name, variable, width] of textures) {
+    const url = cssUrl(variable);
+    if (url) mapObj.addImage(name, await imageData(url, width));
+  }
+  addLayers();
+  addAreaLabels();
+  // the whole city outline, clear of the banner above and the era stepper below
+  if (box) mapObj.fitBounds([[box[0], box[1]], [box[2], box[3]]], {padding: CITY_PADDING, duration: 0});
+  updateZoom();
+  mapObj.on("zoomend", updateZoom);
+  mapObj.on("moveend", updateZoom);
+  mapObj.on("click", (e) => {
+    const point = [e.lngLat.lng, e.lngLat.lat];
+    let feature = null;
+    if (mapObj.getZoom() >= LOT_ZOOM) {
+      const hit = mapObj.queryRenderedFeatures(e.point, {layers: ["name-points"]})[0];
+      if (hit) feature = (current && current.lots.features.find((f) => f.properties.lot === hit.properties.lot)) || null;
+    }
+    if (!feature) feature = lotAt(point);
+    const event = {point, zoom: app.state.get().zoom, mapZoom: mapObj.getZoom(), era: current ? current.era : null,
+      lot: feature ? {...feature.properties} : null, feature};
+    for (const h of [...clickHandlers]) h(event);
+  });
+  mapObj.on("mousemove", (e) => {
+    mapObj.getCanvas().style.cursor = lotAt([e.lngLat.lng, e.lngLat.lat]) ? "pointer" : "";
+  });
+  app.state.on("era", ({value}) => show(value));
+  await show(app.state.get().era);
+}
+
+function show(era) {
+  if (showing && showing.era === era) return showing.promise;
+  const promise = (async () => {
+    const d = await eraData(era);
+    if (app.state.get().era !== era) return; // a later step won
+    current = d;
+    mapObj.getSource("lots").setData(d.lots);
+    mapObj.getSource("hex").setData(d.hex);
+    mapObj.getSource("hex-borders").setData(d.borders);
+    applyFilters();
+    document.body.dataset.eraBuilt = String(d.built);
+    await idle();
+    if (app.state.get().era === era) document.body.dataset.eraShown = era;
+  })();
+  showing = {era, promise};
+  return promise;
+}
+
+export function setEra(era) {
+  app.state.set({era});
+  return show(era);
+}
+
+export async function settled() {
+  if (showing) await showing.promise;
+  await idle();
+}
+
+export function highlightLots(ids) {
+  highlightIds = [...(ids || [])];
+  applyFilters();
+  if (!current || !highlightIds.length) return null;
+  const want = new Set(highlightIds);
+  let box = null;
+  current.lots.features.forEach((f, i) => {
+    if (want.has(f.properties.lot)) box = union(box, current.boxes[i]);
+  });
+  return box;
+}
+
+export function fitTo(bbox) {
+  if (!bbox) return;
+  mapObj.fitBounds([[bbox[0], bbox[1]], [bbox[2], bbox[3]]], {padding: 60, duration: 0, maxZoom: 19});
+}
+
+export async function showTerritory(era, owner) {
+  territoryOwner = owner || null;
+  if (era) await setEra(era);
+  applyFilters();
+  if (!territoryOwner || !current) return null;
+  const key = SEP + territoryOwner + SEP;
+  let box = null;
+  current.lots.features.forEach((f, i) => {
+    if (f.properties.owners_key.includes(key)) box = union(box, current.boxes[i]);
+  });
+  fitTo(box);
+  return box;
+}
+
+export function onLotClick(handler) {
+  clickHandlers.push(handler);
+  return () => {
+    const i = clickHandlers.indexOf(handler);
+    if (i >= 0) clickHandlers.splice(i, 1);
+  };
+}
+
+export function view() {
+  const c = mapObj.getCenter();
+  return {center: [c.lng, c.lat], zoom: mapObj.getZoom()};
+}
+
+export function moveTo({center, zoom}) {
+  mapObj.jumpTo({center, zoom});
+}
+
+export function map() {
+  return mapObj;
+}

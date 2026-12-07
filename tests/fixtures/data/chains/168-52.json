@@ -1,0 +1,49 @@
+{
+  "lot": "168-52",
+  "start": {
+    "dataset": "city-property-fy2027",
+    "pids": [
+      "13182"
+    ],
+    "book_page": [
+      "934/187"
+    ],
+    "unit_deed": null
+  },
+  "links": [
+    {
+      "deed": "reg-934-187",
+      "found_by": "city_book_page",
+      "from": null,
+      "searched": [],
+      "note": null
+    },
+    {
+      "deed": "cert-98765",
+      "found_by": "cited",
+      "from": "reg-934-187",
+      "searched": [],
+      "note": null
+    },
+    {
+      "deed": "cert-41200",
+      "found_by": "cited",
+      "from": "cert-98765",
+      "searched": [],
+      "note": null
+    }
+  ],
+  "end": {
+    "reason": "before_1930",
+    "note": "Certificate 41200 was entered before 1930.",
+    "searched": []
+  },
+  "line_2014": {
+    "lot": "168-52",
+    "note": "Every document since 1928 conveys the same premises."
+  },
+  "line_1930": null,
+  "plan_lots": {},
+  "walker": "fixture-walker",
+  "date": "2026-12-07"
+}

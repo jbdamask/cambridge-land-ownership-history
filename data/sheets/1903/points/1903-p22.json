@@ -1,0 +1,129 @@
+{
+  "sheet": "1903-p22",
+  "era": "1903",
+  "image": {
+    "width": 8961,
+    "height": 5743,
+    "sha256": "e2013c062f6de7027cfa17a4a492c934c7da1fd0fd996f54530eca0344dc52b3"
+  },
+  "control_points": [
+    {
+      "px": 3928,
+      "py": 1322,
+      "x": 230830.869,
+      "y": 902926.321,
+      "intersection": "Hawthorn St & Brattle St",
+      "residual_m": 4.363
+    },
+    {
+      "px": 4502,
+      "py": 2946,
+      "x": 230768.22,
+      "y": 902725.807,
+      "intersection": "Hawthorn St & Mt Auburn St",
+      "residual_m": 1.917
+    },
+    {
+      "px": 4697,
+      "py": 1055,
+      "x": 230928.354,
+      "y": 902893.759,
+      "intersection": "Ash St & Brattle St",
+      "residual_m": 0.262
+    },
+    {
+      "px": 5103,
+      "py": 2628,
+      "x": 230845.021,
+      "y": 902710.863,
+      "intersection": "Ash St & Mt Auburn St",
+      "residual_m": 2.932
+    },
+    {
+      "px": 6390,
+      "py": 912,
+      "x": 231103.626,
+      "y": 902774.6,
+      "intersection": "Hilliard St & Brattle St",
+      "residual_m": 3.278
+    },
+    {
+      "px": 6071,
+      "py": 2414,
+      "x": 230954.283,
+      "y": 902657.221,
+      "intersection": "Hilliard St & Mt Auburn St",
+      "residual_m": 3.467
+    },
+    {
+      "px": 690,
+      "py": 2195,
+      "x": 230457.952,
+      "y": 903103.772,
+      "intersection": "Sparks St & Brattle St",
+      "residual_m": 5.003
+    },
+    {
+      "px": 1484,
+      "py": 3445,
+      "x": 230440.039,
+      "y": 902914.046,
+      "intersection": "Sparks St & Foster St",
+      "residual_m": 1.993
+    },
+    {
+      "px": 2175,
+      "py": 4550,
+      "x": 230424.896,
+      "y": 902754.312,
+      "intersection": "Sparks St & Mt Auburn St",
+      "residual_m": 1.748
+    },
+    {
+      "px": 2532,
+      "py": 1827,
+      "x": 230665.887,
+      "y": 902989.759,
+      "intersection": "Willard St & Brattle St",
+      "residual_m": 2.612
+    },
+    {
+      "px": 4146,
+      "py": 2081,
+      "x": 230800.98,
+      "y": 902833.091,
+      "intersection": "Acacia St & Hawthorn St",
+      "residual_m": 5.854
+    },
+    {
+      "px": 6627,
+      "py": 2273,
+      "x": 231018.514,
+      "y": 902625.751,
+      "intersection": "Story St & Mt Auburn St",
+      "residual_m": 2.089
+    }
+  ],
+  "neatline_px": [
+    [
+      867,
+      377
+    ],
+    [
+      8295,
+      385
+    ],
+    [
+      8285,
+      5340
+    ],
+    [
+      860,
+      5328
+    ],
+    [
+      867,
+      377
+    ]
+  ]
+}
