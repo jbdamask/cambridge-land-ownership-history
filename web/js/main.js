@@ -4,7 +4,7 @@
 //
 // window.lotByLot is the app object every module gets from init(app):
 //   state    state.js store: era, zoom, selection, eras
-//   map      map.js hooks;  nav  nav.js;  search, card, history, live  their modules
+//   map      map.js hooks;  nav  nav.js;  search, card, history, live, legend  their modules
 //   eras     build/eras.json "eras", in year order; refreshEras() reads it again (live.js, on a new build)
 //   build    "/build/"; store "/store/" (the source store, so a source opens its saved copy)
 //   el       the page's elements (below)
@@ -17,6 +17,7 @@ import * as card from "./card.js";
 import * as history from "./history.js";
 import * as live from "./live.js";
 import * as fill from "./fill.js";
+import * as legend from "./legend.js";
 
 const BUILD = "/build/";
 const STORE = "/store/";
@@ -166,7 +167,7 @@ async function start() {
   }
   const first = eras.find((e) => e.era === "today") || eras[eras.length - 1];
   const state = createState({era: first.era, eras});
-  const app = {state, map, nav, search, card, history, live, eras, build: BUILD, store: STORE, el};
+  const app = {state, map, nav, search, card, history, live, legend, eras, build: BUILD, store: STORE, el};
   app.refreshEras = () => refreshEras(app);
   window.lotByLot = app;
 
@@ -180,6 +181,7 @@ async function start() {
   await map.init(app);
   nav.init(app);
   card.init(app);
+  legend.init(app); // after the card, which sets up sources.js
   search.init(app);
   history.init(app);
   live.init(app);

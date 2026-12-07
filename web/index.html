@@ -51,8 +51,26 @@
     #side-panel > section[hidden] { display: none; }
 
     /* Bottom left above the stepper: the legend */
-    #legend { position: absolute; left: 12px; bottom: 92px; z-index: 2; padding: 6px 10px; font-size: 14px; }
+    #legend { position: absolute; left: 12px; bottom: 92px; z-index: 2; box-sizing: border-box; width: 320px;
+      max-height: calc(100vh - 230px); overflow: auto; padding: 6px 10px; font-size: 14px; }
     #legend div { display: flex; align-items: center; gap: 6px; line-height: 24px; }
+    .legend-heading { margin: 4px 0 2px; font-size: 12px; line-height: 15px; color: var(--ink-soft); }
+    .legend-heading:empty { display: none; }
+    .legend-owners { margin: 0 0 4px; padding: 0; list-style: none; }
+    .legend-owner { display: flex; align-items: center; gap: 6px; box-sizing: border-box; width: 100%; padding: 1px 2px;
+      font: inherit; line-height: 18px; color: var(--ink); text-align: left; background: transparent;
+      border: 1px solid transparent; cursor: pointer; }
+    .legend-owner:hover { border-color: var(--ink-soft); }
+    .legend-owner:focus-visible { outline: 3px solid var(--owner-2); outline-offset: 1px; }
+    .legend-owner[aria-pressed="true"] { background: var(--highlight); border-color: var(--ink); }
+    .owner-swatch { flex: none; width: 20px; height: 20px; border: 1px solid var(--ink); box-sizing: border-box; }
+    .legend-owner-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .legend-owner-share { flex: none; font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+    .legend-other { margin: 4px 0 0; font-size: 12px; line-height: 15px; }
+
+    /* Beside the pointer over the map: the owner or shade under it (legend.js) */
+    #map-hover { position: absolute; z-index: 4; max-width: 320px; padding: 2px 8px; font-size: 14px; line-height: 18px;
+      pointer-events: none; }
 
     #map-status { position: absolute; top: 112px; left: 50%; transform: translateX(-50%); z-index: 2; padding: 6px 12px; }
     #map-status[hidden] { display: none; }
@@ -89,12 +107,17 @@
   <!-- live.js shows this for a few seconds when a new build is picked up -->
   <div id="live-notice" class="parchment" role="status" hidden></div>
 
-  <div id="legend" class="parchment">
+  <!-- legend.js fills the owners in view and the hover label -->
+  <div id="legend" class="parchment" role="region" aria-label="Legend">
     <div id="zoom-note"></div>
+    <p id="legend-heading" class="legend-heading"></p>
+    <ul id="legend-owners" class="legend-owners"></ul>
     <div><span class="shade-swatch shade-swatch--fog"></span> Fog: no saved source names an owner</div>
     <div><span class="shade-swatch shade-swatch--not-yet-transcribed"></span> Not yet transcribed</div>
     <div><span class="shade-swatch shade-swatch--condominium"></span> Condominium, many owners</div>
+    <p id="legend-other" class="legend-other">Any other color is an owner too, and owners can share a color. Click a lot to see who.</p>
   </div>
+  <div id="map-hover" class="parchment" role="tooltip" hidden></div>
 
   <nav id="era-stepper" class="parchment" aria-label="Eras">
     <button id="back" type="button" class="map-button map-button--back" disabled>Back</button>

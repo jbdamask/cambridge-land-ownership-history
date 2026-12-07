@@ -227,6 +227,81 @@ def test_the_card_lists_every_era_and_each_source_opens_in_the_panel_with_its_or
     assert page.errors == []
 
 
+def test_an_owner_read_from_owner_text_shows_the_city_row_that_spells_the_name(app, built):
+    """docs/DATA.md "Owners read from owner text": the panel shows the owner-text copy and, beside it, the row
+    that spells the name, each with its saved copy and original URL."""
+    page = app
+    hits = []
+    for era in (e["era"] for e in _eras(built) if e["kind"] == "city"):
+        srcs = _files(built, era)["sources"]
+        for f in _features(built, era):
+            p = f["properties"]
+            if p["kind"] == "lot" and p["shade"] == "owner" and (srcs.get(p["source"]) or {}).get("name_from"):
+                g = shape(f["geometry"])
+                inner = g.buffer(-0.25 * (g.area ** 0.5) / 2)
+                pt = (inner if not inner.is_empty else g).representative_point()
+                if (_under(built, era, [pt.x, pt.y]) or {}).get("lot") == p["lot"]:
+                    hits.append((era, p, srcs[p["source"]], [pt.x, pt.y]))
+    assert hits, "the fixture has a city-era lot whose owner is read from owner text"
+    era, p, s, pt = RNG.choice(sorted(hits, key=lambda h: (h[0], h[1]["lot"])))
+    # the today fixture has no lot under these lots, and a click there opened no card: open it as a click does
+    page.evaluate("([pt, era, lot]) => window.lotByLot.card.open({point: pt, era, lot, address: null, via: 'click'})",
+                  [pt, era, p["lot"]])
+    _ready(page)
+    page.locator(f"#owner-card .card-row[data-era='{era}'] .card-source").first.click()
+    page.wait_for_function("(era) => !document.getElementById('source-panel').hidden "
+                           "&& document.getElementById('source-panel').dataset.era === era", arg=era)
+    panel = page.evaluate("""() => { const p = document.getElementById('source-panel');
+      return {source: p.dataset.source, text: p.textContent,
+        original: [...p.querySelectorAll('.source-original a')].map(a => a.getAttribute('href')),
+        saved: [...p.querySelectorAll('.source-saved a')].map(a => a.getAttribute('href')),
+        facts: [...p.querySelectorAll('.source-facts dt')].map(d => d.textContent),
+        nameFrom: !!p.querySelector('.source-name-from')}; }""")
+    assert panel["source"] == p["source"] and panel["nameFrom"], (SEED, era, p["lot"])
+    nf = s["name_from"]
+    assert s["url"] in panel["original"] and nf["url"] in panel["original"], (SEED, panel["original"])
+    assert len(panel["saved"]) == 2 and nf["title"] in panel["text"] and nf["name"] in panel["text"]
+    assert set(panel["facts"]) <= CITY_PANEL_FACTS, (SEED, panel["facts"])
+    if nf["co_owner"]:
+        assert nf["co_owner"] in panel["text"], (SEED, era, p["lot"])
+    assert page.errors == []
+
+
+def test_a_co_owner_read_from_owner_text_shows_beside_the_unit_owner(app, built):
+    """docs/DATA.md "Owners read from owner text" (lead's rule, bead phku): a unit whose name row's co-owner the
+    owner text goes on with shows that co-owner on the card and in the source panel's unit list, as 2020 and
+    today show a co-owner; a unit whose name row's co-owner is a C/O line shows none."""
+    page = app
+    hits = []
+    for era in (e["era"] for e in _eras(built) if e["kind"] == "city"):
+        srcs = _files(built, era)["sources"]
+        for f in _features(built, era):
+            p = f["properties"]
+            units = (srcs.get(p["source"]) or {}).get("units") or []
+            if p["kind"] == "lot" and p["shade"] == "condo" and any(
+                    u["co_owner"] and (srcs.get(u["source"]) or {}).get("name_from") for u in units):
+                g = shape(f["geometry"])
+                inner = g.buffer(-0.25 * (g.area ** 0.5) / 2)
+                pt = (inner if not inner.is_empty else g).representative_point()
+                hits.append((era, p, units, [pt.x, pt.y]))
+    assert hits, "the fixture has a condominium unit whose co-owner is read from owner text"
+    era, p, units, pt = RNG.choice(sorted(hits, key=lambda h: (h[0], h[1]["lot"])))
+    page.evaluate("([pt, era, lot]) => window.lotByLot.card.open({point: pt, era, lot, address: null, via: 'click'})",
+                  [pt, era, p["lot"]])
+    _ready(page)
+    card = page.evaluate("""(era) => [...document.querySelectorAll(`#owner-card .card-row[data-era='${era}'] .card-unit`)]
+      .map(u => [u.dataset.unit, (u.querySelector('.card-unit-co') || {}).textContent || null])""", era)
+    want = [[u["unit"], f"; {u['co_owner']}" if u["co_owner"] else None] for u in units]
+    assert card == want, (SEED, era, p["lot"])
+    page.locator(f"#owner-card .card-row[data-era='{era}'] .card-source").first.click()
+    page.wait_for_function("(era) => !document.getElementById('source-panel').hidden "
+                           "&& document.getElementById('source-panel').dataset.era === era", arg=era)
+    listed = page.evaluate("""() => [...document.querySelectorAll('#source-panel .source-unit')]
+      .map(u => [u.dataset.unit, (u.querySelector('.source-unit-co') || {}).textContent || null])""")
+    assert listed == [[u["unit"], f", {u['co_owner']}" if u["co_owner"] else None] for u in units], (SEED, p["lot"])
+    assert page.errors == []
+
+
 def test_a_row_click_moves_the_era_and_stepping_marks_the_row_and_the_panel_follows(app, built):
     """Acceptance 16 (rule 4)."""
     page = app

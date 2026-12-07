@@ -8,6 +8,8 @@
 //   init(app)        called once by card.js
 //   files(era)       resolves to that era's {sources, notes, owners} (sources.json, notes.json, owners.json),
 //                    each {} when the build has none; fetched once per era
+//   owners(era)      resolves to that era's owners.json alone ({} when absent), the same copy files(era) holds
+//   forget()         a new build landed (live.js): the next files(), owners(), overlap() and chains() fetch again
 //   overlap()        resolves to build/overlap.json (rule 8 rows), {} when absent
 //   show(item)       opens the panel on an item. An item is a plain object:
 //                      {era, source: <source id>, unit: <unit or null>, feature: <lot properties or null>}
@@ -34,6 +36,7 @@ let app = null;
 let item = null;
 let token = 0;
 const cache = new Map(); // era -> Promise of {sources, notes, owners}
+const ownersCache = new Map(); // era -> Promise of owners.json, which the legend reads without the rest
 let overlapPromise = null;
 let chainsPromise = null;
 
@@ -49,10 +52,24 @@ async function fetchJSON(path) {
 export function files(era) {
   if (!cache.has(era)) {
     const base = `${app.build}eras/${encodeURIComponent(era)}/`;
-    cache.set(era, Promise.all(["sources", "notes", "owners"].map((n) => fetchJSON(`${base}${n}.json`)))
-      .then(([sources, notes, owners]) => ({sources: sources || {}, notes: notes || {}, owners: owners || {}})));
+    cache.set(era, Promise.all([fetchJSON(`${base}sources.json`), fetchJSON(`${base}notes.json`), owners(era)])
+      .then(([sources, notes, own]) => ({sources: sources || {}, notes: notes || {}, owners: own})));
   }
   return cache.get(era);
+}
+
+export function owners(era) {
+  if (!ownersCache.has(era)) {
+    ownersCache.set(era, fetchJSON(`${app.build}eras/${encodeURIComponent(era)}/owners.json`).then((o) => o || {}));
+  }
+  return ownersCache.get(era);
+}
+
+export function forget() {
+  cache.clear();
+  ownersCache.clear();
+  overlapPromise = null;
+  chainsPromise = null;
 }
 
 export function overlap() {
@@ -244,7 +261,24 @@ function cityRow(dl, s, lot, unit) {
   }
 }
 
-function citySource(box, s, it) {
+function nameFrom(box, nf) {
+  // an owner read from owner text: the city row that spells the name for the same map-lot (docs/DATA.md
+  // "Owners read from owner text")
+  if (!nf) return;
+  box.append(el("p", "source-name-from", "This copy writes the owner's name and mailing address as one text. "
+    + "The owner shown is the name that text begins with, as this city row spells it for the same map-lot. "
+    + "A co-owner is shown only where this row names one and the text goes on with it right after the name."));
+  box.append(el("h4", "source-copies", `The name: ${nf.title}`));
+  const dl = el("dl", "source-facts");
+  fact(dl, "Fiscal year", nf.fiscal_year);
+  fact(dl, "Map-lot", nf.map_lot);
+  fact(dl, "Owner", nf.name);
+  fact(dl, "Co-owner", nf.co_owner);
+  box.append(dl);
+  links(box, nf);
+}
+
+function citySource(box, s, it, sources) {
   const era = eraOf(s.era);
   const dl = el("dl", "source-facts");
   fact(dl, "Dataset", s.title);
@@ -254,6 +288,18 @@ function citySource(box, s, it) {
   const unit = it.unit && s.units ? s.units.find((u) => u.unit === it.unit) : null;
   cityRow(dl, s, lot, unit);
   box.append(dl);
+  if (unit) {
+    const us = sources[unit.source];
+    if (us && us.name_from) {
+      links(box, s);
+      nameFrom(box, us.name_from);
+      return;
+    }
+  } else if (s.name_from) {
+    links(box, s);
+    nameFrom(box, s.name_from);
+    return;
+  }
   if (s.units && !unit) {
     box.append(el("h4", null, "Every unit, as the city designates it"));
     const ul = el("ul", "source-units");
@@ -407,7 +453,7 @@ export async function show(it) {
   } else if (s) {
     if (s.kind === "atlas") await atlasSource(box, s);
     else if (s.kind === "deed") deedSource(box, s, it, all);
-    else citySource(box, s, it);
+    else citySource(box, s, it, sources);
   } else if (it.note && notes[it.note]) {
     noteBody(box, notes[it.note]);
   } else {
