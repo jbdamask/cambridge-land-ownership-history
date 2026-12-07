@@ -1,0 +1,162 @@
+{
+  "sheet": "1894-p02",
+  "era": "1894",
+  "image": {
+    "width": 8132,
+    "height": 5182,
+    "sha256": "ec601edbf968d4769f2bc5e32ed385a2fb8b455ad85e41914e9e83cf6e1b5312"
+  },
+  "control_points": [
+    {
+      "px": 542,
+      "py": 797,
+      "x": 234159.697,
+      "y": 902204.44,
+      "intersection": "Sixth St & Spring St",
+      "residual_m": 1.26
+    },
+    {
+      "px": 542,
+      "py": 3875,
+      "x": 234095.464,
+      "y": 901821.528,
+      "intersection": "Sixth St & Binney St",
+      "residual_m": 3.825
+    },
+    {
+      "px": 3561,
+      "py": 2027,
+      "x": 234502.82,
+      "y": 901991.656,
+      "intersection": "Third St & Charles St",
+      "residual_m": 1.94
+    },
+    {
+      "px": 3106,
+      "py": 3875,
+      "x": 234398.015,
+      "y": 901770.459,
+      "intersection": "Third St & Binney St",
+      "residual_m": 7.476
+    },
+    {
+      "px": 5881,
+      "py": 2027,
+      "x": 234783.002,
+      "y": 901944.744,
+      "intersection": "First St & Charles St",
+      "residual_m": 2.117
+    },
+    {
+      "px": 5881,
+      "py": 3875,
+      "x": 234744.207,
+      "y": 901712.662,
+      "intersection": "First St & Binney St",
+      "residual_m": 1.759
+    },
+    {
+      "px": 1680,
+      "py": 4499,
+      "x": 234218.547,
+      "y": 901729.27,
+      "intersection": "Fifth St & Munroe St",
+      "residual_m": 5.35
+    },
+    {
+      "px": 4743,
+      "py": 797,
+      "x": 234671.366,
+      "y": 902118.337,
+      "intersection": "Second St & Spring St",
+      "residual_m": 0.455
+    },
+    {
+      "px": 4743,
+      "py": 3875,
+      "x": 234607.629,
+      "y": 901735.522,
+      "intersection": "Second St & Binney St",
+      "residual_m": 3.66
+    },
+    {
+      "px": 542,
+      "py": 2027,
+      "x": 234134.557,
+      "y": 902053.908,
+      "intersection": "Sixth St & Charles St",
+      "residual_m": 1.113
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.12172044930459547,
+      -0.021816832985706674,
+      234111.88288883088,
+      -0.02071589007543548,
+      -0.12369875019184114,
+      902315.2536016856
+    ],
+    "to_pixel": [
+      7.975204635627591,
+      -1.4066601771540592,
+      -597838.9056043266,
+      -1.3354681342420902,
+      -7.8470611590893125,
+      7393172.456550378
+    ]
+  },
+  "residual_m": 3.562,
+  "neatline_px": [
+    [
+      560,
+      330
+    ],
+    [
+      7820,
+      330
+    ],
+    [
+      7820,
+      4790
+    ],
+    [
+      560,
+      4790
+    ],
+    [
+      560,
+      330
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.08511,
+          42.3701204
+        ],
+        [
+          -71.0863238,
+          42.365158
+        ],
+        [
+          -71.075605,
+          42.3637649
+        ],
+        [
+          -71.0743904,
+          42.3687273
+        ],
+        [
+          -71.08511,
+          42.3701204
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-btu",
+  "placed_at": "2026-12-07"
+}

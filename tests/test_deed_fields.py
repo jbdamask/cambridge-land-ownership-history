@@ -20,9 +20,9 @@ REGISTRY = {"dataset", "book_page", "deed"}
 OWNER = {"id", "era", "name", "co_owner", "lots", "units", "sources", "color_index"}
 NOTE = {"id", "era", "text", "reason", "searched"}
 SEARCHED = {"dataset", "sheet", "deed", "book", "page", "query", "title", "url", "store_path", "result"}
-CHAIN = {"lot", "start_book_page", "deeds", "end"}
+CHAIN = {"lot", "start_book_page", "deeds", "pending", "end"}
 CHAIN_DEED = {"deed", "recorded", "grantors", "grantees", "office", "book", "page", "certificate", "cites",
-              "found_by", "from", "source"}
+              "found_by", "from", "url", "images", "source"}
 END = {"reason", "note"}
 LINK = {"id", "owners", "source", "note"}
 LINK_SOURCE = {"kind", "dataset", "deed", "book", "page", "url"}
@@ -66,7 +66,7 @@ def extra_keys(out: Path, eras: list[str]) -> list[str]:
     for lot, c in _load(out / "chains.json").items():
         over(f"chain {lot}", c, CHAIN, exact=True)
         over(f"chain {lot} end", c["end"], END, exact=True)
-        for x in c["deeds"]:
+        for x in c["deeds"] + c["pending"]:
             over(f"chain {lot} deed {x.get('deed')}", x, CHAIN_DEED, exact=True)
             for cite in x["cites"]:
                 over(f"chain {lot} deed {x['deed']} cites", cite, CITE)
@@ -86,6 +86,18 @@ def test_no_deed_era_file_holds_a_field_beyond_those_listed(deeds_built):
     srcs = [_load(deeds_built / "eras" / e / "sources.json") for e in _eras()]
     assert any(s["cites"] for era in srcs for s in era.values())
     assert _load(deeds_built / "links.json")["links"] and _load(deeds_built / "chains.json")
+
+
+def test_every_chain_deed_opens_its_saved_pages_and_original_url(deeds_built):
+    """Spec "What the user sees", owner card: every deed in the chain opens its saved image, with the original
+    URL beside it, whether or not a deed era shows it (`source` null)."""
+    listed = [x for c in _load(deeds_built / "chains.json").values() for x in c["deeds"]]
+    assert any(x["source"] is None for x in listed)  # the fixture has a deed no shown deed era is in force in
+    for x in listed:
+        assert x["url"] and x["url"].startswith("http"), x["deed"]
+        assert x["images"], x["deed"]
+        for rel in x["images"]:
+            assert rel.startswith(f"deeds/{x['deed']}/p") and (deeds_built / rel).is_file(), (x["deed"], rel)
 
 
 def test_the_check_fails_on_a_price_a_mortgage_or_an_address(deeds_built, tmp_path):

@@ -1,0 +1,129 @@
+{
+  "sheet": "1894-p28",
+  "era": "1894",
+  "image": {
+    "width": 8155,
+    "height": 5222,
+    "sha256": "6836e47a828a6c98e9533cb552653c813e8c3c2d4586c8a8f2d85ec9df562178"
+  },
+  "control_points": [
+    {
+      "px": 2427,
+      "py": 3162,
+      "x": 229878.587,
+      "y": 905549.992,
+      "intersection": "Harrison Ave & Columbus Ave",
+      "residual_m": 3.201
+    },
+    {
+      "px": 2427,
+      "py": 2678,
+      "x": 229957.366,
+      "y": 905604.326,
+      "intersection": "Madison Ave & Columbus Ave",
+      "residual_m": 2.494
+    },
+    {
+      "px": 7046,
+      "py": 2821,
+      "x": 230397.781,
+      "y": 904852.161,
+      "intersection": "Cedar St & Rice St",
+      "residual_m": 0.762
+    },
+    {
+      "px": 5755,
+      "py": 4730,
+      "x": 229951.33,
+      "y": 904862.947,
+      "intersection": "Clifton St & Rindge Ave",
+      "residual_m": 0.406
+    },
+    {
+      "px": 4924,
+      "py": 3763,
+      "x": 230029.615,
+      "y": 905085.333,
+      "intersection": "Jackson St & Dudley St",
+      "residual_m": 2.821
+    },
+    {
+      "px": 4580,
+      "py": 2504,
+      "x": 230194.497,
+      "y": 905268.424,
+      "intersection": "Montgomery St & Harvey St",
+      "residual_m": 2.117
+    },
+    {
+      "px": 4282,
+      "py": 2875,
+      "x": 230108.888,
+      "y": 905275.352,
+      "intersection": "Clay St & Harvey St",
+      "residual_m": 3.738
+    },
+    {
+      "px": 5642,
+      "py": 2612,
+      "x": 230285.745,
+      "y": 905093.941,
+      "intersection": "Reed St & Dudley St",
+      "residual_m": 4.9
+    },
+    {
+      "px": 6428,
+      "py": 2448,
+      "x": 230395.205,
+      "y": 904980.226,
+      "intersection": "Cedar St & Norris St",
+      "residual_m": 2.742
+    },
+    {
+      "px": 5188,
+      "py": 1686,
+      "x": 230388.972,
+      "y": 905253.281,
+      "intersection": "Cedar St & Harvey St",
+      "residual_m": 0.583
+    },
+    {
+      "px": 3760,
+      "py": 3634,
+      "x": 229937.474,
+      "y": 905289.306,
+      "intersection": "Clifton St & Harvey St",
+      "residual_m": 3.649
+    },
+    {
+      "px": 4724,
+      "py": 4150,
+      "x": 229944.402,
+      "y": 905082.559,
+      "intersection": "Clifton St & Dudley St",
+      "residual_m": 2.13
+    }
+  ],
+  "neatline_px": [
+    [
+      707,
+      418
+    ],
+    [
+      7623,
+      378
+    ],
+    [
+      7661,
+      4787
+    ],
+    [
+      744,
+      4843
+    ],
+    [
+      707,
+      418
+    ]
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "sheet": "1930-p03",
+  "era": "1930",
+  "image": {
+    "width": 8727,
+    "height": 5418,
+    "sha256": "770639d75e863d101e14078336e28ccea7aad5d0f564c9eff1b3f3531751dd09"
+  },
+  "control_points": [
+    {
+      "px": 3935,
+      "py": 3400,
+      "x": 232517.599,
+      "y": 900577.783,
+      "intersection": "Amesbury St & Vassar St",
+      "residual_m": 8.617
+    },
+    {
+      "px": 3580,
+      "py": 1705,
+      "x": 232399.035,
+      "y": 900755.628,
+      "intersection": "Sidney St & Putnam Ave",
+      "residual_m": 2.577
+    },
+    {
+      "px": 4010,
+      "py": 2610,
+      "x": 232499.192,
+      "y": 900679.224,
+      "intersection": "Putnam Ave & Waverly St",
+      "residual_m": 7.409
+    },
+    {
+      "px": 4460,
+      "py": 1810,
+      "x": 232513.344,
+      "y": 900797.493,
+      "intersection": "Grove Ave & Allston St",
+      "residual_m": 5.178
+    },
+    {
+      "px": 2935,
+      "py": 2085,
+      "x": 232335.1,
+      "y": 900673.783,
+      "intersection": "Chestnut St & Sidney St",
+      "residual_m": 5.375
+    },
+    {
+      "px": 7742,
+      "py": 4745,
+      "x": 233054.509,
+      "y": 900617.569,
+      "intersection": "Fowler St & Memorial Dr",
+      "residual_m": 1.201
+    },
+    {
+      "px": 4320,
+      "py": 1330,
+      "x": 232462.671,
+      "y": 900837.872,
+      "intersection": "Allston St & Sidney St",
+      "residual_m": 8.842
+    },
+    {
+      "px": 4595,
+      "py": 2255,
+      "x": 232552.932,
+      "y": 900747.414,
+      "intersection": "Talbot St & Waverly St",
+      "residual_m": 4.024
+    },
+    {
+      "px": 3300,
+      "py": 2930,
+      "x": 232434.069,
+      "y": 900598.366,
+      "intersection": "Chestnut St & Waverly St",
+      "residual_m": 9.386
+    },
+    {
+      "px": 3855,
+      "py": 4640,
+      "x": 232575.1,
+      "y": 900416.76,
+      "intersection": "Amesbury St & Memorial Dr",
+      "residual_m": 4.632
+    }
+  ],
+  "neatline_px": [
+    [
+      630,
+      145
+    ],
+    [
+      7950,
+      145
+    ],
+    [
+      7950,
+      5308
+    ],
+    [
+      630,
+      5308
+    ],
+    [
+      630,
+      145
+    ]
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "sheet": "1894-p07",
+  "era": "1894",
+  "image": {
+    "width": 8151,
+    "height": 5200,
+    "sha256": "a75ee17eb4dc3fe523ee63285295d6b6ab98c8afc16c8a5961a5355e26325fd2"
+  },
+  "control_points": [
+    {
+      "px": 3367,
+      "py": 3624,
+      "x": 233165.057,
+      "y": 902008.084,
+      "intersection": "Columbia St & Broadway",
+      "residual_m": 0.56
+    },
+    {
+      "px": 2163,
+      "py": 3624,
+      "x": 233029.567,
+      "y": 902079.539,
+      "intersection": "Norfolk St & Broadway",
+      "residual_m": 3.434
+    },
+    {
+      "px": 628,
+      "py": 3598,
+      "x": 232862.707,
+      "y": 902167.324,
+      "intersection": "Prospect St & Broadway",
+      "residual_m": 1.039
+    },
+    {
+      "px": 597,
+      "py": 4629,
+      "x": 232803.819,
+      "y": 902054.204,
+      "intersection": "Prospect St & Harvard St",
+      "residual_m": 2.575
+    },
+    {
+      "px": 7345,
+      "py": 3665,
+      "x": 233601.906,
+      "y": 901779.267,
+      "intersection": "Portland St & Broadway",
+      "residual_m": 2.795
+    },
+    {
+      "px": 4975,
+      "py": 4482,
+      "x": 233297.279,
+      "y": 901821.824,
+      "intersection": "Windsor St & Harvard St",
+      "residual_m": 2.863
+    },
+    {
+      "px": 3231,
+      "py": 1581,
+      "x": 233260.167,
+      "y": 902235.813,
+      "intersection": "Hampshire St & Columbia St",
+      "residual_m": 3.587
+    },
+    {
+      "px": 1422,
+      "py": 902,
+      "x": 233100.43,
+      "y": 902411.086,
+      "intersection": "Hampshire St & Tremont St",
+      "residual_m": 3.194
+    },
+    {
+      "px": 6321,
+      "py": 1842,
+      "x": 233595.274,
+      "y": 902036.19,
+      "intersection": "Berkshire St & Bristol St",
+      "residual_m": 3.799
+    },
+    {
+      "px": 1459,
+      "py": 1996,
+      "x": 233041.838,
+      "y": 902296.282,
+      "intersection": "Tremont St & Gardner Rd",
+      "residual_m": 3.311
+    },
+    {
+      "px": 3925,
+      "py": 2890,
+      "x": 233269.271,
+      "y": 902059.349,
+      "intersection": "Union St & Market St",
+      "residual_m": 3.022
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.11105117093859725,
+      -0.05521315315115299,
+      232991.38657432227,
+      -0.05654068473603715,
+      -0.10857635342976922,
+      902592.4777722193
+    ],
+    "to_pixel": [
+      7.152591923422696,
+      -3.637002210494039,
+      1616238.7866169023,
+      -3.724107332160948,
+      -7.314406244226834,
+      7469613.62543469
+    ]
+  },
+  "residual_m": 2.914,
+  "neatline_px": [
+    [
+      552,
+      345
+    ],
+    [
+      7461,
+      345
+    ],
+    [
+      7461,
+      4828
+    ],
+    [
+      552,
+      4828
+    ],
+    [
+      552,
+      345
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.0989259,
+          42.372519
+        ],
+        [
+          -71.1019587,
+          42.3681474
+        ],
+        [
+          -71.0926666,
+          42.364598
+        ],
+        [
+          -71.0896333,
+          42.3689693
+        ],
+        [
+          -71.0989259,
+          42.372519
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-btu",
+  "placed_at": "2026-12-07"
+}

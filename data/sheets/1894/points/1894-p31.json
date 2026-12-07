@@ -1,0 +1,105 @@
+{
+  "sheet": "1894-p31",
+  "era": "1894",
+  "image": {
+    "width": 8138,
+    "height": 5203,
+    "sha256": "d2fb891d901e219b928f080f73a23f536b4b9b1cc31ed75c3510d8b38de85eec"
+  },
+  "control_points": [
+    {
+      "px": 5988,
+      "py": 2877,
+      "x": 229946.679,
+      "y": 902792.019,
+      "intersection": "Mount Auburn St & Traill St",
+      "residual_m": 3.666
+    },
+    {
+      "px": 5925,
+      "py": 4390,
+      "x": 230222.405,
+      "y": 902770.345,
+      "intersection": "Mount Auburn St & Lowell St",
+      "residual_m": 0.626
+    },
+    {
+      "px": 7440,
+      "py": 4050,
+      "x": 230165.203,
+      "y": 903051.219,
+      "intersection": "Brattle St & Lowell St",
+      "residual_m": 4.558
+    },
+    {
+      "px": 5957,
+      "py": 3400,
+      "x": 230040.799,
+      "y": 902784.695,
+      "intersection": "Mount Auburn St & Channing St",
+      "residual_m": 1.109
+    },
+    {
+      "px": 7192,
+      "py": 3040,
+      "x": 229985.179,
+      "y": 903013.314,
+      "intersection": "Brattle St & Channing St",
+      "residual_m": 3.919
+    },
+    {
+      "px": 7025,
+      "py": 2440,
+      "x": 229870.372,
+      "y": 902987.086,
+      "intersection": "Elmwood Ave & Brattle St",
+      "residual_m": 1.254
+    },
+    {
+      "px": 5835,
+      "py": 1440,
+      "x": 229672.532,
+      "y": 902777.767,
+      "intersection": "Coolidge Ave & Mount Auburn St",
+      "residual_m": 4.075
+    }
+  ],
+  "neatline_px": [
+    [
+      699,
+      402
+    ],
+    [
+      7616,
+      352
+    ],
+    [
+      7653,
+      4773
+    ],
+    [
+      5530,
+      4785
+    ],
+    [
+      5530,
+      4960
+    ],
+    [
+      2600,
+      4960
+    ],
+    [
+      2600,
+      4805
+    ],
+    [
+      739,
+      4817
+    ],
+    [
+      699,
+      402
+    ]
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "sheet": "1886-p17",
+  "era": "1886",
+  "image": {
+    "width": 8775,
+    "height": 5488,
+    "sha256": "179325f1689fe7316f458a1d04c94958cb961209d7d45cd2461dc1ad2e6d06e7"
+  },
+  "control_points": [
+    {
+      "px": 5225,
+      "py": 1250,
+      "x": 232452.082,
+      "y": 901782.73,
+      "intersection": "Green St & Pleasant St",
+      "residual_m": 2.897
+    },
+    {
+      "px": 1985,
+      "py": 1155,
+      "x": 232170.02,
+      "y": 901993.734,
+      "intersection": "Green St & Hancock St",
+      "residual_m": 0.208
+    },
+    {
+      "px": 1990,
+      "py": 1830,
+      "x": 232125.583,
+      "y": 901935.441,
+      "intersection": "Franklin St & Hancock St",
+      "residual_m": 3.274
+    },
+    {
+      "px": 7860,
+      "py": 4840,
+      "x": 232457.13,
+      "y": 901307.976,
+      "intersection": "Perry St & Pearl St",
+      "residual_m": 3.352
+    },
+    {
+      "px": 6410,
+      "py": 4990,
+      "x": 232325.005,
+      "y": 901383.292,
+      "intersection": "Upton St & Magazine St",
+      "residual_m": 3.017
+    },
+    {
+      "px": 2987,
+      "py": 4365,
+      "x": 232061.749,
+      "y": 901656.25,
+      "intersection": "Howard St & Western Ave",
+      "residual_m": 3.803
+    },
+    {
+      "px": 3485,
+      "py": 3880,
+      "x": 232134.59,
+      "y": 901665.254,
+      "intersection": "Jay St & Western Ave",
+      "residual_m": 1.391
+    },
+    {
+      "px": 8110,
+      "py": 700,
+      "x": 232737.805,
+      "y": 901655.061,
+      "intersection": "Massachusetts Ave & Pearl St",
+      "residual_m": 2.08
+    },
+    {
+      "px": 961,
+      "py": 1903,
+      "x": 232033.64,
+      "y": 901990.269,
+      "intersection": "Bay St & Franklin St",
+      "residual_m": 2.286
+    },
+    {
+      "px": 6535,
+      "py": 3313,
+      "x": 232438.424,
+      "y": 901523.927,
+      "intersection": "Magazine St & William St",
+      "residual_m": 0.592
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.08813128693920136,
+      -0.061716534653022716,
+      232066.38350496098,
+      -0.06212148907748482,
+      -0.0868958719539953,
+      902217.6166466275
+    ],
+    "to_pixel": [
+      7.5608431905880105,
+      -5.37016689025178,
+      3090441.820780356,
+      -5.404746472193931,
+      -7.667962318285787,
+      8172430.921635688
+    ]
+  },
+  "residual_m": 2.565,
+  "neatline_px": [
+    [
+      600,
+      330
+    ],
+    [
+      8150,
+      330
+    ],
+    [
+      8150,
+      5050
+    ],
+    [
+      600,
+      5050
+    ],
+    [
+      600,
+      330
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1102954,
+          42.3692077
+        ],
+        [
+          -71.1138546,
+          42.3655272
+        ],
+        [
+          -71.1058031,
+          42.3612774
+        ],
+        [
+          -71.1022438,
+          42.3649577
+        ],
+        [
+          -71.1102954,
+          42.3692077
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-j0u",
+  "placed_at": "2026-12-07"
+}

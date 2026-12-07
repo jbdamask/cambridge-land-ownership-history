@@ -264,6 +264,60 @@ def test_a_name_point_not_passed_or_outside_done_areas_is_not_shown(tmp_path, wh
         assert t["properties"]["sheet"] in hits[0]["sheets"]
 
 
+# ---- a name read from a key list (spec "How a name gets onto the map" step 3, 1900 Stadly) --------------
+def _with_key_page(tmp_path: Path, listed: bool):
+    """A copy of the fixture where the done era's first named lot was read from a key page: the edition
+    gains a `key` sheet, listed in the manifest when `listed`, and the lot gains `key`. Returns
+    (data dir, era, lot properties, key sheet entry, key manifest row)."""
+    era = _done_era()
+    d = _copy_data(tmp_path)
+    eds = _load(d / "atlas" / "editions.json")
+    ed = next(e for e in eds["editions"] if e["era"] == era)
+    plate = next(s for s in ed["sheets"] if s.get("kind", "map") == "map")
+    ksid = f"{era}-key-test"
+    sheet = {"sheet": ksid, "plate": None, "kind": "key", "title": f"Key page of {plate['title']}",
+             "image_url": f"{plate['image_url']}?key-page", "catalog_url": plate["catalog_url"]}
+    ed["sheets"].append(sheet)
+    (d / "atlas" / "editions.json").write_text(json.dumps(eds), encoding="utf-8")
+    prow = next(r for r in sources.manifest_rows(d) if r.get("sheet") == plate["sheet"])
+    krow = dict(prow, url=sheet["image_url"], sheet=ksid, title=f"{prow['title']}, key page",
+                store_path=prow["store_path"].replace(plate["sheet"], ksid))
+    if listed:
+        mf = next(f for f in sorted((d / "manifest").glob("*.jsonl")) if plate["sheet"] in f.read_text())
+        mf.write_text(mf.read_text(encoding="utf-8") + json.dumps(krow) + "\n", encoding="utf-8")
+    tp = d / "transcription" / era / "lots.geojson"
+    fc = _load(tp)
+    p = next(f["properties"] for f in fc["features"] if f["properties"]["kind"] == "lot" and f["properties"]["name"])
+    p["key"] = {"sheet": ksid, "crop": p["crop"].replace(".png", "-key.png"), "crop_box_px": [10, 20, 300, 44]}
+    tp.write_text(json.dumps(fc), encoding="utf-8")
+    return d, era, p, sheet, krow
+
+
+def test_a_name_read_from_a_key_page_names_the_key_page_and_its_row_crop(tmp_path):
+    d, era, t, sheet, krow = _with_key_page(tmp_path, listed=True)
+    b = _build(d, tmp_path / "build")[era]
+    lot = next(f["properties"] for f in b["lots"] if f["properties"]["lot"] == t["lot"])
+    assert lot["shade"] == "owner" and lot["owner"] == f"{era}:{t['name']}"
+    src = b["sources"][lot["source"]]
+    # the plate is still the source's sheet, and its crop is the lot's printed number on the plate
+    assert src["sheet"] == t["sheet"] and src["crop"] == t["crop"] and src["outline_px"] == t["polygon_px"]
+    assert src["key"] == {"sheet": sheet["sheet"], "title": krow["title"], "url": krow["url"],
+                          "store_path": krow["store_path"], "fetched_at": krow["fetched_at"],
+                          "crop": t["key"]["crop"], "crop_box_px": t["key"]["crop_box_px"]}
+    # every other atlas source has no key
+    assert all(s["key"] is None for sid, s in b["sources"].items() if sid != lot["source"])
+
+
+def test_a_name_read_from_a_key_page_with_no_saved_copy_is_not_shown(tmp_path):
+    d, era, t, _, _ = _with_key_page(tmp_path, listed=False)
+    b = _build(d, tmp_path / "build")[era]
+    assert not [f for f in b["lots"] if f["properties"]["lot"] == t["lot"]]
+    assert f"{era}:{t['name']}" not in b["owners"] or t["lot"] not in b["owners"][f"{era}:{t['name']}"]["lots"]
+    hits = _at(b["lots"], shape(next(f["geometry"] for f in _trans(era)
+                                     if f["properties"]["lot"] == t["lot"])).representative_point())
+    assert [h["shade"] for h in hits if h["kind"] == "ground"] == ["not_yet_transcribed"]
+
+
 def test_areas_say_which_eras_they_are_done_in(built):
     fc = _load(built["dir"] / "areas.geojson")
     done = {f["properties"]["id"]: f["properties"]["done_in"] for f in fc["features"]}
@@ -338,3 +392,23 @@ def test_sheet_web_copy_is_downscaled_with_its_scale(tmp_path, monkeypatch):
         assert web.format == "JPEG" and max(web.size) == 300
         assert abs(scale - web.size[0] / full.size[0]) < 1e-9 and scale < 1
     assert Image.MAX_IMAGE_PIXELS > 89_478_485, "the image size limit is raised for large sheets"
+
+
+# Four corners of a fog piece of the real 1854 build, in the map CRS, cut down to the part that fails: a seam
+# of almost no width runs out to the third corner and back. Valid here; projected to WGS84 it crosses
+# itself, and snapping it to the grid raised "unable to assign free hole to a shell".
+FOLDED_SEAM = [(235423.80139177336, 902443.4278987118), (235428.14103878124, 902496.4021472867),
+               (235339.67493689072, 902515.1471876579), (235462.2205358625, 902489.1810588137)]
+# A 100 m square with a hole whose corner is 2 mm from the shell: on the 1e-7 degree grid they touch.
+SQUARE = [(235400, 902400), (235500, 902400), (235500, 902500), (235400, 902500)]
+HOLE_AT_SHELL = [(235400.002, 902450), (235450, 902440), (235450, 902460)]
+
+
+@pytest.mark.parametrize("piece", [shapely.Polygon(FOLDED_SEAM), shapely.Polygon(SQUARE, [HOLE_AT_SHELL])],
+                         ids=["seam folds once projected", "hole touches shell on the grid"])
+def test_a_piece_that_folds_or_touches_on_the_grid_is_written(piece):
+    assert piece.is_valid
+    w = eras._to_wgs84(piece)
+    assert w.geom_type == "Polygon" and w.is_valid
+    assert shapely.set_precision(w, eras.WGS84_GRID, mode="pointwise").equals_exact(w, 0), "on the grid"
+    assert abs(eras._to_map(w).area - piece.area) < 1, "the ground keeps its area to within a square metre"

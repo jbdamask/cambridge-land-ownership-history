@@ -1,0 +1,146 @@
+{
+  "sheet": "1894-p05",
+  "era": "1894",
+  "image": {
+    "width": 8151,
+    "height": 5188,
+    "sha256": "e639686d351aab5e9aefda5d35853d0a0d533a46c088eb93def7a2fef6af6d8d"
+  },
+  "control_points": [
+    {
+      "px": 7400,
+      "py": 4690,
+      "x": 234159.697,
+      "y": 902204.44,
+      "intersection": "Spring St & Sixth St",
+      "residual_m": 2.786
+    },
+    {
+      "px": 4953,
+      "py": 4690,
+      "x": 234109.32,
+      "y": 901901.496,
+      "intersection": "Rogers St & Sixth St",
+      "residual_m": 8.059
+    },
+    {
+      "px": 3182,
+      "py": 700,
+      "x": 233601.906,
+      "y": 901779.267,
+      "intersection": "Broadway & Portland St",
+      "residual_m": 4.635
+    },
+    {
+      "px": 3700,
+      "py": 820,
+      "x": 233625.36,
+      "y": 901835.284,
+      "intersection": "Hampshire St & Portland St",
+      "residual_m": 2.246
+    },
+    {
+      "px": 2323,
+      "py": 565,
+      "x": 233558.064,
+      "y": 901673.965,
+      "intersection": "Harvard St & Portland St",
+      "residual_m": 5.401
+    },
+    {
+      "px": 2115,
+      "py": 4189,
+      "x": 233986.202,
+      "y": 901579.943,
+      "intersection": "Ames St & Broadway",
+      "residual_m": 3.35
+    },
+    {
+      "px": 4243,
+      "py": 4703,
+      "x": 234095.464,
+      "y": 901821.528,
+      "intersection": "Binney St & Sixth St",
+      "residual_m": 2.201
+    },
+    {
+      "px": 6083,
+      "py": 4693,
+      "x": 234134.557,
+      "y": 902053.908,
+      "intersection": "Charles St & Sixth St",
+      "residual_m": 7.913
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.022029837272896285,
+      0.11812455360127687,
+      233445.31968685586,
+      0.12088286936003001,
+      -0.020348477784761326,
+      901406.2079616424
+    ],
+    "to_pixel": [
+      1.3838322232043263,
+      8.014612535427869,
+      -7547468.926232771,
+      8.20646678844503,
+      -1.4943079978514002,
+      -568782.7473924349
+    ]
+  },
+  "residual_m": 5.088,
+  "neatline_px": [
+    [
+      564,
+      345
+    ],
+    [
+      7524,
+      345
+    ],
+    [
+      7524,
+      4859
+    ],
+    [
+      564,
+      4859
+    ],
+    [
+      564,
+      345
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.0933431,
+          42.3629884
+        ],
+        [
+          -71.0868756,
+          42.3621384
+        ],
+        [
+          -71.0849646,
+          42.369706
+        ],
+        [
+          -71.0914329,
+          42.3705561
+        ],
+        [
+          -71.0933431,
+          42.3629884
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-btu",
+  "placed_at": "2026-12-07"
+}

@@ -1,0 +1,129 @@
+{
+  "sheet": "1916-p35",
+  "era": "1916",
+  "image": {
+    "width": 8529,
+    "height": 5423,
+    "sha256": "7331dde404e3501679a231a1808dd247ce3d88647e348d7bba07a589d55efb29"
+  },
+  "control_points": [
+    {
+      "px": 5578,
+      "py": 4244,
+      "x": 229670.95,
+      "y": 904040.711,
+      "intersection": "Concord Ave & Birch St",
+      "residual_m": 6.139
+    },
+    {
+      "px": 6160,
+      "py": 4105,
+      "x": 229930.052,
+      "y": 904026.757,
+      "intersection": "Alpine St & Garden St",
+      "residual_m": 7.493
+    },
+    {
+      "px": 1735,
+      "py": 3848,
+      "x": 228226.199,
+      "y": 904546.543,
+      "intersection": "Concord Ave & Blanchard Rd",
+      "residual_m": 1.895
+    },
+    {
+      "px": 3101,
+      "py": 3767,
+      "x": 228764.492,
+      "y": 904459.352,
+      "intersection": "Concord Ave & Smith Pl",
+      "residual_m": 4.254
+    },
+    {
+      "px": 5696,
+      "py": 2005,
+      "x": 229951.33,
+      "y": 904862.947,
+      "intersection": "Rindge Ave & Clifton St",
+      "residual_m": 4.489
+    },
+    {
+      "px": 5425,
+      "py": 955,
+      "x": 229937.474,
+      "y": 905289.306,
+      "intersection": "Clifton St & Harvey St",
+      "residual_m": 1.788
+    },
+    {
+      "px": 6631,
+      "py": 2758,
+      "x": 230242.991,
+      "y": 904483.202,
+      "intersection": "Sherman St & Bolton St",
+      "residual_m": 5.792
+    },
+    {
+      "px": 6845,
+      "py": 2752,
+      "x": 230314.052,
+      "y": 904467.17,
+      "intersection": "Bolton St & Blair Pl",
+      "residual_m": 5.58
+    },
+    {
+      "px": 5279,
+      "py": 4171,
+      "x": 229561.49,
+      "y": 904083.466,
+      "intersection": "Concord Ave & Fresh Pond Pkwy",
+      "residual_m": 7.831
+    },
+    {
+      "px": 6132,
+      "py": 4424,
+      "x": 229868.69,
+      "y": 903923.732,
+      "intersection": "Concord Ave & Alpine St",
+      "residual_m": 12.199
+    },
+    {
+      "px": 6280,
+      "py": 4446,
+      "x": 229930.449,
+      "y": 903887.211,
+      "intersection": "Concord Ave & Chilton St",
+      "residual_m": 3.567
+    },
+    {
+      "px": 6160,
+      "py": 4905,
+      "x": 229825.737,
+      "y": 903723.911,
+      "intersection": "Chilton St & Vassal Ln #1",
+      "residual_m": 4.027
+    }
+  ],
+  "neatline_px": [
+    [
+      1073,
+      390
+    ],
+    [
+      7981,
+      383
+    ],
+    [
+      7972,
+      5035
+    ],
+    [
+      1071,
+      5011
+    ],
+    [
+      1073,
+      390
+    ]
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "sheet": "1916-p33",
+  "era": "1916",
+  "image": {
+    "width": 8537,
+    "height": 5409,
+    "sha256": "109f7c2a707ecb7efad06ee0efdc38a1c6be09e40546eb89201b39d27b6511f0"
+  },
+  "control_points": [
+    {
+      "px": 1740,
+      "py": 2430,
+      "x": 228717.879,
+      "y": 902765.197,
+      "intersection": "Cushing St & Belmont St",
+      "residual_m": 1.727
+    },
+    {
+      "px": 5070,
+      "py": 2625,
+      "x": 228634.842,
+      "y": 903200.76,
+      "intersection": "Cushing St & Vineyard St",
+      "residual_m": 5.414
+    },
+    {
+      "px": 4340,
+      "py": 2595,
+      "x": 228651.767,
+      "y": 903112.481,
+      "intersection": "Cushing St & Locust St",
+      "residual_m": 5.209
+    },
+    {
+      "px": 2965,
+      "py": 2463,
+      "x": 228687.197,
+      "y": 902927.308,
+      "intersection": "Cushing St & Thingvalla Ave",
+      "residual_m": 5.319
+    },
+    {
+      "px": 2040,
+      "py": 3330,
+      "x": 228824.565,
+      "y": 902833.189,
+      "intersection": "Holworthy St & Spruce Ave",
+      "residual_m": 2.875
+    },
+    {
+      "px": 4297,
+      "py": 3400,
+      "x": 228754.891,
+      "y": 903132.177,
+      "intersection": "Holworthy St & Locust St",
+      "residual_m": 6.355
+    },
+    {
+      "px": 1370,
+      "py": 4465,
+      "x": 228989.45,
+      "y": 902777.864,
+      "intersection": "Homer Ave & Mt Auburn St",
+      "residual_m": 1.898
+    },
+    {
+      "px": 4715,
+      "py": 1485,
+      "x": 228503.113,
+      "y": 903125.544,
+      "intersection": "Lawn St & May St",
+      "residual_m": 2.0
+    },
+    {
+      "px": 5055,
+      "py": 627,
+      "x": 228385.835,
+      "y": 903146.03,
+      "intersection": "Oxford Ave & Lawn St",
+      "residual_m": 6.159
+    },
+    {
+      "px": 5573,
+      "py": 1000,
+      "x": 228411.173,
+      "y": 903218.972,
+      "intersection": "Oxford Ave & Fairview Ave",
+      "residual_m": 2.736
+    },
+    {
+      "px": 3735,
+      "py": 3390,
+      "x": 228773.3,
+      "y": 903057.354,
+      "intersection": "Holmes St & Holworthy St",
+      "residual_m": 4.055
+    },
+    {
+      "px": 4225,
+      "py": 3392,
+      "x": 228758.158,
+      "y": 903119.607,
+      "intersection": "High St & Holworthy St",
+      "residual_m": 3.424
+    },
+    {
+      "px": 4025,
+      "py": 4621,
+      "x": 228924.92,
+      "y": 903124.554,
+      "intersection": "Park Ave & High St",
+      "residual_m": 6.864
+    },
+    {
+      "px": 4567,
+      "py": 4975,
+      "x": 228960.847,
+      "y": 903215.113,
+      "intersection": "Park Ave & Huron Ave",
+      "residual_m": 7.648
+    },
+    {
+      "px": 3355,
+      "py": 605,
+      "x": 228442.15,
+      "y": 902912.364,
+      "intersection": "Ericsson St & Thingvalla Ave",
+      "residual_m": 11.718
+    },
+    {
+      "px": 1970,
+      "py": 1810,
+      "x": 228622.57,
+      "y": 902777.371,
+      "intersection": "Norman St & Belmont St",
+      "residual_m": 7.616
+    },
+    {
+      "px": 2510,
+      "py": 430,
+      "x": 228431.756,
+      "y": 902800.432,
+      "intersection": "Ericsson St & Belmont St",
+      "residual_m": 5.032
+    }
+  ],
+  "neatline_px": [
+    [
+      1000,
+      418
+    ],
+    [
+      2330,
+      418
+    ],
+    [
+      2330,
+      230
+    ],
+    [
+      5950,
+      230
+    ],
+    [
+      5950,
+      418
+    ],
+    [
+      7970,
+      418
+    ],
+    [
+      7970,
+      5013
+    ],
+    [
+      4700,
+      5013
+    ],
+    [
+      4700,
+      5150
+    ],
+    [
+      3700,
+      5150
+    ],
+    [
+      3700,
+      5013
+    ],
+    [
+      1000,
+      5013
+    ],
+    [
+      1000,
+      418
+    ]
+  ]
+}

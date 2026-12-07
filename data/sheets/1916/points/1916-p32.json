@@ -1,0 +1,101 @@
+{
+  "sheet": "1916-p32",
+  "era": "1916",
+  "image": {
+    "width": 8456,
+    "height": 5377,
+    "sha256": "50336764d7f791be6db62c03b0db18d3ade3e7488de48b6a2dff7f5cd5b689f7"
+  },
+  "control_points": [
+    {
+      "px": 1233,
+      "py": 515,
+      "x": 228989.45,
+      "y": 902777.864,
+      "intersection": "Homer Ave & Mt Auburn St",
+      "residual_m": 7.644
+    },
+    {
+      "px": 1235,
+      "py": 1875,
+      "x": 229169.672,
+      "y": 902811.514,
+      "intersection": "Aberdeen Ave & Mt Auburn St",
+      "residual_m": 9.251
+    },
+    {
+      "px": 4240,
+      "py": 1270,
+      "x": 229046.95,
+      "y": 903199.772,
+      "intersection": "Aberdeen Ave & Huron Ave",
+      "residual_m": 3.765
+    },
+    {
+      "px": 1590,
+      "py": 4315,
+      "x": 229476.18,
+      "y": 902881.884,
+      "intersection": "Brattle St & Larch Rd",
+      "residual_m": 1.153
+    },
+    {
+      "px": 5215,
+      "py": 3805,
+      "x": 229358.009,
+      "y": 903366.236,
+      "intersection": "Huron Ave & Larch Rd",
+      "residual_m": 8.115
+    },
+    {
+      "px": 5160,
+      "py": 3130,
+      "x": 229274.182,
+      "y": 903334.074,
+      "intersection": "Huron Ave & Fresh Pond Pkwy",
+      "residual_m": 8.359
+    },
+    {
+      "px": 3030,
+      "py": 4400,
+      "x": 229467.271,
+      "y": 903068.141,
+      "intersection": "Fresh Pond Pkwy & Larch Rd #2",
+      "residual_m": 6.002
+    }
+  ],
+  "neatline_px": [
+    [
+      995,
+      400
+    ],
+    [
+      7856,
+      407
+    ],
+    [
+      7872,
+      5000
+    ],
+    [
+      2650,
+      5000
+    ],
+    [
+      2650,
+      5300
+    ],
+    [
+      820,
+      5300
+    ],
+    [
+      995,
+      3900
+    ],
+    [
+      995,
+      400
+    ]
+  ]
+}
