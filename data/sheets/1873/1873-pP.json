@@ -1,0 +1,178 @@
+{
+  "sheet": "1873-pP",
+  "era": "1873",
+  "image": {
+    "width": 8333,
+    "height": 5081,
+    "sha256": "4670baa11479a0f1caca2286c7df920ac97dd9cbf9a369956b5690b133ff1aaf"
+  },
+  "control_points": [
+    {
+      "px": 3598,
+      "py": 530,
+      "x": 234098.435,
+      "y": 902214.831,
+      "intersection": "Spring St & Seventh St",
+      "residual_m": 1.815
+    },
+    {
+      "px": 3977,
+      "py": 530,
+      "x": 234159.697,
+      "y": 902204.44,
+      "intersection": "Spring St & Sixth St",
+      "residual_m": 1.405
+    },
+    {
+      "px": 4815,
+      "py": 530,
+      "x": 234295.681,
+      "y": 902181.872,
+      "intersection": "Spring St & Fifth St",
+      "residual_m": 0.951
+    },
+    {
+      "px": 3987,
+      "py": 1453,
+      "x": 234134.557,
+      "y": 902053.908,
+      "intersection": "Charles St & Sixth St",
+      "residual_m": 2.927
+    },
+    {
+      "px": 4824,
+      "py": 1444,
+      "x": 234270.245,
+      "y": 902031.142,
+      "intersection": "Charles St & Fifth St",
+      "residual_m": 0.991
+    },
+    {
+      "px": 4002,
+      "py": 2839,
+      "x": 234095.464,
+      "y": 901821.528,
+      "intersection": "Binney St & Sixth St",
+      "residual_m": 3.291
+    },
+    {
+      "px": 4834,
+      "py": 2836,
+      "x": 234230.856,
+      "y": 901798.665,
+      "intersection": "Binney St & Fifth St",
+      "residual_m": 2.514
+    },
+    {
+      "px": 4834,
+      "py": 3287,
+      "x": 234218.547,
+      "y": 901729.27,
+      "intersection": "Munroe St & Fifth St",
+      "residual_m": 2.894
+    },
+    {
+      "px": 6487,
+      "py": 515,
+      "x": 234567.645,
+      "y": 902136.448,
+      "intersection": "Spring St & Third St",
+      "residual_m": 3.765
+    },
+    {
+      "px": 4841,
+      "py": 3918,
+      "x": 234202.452,
+      "y": 901627.745,
+      "intersection": "Potter St & Fifth St",
+      "residual_m": 5.353
+    },
+    {
+      "px": 2889,
+      "py": 2852,
+      "x": 233925.437,
+      "y": 901845.181,
+      "intersection": "Binney St & Galileo Galilei Way",
+      "residual_m": 8.092
+    },
+    {
+      "px": 5865,
+      "py": 2827,
+      "x": 234398.015,
+      "y": 901770.459,
+      "intersection": "Binney St & Third St",
+      "residual_m": 3.963
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.160623201150976,
+      -0.028699956419185064,
+      233537.2086583619,
+      -0.026969764870240963,
+      -0.1646606473448069,
+      902398.0940000836
+    ],
+    "to_pixel": [
+      6.047080727689944,
+      -1.0533846610782203,
+      -461644.5235728043,
+      -0.991516892471106,
+      -5.899168285400054,
+      5554955.40221518
+    ]
+  },
+  "residual_m": 3.711,
+  "neatline_px": [
+    [
+      760,
+      425
+    ],
+    [
+      7790,
+      425
+    ],
+    [
+      7790,
+      4670
+    ],
+    [
+      760,
+      4670
+    ],
+    [
+      760,
+      425
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.0914905,
+          42.3705465
+        ],
+        [
+          -71.0930101,
+          42.364259
+        ],
+        [
+          -71.0793136,
+          42.3625028
+        ],
+        [
+          -71.0777927,
+          42.3687901
+        ],
+        [
+          -71.0914905,
+          42.3705465
+        ]
+      ]
+    ]
+  },
+  "placed_by": "unknown",
+  "placed_at": "2026-12-07"
+}
