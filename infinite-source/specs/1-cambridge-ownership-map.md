@@ -66,6 +66,78 @@ One era per atlas edition or map that names owners (1854, 1873, 1886, 1903, 1916
 ### Later loops (same issue, same acceptance)
 Each further neighborhood, one at a time; then the registry of deeds for lots still under fog and for the 1854 era; then earlier city data years if they carry owner names. Each loop ends with the product test run again.
 
+## What the user does
+Experience designer: e-cambridge-land-ownership-history-0a5, 2026-12-07.
+
+The feature can be made easy without changing its scope. It needs eight interaction rules that "What the user sees" does not yet state; the lead folds them in or drops them:
+1. **One search box** takes an address, a street or an owner's name. Results are grouped under Addresses, Streets and Owners. Under Owners, each spelling heads its own group, and each row under it starts with its era and today's address, the words that tell rows apart.
+2. **One match jumps.** A search with exactly one match goes straight to it; an address match also opens its owner card.
+3. **A click at city zoom** zooms to lot zoom on that spot and opens the owner card there.
+4. **The owner card and the source panel follow the era.** Clicking a row in the card moves the map to that era; stepping or Animated history marks the row on show and, when the source panel is open, shows that era's source.
+5. **Sources open in a panel beside the map**, with the original URL in the panel, not in a new tab.
+6. **Back undoes each jump** the map makes (search, click-to-zoom, row click), by the Back button or the browser's back.
+7. **Transcribed neighborhoods are outlined and labeled** in every era from the moment the map opens, so the user knows where past owners exist before searching.
+8. **A past-era row lists every lot** that today's lot overlaps in that era, when the user arrived by address. The ground under one point would show one corner's owner as the whole lot's.
+
+### The steps, on screen
+| What the user does, in their words | What happens | Decisions | If they do nothing |
+|---|---|---|---|
+| "I run the command in the README." | The browser opens on the today era, city zoom, the whole city, the cursor in the search box. | 0 | The map stays still; nothing plays on its own. |
+| "I type an address, a street or a name and press Enter." | Address: lot zoom on today's lot there, owner card open. Street: every lot on it highlighted, the map fitted to the street. Owner: a list of each matching spelling with its eras and lot count; picking one shows that territory in the first era it appears. | 1 (what to type); 1 more only when several things match | With no match: "No lot, street or owner matches ..." and the three nearest spellings in the data. |
+| "I click the lot." (Skipped after an address search.) | The owner card lists each era: the owner as the source spells it and the source. Atlas rows show the name crop inline. Fog rows list the sources searched. "Not yet transcribed" rows name the atlas sheets that cover the ground. | 0 | The card stays open and follows the era. |
+| "I click a row's source." | The source panel opens: the atlas sheet with the traced lot outlined and the name crop, or the deed page, or the city dataset row, with the original URL. | 0 | The inline crop already lets the user compare the name with the image. |
+| "I press next or previous, or click an era." (Arrow keys work.) | The map, the card's marked row and the source panel move one era. | 0 | The era stays. |
+| "I press Animated history." | Every era plays from 1854 to today at the current zoom; Pause stops on the era shown, and pressing again resumes. | 0 | It plays to today and stays there. |
+| "I zoom in or out." | City zoom shows hex tiles; lot zoom shows lot lines; the switch is automatic. | 0 | The zoom stays. |
+
+### Fewer
+| Decision | As the spec reads now | After | How the user undoes it |
+|---|---|---|---|
+| Which era and zoom to start in | Not stated | System: today, city zoom, whole city | Era stepper; zoom |
+| Which kind of search | Three kinds named; a screen could ask which | System detects; all three groups shown | The other groups sit below the first |
+| Which result, when only one matches | Pick from a list of one | System jumps (rule 2) | Back |
+| Zoom in before clicking a lot | Zoom, then click | One click does both (rule 3) | Back, or zoom out |
+| Open the card after an address search | Click the lot | Opened by the search | Close the card |
+| Open a separate source for each era | One click per era | Open the panel once; it follows the era (rules 4, 5) | Close the panel |
+| Whether two spellings are one owner | Never asked; the spec never merges them | Still never asked; each spelling is its own row | None needed |
+
+For the product test (five places, seven eras each, every source opened):
+- **Before:** 4 decisions and 18 actions a place (type, pick kind, pick result, zoom, click lot, 6 steps, play, 7 source clicks): 20 decisions and 90 actions in all.
+- **After:** 1 decision and 9 actions a place (type and Enter, open the source panel, 6 steps, play): 5 decisions and 45 actions in all, plus one pick for each search with several matches.
+
+What the user accepts without being asked, and what tells them so:
+| The system decided | What the user sees | What they would have been asked |
+|---|---|---|
+| Start in today, at city zoom | The era banner names the today era and its city dataset year | "Which era?" |
+| The kind of search | The group heading over the result (Addresses, Streets, Owners) | "Search by address, street or owner?" |
+| The one match | The matched address in the card heading; Back returns | "Pick 1 of 1" |
+| Zoom in on a city-zoom click | The map at lot zoom with the card for that spot | "Zoom in first" |
+
+### By assistant
+> **John:** Who owned <address> over the years?
+> **Assistant** (search, then owners_at): One lot matches. 1854: fog; searched the 1854 Walling map. 1873: <owner as spelled>, Hopkins atlas 1873, plate <n>; here is the name crop. ... Today: <owner as spelled>, City assessor data FY<year>, fetched <date>. Shall I play Animated history on screen?
+> **John:** Yes, at lot zoom.
+> **Assistant** (show, then play_history): It played 1854 to today and is paused on today.
+> **John:** Open the 1886 source.
+> **Assistant** (open_source): The 1886 atlas sheet is in the source panel with the lot outlined; the original is at <URL>.
+> **John:** Where else does that owner appear?
+> **Assistant** (search): That spelling appears in 1873 and 1886 on 4 lots. A second spelling, <variant>, appears in 1903; the map keeps the two apart.
+
+The tools read the same built data the browser reads; a "place" is an address, a today's map-lot ID, or a point (latitude, longitude). They return nothing about today's owners beyond what the screen shows: the name as the assessor spells it, the dataset and the date.
+| Tool | Takes | Returns |
+|---|---|---|
+| search | text | Addresses (address, place), streets (street, lot count), owners (each spelling with its eras and lots), as the screen groups them |
+| owners_at | place | One row per era: the owner as spelled with its source (id, kind, edition and plate, or deed book and page, or dataset and year; fetch date; saved copy path; original URL; crop path), or the fog note, or the atlas sheets not yet transcribed; and the lots today's lot overlaps (rule 8) |
+| open_source | source id | The saved copy path and original URL; also shows it in the source panel |
+| eras | nothing | The eras in order, the source each comes from, and the transcribed neighborhoods |
+| show | place, era, zoom (each optional) | What is on screen now (era, zoom, place) and a screenshot path |
+| play_history / pause_history | zoom (optional) | The eras played and the era it stopped on |
+
+Screen and tools match: search box and search; click and owners_at; source click and open_source; era stepper and zoom and show; Animated history button and play_history.
+
+### Tested on a made-up example from another field
+A museum's provenance browser: who owned each painting, decade by decade, each owner linked to the auction catalog page. Typing a title and pressing Enter opens one painting's card by decade with catalog crops inline; the source panel follows the decade; the history plays. It broke once: a title shared by a series of 40 paintings returned 40 rows that all began with the same title. That is why rule 1 starts each row under an owner's spelling with its era and today's address, not the name repeated. Dealer names spelled two ways stayed on separate rows, as step 4 of "How a name gets onto the map" requires; decades with no record read like fog notes and needed no change.
+
 ## Acceptance
 Slice 1 is met when items 1 to 10 hold for the first neighborhood. The issue closes when they hold for the whole city.
 
