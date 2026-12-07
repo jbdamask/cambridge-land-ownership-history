@@ -1,0 +1,194 @@
+{
+  "sheet": "1916-p24",
+  "era": "1916",
+  "image": {
+    "width": 8516,
+    "height": 5418,
+    "sha256": "34cb3b5a7d09475d9457bcb84cbc3b28b00cc78216941ab11fc3cca708d263c5"
+  },
+  "control_points": [
+    {
+      "px": 3075,
+      "py": 905,
+      "x": 230387.488,
+      "y": 903609.9,
+      "intersection": "Huron Ave & Concord Ave",
+      "residual_m": 2.894
+    },
+    {
+      "px": 1947,
+      "py": 1100,
+      "x": 230283.569,
+      "y": 903503.805,
+      "intersection": "Huron Ave & Sparks St",
+      "residual_m": 1.98
+    },
+    {
+      "px": 4600,
+      "py": 525,
+      "x": 230525.547,
+      "y": 903772.407,
+      "intersection": "Garden St & Huron Ave",
+      "residual_m": 2.736
+    },
+    {
+      "px": 6805,
+      "py": 490,
+      "x": 230766.934,
+      "y": 903943.129,
+      "intersection": "Huron Ave & Raymond St",
+      "residual_m": 2.904
+    },
+    {
+      "px": 5036,
+      "py": 2721,
+      "x": 230738.53,
+      "y": 903573.281,
+      "intersection": "Linnaean St & Garden St",
+      "residual_m": 3.745
+    },
+    {
+      "px": 6368,
+      "py": 2788,
+      "x": 230889.854,
+      "y": 903666.014,
+      "intersection": "Linnaean St & Raymond St",
+      "residual_m": 1.264
+    },
+    {
+      "px": 7218,
+      "py": 2822,
+      "x": 230987.043,
+      "y": 903727.474,
+      "intersection": "Linnaean St & Avon St",
+      "residual_m": 1.095
+    },
+    {
+      "px": 4924,
+      "py": 4672,
+      "x": 230877.68,
+      "y": 903358.022,
+      "intersection": "Garden St & Shepard St",
+      "residual_m": 3.378
+    },
+    {
+      "px": 7102,
+      "py": 4905,
+      "x": 231132.823,
+      "y": 903497.172,
+      "intersection": "Shepard St & Avon St",
+      "residual_m": 1.378
+    },
+    {
+      "px": 1300,
+      "py": 4340,
+      "x": 230456.864,
+      "y": 903113.172,
+      "intersection": "Sparks St & Craigie St",
+      "residual_m": 3.004
+    },
+    {
+      "px": 1995,
+      "py": 4447,
+      "x": 230541.284,
+      "y": 903148.505,
+      "intersection": "Craigie St & Buckingham St",
+      "residual_m": 3.99
+    },
+    {
+      "px": 2140,
+      "py": 3444,
+      "x": 230483.982,
+      "y": 903272.217,
+      "intersection": "Buckingham St & Parker St",
+      "residual_m": 3.902
+    },
+    {
+      "px": 5020,
+      "py": 3379,
+      "x": 230788.511,
+      "y": 903500.44,
+      "intersection": "Garden St & Bond St",
+      "residual_m": 1.286
+    },
+    {
+      "px": 3885,
+      "py": 3550,
+      "x": 230676.082,
+      "y": 903387.813,
+      "intersection": "Concord Ave & Bond St",
+      "residual_m": 6.359
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.10886193107595935,
+      0.07595727301445972,
+      229986.10431016894,
+      0.0771963544915226,
+      -0.1061607729606725,
+      903470.5792825249
+    ],
+    "to_pixel": [
+      6.093761036890931,
+      4.359638538215075,
+      -5340285.318690989,
+      4.430934265798405,
+      -6.248199087496137,
+      4626010.999860853
+    ]
+  },
+  "residual_m": 3.169,
+  "neatline_px": [
+    [
+      932,
+      427
+    ],
+    [
+      7828,
+      430
+    ],
+    [
+      7832,
+      5057
+    ],
+    [
+      955,
+      5087
+    ],
+    [
+      932,
+      427
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1342504,
+          42.3814
+        ],
+        [
+          -71.1299478,
+          42.3769484
+        ],
+        [
+          -71.1208566,
+          42.3817269
+        ],
+        [
+          -71.1251034,
+          42.3861603
+        ],
+        [
+          -71.1342504,
+          42.3814
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-i7k",
+  "placed_at": "2026-12-07"
+}

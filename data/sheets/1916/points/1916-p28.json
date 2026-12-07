@@ -1,0 +1,129 @@
+{
+  "sheet": "1916-p28",
+  "era": "1916",
+  "image": {
+    "width": 8484,
+    "height": 5394,
+    "sha256": "580e447ea31edef3f5f3447b6bc3ae928619d942f732be7c22fb145b70f0e6de"
+  },
+  "control_points": [
+    {
+      "px": 6500,
+      "py": 1105,
+      "x": 230657.773,
+      "y": 905019.121,
+      "intersection": "Massachusetts Ave & Meacham Rd",
+      "residual_m": 2.944
+    },
+    {
+      "px": 6607,
+      "py": 1709,
+      "x": 230709.729,
+      "y": 904957.564,
+      "intersection": "Massachusetts Ave & Dover St",
+      "residual_m": 0.423
+    },
+    {
+      "px": 6726,
+      "py": 2335,
+      "x": 230761.887,
+      "y": 904895.211,
+      "intersection": "Massachusetts Ave & Day St",
+      "residual_m": 1.65
+    },
+    {
+      "px": 6952,
+      "py": 3380,
+      "x": 230849.971,
+      "y": 904790.106,
+      "intersection": "Massachusetts Ave & Chester St",
+      "residual_m": 0.772
+    },
+    {
+      "px": 7245,
+      "py": 4760,
+      "x": 230968.734,
+      "y": 904651.647,
+      "intersection": "Massachusetts Ave & Russell St",
+      "residual_m": 2.089
+    },
+    {
+      "px": 3010,
+      "py": 775,
+      "x": 230227.849,
+      "y": 904840.779,
+      "intersection": "Sherman St & Rindge Ave",
+      "residual_m": 2.817
+    },
+    {
+      "px": 2224,
+      "py": 2562,
+      "x": 230238.538,
+      "y": 904585.241,
+      "intersection": "Sherman St & Pemberton St",
+      "residual_m": 1.458
+    },
+    {
+      "px": 3480,
+      "py": 1014,
+      "x": 230297.919,
+      "y": 904835.631,
+      "intersection": "Sargent St & Rindge Ave",
+      "residual_m": 4.99
+    },
+    {
+      "px": 1887,
+      "py": 3273,
+      "x": 230242.991,
+      "y": 904483.202,
+      "intersection": "Sherman St & Bolton St",
+      "residual_m": 0.783
+    },
+    {
+      "px": 3481,
+      "py": 3112,
+      "x": 230419.157,
+      "y": 904604.242,
+      "intersection": "Middlesex St & Van Norden St",
+      "residual_m": 3.578
+    },
+    {
+      "px": 4134,
+      "py": 3594,
+      "x": 230532.082,
+      "y": 904591.675,
+      "intersection": "Van Norden St & Yerxa Rd",
+      "residual_m": 5.316
+    },
+    {
+      "px": 5450,
+      "py": 4756,
+      "x": 230750.21,
+      "y": 904533.677,
+      "intersection": "Fairfield St & Pemberton St",
+      "residual_m": 5.926
+    }
+  ],
+  "neatline_px": [
+    [
+      949,
+      424
+    ],
+    [
+      7836,
+      416
+    ],
+    [
+      7836,
+      5079
+    ],
+    [
+      965,
+      5065
+    ],
+    [
+      949,
+      424
+    ]
+  ]
+}

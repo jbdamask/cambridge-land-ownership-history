@@ -1,0 +1,249 @@
+{
+  "era": "1854",
+  "verdicts": [
+    {
+      "lot": "1854-map-0043",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "Name: crop r1 and the raw scan read 'Sam' with a raised l over a dot, then 'Batchelder': 'Saml.' per the raised-letter rule; no letter in doubt. Line: Brattle St south edge (3101,4331)-(3272,4381), Ash St west edge down to (3180,4609), Mt Auburn St north edge to (3000,4577), and the thin drawn west line back to (3101,4331), all on the ink within 2 px; no drawn line inside the lot (trees and one building)."
+    },
+    {
+      "lot": "1854-map-0032",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "Name: crop r1 and raw zoom read 'S. Greenleaf', every letter clear, written in this strip only. Line: NW edge on the drawn line (3424,4458)-(3357,4519), SE edge on (3456,4481)-(3380,4547), Mason St at the NE end, the long diagonal and Ash Court's end at the SW, within 2 px."
+    },
+    {
+      "lot": "1854-map-0033",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "Name: crop r1 and enhanced zoom read 'Richardson', the final n touching the building; the word lies between the strip's two drawn lines. Line: NW edge on the drawn line (3480,4498)-(3388,4577) with its rounded SW corner, SE edge on (3499,4512)-(3402,4593), Mason St at the NE end, within 2 px."
+    },
+    {
+      "lot": "1854-map-0001",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: lot holds no lettering (Mason St's 'STREET' is in the street band). Line: Mason St edge (3366,4425)-(3424,4459), the drawn line SW to (3357,4519), the long diagonal back to (3320,4479) and up to Mason St, within 2 px."
+    },
+    {
+      "lot": "1854-map-0029",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: lot holds one building and no lettering ('ASH STREET' is in the street band). Line: Ash St east edge (3292,4389)-(3273,4462), Mason St edge to (3364,4425), the diagonal and the drawn divider (3273,4462)-(3322,4478), within 2 px."
+    },
+    {
+      "lot": "1854-map-0030",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: one building, no lettering. Line: divider (3273,4462)-(3322,4478), the diagonal, the short drawn line (3330,4489)-(3327,4516), Ash Court's thick north line and Ash St, within 2 px."
+    },
+    {
+      "lot": "1854-map-0031",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: no lettering or building. Line: small lot between the drawn line (3330,4489)-(3327,4516), the diagonal (3330,4489)-(3357,4519) and Ash Court's thick north line, within 2 px."
+    },
+    {
+      "lot": "1854-map-0004",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: the strip between S. Greenleaf's and Richardson's strips is blank on the sheet (enhanced zoom). Line: NW edge on (3456,4481)-(3380,4547), SE edge on the drawn line just above 'Richardson' to (3399,4568), SW end on the diagonal (3379,4548)-(3399,4568), Mason St at NE with small wiggles, within 2 px."
+    },
+    {
+      "lot": "1854-map-0034",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: two buildings, no lettering. Line: Richardson's SE line, Mason St to the Mason-Hilliard corner (3521,4527), Hilliard St's lot edge, and the drawn cross line (3460,4545)-(3471,4563), within 2-3 px."
+    },
+    {
+      "lot": "1854-map-0035",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: one building, no lettering. Line: between drawn cross lines (3460,4545)-(3471,4563) and (3432,4569)-(3444,4585), Richardson's SE line and Hilliard St, within 2-3 px."
+    },
+    {
+      "lot": "1854-map-0036",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: no lettering. Line: drawn cross line (3432,4569)-(3444,4585), Richardson's SE line, the SW end line (3402,4593)-(3414,4608) and Hilliard St, within 2-3 px."
+    },
+    {
+      "lot": "1854-map-0037",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: one building, no lettering; no drawn line inside. Line: the diagonal (3380,4547)-(3399,4568), Richardson's NW line to its rounded corner (3388,4577), the end line to Hilliard St (3414,4608), Hilliard St, and the drawn line (3348,4575)-(3387,4627) on the 0038/0039 side, within 2 px."
+    },
+    {
+      "lot": "1854-map-0038",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: one building, no lettering. Line: row line (3308,4568)-(3348,4575), drawn line (3348,4575)-(3361,4594), short divider (3361,4594)-(3349,4606) and Daniels Ct's thick NE line back to (3304,4581), within 2 px."
+    },
+    {
+      "lot": "1854-map-0039",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: buildings only, no lettering. Line: divider (3361,4594)-(3349,4606), drawn line (3361,4594)-(3387,4627), Hilliard St and Daniels Ct's thick line to (3376,4637), within 2 px."
+    },
+    {
+      "lot": "1854-map-0040",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: large blank lot, no lettering ('DANIELS CT' is in the lane). Line: NE edge along the lane's SW side at the foot of the lane lettering (faint, up to about 3 px where the lane bends), Hilliard St (3369,4642)-(3330,4676), Mt Auburn St, the drawn notch round 0011 (3305,4661)-(3319,4631)-(3304,4619) and 0041's edge, within 2-3 px."
+    },
+    {
+      "lot": "1854-map-0041",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: one building, no lettering. Line: top on the lane's SW line (3300,4594)-(3316,4599), drawn line (3316,4599)-(3304,4619), line to (3292,4613) and 0006's east line, within 2 px on the enhanced zoom."
+    },
+    {
+      "lot": "1854-map-0011",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: one building, no lettering. Line: top (3291,4613)-(3317,4628), drawn east line (3317,4633)-(3305,4661), Mt Auburn St, and the drawn west line (3274,4649)-(3291,4613), within 2 px."
+    },
+    {
+      "lot": "1854-map-0014",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: one building, no lettering. Line: drawn top (3257,4611)-(3287,4625), east (3287,4625)-(3277,4651), Mt Auburn St, west (3245,4636)-(3257,4611), within 2 px."
+    },
+    {
+      "lot": "1854-map-0015",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: one building, no lettering. Line: top on 0028's bottom line (NW corner (3238,4594) about 2.5 px off the drawn junction), east (3259,4608)-(3248,4637), Mt Auburn St, west on 0042's east line, within 3 px."
+    },
+    {
+      "lot": "1854-map-0006",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: large blank lot, no lettering. Line: row line (3273,4561)-(3308,4568), drawn east line down to (3286,4623), drawn bottom (3257,4612)-(3286,4623), west line past 0028's corner up to (3273,4561), within 2 px."
+    },
+    {
+      "lot": "1854-map-0017",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: one building, no lettering. Line: row line (3246,4555)-(3272,4561), drawn east line to (3263,4588), drawn bottom (3233,4577)-(3263,4588) within 1.6 px, Ash St edge, within 2 px."
+    },
+    {
+      "lot": "1854-map-0028",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: small blank lot, no lettering. Line: the drawn rectangle top (3246,4581)-(3264,4591), right to (3261,4602), bottom to (3241,4596), left on 0042's east line, each within about 2 px at 14x zoom."
+    },
+    {
+      "lot": "1854-map-0007",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: one building, no lettering ('ASH' of Ash Court is in the lane). Line: Ash Court's south side under the lettering (3259,4509)-(3286,4516), drawn divider to (3273,4560), row line, Ash St east edge, within 2-3 px."
+    },
+    {
+      "lot": "1854-map-0009",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: one building, no lettering. Line: Ash Court's south side, drawn dividers (3285,4516)-(3273,4560) and (3313,4527)-(3303,4567), row line, within 2-3 px (wiggles where the line meets lettering)."
+    },
+    {
+      "lot": "1854-map-0013",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: one building, no lettering. Line: Ash Court's south side under 'COURT' (letter wiggles to about 3 px), drawn dividers (3313,4527)-(3303,4567) and (3337,4532)-(3326,4572), row line, within 3 px."
+    },
+    {
+      "lot": "1854-map-0008",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: one building, no lettering. Line: Ash Court's south side under 'COURT' to (3378,4546), Greenleaf's SE line extended to (3348,4575), row line, divider (3337,4532)-(3326,4572), within 3 px."
+    },
+    {
+      "lot": "1854-map-0042",
+      "reading": 1,
+      "name": "pass",
+      "line": "fail",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: one building, no lettering (pass). Line FAIL: the drawn block corner at Ash St and Mt Auburn St is at about (3201,4617) (pixel profile: thin NW line at x 3209 y 4606, x 3204 y 4612, x 3202 y 4616), but the trace turns at (3209,4603) and runs down to (3208,4621): it cuts off the corner by about 6-7 px (5 m) and crosses the drawn NW line. Re-trace the west edge to follow the drawn line from (3233,4576) to the corner near (3201,4617)."
+    }
+  ],
+  "areas_done": []
+}
