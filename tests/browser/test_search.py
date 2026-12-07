@@ -265,11 +265,17 @@ def test_a_spelling_in_more_than_one_era_is_labelled_and_picking_it_shows_its_fi
     page.wait_for_selector("#search-results:not([hidden]) .search-spelling")
     group = page.locator(f"#search-results .search-spelling[data-spelling=\"{past['spelling']}\"]")
     assert group.locator(".search-same-name").text_content() == SAME_NAME
-    labels = {e["era"]: e["label"] for e in _eras(built)}
+    eras = _eras(built)
+    labels = {e["era"]: e["label"] for e in eras}
+    order = {e["era"]: i for i, e in enumerate(eras)}
     rows = group.locator(".search-row--owner .search-row-main").all_text_contents()
-    first_era = past["rows"][0]["era"]
-    assert rows[0].startswith(f"{labels[first_era]}, ")  # rows run in era order, whatever the index's order
-    assert rows[1].startswith(f"{labels['today']}, {today['address']}")
+    # rows run in era order, whatever the index's order (the today row was put first)
+    want = sorted([extra] + past["rows"], key=lambda r: order[r["era"]])
+    assert len(rows) == len(want)
+    for text, r in zip(rows, want):
+        first = r["today_addresses"][0] if r["today_addresses"] else "no address today"
+        assert text.startswith(f"{labels[r['era']]}, {first}"), (text, r)
+    first_era = want[0]["era"]
     d = _depth(page)
     group.locator(".search-spelling-heading").click()
     _wait_jump(page, d)
