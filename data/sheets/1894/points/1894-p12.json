@@ -1,0 +1,145 @@
+{
+  "sheet": "1894-p12",
+  "era": "1894",
+  "image": {
+    "width": 8177,
+    "height": 5220,
+    "sha256": "e54d62678f9b517fd830bbe6aa6bcdfe5ce7130ef81db3ee86e0322f99a334e8"
+  },
+  "control_points": [
+    {
+      "px": 4478,
+      "py": 3805,
+      "x": 232104.107,
+      "y": 901110.532,
+      "intersection": "Magazine St & Allston St",
+      "residual_m": 1.405
+    },
+    {
+      "px": 5704,
+      "py": 3805,
+      "x": 232226.234,
+      "y": 901018.394,
+      "intersection": "Pearl St & Allston St",
+      "residual_m": 1.519
+    },
+    {
+      "px": 6969,
+      "py": 3805,
+      "x": 232355.686,
+      "y": 900919.62,
+      "intersection": "Brookline St & Allston St",
+      "residual_m": 4.121
+    },
+    {
+      "px": 4478,
+      "py": 2591,
+      "x": 232201.591,
+      "y": 901230.977,
+      "intersection": "Magazine St & Erie St",
+      "residual_m": 2.731
+    },
+    {
+      "px": 6969,
+      "py": 2591,
+      "x": 232445.55,
+      "y": 901035.414,
+      "intersection": "Brookline St & Erie St",
+      "residual_m": 3.389
+    },
+    {
+      "px": 5692,
+      "py": 975,
+      "x": 232446.739,
+      "y": 901295.012,
+      "intersection": "Pearl St & Decatur St",
+      "residual_m": 1.671
+    },
+    {
+      "px": 6969,
+      "py": 975,
+      "x": 232570.647,
+      "y": 901196.537,
+      "intersection": "Brookline St & Decatur St",
+      "residual_m": 1.464
+    },
+    {
+      "px": 4478,
+      "py": 4623,
+      "x": 232039.084,
+      "y": 901030.269,
+      "intersection": "Magazine St & Putnam Ave",
+      "residual_m": 2.754
+    },
+    {
+      "px": 3050,
+      "py": 4623,
+      "x": 231899.043,
+      "y": 901142.499,
+      "intersection": "Pleasant St & Putnam Ave",
+      "residual_m": 3.3
+    },
+    {
+      "px": 4478,
+      "py": 805,
+      "x": 232339.949,
+      "y": 901401.897,
+      "intersection": "Magazine St & Perry St",
+      "residual_m": 1.138
+    },
+    {
+      "px": 3177,
+      "py": 975,
+      "x": 232195.16,
+      "y": 901486.516,
+      "intersection": "Pleasant St & Upton St",
+      "residual_m": 2.485
+    },
+    {
+      "px": 1405,
+      "py": 3430,
+      "x": 231834.614,
+      "y": 901378.442,
+      "intersection": "Putnam Ave & River St",
+      "residual_m": 4.576
+    },
+    {
+      "px": 3106,
+      "py": 2349,
+      "x": 232082.926,
+      "y": 901356.768,
+      "intersection": "Pleasant St & Rockwell St",
+      "residual_m": 0.443
+    },
+    {
+      "px": 2266,
+      "py": 2683,
+      "x": 231974.457,
+      "y": 901387.349,
+      "intersection": "Fairmont Ave & Fairmont St",
+      "residual_m": 1.106
+    }
+  ],
+  "neatline_px": [
+    [
+      610,
+      358
+    ],
+    [
+      7610,
+      358
+    ],
+    [
+      7610,
+      4843
+    ],
+    [
+      610,
+      4843
+    ],
+    [
+      610,
+      358
+    ]
+  ]
+}

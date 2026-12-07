@@ -1,0 +1,162 @@
+{
+  "sheet": "1930-p34",
+  "era": "1930",
+  "image": {
+    "width": 8649,
+    "height": 5359,
+    "sha256": "3b57f67caac378c4c80465398bad1d47c169345234ec7dcbf38e46ae4b047629"
+  },
+  "control_points": [
+    {
+      "px": 6709,
+      "py": 1268,
+      "x": 229672.532,
+      "y": 902777.767,
+      "intersection": "Mt Auburn St & Coolidge Ave",
+      "residual_m": 3.242
+    },
+    {
+      "px": 7303,
+      "py": 709,
+      "x": 229586.53,
+      "y": 902912.166,
+      "intersection": "Fresh Pond Pkwy & Brattle St",
+      "residual_m": 1.668
+    },
+    {
+      "px": 7950,
+      "py": 2052,
+      "x": 229870.372,
+      "y": 902987.086,
+      "intersection": "Elmwood Ave & Brattle St",
+      "residual_m": 6.792
+    },
+    {
+      "px": 6709,
+      "py": 1470,
+      "x": 229709.846,
+      "y": 902770.939,
+      "intersection": "Coolidge Hill Rd & Mt Auburn St #1",
+      "residual_m": 4.047
+    },
+    {
+      "px": 5665,
+      "py": 1362,
+      "x": 229655.214,
+      "y": 902567.555,
+      "intersection": "Coolidge Ave & Coolidge Hill #2",
+      "residual_m": 1.852
+    },
+    {
+      "px": 5249,
+      "py": 1392,
+      "x": 229650.858,
+      "y": 902479.276,
+      "intersection": "Coolidge Ave & Coolidge Hill #1",
+      "residual_m": 5.14
+    },
+    {
+      "px": 7154,
+      "py": 4030,
+      "x": 230222.405,
+      "y": 902770.345,
+      "intersection": "Mt Auburn St & Lowell St",
+      "residual_m": 1.083
+    },
+    {
+      "px": 7169,
+      "py": 4246,
+      "x": 230259.917,
+      "y": 902767.376,
+      "intersection": "Mt Auburn St & Gibson St",
+      "residual_m": 3.716
+    },
+    {
+      "px": 7181,
+      "py": 4406,
+      "x": 230296.633,
+      "y": 902764.407,
+      "intersection": "Mt Auburn St & Maynard Pl",
+      "residual_m": 2.173
+    },
+    {
+      "px": 4883,
+      "py": 1456,
+      "x": 229645.515,
+      "y": 902406.928,
+      "intersection": "Shady Hill Rd & Coolidge Ave",
+      "residual_m": 1.921
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.03464369015818056,
+      0.19268030391361413,
+      229197.00037879552,
+      0.197189387330614,
+      -0.033291537675971,
+      901494.0297559127
+    ],
+    "to_pixel": [
+      0.8508854362494257,
+      4.920459520945086,
+      -4630783.869238458,
+      5.036432323862538,
+      -0.88372165652826,
+      -357666.4814454084
+    ]
+  },
+  "residual_m": 3.592,
+  "neatline_px": [
+    [
+      908,
+      277
+    ],
+    [
+      7875,
+      267
+    ],
+    [
+      7885,
+      4910
+    ],
+    [
+      935,
+      4960
+    ],
+    [
+      908,
+      277
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.144521,
+          42.3649269
+        ],
+        [
+          -71.1335635,
+          42.3635369
+        ],
+        [
+          -71.1306855,
+          42.3758807
+        ],
+        [
+          -71.1415442,
+          42.3772889
+        ],
+        [
+          -71.144521,
+          42.3649269
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-0nt",
+  "placed_at": "2026-12-07"
+}

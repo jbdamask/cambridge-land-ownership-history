@@ -1,0 +1,121 @@
+{
+  "sheet": "1894-p29",
+  "era": "1894",
+  "image": {
+    "width": 8146,
+    "height": 5208,
+    "sha256": "7e4ac5905487ff239fe4e5add7289815b73af7fcee231f4b649480c972ddc551"
+  },
+  "control_points": [
+    {
+      "px": 5065,
+      "py": 772,
+      "x": 229937.474,
+      "y": 905289.306,
+      "intersection": "Harvey St & Clifton St",
+      "residual_m": 4.339
+    },
+    {
+      "px": 5378,
+      "py": 1866,
+      "x": 229951.33,
+      "y": 904862.947,
+      "intersection": "Clifton St & Rindge Ave",
+      "residual_m": 5.098
+    },
+    {
+      "px": 6628,
+      "py": 4585,
+      "x": 230132.147,
+      "y": 903767.457,
+      "intersection": "Concord Ave & Walden St",
+      "residual_m": 3.678
+    },
+    {
+      "px": 7742,
+      "py": 3160,
+      "x": 230668.56,
+      "y": 904165.612,
+      "intersection": "Walden St & Raymond St",
+      "residual_m": 1.636
+    },
+    {
+      "px": 6418,
+      "py": 2665,
+      "x": 230242.991,
+      "y": 904483.202,
+      "intersection": "Sherman St & Bolton St",
+      "residual_m": 7.518
+    },
+    {
+      "px": 6432,
+      "py": 5028,
+      "x": 230011.998,
+      "y": 903621.479,
+      "intersection": "Walden St & Vassal Ln",
+      "residual_m": 5.425
+    },
+    {
+      "px": 1143,
+      "py": 3918,
+      "x": 228226.199,
+      "y": 904546.543,
+      "intersection": "Concord Ave & Blanchard Rd",
+      "residual_m": 0.616
+    },
+    {
+      "px": 6898,
+      "py": 3972,
+      "x": 230285.45,
+      "y": 903955.894,
+      "intersection": "Walden St & Garden St",
+      "residual_m": 2.821
+    },
+    {
+      "px": 7095,
+      "py": 3722,
+      "x": 230387.29,
+      "y": 904027.647,
+      "intersection": "Walden St & Sherman St",
+      "residual_m": 4.971
+    }
+  ],
+  "neatline_px": [
+    [
+      720,
+      369
+    ],
+    [
+      7658,
+      351
+    ],
+    [
+      7660,
+      4772
+    ],
+    [
+      6615,
+      4772
+    ],
+    [
+      6470,
+      5110
+    ],
+    [
+      1600,
+      5110
+    ],
+    [
+      1600,
+      4808
+    ],
+    [
+      720,
+      4808
+    ],
+    [
+      720,
+      369
+    ]
+  ]
+}

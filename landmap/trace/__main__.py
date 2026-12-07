@@ -22,6 +22,10 @@ Tracing
   add <sheet> <px,py> <px,py> ...       a lot traced by hand
 Reading
   name <lot> '<as spelled>' --box x0 y0 x1 y1   the name, and the box of the sheet it is read from
+  name <lot> '<as spelled>' --box x0 y0 x1 y1 --key <key sheet> --key-box x0 y0 x1 y1
+                                        an atlas that prints owners in a key list (1900): the name as the
+                                        key page's row spells it; --box is the lot's printed house number
+                                        and area on the plate, --key-box the matching row on the key page
   no-name <lot> [--possible-tie <lot>]  the sheet writes no name on this lot (with --possible-tie: a mark
                                         that may tie it to that lot is drawn, but its check failed)
   tie <lot> --with <named lot> --box x0 y0 x1 y1   a tie mark (a Z or a two-way arrow across the line)
@@ -34,6 +38,8 @@ Checking
   status [--edition <era>]              counts per edition, and for recorded plans (era plans)
   crops [--check]                       cut every crop again from the store, earlier readings' crops
                                         included (boxes from readings.jsonl); --check compares
+  re-place <era> [--sheet S] [--check]  after a sheet is placed again (georef fit, panels): every lot's
+                                        and name point's map geometry from its sheet pixels again
 
 The tracer and reader are BEADS_ACTOR on keep, the vertex commands, add, name, no-name, tie
 and name-point; the checker is BEADS_ACTOR on check, and is refused when it is the lot's tracer or reader.
@@ -66,6 +72,7 @@ PLANS = "plans"  # the era of every recorded plan (docs/DATA.md "Recorded plans"
 LOT_PROPS = ("kind", "lot", "sheet", "status", "polygon_px", "reading", "name", "crop", "crop_box_px", "held_with",
              "tracer", "reader")
 POINT_PROPS = ("kind", "id", "sheet", "point_px", "reading", "name", "crop", "crop_box_px", "reader")
+RE_PLACE_TOL_M = 0.05  # re-place: a vertex this far from where the placement puts it has moved (WGS84 rounding is ~1 cm)
 SAME_LOT_IOU = 0.5  # extract --again skips a candidate overlapping a lot already there this much
 
 
@@ -96,15 +103,17 @@ class Ctx(GeorefCtx):
                "crop_box_px": p["crop_box_px"], "reader": p["reader"], "date": today()}
         if p.get("kind") == "lot":  # a name point is never tied: it has no line for a mark to cross
             row["held_with"] = p.get("held_with")
+        if p.get("key"):  # a name read from the key list: its row's crop on the key page
+            row["key"] = p["key"]
         path = self.readings_path(era)
         path.parent.mkdir(parents=True, exist_ok=True)
         with open(path, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
-    def crop_rel(self, era: str, item: str, reading: int) -> str:
+    def crop_rel(self, era: str, item: str, reading: int, suffix: str = "") -> str:
         """The crop's path as stored in lots.geojson: relative to the repo root (the data folder's
-        parent), as docs/DATA.md "Paths" asks."""
-        return f"{self.data.name}/transcription/{era}/crops/{item}-r{reading}.png"
+        parent), as docs/DATA.md "Paths" asks. A key-page row's crop has the suffix -key."""
+        return f"{self.data.name}/transcription/{era}/crops/{item}-r{reading}{suffix}.png"
 
     def crop_abs(self, rel: str) -> Path:
         return self.data.parent / rel
@@ -244,14 +253,14 @@ def set_ring(ctx: Ctx, f: dict, ring: list, who: str) -> None:
     p["status"] = "traced"
     p["tracer"] = who
     f["geometry"] = X.ring_px_to_wgs84(ctx.fit(p["sheet"]), p["polygon_px"])
-    f["properties"] = {k: p.get(k) for k in LOT_PROPS}
+    f["properties"] = {k: p.get(k) for k in LOT_PROPS} | ({"key": p["key"]} if p.get("key") else {})
 
 
 def next_serial(ctx: Ctx, era: str, sheet: str, point: bool = False) -> int:
     """One more than any serial this sheet has used: in lots.geojson, in verdicts and in crop names,
     so the id of a lot that was read or checked is never given to a second lot, even after the first
     was deleted. A deleted lot never read leaves no trace, and its id can come back."""
-    pat = re.compile(re.escape(sheet) + (r"-n(\d{4})" if point else r"-(\d{4})") + r"(?:-r\d+\.png)?$")
+    pat = re.compile(re.escape(sheet) + (r"-n(\d{4})" if point else r"-(\d{4})") + r"(?:-r\d+(?:-key)?\.png)?$")
     used = [P.item_id(f) for f in ctx.load_lots(era)["features"]]
     used += [v.get("lot", "") for v in ctx.load_checks(era)["verdicts"]]
     used += [r.get("lot", "") for r in ctx.load_readings(era)]
@@ -317,8 +326,9 @@ def cut(im, box: list[int]) -> bytes:
     return buf.getvalue()
 
 
-def write_crop(ctx: Ctx, sheets: Sheets, era: str, sheet: str, item: str, reading: int, box: list[int]) -> str:
-    rel = ctx.crop_rel(era, item, reading)
+def write_crop(ctx: Ctx, sheets: Sheets, era: str, sheet: str, item: str, reading: int, box: list[int],
+               suffix: str = "") -> str:
+    rel = ctx.crop_rel(era, item, reading, suffix)
     dest = ctx.crop_abs(rel)
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(cut(sheets.get(sheet), box))
@@ -409,7 +419,8 @@ def cmd_page(ctx: Ctx, a) -> int:
         png = render_item(ctx, sheets, a.era, fc, f, a.size)
         p = f["properties"]
         v = latest_verdict(checks, P.item_id(f), p.get("reading", 0))
-        rows.append({"id": P.item_id(f), "text": P.describe(f, v), "png": png, "crop": p.get("crop")})
+        rows.append({"id": P.item_id(f), "text": P.describe(f, v), "png": png, "crop": p.get("crop"),
+                     "key_crop": (p.get("key") or {}).get("crop")})
     title = f"Tracing page: era {a.era}" + (f", area {a.area}" if a.area else "")
     index = P.write_index(ctx.out / "trace" / a.era, title, rows, ctx.data.parent)
     print(f"{len(rows)} pictures; index: {index}")
@@ -519,6 +530,27 @@ def _spelled(text: str) -> str:
     return s
 
 
+def key_sheet(ctx: Ctx, era: str, sheet: str) -> str:
+    """A key page of the lot's own edition: editions.json lists it with kind key (docs/DATA.md
+    "Transcription", a name read from a key list)."""
+    listed = ctx.listed_sheet(sheet)
+    if not listed or listed[1].get("kind") != "key":
+        raise SystemExit(f"--key {sheet} is not a key page: editions.json lists no sheet {sheet!r} with kind key")
+    if str(listed[0]["era"]) != era:
+        raise SystemExit(f"--key {sheet} is a key page of the {listed[0]['era']} edition; the lot is in era {era}")
+    return sheet
+
+
+def check_key_box(sheets: Sheets, sheet: str, box: list[int]) -> list[int]:
+    """A key page is never placed, so its box is checked against the saved scan's own size."""
+    im = sheets.get(sheet)
+    x0, y0, x1, y1 = box
+    if not (0 <= x0 < x1 <= im.width and 0 <= y0 < y1 <= im.height):
+        raise SystemExit(f"--key-box {x0} {y0} {x1} {y1} must have x0 < x1, y0 < y1 inside {sheet} "
+                         f"({im.width} x {im.height})")
+    return [int(x0), int(y0), int(x1), int(y1)]
+
+
 def cmd_name(ctx: Ctx, a) -> int:
     who = actor("reader")
     era, fc, f = find(ctx, a.lot)
@@ -526,17 +558,32 @@ def cmd_name(ctx: Ctx, a) -> int:
     p = f["properties"]
     if p["kind"] == "lot" and p["status"] != "traced":
         raise SystemExit(f"{a.lot} is still a candidate; keep or correct it before reading its name")
+    if (a.key is None) != (a.key_box is None):
+        raise SystemExit("--key and --key-box go together: the key page and the box of the row the name is read from")
+    sheets = Sheets(ctx)
     box = check_box(ctx, p["sheet"], a.box)
+    key = None
+    if a.key is not None:
+        if p["kind"] != "lot":
+            raise SystemExit(f"{a.lot} is a name point: its name is written on the plate, so it is not read "
+                             f"from a key page")
+        key = {"sheet": key_sheet(ctx, era, a.key), "crop": None,
+               "crop_box_px": check_key_box(sheets, a.key, a.key_box)}
     p["reading"] = int(p.get("reading") or 0) + 1
     p["name"] = _spelled(a.spelled)
     p["crop_box_px"] = box
     if p["kind"] == "lot":
         p["held_with"] = None
-    p["crop"] = write_crop(ctx, Sheets(ctx), era, p["sheet"], a.lot, p["reading"], box)
+    p["crop"] = write_crop(ctx, sheets, era, p["sheet"], a.lot, p["reading"], box)
     p["reader"] = who
+    p.pop("key", None)
+    if key:
+        key["crop"] = write_crop(ctx, sheets, era, key["sheet"], a.lot, p["reading"], key["crop_box_px"], "-key")
+        p["key"] = key
     ctx.append_reading(era, p, a.lot)
     ctx.save_lots(era, fc)
-    print(f"{a.lot} reading {p['reading']}: {p['name']!r}, read by {who}; crop {p['crop']}")
+    print(f"{a.lot} reading {p['reading']}: {p['name']!r}, read by {who}; crop {p['crop']}"
+          + (f"; key row {key['crop']} on {key['sheet']}" if key else ""))
     return 0
 
 
@@ -557,6 +604,7 @@ def cmd_no_name(ctx: Ctx, a) -> int:
                              f"the lot whose name is written")
     p["reading"] = int(p.get("reading") or 0) + 1
     p["name"], p["crop"], p["crop_box_px"], p["held_with"], p["reader"] = None, None, None, tie, who
+    p.pop("key", None)
     ctx.append_reading(era, p, a.lot)
     ctx.save_lots(era, fc)
     print(f"{a.lot} reading {p['reading']}: no name on the sheet, read by {who}"
@@ -603,6 +651,7 @@ def cmd_tie(ctx: Ctx, a) -> int:
     p["name"], p["held_with"], p["crop_box_px"] = q["name"], a.held_with, box
     p["crop"] = write_crop(ctx, Sheets(ctx), era, p["sheet"], a.lot, p["reading"], box)
     p["reader"] = who
+    p.pop("key", None)  # the name comes through the mark, from the crop that shows it, not from a key row
     ctx.append_reading(era, p, a.lot)
     ctx.save_lots(era, fc)
     print(f"{a.lot} reading {p['reading']}: held with {a.held_with}, {p['name']!r} (tie mark on the sheet), "
@@ -749,6 +798,48 @@ def cmd_status(ctx: Ctx, a) -> int:
     return 0
 
 
+def cmd_re_place(ctx: Ctx, a) -> int:
+    """After a sheet is placed again (fit, panels): each lot's and name point's WGS84 geometry from its
+    sheet pixels through the sheet's current placement. --check writes nothing and exits 1 when any
+    feature has moved by more than RE_PLACE_TOL_M."""
+    fc = ctx.load_lots(a.era)
+    fits: dict[str, F.Fit] = {}
+    moved, worst, n = [], 0.0, 0
+    for f in fc["features"]:
+        p = f["properties"]
+        if a.sheet and p.get("sheet") != a.sheet:
+            continue
+        sheet = p["sheet"]
+        if sheet not in fits:
+            fits[sheet] = ctx.fit(sheet)
+        if p.get("kind") == "name_point":
+            geom = X.point_px_to_wgs84(fits[sheet], *p["point_px"])
+        else:
+            geom = X.ring_px_to_wgs84(fits[sheet], p["polygon_px"])
+        old = [F.from_wgs84(*c) for c in (shape(f["geometry"]).exterior.coords if geom["type"] == "Polygon"
+                                         else [f["geometry"]["coordinates"]])]
+        new = [F.from_wgs84(*c) for c in (shape(geom).exterior.coords if geom["type"] == "Polygon"
+                                         else [geom["coordinates"]])]
+        d = max((float(np.hypot(o[0] - w[0], o[1] - w[1])) for o, w in zip(old, new)), default=0.0)
+        if len(old) != len(new):
+            d = float("inf")
+        n += 1
+        worst = max(worst, d)
+        if d > RE_PLACE_TOL_M:
+            moved.append((P.item_id(f), d))
+        f["geometry"] = geom
+    what = f"{n} feature(s) of era {a.era}" + (f" on {a.sheet}" if a.sheet else "")
+    if a.check:
+        for item, d in moved:
+            print(f"  {item}: {d:.2f} m from where its sheet's placement puts it")
+        print(f"{what}: {len(moved)} not where the current placement puts them")
+        return 1 if moved else 0
+    if moved:
+        ctx.save_lots(a.era, fc)
+    print(f"{what}: {len(moved)} moved, by at most {worst:.2f} m")
+    return 0
+
+
 def cmd_crops(ctx: Ctx, a) -> int:
     if not ctx.store.is_dir():
         print(f"skipped: no source store at {ctx.store}, so no crop can be cut again here")
@@ -758,13 +849,18 @@ def cmd_crops(ctx: Ctx, a) -> int:
     for era in ctx.eras_with_transcription():
         readings = ctx.load_readings(era)
         # every reading, earlier ones included, from readings.jsonl: one box per crop path
+        # (a key-list reading has two crops: the plate's printed number, and the row on the key page)
         boxes: dict[str, tuple[str, list]] = {}
         for r in readings:
-            if not r.get("crop"):
-                continue
-            seen = boxes.setdefault(r["crop"], (r["sheet"], r["crop_box_px"]))
-            if seen != (r["sheet"], r["crop_box_px"]):
-                bad.append(f"{r['crop']}: two readings in {ctx.readings_path(era)} give it different boxes")
+            cuts = [(r.get("crop"), r["sheet"], r.get("crop_box_px"))]
+            if r.get("key"):
+                cuts.append((r["key"].get("crop"), r["key"].get("sheet"), r["key"].get("crop_box_px")))
+            for rel, sheet, box in cuts:
+                if not rel:
+                    continue
+                seen = boxes.setdefault(rel, (sheet, box))
+                if seen != (sheet, box):
+                    bad.append(f"{rel}: two readings in {ctx.readings_path(era)} give it different boxes")
         # lots.geojson's latest reading must be the one readings.jsonl keeps
         kept = {(r["lot"], r["reading"]): r for r in readings}
         for f in ctx.load_lots(era)["features"]:
@@ -774,7 +870,7 @@ def cmd_crops(ctx: Ctx, a) -> int:
             r = kept.get((P.item_id(f), p["reading"]))
             if r is None:
                 bad.append(f"{P.item_id(f)} reading {p['reading']}: not in {ctx.readings_path(era)}")
-            elif any(r.get(k) != p.get(k) for k in ("name", "crop", "crop_box_px", "held_with", "reader")):
+            elif any(r.get(k) != p.get(k) for k in ("name", "crop", "crop_box_px", "held_with", "reader", "key")):
                 bad.append(f"{P.item_id(f)} reading {p['reading']}: lots.geojson and readings.jsonl disagree")
         for rel, (sheet, box) in sorted(boxes.items()):
             try:
@@ -864,6 +960,10 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("lot")
     s.add_argument("spelled")
     s.add_argument("--box", type=int, nargs=4, required=True, metavar=("X0", "Y0", "X1", "Y1"))
+    s.add_argument("--key", default=None, metavar="KEY_SHEET",
+                   help="the key page of the lot's edition whose row names the owner (kind key in editions.json)")
+    s.add_argument("--key-box", dest="key_box", type=int, nargs=4, default=None, metavar=("X0", "Y0", "X1", "Y1"),
+                   help="the box of that row on the key page; --box is then the lot's printed number on the plate")
     s = cmd("no-name", cmd_no_name, "the sheet writes no name on this lot")
     s.add_argument("lot")
     s.add_argument("--possible-tie", metavar="LOT", help="a mark that may tie this lot to LOT is drawn, but its "
@@ -889,6 +989,10 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("area")
     s = cmd("status", cmd_status, "counts per edition")
     s.add_argument("--edition")
+    s = cmd("re-place", cmd_re_place, "after a sheet is placed again: lots' map geometry from their sheet pixels")
+    s.add_argument("era")
+    s.add_argument("--sheet", help="only the lots on this sheet")
+    s.add_argument("--check", action="store_true", help="write nothing; exit 1 when a lot is not where it belongs")
     s = cmd("crops", cmd_crops, "cut every crop again from the store")
     s.add_argument("--check", action="store_true", help="compare instead of writing; exit 1 on any difference")
     return ap

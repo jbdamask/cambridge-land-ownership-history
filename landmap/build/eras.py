@@ -22,6 +22,9 @@ An atlas era, for each edition (spec "Eras", "How a name gets onto the map" step
   a source record. No lot line is drawn for it: the fog piece it lies on stays fog, and its note says the
   sheet writes the name there with no lot line (reason `no_lot_line_on_sheet`). A name point not yet
   passed turns the fog piece it lies on "not yet transcribed".
+- A name read from a key list (the lot's or name point's `key`: the key page's row, matched by the lot's
+  printed number) has its source record name the key page too, from that page's manifest row, with the
+  row's crop. A name read from a key page with no manifest row is not shown: it stays "not yet transcribed".
 - Ground a placed sheet's footprint (data/sheets/<era>/*.json) covers outside every transcribed area is
   "not yet transcribed", naming the covering sheets; never fog.
 - Ground inside the city outline that no placed sheet covers is fog, with a note naming the edition. In a
@@ -309,6 +312,8 @@ class _AtlasEra:
                 continue  # outside every transcribed area: its ground is "not yet transcribed"
             info = placed.get(p["sheet"])
             row = info["row"] if info else S.sheet_row(self.rows, self._sheet(p["sheet"]))
+            if p.get("key") and self._key_row(p) is None:
+                row = None  # read from a key page with no saved copy: no source can name it, so not shown
             if kind == "name_point":
                 if not p.get("name") or not _passes(verdicts, p["id"], p.get("reading", 0), line=False) \
                         or row is None:
@@ -399,12 +404,17 @@ class _AtlasEra:
                 f"{'that owner' if one else 'each owner'}'s ground ends is not known.")
         self._note(nid, text, "no_lot_line_on_sheet", searched)
 
+    def _key_row(self, p: dict) -> dict | None:
+        """The manifest row of the key page a lot's name was read from (its `key`), or None."""
+        key = p.get("key")
+        return S.sheet_row(self.rows, self._sheet(key["sheet"])) if key else None
+
     def _owner(self, p: dict, item: str, row: dict) -> tuple[str, str]:
         """The owner record and source record of a passed lot or name point with a name: (owner id, source id)."""
         era = self.era
         if p["sheet"] not in self.web:
             self.web[p["sheet"]] = S.sheet_web_copy(self.store_dir, row, self.out_dir)
-        src = S.atlas_source(era, p, row, self._sheet(p["sheet"]), self.web[p["sheet"]])
+        src = S.atlas_source(era, p, row, self._sheet(p["sheet"]), self.web[p["sheet"]], self._key_row(p))
         self.sources[src["id"]] = src
         oid = f"{era}:{p['name']}"
         rec = self.owners.setdefault(oid, {"id": oid, "era": era, "name": p["name"], "co_owner": None,

@@ -469,26 +469,34 @@ class _Build:
         out = {}
         for lot, chain in sorted(reg.chains.items()):
             links = chain.get("links") or []
-            deeds = []
-            for link in links:
+            # the first link a search found (name search, grantor index, certificate trail) that the chain's
+            # last verdict has not passed: from it down, a deed may be a namesake's, so it and every older deed
+            # wait under `pending`, never in the chain (docs/DATA.md "chains.json")
+            checked = chain_passes(reg.chain_verdicts.get(lot, []), "links")
+            cut = next((i for i, x in enumerate(links) if not checked and x.get("found_by") not in NAMED_LINKS),
+                       len(links))
+            listed: dict[str, list[dict]] = {"deeds": [], "pending": []}
+            for i, link in enumerate(links):
                 did = link["deed"]
                 if not reg.counts(did):
                     continue
                 d = reg.deeds[did]
                 # every listed deed opens its own saved pages and original URL, shown in a deed era or not
                 images = self.page_copies(d)
-                deeds.append({"deed": did, "recorded": d.get("recorded"), "grantors": list(d.get("grantors") or []),
-                              "grantees": list(d.get("grantees") or []), "office": d.get("office"),
-                              "book": d.get("book"), "page": d.get("page"), "certificate": d.get("certificate"),
-                              "cites": [S.cite(c) for c in d.get("cites") or []], "found_by": link.get("found_by"),
-                              "from": link.get("from"), "url": reg.first_row(d)["url"], "images": images,
-                              "source": self.deed_source.get(did)})
+                listed["deeds" if i < cut else "pending"].append({
+                    "deed": did, "recorded": d.get("recorded"), "grantors": list(d.get("grantors") or []),
+                    "grantees": list(d.get("grantees") or []), "office": d.get("office"),
+                    "book": d.get("book"), "page": d.get("page"), "certificate": d.get("certificate"),
+                    "cites": [S.cite(c) for c in d.get("cites") or []], "found_by": link.get("found_by"),
+                    "from": link.get("from"), "url": reg.first_row(d)["url"], "images": images,
+                    "source": self.deed_source.get(did)})
             end = chain.get("end") or {}
-            # a chain with a link not yet counted is not finished: the deeds shown do not reach its end
-            whole = all(reg.counts(x["deed"]) for x in links)
+            # a chain with a link not yet counted, or one waiting on the links verdict, is not finished: the
+            # deeds shown do not reach its end
+            whole = cut == len(links) and all(reg.counts(x["deed"]) for x in links)
             out[lot] = {"lot": lot, "start_book_page": list((chain.get("start") or {}).get("book_page") or []),
-                        "deeds": deeds, "end": {"reason": end.get("reason") if whole else None,
-                                                "note": end.get("note")}}
+                        "deeds": listed["deeds"], "pending": listed["pending"],
+                        "end": {"reason": end.get("reason") if whole else None, "note": end.get("note")}}
         return out
 
     def links_json(self, eras: list[_DeedEra]) -> dict:

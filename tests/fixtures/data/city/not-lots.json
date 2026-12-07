@@ -1,0 +1,6 @@
+{
+  "lot_ids": [
+    "ROAD"
+  ],
+  "note": "As data/city/not-lots.json: a parcel polygon whose map-lot ID is listed here is not a lot, and every city era's build leaves it out."
+}

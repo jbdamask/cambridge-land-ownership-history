@@ -1,0 +1,170 @@
+{
+  "sheet": "1873-pJ",
+  "era": "1873",
+  "image": {
+    "width": 8350,
+    "height": 5082,
+    "sha256": "f1abc268b0b652d4c6bc690543a4f4276d0c16ff9006dea8cd4c2de57b813055"
+  },
+  "control_points": [
+    {
+      "px": 2845,
+      "py": 455,
+      "x": 232803.819,
+      "y": 902054.204,
+      "intersection": "Prospect St & Harvard St",
+      "residual_m": 2.894
+    },
+    {
+      "px": 3427,
+      "py": 455,
+      "x": 232862.707,
+      "y": 902167.324,
+      "intersection": "Prospect St & Broadway",
+      "residual_m": 3.295
+    },
+    {
+      "px": 5074,
+      "py": 451,
+      "x": 233029.765,
+      "y": 902488.578,
+      "intersection": "Prospect St & Hampshire St",
+      "residual_m": 7.356
+    },
+    {
+      "px": 5772,
+      "py": 490,
+      "x": 233097.955,
+      "y": 902619.712,
+      "intersection": "Prospect St & Cambridge St",
+      "residual_m": 4.422
+    },
+    {
+      "px": 2920,
+      "py": 2093,
+      "x": 233124.28,
+      "y": 901910.402,
+      "intersection": "Harvard St & Columbia St",
+      "residual_m": 3.796
+    },
+    {
+      "px": 3380,
+      "py": 2886,
+      "x": 233325.583,
+      "y": 901924.06,
+      "intersection": "Broadway & Windsor St",
+      "residual_m": 2.915
+    },
+    {
+      "px": 3365,
+      "py": 4299,
+      "x": 233601.906,
+      "y": 901779.267,
+      "intersection": "Broadway & Portland St",
+      "residual_m": 2.937
+    },
+    {
+      "px": 6300,
+      "py": 2304,
+      "x": 233497.89,
+      "y": 902551.623,
+      "intersection": "Cambridge St & Windsor St",
+      "residual_m": 7.154
+    },
+    {
+      "px": 2926,
+      "py": 2972,
+      "x": 233297.279,
+      "y": 901821.824,
+      "intersection": "Harvard St & Windsor St",
+      "residual_m": 3.113
+    },
+    {
+      "px": 6151,
+      "py": 1861,
+      "x": 233396.94,
+      "y": 902569.14,
+      "intersection": "Cambridge St & Columbia St",
+      "residual_m": 8.095
+    },
+    {
+      "px": 6816,
+      "py": 4080,
+      "x": 233910.986,
+      "y": 902481.65,
+      "intersection": "Cambridge St & Warren St",
+      "residual_m": 9.256
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.09955711155449103,
+      0.1944552197789982,
+      232429.80950575694,
+      0.19634941593681438,
+      -0.09691944174373882,
+      901537.9215318442
+    ],
+    "to_pixel": [
+      2.02593443779878,
+      4.065402660650336,
+      -4136001.805630383,
+      4.103999002557529,
+      -2.0811155393494105,
+      922313.5841316085
+    ]
+  },
+  "residual_m": 5.531,
+  "neatline_px": [
+    [
+      806,
+      353
+    ],
+    [
+      7960,
+      353
+    ],
+    [
+      7960,
+      4704
+    ],
+    [
+      806,
+      4704
+    ],
+    [
+      806,
+      353
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.104498,
+          42.3647792
+        ],
+        [
+          -71.0942512,
+          42.3609471
+        ],
+        [
+          -71.0855226,
+          42.3735621
+        ],
+        [
+          -71.0957709,
+          42.3773951
+        ],
+        [
+          -71.104498,
+          42.3647792
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-7pb",
+  "placed_at": "2026-12-07"
+}

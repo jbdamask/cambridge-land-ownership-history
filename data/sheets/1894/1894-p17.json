@@ -1,0 +1,170 @@
+{
+  "sheet": "1894-p17",
+  "era": "1894",
+  "image": {
+    "width": 8187,
+    "height": 5223,
+    "sha256": "92dac25f7d93928d17911657bb1e0fed5fd37ef2618c2f28ca99d7a7e5902104"
+  },
+  "control_points": [
+    {
+      "px": 4224,
+      "py": 480,
+      "x": 232029.68,
+      "y": 902800.926,
+      "intersection": "Irving St & Cambridge St",
+      "residual_m": 2.806
+    },
+    {
+      "px": 4224,
+      "py": 1171,
+      "x": 232115.39,
+      "y": 902786.082,
+      "intersection": "Trowbridge St & Cambridge St",
+      "residual_m": 1.693
+    },
+    {
+      "px": 6360,
+      "py": 452,
+      "x": 232066.101,
+      "y": 903057.354,
+      "intersection": "Irving St & Kirkland St",
+      "residual_m": 8.879
+    },
+    {
+      "px": 6702,
+      "py": 1156,
+      "x": 232168.932,
+      "y": 903087.441,
+      "intersection": "Trowbridge St & Kirkland St",
+      "residual_m": 2.455
+    },
+    {
+      "px": 4245,
+      "py": 2295,
+      "x": 232257.51,
+      "y": 902762.228,
+      "intersection": "Ellery St & Cambridge St",
+      "residual_m": 5.674
+    },
+    {
+      "px": 4245,
+      "py": 2633,
+      "x": 232295.019,
+      "y": 902755.797,
+      "intersection": "Hovey Ave & Cambridge St",
+      "residual_m": 2.365
+    },
+    {
+      "px": 2526,
+      "py": 924,
+      "x": 232052.345,
+      "y": 902594.475,
+      "intersection": "Trowbridge St & Broadway",
+      "residual_m": 8.649
+    },
+    {
+      "px": 2300,
+      "py": 1800,
+      "x": 232143.795,
+      "y": 902545.585,
+      "intersection": "Ellery St & Broadway",
+      "residual_m": 6.229
+    },
+    {
+      "px": 2150,
+      "py": 2560,
+      "x": 232235.537,
+      "y": 902497.884,
+      "intersection": "Dana St & Broadway",
+      "residual_m": 6.657
+    },
+    {
+      "px": 4265,
+      "py": 3952,
+      "x": 232457.526,
+      "y": 902728.282,
+      "intersection": "Leonard Ave & Cambridge St",
+      "residual_m": 4.312
+    },
+    {
+      "px": 1742,
+      "py": 3867,
+      "x": 232381.716,
+      "y": 902420.687,
+      "intersection": "Highland Ave & Broadway",
+      "residual_m": 6.746
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.022470981965402655,
+      0.12220180314843712,
+      231876.0003993773,
+      0.12017580432200302,
+      -0.024106990020759084,
+      902307.6783836696
+    ],
+    "to_pixel": [
+      1.575246802286275,
+      8.02037449990294,
+      -7602102.857883336,
+      7.882487477242435,
+      -1.4789528701398529,
+      -493284.6514899563
+    ]
+  },
+  "residual_m": 5.684,
+  "neatline_px": [
+    [
+      687,
+      397
+    ],
+    [
+      7609,
+      389
+    ],
+    [
+      7600,
+      4816
+    ],
+    [
+      703,
+      4811
+    ],
+    [
+      687,
+      397
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1122125,
+          42.3712759
+        ],
+        [
+          -71.1056651,
+          42.3703129
+        ],
+        [
+          -71.1037294,
+          42.3777672
+        ],
+        [
+          -71.1102897,
+          42.3787602
+        ],
+        [
+          -71.1122125,
+          42.3712759
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-3mi",
+  "placed_at": "2026-12-07"
+}

@@ -122,6 +122,8 @@ def describe(feature: dict, verdict: dict | None) -> str:
         if p.get("held_with"):
             words.append(f"held with {p['held_with']}: tie mark on the sheet" if name is not None
                          else f"a possible tie mark to {p['held_with']}, not confirmed")
+        if p.get("key"):
+            words.append(f"read from the key list {p['key']['sheet']}, the row matching the lot's printed number")
     if verdict:
         said = [f"{k} {verdict[k]}" for k in ("name", "line") if verdict.get(k) is not None]
         words.append("checked: " + ", ".join(said))
@@ -130,7 +132,8 @@ def describe(feature: dict, verdict: dict | None) -> str:
 
 def write_index(out_dir: Path, title: str, rows: list[dict], repo_root: Path) -> Path:
     """index.html beside the pictures: one row per lot or name point with its picture, its name crop
-    and what has been done to it. rows: {"id", "text", "png" (Path), "crop" (repo path or None)}."""
+    (for a name read from a key list, the lot's printed number and then the key page's row) and what has
+    been done to it. rows: {"id", "text", "png" (Path), "crop" and "key_crop" (repo paths or None)}."""
     parts = [
         "<!DOCTYPE html>", '<html lang="en"><head><meta charset="utf-8">',
         f"<title>{html.escape(title)}</title>",
@@ -148,7 +151,11 @@ def write_index(out_dir: Path, title: str, rows: list[dict], repo_root: Path) ->
                      f"<p>{html.escape(r['text'])}</p>")
         if r.get("crop"):
             crop = (repo_root / r["crop"]).resolve()
-            parts.append(f'<img class="crop" src="{html.escape(crop.as_uri())}" alt="name crop">')
+            alt = "the lot's printed number on the plate" if r.get("key_crop") else "name crop"
+            parts.append(f'<img class="crop" src="{html.escape(crop.as_uri())}" alt="{alt}">')
+        if r.get("key_crop"):
+            crop = (repo_root / r["key_crop"]).resolve()
+            parts.append(f'<img class="crop" src="{html.escape(crop.as_uri())}" alt="key page row">')
         parts.append(f'<a href="{html.escape(rel)}"><img src="{html.escape(rel)}" alt="{html.escape(r["id"])}"></a>'
                      "</section>")
     parts.append("</body></html>")

@@ -1,0 +1,129 @@
+{
+  "sheet": "1930-p25",
+  "era": "1930",
+  "image": {
+    "width": 8801,
+    "height": 5363,
+    "sha256": "f8a2c7a8ce7db92bfb460cd186f34175fd3f445ecca6344f98a1160a81650431"
+  },
+  "control_points": [
+    {
+      "px": 2205,
+      "py": 445,
+      "x": 229868.69,
+      "y": 903923.732,
+      "intersection": "Concord Ave & Alpine St",
+      "residual_m": 0.693
+    },
+    {
+      "px": 2520,
+      "py": 1555,
+      "x": 229991.512,
+      "y": 903851.089,
+      "intersection": "Concord Ave & Fayerweather St",
+      "residual_m": 7.831
+    },
+    {
+      "px": 2825,
+      "py": 2745,
+      "x": 230132.147,
+      "y": 903767.457,
+      "intersection": "Concord Ave & Walden St",
+      "residual_m": 4.075
+    },
+    {
+      "px": 3975,
+      "py": 2555,
+      "x": 230237.846,
+      "y": 903897.799,
+      "intersection": "Walden St & Fayerweather St",
+      "residual_m": 11.912
+    },
+    {
+      "px": 1195,
+      "py": 1850,
+      "x": 229900.953,
+      "y": 903697.289,
+      "intersection": "Vassal Ln & Fayerweather St",
+      "residual_m": 8.196
+    },
+    {
+      "px": 3335,
+      "py": 4925,
+      "x": 230387.488,
+      "y": 903609.9,
+      "intersection": "Concord Ave & Huron Ave",
+      "residual_m": 5.535
+    },
+    {
+      "px": 5578,
+      "py": 2560,
+      "x": 230387.29,
+      "y": 904027.647,
+      "intersection": "Walden St & Sherman St",
+      "residual_m": 4.64
+    },
+    {
+      "px": 6250,
+      "py": 4850,
+      "x": 230649.36,
+      "y": 903872.958,
+      "intersection": "Huron Ave & Upland Rd",
+      "residual_m": 14.129
+    },
+    {
+      "px": 7250,
+      "py": 4630,
+      "x": 230746.449,
+      "y": 903989.346,
+      "intersection": "Raymond St & West Bellevue Ave",
+      "residual_m": 5.279
+    },
+    {
+      "px": 7400,
+      "py": 4135,
+      "x": 230719.428,
+      "y": 904049.819,
+      "intersection": "Upland Rd & Raymond St",
+      "residual_m": 8.046
+    },
+    {
+      "px": 6770,
+      "py": 2980,
+      "x": 230535.941,
+      "y": 904100.687,
+      "intersection": "Wood St & Walden St",
+      "residual_m": 10.056
+    },
+    {
+      "px": 6966,
+      "py": 1977,
+      "x": 230482.894,
+      "y": 904206.486,
+      "intersection": "Wood St & Sheridan St",
+      "residual_m": 8.425
+    }
+  ],
+  "neatline_px": [
+    [
+      1074,
+      323
+    ],
+    [
+      8010,
+      318
+    ],
+    [
+      8040,
+      4980
+    ],
+    [
+      1074,
+      5014
+    ],
+    [
+      1074,
+      323
+    ]
+  ]
+}

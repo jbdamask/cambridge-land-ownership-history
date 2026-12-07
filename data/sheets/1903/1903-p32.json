@@ -1,0 +1,138 @@
+{
+  "sheet": "1903-p32",
+  "era": "1903",
+  "image": {
+    "width": 8967,
+    "height": 5768,
+    "sha256": "e5dc64d3428b924ec01f1aae0dd8df1f2f7958211cab60721ee937a491486176"
+  },
+  "control_points": [
+    {
+      "px": 1520,
+      "py": 4605,
+      "x": 229476.18,
+      "y": 902881.884,
+      "intersection": "Brattle St & Larch Rd",
+      "residual_m": 1.741
+    },
+    {
+      "px": 5520,
+      "py": 3980,
+      "x": 229358.009,
+      "y": 903366.236,
+      "intersection": "Larch Rd & Huron Ave",
+      "residual_m": 2.324
+    },
+    {
+      "px": 5290,
+      "py": 3270,
+      "x": 229274.182,
+      "y": 903334.074,
+      "intersection": "Fresh Pond Pkwy & Huron Ave",
+      "residual_m": 4.59
+    },
+    {
+      "px": 3092,
+      "py": 4696,
+      "x": 229467.271,
+      "y": 903068.141,
+      "intersection": "Larch Rd & Fresh Pond Pkwy #2",
+      "residual_m": 6.842
+    },
+    {
+      "px": 1035,
+      "py": 540,
+      "x": 228989.45,
+      "y": 902777.864,
+      "intersection": "Mt Auburn St & Homer Ave",
+      "residual_m": 2.866
+    },
+    {
+      "px": 1136,
+      "py": 1980,
+      "x": 229169.672,
+      "y": 902811.514,
+      "intersection": "Mt Auburn St & Aberdeen Ave",
+      "residual_m": 7.105
+    },
+    {
+      "px": 4420,
+      "py": 1340,
+      "x": 229046.95,
+      "y": 903199.772,
+      "intersection": "Aberdeen Ave & Huron Ave",
+      "residual_m": 4.462
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      -0.011417060571022108,
+      0.12081840561785538,
+      228938.1447538977,
+      0.12274511149259205,
+      0.010115857651585807,
+      902647.2888700266
+    ],
+    "to_pixel": [
+      -0.6784320315311073,
+      8.082175501761617,
+      -7140033.574734653,
+      8.211105708983137,
+      0.762595235494363,
+      -2568188.703746298
+    ]
+  },
+  "residual_m": 4.704,
+  "neatline_px": [
+    [
+      965,
+      405
+    ],
+    [
+      8395,
+      405
+    ],
+    [
+      8395,
+      5368
+    ],
+    [
+      965,
+      5368
+    ],
+    [
+      965,
+      405
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1481776,
+          42.3748951
+        ],
+        [
+          -71.1408946,
+          42.3753246
+        ],
+        [
+          -71.1418781,
+          42.3835382
+        ],
+        [
+          -71.149162,
+          42.3831086
+        ],
+        [
+          -71.1481776,
+          42.3748951
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-8ev",
+  "placed_at": "2026-12-07"
+}
