@@ -61,8 +61,17 @@ A saved copy lives at `<group>/<dataset id>/<file name as served>`, such as `cit
 | `verify --local` | Re-hashes the copies in the local cache instead, and counts the copies evicted from it as "not cached" rather than missing |
 | `evict --all` | Deletes from the cache every copy the bucket holds with a matching sha256 |
 | `evict --older-than DAYS` | The same, only for copies not read or written in DAYS days (the file's access time; `get` and every read through `Store.path` update it) |
+| `evict --to-cap [--cap-gb GB]` | Evicts the least recently used copies the bucket holds, until the cache folder is at most the cap: `source_cache_cap_gb` in `config/paths.json` (5 GB, of 10^9 bytes), or `--cap-gb`. Keeps every copy in use (below). Prints the folder's size before and after; exits 1 when what it must keep is over the cap |
 
-Eviction keeps a copy the bucket lacks or holds with different bytes, the ledger, the lock and any file no row lists (such as a `.part` file a running harvest is still writing). Nothing in the bucket is ever deleted by these commands.
+Eviction keeps a copy the bucket lacks or holds with different bytes, the ledger, the lock and any file no row lists (such as a `.part` file a running harvest is still writing). Nothing in the bucket is ever deleted by these commands. A copy evicted from the cache comes back from the bucket the next time `get` or `Store.path` reads it, with no request to the original site.
+
+**Copies in use**, which `evict --to-cap` never evicts (`landmap.store.in_use`):
+
+- the city's copies (store paths under `city/`), which every build reads;
+- every copy of a sheet whose placement footprint overlaps an area in `data/areas/areas.geojson`, or that a traced lot or name point in `data/transcription/<era>/lots.geojson` is on or was read from as a key page: every build cuts its web copy from it;
+- for each in-progress bead (`bd list --status in_progress`): the copies of every sheet id its title or description names (a lot id such as `1930-p22-0005` names `1930-p22`), or, when it names no sheet, every copy of each atlas edition whose year its title names. A bead that places, traces or checks sheets so keeps them while it is claimed.
+
+When `bd` cannot list the in-progress beads, `evict --to-cap` evicts nothing.
 
 The fast tests never touch AWS: `Store` takes the bucket as an argument, the tests pass an in-memory fake, and `tests/conftest.py` makes any test that reaches the real bucket fail.
 

@@ -450,7 +450,90 @@
       "checker": "e-cambridge-land-ownership-history-cf8",
       "date": "2026-12-07",
       "note": "name: upright raw zoom reads 'Mary E. Walker' (no Jr. on this lot). line: Annie Moore line, the line to 0056, Mt Auburn St, Hawthorn St; 5,451 vs 4,592 printed"
+    },
+    {
+      "lot": "1903-p22-0022",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cf8-2",
+      "date": "2026-12-07",
+      "note": "name: 'Maude A. Batchelder' unchanged from reading 1's pass. line: re-traced vertex 0 now 3965,1424 on the drawn Hawthorn St / Brattle St corner (raw 3x zoom with outline): the Hawthorn St edge to 4071,1696 lies on the drawn street line, median 1.0 px max 2.0 px from ink; other edges max 1 px; no overlap with 0023 over 20 px2"
+    },
+    {
+      "lot": "1903-p22-0028",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cf8-2",
+      "date": "2026-12-07",
+      "note": "name: 'Susan C. Richardson' unchanged from reading 1's pass. line: re-traced vertex 6245,1290 sits on the heavy Hilliard St line and is 0029's corner too (raw 3x zoom with outline); Hilliard St edge median 0.0 max 1.0 px from ink, other edges max 4 px (Brattle St corner, as before)"
+    },
+    {
+      "lot": "1903-p22-0029",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cf8-2",
+      "date": "2026-12-07",
+      "note": "name: 'Edith D. Fuller' unchanged from reading 1's pass. line: re-traced vertices 6245,1290 and 6190,1490 on the drawn corners; Hilliard St edge median 0.0 max 0.0 px from the heavy street line, west of the printed house number 5 (raw 3x zoom with outline); other edges max 3 px"
+    },
+    {
+      "lot": "1903-p22-0042",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cf8-2",
+      "date": "2026-12-07",
+      "note": "name: 'Hrs. Rich. Baldwin' unchanged from reading 2's pass. line: the north edge now 5573,2045 -> 5714,2023 -> 5716,2037 -> 5726,2036 follows the strip's drawn south line up to the Hilliard Pl label box and down its foot to 0045's corner (raw 5x zoom with outline); every edge median at most 1.0 px, max 2.0 px from ink"
+    },
+    {
+      "lot": "1903-p22-0033",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cf8-2",
+      "date": "2026-12-07",
+      "note": "name: 6x upright raw zoom reads 'Emma Bearse et-al.': hyphen between t and a at mid x-height, a dot after the l where it meets the lot line; lettered across the drawn 0033/0034 line, so both carry it. line: unchanged since reading 1's pass; every edge median at most 1.0 px, max 2.0 px from ink"
+    },
+    {
+      "lot": "1903-p22-0034",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cf8-2",
+      "date": "2026-12-07",
+      "note": "name: same shared crop as 0033, 6x upright raw zoom reads 'Emma Bearse et-al.' with the hyphen. line: unchanged since reading 1's pass; every edge median at most 2.2 px, max 3.2 px from ink"
+    },
+    {
+      "lot": "1903-p22-0041",
+      "reading": 3,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cf8-2",
+      "date": "2026-12-07",
+      "note": "name: 5x upright raw zoom reads 'Emma S. Fish': S followed by a dot, last letter an h (ascender and arch, the house line crosses its tail). line: unchanged since its pass; every edge median at most 0.5 px, max 2.2 px from ink"
+    },
+    {
+      "lot": "1903-p22-0051",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cf8-2",
+      "date": "2026-12-07",
+      "note": "name: 8x upright raw zoom reads 'Hrs. Wm B. Holt': raised m over a bar with two dots and no dot on the baseline before B, so no period after Wm (lead's DECIDED on arm.34); 'Hrs.' and 'B.' carry dots; lettered across the 0051/0052 line. line: unchanged since its pass; the shared edge has one 10 px stretch with no ink within 8 px, inside the house where the lot line is not drawn (7x zoom), straight between where it enters and leaves the house"
+    },
+    {
+      "lot": "1903-p22-0052",
+      "reading": 2,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-cf8-2",
+      "date": "2026-12-07",
+      "note": "name: same shared crop as 0051, 'Hrs. Wm B. Holt' (8x upright raw zoom: no baseline dot after the raised m). line: unchanged since its pass; edges max 1.4 px from ink except the shared edge's 10 px stretch through the house interior, where no line is drawn"
     }
   ],
-  "areas_done": []
+  "areas_done": [
+    "area-1"
+  ]
 }
