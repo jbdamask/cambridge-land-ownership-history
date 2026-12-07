@@ -45,6 +45,15 @@
       "checker": "fixture-checker",
       "date": "2026-12-07",
       "note": "Fixture verdict."
+    },
+    {
+      "lot": "1873-p01-n0001",
+      "reading": 1,
+      "name": "pass",
+      "line": null,
+      "checker": "fixture-checker",
+      "date": "2026-12-07",
+      "note": "Fixture verdict."
     }
   ],
   "areas_done": [
