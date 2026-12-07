@@ -326,6 +326,17 @@ function nameFrom(box, nf) {
   links(box, nf);
 }
 
+// A same-deed link whose one list has no book and page column (the 2014 era's): that list's deed is read from
+// another saved copy of the same database, by map-lot (docs/DATA.md "links", `via`).
+function sameDeedVia(box, via) {
+  const file = String(via.store_path || "").split("/").pop();
+  box.append(el("p", "source-same-deed-via", `The ${eraOf(via.era).label} list has no book and page column. `
+    + `Its deed is read from another saved copy of the same database, ${file}: row PID ${via.pid}, map-lot `
+    + `${via.map_lot}, book and page ${via.book_page}.`));
+  const saved = storeUrl(via.store_path);
+  if (saved) box.append(link("source-saved", "Saved copy", saved, via.store_path));
+}
+
 function citySource(box, s, it, sources) {
   const era = eraOf(s.era);
   const dl = el("dl", "source-facts");
@@ -338,6 +349,7 @@ function citySource(box, s, it, sources) {
   box.append(dl);
   for (const link of (!s.units && s.links) || []) {
     box.append(el("p", "source-same-deed", `${sameDeedText(s.era, link)} (PID ${link.pid}).`));
+    if (link.via) sameDeedVia(box, link.via);
   }
   if (unit) {
     const us = sources[unit.source];
