@@ -265,12 +265,18 @@
             3955
           ]
         ],
-        "reading": 1,
-        "name": null,
-        "crop": null,
-        "crop_box_px": null,
+        "reading": 2,
+        "name": "Est. of Jas. Greenleaf",
+        "crop": "data/transcription/1886/crops/1886-p01-0009-r2.png",
+        "crop_box_px": [
+          2340,
+          3505,
+          2995,
+          3830
+        ],
         "tracer": "e-cambridge-land-ownership-history-e5s",
-        "reader": "e-cambridge-land-ownership-history-e5s"
+        "reader": "e-cambridge-land-ownership-history-ehm",
+        "held_with": "1886-p01-0037"
       },
       "geometry": {
         "type": "Polygon",
@@ -1167,12 +1173,18 @@
             3344
           ]
         ],
-        "reading": 1,
-        "name": null,
-        "crop": null,
-        "crop_box_px": null,
+        "reading": 2,
+        "name": "Est. of Saml. Batchelder",
+        "crop": "data/transcription/1886/crops/1886-p01-0028-r2.png",
+        "crop_box_px": [
+          1215,
+          3615,
+          1880,
+          3850
+        ],
         "tracer": "e-cambridge-land-ownership-history-e5s",
-        "reader": "e-cambridge-land-ownership-history-e5s"
+        "reader": "e-cambridge-land-ownership-history-ehm",
+        "held_with": "1886-p01-0029"
       },
       "geometry": {
         "type": "Polygon",
@@ -2137,12 +2149,18 @@
             3518
           ]
         ],
-        "reading": 1,
-        "name": null,
-        "crop": null,
-        "crop_box_px": null,
+        "reading": 2,
+        "name": "Susan Richardson",
+        "crop": "data/transcription/1886/crops/1886-p01-0039-r2.png",
+        "crop_box_px": [
+          3150,
+          3675,
+          3625,
+          4120
+        ],
         "tracer": "e-cambridge-land-ownership-history-e5s",
-        "reader": "e-cambridge-land-ownership-history-e5s"
+        "reader": "e-cambridge-land-ownership-history-ehm",
+        "held_with": "1886-p01-0038"
       },
       "geometry": {
         "type": "Polygon",

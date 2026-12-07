@@ -1,0 +1,137 @@
+{
+  "sheet": "1916-p02",
+  "era": "1916",
+  "image": {
+    "width": 8398,
+    "height": 5452,
+    "sha256": "4caedb51eec9ab48a7057c44a9b46d5e708f1852d5c1987123368cdad3513845"
+  },
+  "control_points": [
+    {
+      "px": 531,
+      "py": 558,
+      "x": 232809.36,
+      "y": 901122.904,
+      "intersection": "Pacific St & Landsdowne St",
+      "residual_m": 2.349
+    },
+    {
+      "px": 801,
+      "py": 1109,
+      "x": 232870.82,
+      "y": 901075.102,
+      "intersection": "Pacific St & Purrington St",
+      "residual_m": 1.332
+    },
+    {
+      "px": 1096,
+      "py": 1732,
+      "x": 232941.187,
+      "y": 901019.183,
+      "intersection": "Pacific St & Albany St",
+      "residual_m": 3.553
+    },
+    {
+      "px": 3211,
+      "py": 1439,
+      "x": 233173.963,
+      "y": 901163.381,
+      "intersection": "Cross St & Albany St",
+      "residual_m": 1.295
+    },
+    {
+      "px": 4165,
+      "py": 1312,
+      "x": 233279.762,
+      "y": 901226.326,
+      "intersection": "Massachusetts Ave & Albany St",
+      "residual_m": 1.354
+    },
+    {
+      "px": 4525,
+      "py": 2130,
+      "x": 233373.187,
+      "y": 901151.902,
+      "intersection": "Massachusetts Ave & Vassar St",
+      "residual_m": 5.412
+    },
+    {
+      "px": 4912,
+      "py": 4162,
+      "x": 233521.939,
+      "y": 900934.269,
+      "intersection": "Massachusetts Ave & Amherst St",
+      "residual_m": 3.675
+    },
+    {
+      "px": 3449,
+      "py": 4171,
+      "x": 233348.94,
+      "y": 900854.006,
+      "intersection": "Danforth St & Amherst St",
+      "residual_m": 2.326
+    },
+    {
+      "px": 3449,
+      "py": 4885,
+      "x": 233386.153,
+      "y": 900768.101,
+      "intersection": "Danforth St & Memorial Dr",
+      "residual_m": 4.378
+    },
+    {
+      "px": 4877,
+      "py": 4885,
+      "x": 233565.385,
+      "y": 900842.92,
+      "intersection": "Massachusetts Ave & Memorial Dr #1",
+      "residual_m": 5.935
+    },
+    {
+      "px": 2932,
+      "py": 852,
+      "x": 233109.04,
+      "y": 901216.727,
+      "intersection": "Cross St & Purrington St",
+      "residual_m": 0.368
+    },
+    {
+      "px": 2700,
+      "py": 310,
+      "x": 233047.184,
+      "y": 901264.825,
+      "intersection": "Cross St & Landsdowne St",
+      "residual_m": 5.79
+    }
+  ],
+  "neatline_px": [
+    [
+      455,
+      240
+    ],
+    [
+      3900,
+      240
+    ],
+    [
+      3910,
+      389
+    ],
+    [
+      7696,
+      389
+    ],
+    [
+      7749,
+      5107
+    ],
+    [
+      455,
+      5107
+    ],
+    [
+      455,
+      240
+    ]
+  ]
+}

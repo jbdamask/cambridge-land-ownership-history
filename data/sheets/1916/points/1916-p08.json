@@ -1,0 +1,145 @@
+{
+  "sheet": "1916-p08",
+  "era": "1916",
+  "image": {
+    "width": 8448,
+    "height": 5440,
+    "sha256": "e07daba3958a2e86a9f75dcd4ab4827e8bb619c3b7b230aa99f0ae190547d2c7"
+  },
+  "control_points": [
+    {
+      "px": 3937,
+      "py": 1229,
+      "x": 232803.819,
+      "y": 902054.204,
+      "intersection": "Prospect St & Harvard St",
+      "residual_m": 0.757
+    },
+    {
+      "px": 4894,
+      "py": 1234,
+      "x": 232862.707,
+      "y": 902167.324,
+      "intersection": "Prospect St & Broadway",
+      "residual_m": 1.134
+    },
+    {
+      "px": 4901,
+      "py": 556,
+      "x": 232781.947,
+      "y": 902209.682,
+      "intersection": "Amory St & Broadway",
+      "residual_m": 1.257
+    },
+    {
+      "px": 7905,
+      "py": 545,
+      "x": 232964.842,
+      "y": 902559.737,
+      "intersection": "Amory St & Hampshire St",
+      "residual_m": 0.394
+    },
+    {
+      "px": 7647,
+      "py": 1238,
+      "x": 233029.765,
+      "y": 902488.578,
+      "intersection": "Prospect St & Hampshire St",
+      "residual_m": 0.137
+    },
+    {
+      "px": 1167,
+      "py": 1653,
+      "x": 232687.135,
+      "y": 901695.837,
+      "intersection": "Essex St & Massachusetts Ave",
+      "residual_m": 1.39
+    },
+    {
+      "px": 984,
+      "py": 2522,
+      "x": 232777.789,
+      "y": 901623.49,
+      "intersection": "Norfolk St & Massachusetts Ave",
+      "residual_m": 0.615
+    },
+    {
+      "px": 1300,
+      "py": 1030,
+      "x": 232620.034,
+      "y": 901750.467,
+      "intersection": "Prospect St & Massachusetts Ave",
+      "residual_m": 0.894
+    },
+    {
+      "px": 3996,
+      "py": 2685,
+      "x": 232975.827,
+      "y": 901973.346,
+      "intersection": "Norfolk St & Harvard St",
+      "residual_m": 1.785
+    },
+    {
+      "px": 4876,
+      "py": 2675,
+      "x": 233029.567,
+      "y": 902079.539,
+      "intersection": "Norfolk St & Broadway",
+      "residual_m": 0.607
+    },
+    {
+      "px": 2620,
+      "py": 4015,
+      "x": 233050.647,
+      "y": 901733.346,
+      "intersection": "Columbia St & Washington St",
+      "residual_m": 1.306
+    },
+    {
+      "px": 4858,
+      "py": 3845,
+      "x": 233165.057,
+      "y": 902008.084,
+      "intersection": "Columbia St & Broadway",
+      "residual_m": 0.312
+    },
+    {
+      "px": 4829,
+      "py": 5215,
+      "x": 233325.583,
+      "y": 901924.06,
+      "intersection": "Windsor St & Broadway",
+      "residual_m": 1.705
+    },
+    {
+      "px": 6240,
+      "py": 4939,
+      "x": 233376.256,
+      "y": 902108.44,
+      "intersection": "Windsor St & Hampshire St",
+      "residual_m": 1.299
+    }
+  ],
+  "neatline_px": [
+    [
+      773,
+      425
+    ],
+    [
+      7713,
+      418
+    ],
+    [
+      7745,
+      5068
+    ],
+    [
+      787,
+      5101
+    ],
+    [
+      773,
+      425
+    ]
+  ]
+}

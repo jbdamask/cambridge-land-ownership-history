@@ -1,0 +1,209 @@
+{
+  "sheet": "1916-p15",
+  "era": "1916",
+  "image": {
+    "width": 8520,
+    "height": 5426,
+    "sha256": "f028c3b00f95656fb399dffd36ecc5492c9c740dc2825686ac006ea6dc3a60ba"
+  },
+  "control_points": [
+    {
+      "px": 847,
+      "py": 557,
+      "x": 232052.345,
+      "y": 902594.475,
+      "intersection": "Broadway & Trowbridge St",
+      "residual_m": 2.443
+    },
+    {
+      "px": 1647,
+      "py": 557,
+      "x": 232143.795,
+      "y": 902545.585,
+      "intersection": "Broadway & Ellery St",
+      "residual_m": 0.546
+    },
+    {
+      "px": 4209,
+      "py": 551,
+      "x": 232443.868,
+      "y": 902387.829,
+      "intersection": "Broadway & Hancock St",
+      "residual_m": 2.785
+    },
+    {
+      "px": 7748,
+      "py": 554,
+      "x": 232862.707,
+      "y": 902167.324,
+      "intersection": "Broadway & Prospect St",
+      "residual_m": 2.015
+    },
+    {
+      "px": 900,
+      "py": 2214,
+      "x": 231956.94,
+      "y": 902400.497,
+      "intersection": "Harvard St & Trowbridge St",
+      "residual_m": 0.639
+    },
+    {
+      "px": 1681,
+      "py": 2116,
+      "x": 232055.217,
+      "y": 902365.067,
+      "intersection": "Harvard St & Ellery St",
+      "residual_m": 0.873
+    },
+    {
+      "px": 2469,
+      "py": 2006,
+      "x": 232153.494,
+      "y": 902329.634,
+      "intersection": "Harvard St & Dana St",
+      "residual_m": 1.027
+    },
+    {
+      "px": 4270,
+      "py": 1732,
+      "x": 232378.945,
+      "y": 902246.499,
+      "intersection": "Harvard St & Hancock St",
+      "residual_m": 3.421
+    },
+    {
+      "px": 1738,
+      "py": 3582,
+      "x": 231969.805,
+      "y": 902190.98,
+      "intersection": "Massachusetts Ave & Ellery St",
+      "residual_m": 2.286
+    },
+    {
+      "px": 2515,
+      "py": 3575,
+      "x": 232062.736,
+      "y": 902145.949,
+      "intersection": "Massachusetts Ave & Dana St",
+      "residual_m": 2.77
+    },
+    {
+      "px": 6312,
+      "py": 3937,
+      "x": 232480.386,
+      "y": 901862.697,
+      "intersection": "Massachusetts Ave & Inman St",
+      "residual_m": 3.103
+    },
+    {
+      "px": 7062,
+      "py": 4055,
+      "x": 232563.52,
+      "y": 901794.507,
+      "intersection": "Massachusetts Ave & Temple St",
+      "residual_m": 3.745
+    },
+    {
+      "px": 7620,
+      "py": 4148,
+      "x": 232620.034,
+      "y": 901750.467,
+      "intersection": "Massachusetts Ave & Prospect St",
+      "residual_m": 1.559
+    },
+    {
+      "px": 959,
+      "py": 4244,
+      "x": 231838.772,
+      "y": 902157.824,
+      "intersection": "Green St & Putnam Ave",
+      "residual_m": 4.066
+    },
+    {
+      "px": 2849,
+      "py": 4208,
+      "x": 232062.934,
+      "y": 902051.433,
+      "intersection": "Green St & Bay St",
+      "residual_m": 3.505
+    },
+    {
+      "px": 2849,
+      "py": 4711,
+      "x": 232033.64,
+      "y": 901990.269,
+      "intersection": "Franklin St & Bay St",
+      "residual_m": 3.148
+    },
+    {
+      "px": 1182,
+      "py": 4800,
+      "x": 231834.02,
+      "y": 902080.036,
+      "intersection": "Franklin St & Putnam Ave",
+      "residual_m": 2.638
+    },
+    {
+      "px": 3747,
+      "py": 4187,
+      "x": 232170.02,
+      "y": 901993.734,
+      "intersection": "Green St & Hancock St",
+      "residual_m": 1.971
+    },
+    {
+      "px": 4915,
+      "py": 1645,
+      "x": 232464.948,
+      "y": 902214.928,
+      "intersection": "Harvard St & Lee St",
+      "residual_m": 4.173
+    },
+    {
+      "px": 7746,
+      "py": 1543,
+      "x": 232803.819,
+      "y": 902054.204,
+      "intersection": "Harvard St & Prospect St",
+      "residual_m": 3.458
+    },
+    {
+      "px": 6404,
+      "py": 1595,
+      "x": 232644.677,
+      "y": 902129.023,
+      "intersection": "Harvard St & Inman St",
+      "residual_m": 3.969
+    },
+    {
+      "px": 3684,
+      "py": 4720,
+      "x": 232125.583,
+      "y": 901935.441,
+      "intersection": "Franklin St & Hancock St",
+      "residual_m": 1.736
+    }
+  ],
+  "neatline_px": [
+    [
+      803,
+      392
+    ],
+    [
+      7784,
+      385
+    ],
+    [
+      7805,
+      5106
+    ],
+    [
+      817,
+      5131
+    ],
+    [
+      803,
+      392
+    ]
+  ]
+}

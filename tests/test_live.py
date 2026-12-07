@@ -110,3 +110,27 @@ def test_a_new_commit_is_built_once_and_swapped_in_and_a_failed_build_keeps_the_
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_a_crop_committed_after_live_started_is_served_under_data(tmp_path):
+    # the owner card loads a built source's crop at "/" + its repo path (web/js/sources.js crop())
+    work, repo, live, logs, first = fixture(tmp_path)
+    old = "data/transcription/1873/crops/a.png"
+    commit(work, "A crop", {old: "crop a"})
+    assert live.check() == "built"
+
+    server = live.server(0, tmp_path)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_address[1]}/"
+    try:
+        assert get(base + old) == "crop a"
+        new = "data/deeds/crops/b.png"
+        assert not (repo / new).exists()  # not in the tree make live was started from
+        commit(work, "A crop after live started", {new: "crop b"})
+        assert live.check() == "built"
+        assert get(base + new) == "crop b"
+        assert get(base + old) == "crop a"
+        assert get(base) == "<p>one</p>"  # the page still comes from the build on show
+    finally:
+        server.shutdown()
+        server.server_close()

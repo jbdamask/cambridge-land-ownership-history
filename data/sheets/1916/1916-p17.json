@@ -1,0 +1,202 @@
+{
+  "sheet": "1916-p17",
+  "era": "1916",
+  "image": {
+    "width": 8512,
+    "height": 5438,
+    "sha256": "40f9b7506896f25a179ba66b4b1d79786faa911e630ecd8f90c1b7e0e00ca81c"
+  },
+  "control_points": [
+    {
+      "px": 2369,
+      "py": 1504,
+      "x": 231285.927,
+      "y": 902521.042,
+      "intersection": "JFK St & Mount Auburn St",
+      "residual_m": 5.168
+    },
+    {
+      "px": 2300,
+      "py": 1875,
+      "x": 231257.822,
+      "y": 902475.118,
+      "intersection": "JFK St & Winthrop St",
+      "residual_m": 0.351
+    },
+    {
+      "px": 2196,
+      "py": 2610,
+      "x": 231207.447,
+      "y": 902392.974,
+      "intersection": "JFK St & Eliot St",
+      "residual_m": 4.575
+    },
+    {
+      "px": 2948,
+      "py": 1530,
+      "x": 231352.535,
+      "y": 902486.499,
+      "intersection": "Dunster St & Mount Auburn St",
+      "residual_m": 1.814
+    },
+    {
+      "px": 3522,
+      "py": 515,
+      "x": 231471.002,
+      "y": 902581.71,
+      "intersection": "Holyoke St & Massachusetts Ave",
+      "residual_m": 1.988
+    },
+    {
+      "px": 4497,
+      "py": 517,
+      "x": 231592.831,
+      "y": 902536.578,
+      "intersection": "Plympton St & Massachusetts Ave",
+      "residual_m": 2.131
+    },
+    {
+      "px": 4485,
+      "py": 1690,
+      "x": 231541.17,
+      "y": 902393.965,
+      "intersection": "Plympton St & Mount Auburn St",
+      "residual_m": 3.245
+    },
+    {
+      "px": 7403,
+      "py": 572,
+      "x": 231956.94,
+      "y": 902400.497,
+      "intersection": "Trowbridge St & Harvard St",
+      "residual_m": 2.749
+    },
+    {
+      "px": 7058,
+      "py": 1944,
+      "x": 231847.974,
+      "y": 902248.679,
+      "intersection": "Putnam Ave & Mount Auburn St",
+      "residual_m": 3.63
+    },
+    {
+      "px": 7210,
+      "py": 2640,
+      "x": 231838.772,
+      "y": 902157.824,
+      "intersection": "Putnam Ave & Green St",
+      "residual_m": 1.568
+    },
+    {
+      "px": 7627,
+      "py": 3905,
+      "x": 231833.13,
+      "y": 901985.124,
+      "intersection": "Putnam Ave & Flagg St",
+      "residual_m": 2.359
+    },
+    {
+      "px": 6919,
+      "py": 4137,
+      "x": 231735.743,
+      "y": 901987.599,
+      "intersection": "Banks St & Flagg St",
+      "residual_m": 0.995
+    },
+    {
+      "px": 5055,
+      "py": 2885,
+      "x": 231560.964,
+      "y": 902225.52,
+      "intersection": "DeWolfe St & Grant St",
+      "residual_m": 2.946
+    },
+    {
+      "px": 5687,
+      "py": 2869,
+      "x": 231641.029,
+      "y": 902197.213,
+      "intersection": "Athens St & Grant St",
+      "residual_m": 3.368
+    },
+    {
+      "px": 6485,
+      "py": 2859,
+      "x": 231741.187,
+      "y": 902161.783,
+      "intersection": "Banks St & Grant St",
+      "residual_m": 2.936
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.12548367073071845,
+      -0.04469243464238192,
+      231052.6791024619,
+      -0.046073116686031715,
+      -0.12107455195939609,
+      902808.2234621771
+    ],
+    "to_pixel": [
+      7.0171947099895196,
+      -2.5907961447358434,
+      717650.7481499424,
+      -2.6697455821108798,
+      -7.272229476387575,
+      7182280.645911204
+    ]
+  },
+  "residual_m": 2.926,
+  "neatline_px": [
+    [
+      828,
+      436
+    ],
+    [
+      7757,
+      437
+    ],
+    [
+      7740,
+      5097
+    ],
+    [
+      841,
+      5063
+    ],
+    [
+      828,
+      436
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1219418,
+          42.3743388
+        ],
+        [
+          -71.1244628,
+          42.3692981
+        ],
+        [
+          -71.1139887,
+          42.3663648
+        ],
+        [
+          -71.1114033,
+          42.3714285
+        ],
+        [
+          -71.1219418,
+          42.3743388
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-cwd",
+  "placed_at": "2026-12-07"
+}

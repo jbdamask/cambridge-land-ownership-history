@@ -1,0 +1,234 @@
+{
+  "sheet": "1916-p18",
+  "era": "1916",
+  "image": {
+    "width": 8526,
+    "height": 5416,
+    "sha256": "4c26f593846f70c462300106b0489a793ffe3dd39ca6add0046c86eba6b7b22a"
+  },
+  "control_points": [
+    {
+      "px": 3975,
+      "py": 2075,
+      "x": 231651.719,
+      "y": 902938.394,
+      "intersection": "Oxford St & Kirkland St",
+      "residual_m": 4.032
+    },
+    {
+      "px": 4964,
+      "py": 1334,
+      "x": 231805.32,
+      "y": 902981.84,
+      "intersection": "Divinity Ave & Kirkland St",
+      "residual_m": 1.541
+    },
+    {
+      "px": 4845,
+      "py": 1420,
+      "x": 231783.347,
+      "y": 902975.308,
+      "intersection": "Quincy St & Kirkland St",
+      "residual_m": 3.14
+    },
+    {
+      "px": 5716,
+      "py": 748,
+      "x": 231927.051,
+      "y": 903017.075,
+      "intersection": "Sumner Rd & Kirkland St",
+      "residual_m": 2.095
+    },
+    {
+      "px": 5017,
+      "py": 2398,
+      "x": 231764.147,
+      "y": 902846.155,
+      "intersection": "Quincy St & Cambridge St",
+      "residual_m": 3.896
+    },
+    {
+      "px": 5605,
+      "py": 2281,
+      "x": 231838.869,
+      "y": 902833.289,
+      "intersection": "Prescott St & Cambridge St",
+      "residual_m": 2.557
+    },
+    {
+      "px": 5975,
+      "py": 2213,
+      "x": 231895.382,
+      "y": 902823.688,
+      "intersection": "Sumner Rd & Cambridge St",
+      "residual_m": 6.338
+    },
+    {
+      "px": 6350,
+      "py": 2135,
+      "x": 231936.256,
+      "y": 902816.76,
+      "intersection": "Felton St & Cambridge St",
+      "residual_m": 3.486
+    },
+    {
+      "px": 7030,
+      "py": 2015,
+      "x": 232029.68,
+      "y": 902800.926,
+      "intersection": "Irving St & Cambridge St",
+      "residual_m": 1.41
+    },
+    {
+      "px": 7675,
+      "py": 1855,
+      "x": 232115.39,
+      "y": 902786.082,
+      "intersection": "Trowbridge St & Cambridge St",
+      "residual_m": 2.744
+    },
+    {
+      "px": 6410,
+      "py": 3276,
+      "x": 231891.819,
+      "y": 902679.392,
+      "intersection": "Felton St & Broadway",
+      "residual_m": 3.046
+    },
+    {
+      "px": 6633,
+      "py": 3303,
+      "x": 231919.629,
+      "y": 902664.646,
+      "intersection": "Ware St & Broadway",
+      "residual_m": 1.721
+    },
+    {
+      "px": 7770,
+      "py": 3437,
+      "x": 232052.345,
+      "y": 902594.475,
+      "intersection": "Trowbridge St & Broadway",
+      "residual_m": 3.077
+    },
+    {
+      "px": 6116,
+      "py": 5114,
+      "x": 231772.956,
+      "y": 902466.706,
+      "intersection": "Prescott St & Harvard St",
+      "residual_m": 3.248
+    },
+    {
+      "px": 6652,
+      "py": 5110,
+      "x": 231839.363,
+      "y": 902442.855,
+      "intersection": "Ware St & Harvard St",
+      "residual_m": 2.272
+    },
+    {
+      "px": 7600,
+      "py": 5108,
+      "x": 231956.94,
+      "y": 902400.497,
+      "intersection": "Trowbridge St & Harvard St",
+      "residual_m": 2.457
+    },
+    {
+      "px": 3239,
+      "py": 5118,
+      "x": 231414.392,
+      "y": 902606.847,
+      "intersection": "Dunster St & Massachusetts Ave",
+      "residual_m": 1.545
+    },
+    {
+      "px": 3760,
+      "py": 5128,
+      "x": 231471.002,
+      "y": 902581.71,
+      "intersection": "Holyoke St & Massachusetts Ave",
+      "residual_m": 6.841
+    },
+    {
+      "px": 5528,
+      "py": 5119,
+      "x": 231697.74,
+      "y": 902493.924,
+      "intersection": "Quincy St & Harvard St",
+      "residual_m": 2.502
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.12411952385205419,
+      -0.0469997942792934,
+      231251.85438998786,
+      -0.04770625597240807,
+      -0.12073736786126082,
+      903378.1772172999
+    ],
+    "to_pixel": [
+      7.006117351785783,
+      -2.727239757001721,
+      843553.0072645773,
+      -2.7688844498778376,
+      -7.2039692637965596,
+      7148218.508225332
+    ]
+  },
+  "residual_m": 3.366,
+  "neatline_px": [
+    [
+      867,
+      430
+    ],
+    [
+      7780,
+      425
+    ],
+    [
+      7785,
+      5060
+    ],
+    [
+      871,
+      5067
+    ],
+    [
+      867,
+      430
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1194565,
+          42.3794407
+        ],
+        [
+          -71.122127,
+          42.3744075
+        ],
+        [
+          -71.1117217,
+          42.3714109
+        ],
+        [
+          -71.1090532,
+          42.3764422
+        ],
+        [
+          -71.1194565,
+          42.3794407
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-cwd",
+  "placed_at": "2026-12-07"
+}

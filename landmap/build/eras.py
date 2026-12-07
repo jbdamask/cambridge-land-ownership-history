@@ -12,6 +12,10 @@ An atlas era, for each edition (spec "Eras", "How a name gets onto the map" step
   on its latest reading passes both name and line shows its owner, as spelled, with a source record
   (landmap.build.sources); a passed lot with no name is fog with a note naming its sheet. A lot not yet
   passed is "not yet transcribed". A lot counts as inside an area when its representative point is.
+- A lot named through a tie mark (`held_with`, docs/DATA.md "Tie marks") shows the owner of the lot it is
+  held with, its source naming that lot, only while that lot has passed with the same name; until then it
+  is "not yet transcribed". A no-name lot with `held_with` set (a possible tie mark the check could not
+  confirm) is fog, and its note says the mark is there.
 - Ground inside a transcribed area with no lot shown is fog, with a note naming the sheets searched.
 - A name point (a name the sheet writes with no lot line around it) inside a transcribed area whose latest
   verdict on its latest reading passes the name shows its owner as a Point feature, kind `name_point`, with
@@ -55,6 +59,7 @@ from shapely.geometry import mapping, shape
 from landmap import paths
 from landmap.build import sources as S
 from landmap.build import today as T
+from landmap.store import Store
 
 EDITIONS = "atlas/editions.json"
 DEED_ERAS = "deeds/eras.json"
@@ -67,7 +72,9 @@ SLIVER_M = 0.05  # ground narrower than this everywhere is a seam between traced
 WGS84_GRID = 1e-7  # degrees, about 1 cm: the precision ground is written at
 
 NO_NAME_ON_LOT = "The sheet covers the lot and writes no name on it."
-NO_LOT_ON_GROUND = "The sheet covers this ground and draws no lot or name on it."
+POSSIBLE_TIE = ("A mark that may tie it to lot {lot} is drawn across its line, but the check against the image "
+                "could not confirm it, so that lot's owner is not shown here.")
+NO_LOT_ON_GROUND ="The sheet covers this ground and draws no lot or name on it."
 NO_SHEET = "No placed sheet of this edition covers this ground."
 OUTSIDE_MAP_TEXT = "No owner found: no map of this year covers this ground."  # docs/DATA.md "Partial eras"
 
@@ -227,11 +234,23 @@ def _passes(verdicts: list[dict], lot: str, reading: int, line: bool = True) -> 
     return bool(mine) and mine[-1].get("name") == "pass" and (not line or mine[-1].get("line") == "pass")
 
 
+def _tie_holds(p: dict, by_lot: dict[str, dict], verdicts: list[dict]) -> bool:
+    """A lot named through a tie mark (docs/DATA.md "Tie marks") shows its owner only while the lot it is
+    held with is traced, has passed, and still carries the same name as spelled; a lot with no tie, or a
+    no-name lot that notes a possible tie, is not held back here."""
+    other = p.get("held_with")
+    if not other or p.get("name") is None:
+        return True
+    q = by_lot.get(other)
+    return bool(q) and q.get("status") == "traced" and not q.get("held_with") and q.get("name") == p["name"] \
+        and _passes(verdicts, other, q.get("reading", 0))
+
+
 class _AtlasEra:
-    def __init__(self, ed: dict, data_dir: Path, store_dir: Path, out_dir: Path, rows: list[dict],
+    def __init__(self, ed: dict, data_dir: Path, store: Store, out_dir: Path, rows: list[dict],
                  city, areas: list[tuple[str, object]], gap_rows: list[dict]):
         self.ed, self.era = ed, ed["era"]
-        self.data_dir, self.store_dir, self.out_dir = data_dir, store_dir, out_dir
+        self.data_dir, self.store, self.out_dir = data_dir, store, out_dir
         self.rows, self.city, self.areas, self.gap_rows = rows, city, areas, gap_rows
         self.sheet_entries = {s["sheet"]: s for s in ed.get("sheets", [])}
         self.owners: dict[str, dict] = {}
@@ -279,6 +298,7 @@ class _AtlasEra:
         done = [g for aid, g in self.areas if aid in set(checks.get("areas_done", []))]
         done_union = _union(done)
         trans = (_json(self.data_dir / "transcription" / self.era / "lots.geojson") or {}).get("features", [])
+        by_lot = {f["properties"]["lot"]: f["properties"] for f in trans if f["properties"].get("kind") == "lot"}
 
         shown, pending = [], []
         points = []  # name points shown: (feature, map point, manifest row)
@@ -303,7 +323,8 @@ class _AtlasEra:
                 else:
                     points.append((f, g, row))
                 continue
-            if p.get("status") != "traced" or not _passes(verdicts, p["lot"], p.get("reading", 0)) or row is None:
+            if p.get("status") != "traced" or not _passes(verdicts, p["lot"], p.get("reading", 0)) or row is None \
+                    or not _tie_holds(p, by_lot, verdicts):
                 pending.append(g)
                 self.pending += 1
                 continue
@@ -393,7 +414,7 @@ class _AtlasEra:
         """The owner record and source record of a passed lot or name point with a name: (owner id, source id)."""
         era = self.era
         if p["sheet"] not in self.web:
-            self.web[p["sheet"]] = S.sheet_web_copy(self.store_dir, row, self.out_dir)
+            self.web[p["sheet"]] = S.sheet_web_copy(self.store, row, self.out_dir)
         src = S.atlas_source(era, p, row, self._sheet(p["sheet"]), self.web[p["sheet"]], self._key_row(p))
         self.sources[src["id"]] = src
         oid = f"{era}:{p['name']}"
@@ -415,9 +436,14 @@ class _AtlasEra:
         lot, era = p["lot"], self.era
         props = self._props(lot=lot, area=self._area_of(g))
         if p.get("name") is None:
-            nid = self._note(f"{era}:{lot}", f"No owner found: {self._sheet_names([p['sheet']])} of the "
-                                             f"{self.ed['title']} covers this lot and writes no name on it.",
-                             "no_name_on_sheet", [S.sheet_searched(row, self._sheet(p["sheet"]), NO_NAME_ON_LOT)])
+            text = (f"No owner found: {self._sheet_names([p['sheet']])} of the {self.ed['title']} covers this lot "
+                    f"and writes no name on it.")
+            result = NO_NAME_ON_LOT
+            if p.get("held_with"):
+                tie = POSSIBLE_TIE.format(lot=p["held_with"])
+                text, result = f"{text} {tie}", f"{result} {tie}"
+            nid = self._note(f"{era}:{lot}", text, "no_name_on_sheet",
+                             [S.sheet_searched(row, self._sheet(p["sheet"]), result)])
             props.update(shade="fog", note=nid)
         else:
             oid, sid = self._owner(p, lot, row)
@@ -432,10 +458,10 @@ class _AtlasEra:
         T._write_json(d / "notes.json", self.notes)
 
 
-def _city(data_dir: Path, store_dir: Path):
+def _city(data_dir: Path, store: Store):
     rows = T._read_jsonl(Path(data_dir) / T.MANIFEST)
     row = T._newest(rows, T.BOUNDARY, ".geojson")
-    fc = T._read_geojson_wgs84(Path(store_dir) / row["store_path"])
+    fc = T._read_geojson_wgs84(store.path(row))
     return _to_map(shapely.union_all([shape(f["geometry"]) for f in fc["features"] if f.get("geometry")]))
 
 
@@ -445,14 +471,15 @@ def build(data_dir: Path, store_dir: Path, out_dir: Path) -> None:
     T._write_json(out_dir / "eras.json", {"eras": eras})
 
     rows = S.manifest_rows(data_dir)
-    city = _city(data_dir, store_dir)
+    store = Store(root=store_dir, data_dir=data_dir)  # a copy evicted from the cache comes back from the bucket
+    city = _city(data_dir, store)
     area_fc = T._read_geojson_wgs84(data_dir / T.AREAS) if (data_dir / T.AREAS).is_file() else {"features": []}
     areas = [(f["properties"]["id"], _to_map(shape(f["geometry"]))) for f in area_fc["features"]]
     gap_rows = _read_jsonl(data_dir / GAPS)
 
     done_in: dict[str, list[str]] = {aid: [] for aid, _ in areas}
     for ed in editions(data_dir):
-        era = _AtlasEra(ed, data_dir, store_dir, out_dir, rows, city, areas, gap_rows)
+        era = _AtlasEra(ed, data_dir, store, out_dir, rows, city, areas, gap_rows)
         era.build()
         era.write()
         for aid in (_json(data_dir / "checks" / f"{ed['era']}.json") or {}).get("areas_done", []):

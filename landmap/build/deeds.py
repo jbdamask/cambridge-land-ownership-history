@@ -48,6 +48,7 @@ from shapely.geometry import mapping, shape
 from landmap import paths
 from landmap.build import sources as S
 from landmap.build import today as T
+from landmap.store import Store
 
 DEED_ERAS = "deeds/eras.json"
 CITY_ERAS = "city/eras.json"
@@ -418,7 +419,8 @@ class _DeedEra:
 # ---- the whole build -------------------------------------------------------
 class _Build:
     def __init__(self, data_dir: Path, store_dir: Path, out_dir: Path):
-        self.data_dir, self.store_dir, self.out_dir = data_dir, store_dir, out_dir
+        self.data_dir, self.out_dir = data_dir, out_dir
+        self.store = Store(root=store_dir, data_dir=data_dir)  # an evicted copy comes back from the bucket
         self.reg = _Registry(data_dir)
         self.lines = _Lines(data_dir, out_dir)
         self.book_pages = self._book_pages()
@@ -429,7 +431,7 @@ class _Build:
     def _book_pages(self) -> dict[str, list[str]]:
         city = T._read_jsonl(self.data_dir / T.MANIFEST)
         prop = T._newest(city, f"city-property-fy{T._fiscal_year(city)}", ".csv")
-        return {lot: bp for lot, rows in T._read_property(self.store_dir / prop["store_path"]).items()
+        return {lot: bp for lot, rows in T._read_property(self.store.path(prop)).items()
                 if (bp := book_page(rows))}
 
     def page_copies(self, deed: dict) -> list[str]:
@@ -438,16 +440,16 @@ class _Build:
         if did not in self._pages:
             out = []
             for img in sorted(deed.get("images") or [], key=lambda i: i.get("image_page") or 0):
-                self.reg.image_row(did, img)
+                row = self.reg.image_row(did, img)
                 rel = f"deeds/{did}/p{int(img['image_page']):02d}.jpg"
-                out.append(S.page_web_copy(self.store_dir, img["store_path"], self.out_dir, rel))
+                out.append(S.page_web_copy(self.store, row, self.out_dir, rel))
             self._pages[did] = out
         return self._pages[did]
 
     def plan_copy(self, sheet: str) -> None:
         if sheet not in self._plans:
             row = self.lines.plan_row(sheet, self.reg)
-            S.web_copy(self.store_dir / row["store_path"], self.out_dir / "sheets" / f"{sheet}.jpg")
+            S.web_copy(self.store.path(row), self.out_dir / "sheets" / f"{sheet}.jpg")
             self._plans.add(sheet)
 
     def today_lots(self) -> list[tuple[str, list, str | None]]:

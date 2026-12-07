@@ -243,7 +243,18 @@
       "checker": "e-cambridge-land-ownership-history-6u9",
       "date": "2026-12-07",
       "note": "No name: one building, no lettering (pass). Line FAIL: the drawn block corner at Ash St and Mt Auburn St is at about (3201,4617) (pixel profile: thin NW line at x 3209 y 4606, x 3204 y 4612, x 3202 y 4616), but the trace turns at (3209,4603) and runs down to (3208,4621): it cuts off the corner by about 6-7 px (5 m) and crosses the drawn NW line. Re-trace the west edge to follow the drawn line from (3233,4576) to the corner near (3201,4617)."
+    },
+    {
+      "lot": "1854-map-0042",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-6u9",
+      "date": "2026-12-07",
+      "note": "No name: one building, no lettering (pass). Line PASS after arm.23's re-trace (tracer arm-23): west edge (3233,4576)-(3201,4617) within 1.2 px of the thin NW line at every row y 4578-4617 (raw row profiles, building outline at x 3212 excluded); SW corner (3201,4617) on the ink corner (3202,4617); south edge on Mt Auburn St's line within 1 px at every 3rd column; east edge within 2 px; north edge within 1 px."
     }
   ],
-  "areas_done": []
+  "areas_done": [
+    "area-1"
+  ]
 }
