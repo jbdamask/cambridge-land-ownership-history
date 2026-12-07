@@ -1,0 +1,114 @@
+{
+  "sheet": "plan-512-33",
+  "era": "plans",
+  "image": {
+    "width": 700,
+    "height": 600,
+    "sha256": "6955bc9e81e824f338a5da63923f3063c77ce57e337c1c60ffb9e028906201c3"
+  },
+  "control_points": [
+    {
+      "px": 10,
+      "py": 10,
+      "x": 230952.345,
+      "y": 902695.281,
+      "intersection": "Fixture plan corner 1",
+      "residual_m": 0.4
+    },
+    {
+      "px": 690,
+      "py": 10,
+      "x": 231019.779,
+      "y": 902695.846,
+      "intersection": "Fixture plan corner 2",
+      "residual_m": 0.4
+    },
+    {
+      "px": 690,
+      "py": 590,
+      "x": 231020.345,
+      "y": 902637.846,
+      "intersection": "Fixture plan corner 3",
+      "residual_m": 0.4
+    },
+    {
+      "px": 10,
+      "py": 590,
+      "x": 230951.779,
+      "y": 902637.281,
+      "intersection": "Fixture plan corner 4",
+      "residual_m": 0.4
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.1,
+      0.0,
+      230951.06169361286,
+      0.0,
+      -0.1,
+      902696.5636050757
+    ],
+    "to_pixel": [
+      10.0,
+      0.0,
+      -2309510.6169361286,
+      0.0,
+      -10.0,
+      9026965.636050757
+    ]
+  },
+  "residual_m": 0.4,
+  "neatline_px": [
+    [
+      10,
+      10
+    ],
+    [
+      690,
+      10
+    ],
+    [
+      690,
+      590
+    ],
+    [
+      10,
+      590
+    ],
+    [
+      10,
+      10
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.123364,
+          42.3741479
+        ],
+        [
+          -71.1233671,
+          42.3736257
+        ],
+        [
+          -71.1241927,
+          42.3736284
+        ],
+        [
+          -71.1241896,
+          42.3741506
+        ],
+        [
+          -71.123364,
+          42.3741479
+        ]
+      ]
+    ]
+  },
+  "placed_by": "fixture-placer",
+  "placed_at": "2026-12-07"
+}

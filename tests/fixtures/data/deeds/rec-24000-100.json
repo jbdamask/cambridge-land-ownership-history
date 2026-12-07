@@ -1,0 +1,111 @@
+{
+  "deed": "rec-24000-100",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "24000",
+  "page": "100",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-24000-100/p01.png",
+      "sha256": "c6a5b30f2578721047328af06496994fea7bc9202d110d65836cf0810833678e",
+      "image_page": 1
+    }
+  ],
+  "reading": 1,
+  "grantors": [
+    "Orrin B. Samplewood"
+  ],
+  "grantees": [
+    "Ida M. Testerson",
+    "Carl J. Testerson"
+  ],
+  "recorded": "1950-06-01",
+  "cites": [
+    {
+      "office": "recorded",
+      "book": "4800",
+      "page": "50",
+      "certificate": null
+    }
+  ],
+  "premises": "same",
+  "plans": [],
+  "crops": {
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-24000-100-book_page-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          101,
+          220,
+          126
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-24000-100-recorded-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          160,
+          329,
+          182
+        ]
+      }
+    ],
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-24000-100-grantors-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          220,
+          214,
+          246
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-24000-100-grantees-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          341,
+          327,
+          364
+        ]
+      }
+    ],
+    "cites": [
+      {
+        "path": "data/deeds/crops/rec-24000-100-cites-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          400,
+          515,
+          426
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-24000-100-premises-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          460,
+          424,
+          486
+        ]
+      }
+    ]
+  },
+  "reader": "fixture-deed-reader",
+  "note": null
+}

@@ -1,0 +1,50 @@
+{
+  "lot": "168-48",
+  "start": {
+    "dataset": "city-property-fy2027",
+    "pids": [
+      "13178"
+    ],
+    "book_page": [
+      "25494/271"
+    ],
+    "unit_deed": null
+  },
+  "links": [
+    {
+      "deed": "rec-25494-271",
+      "found_by": "city_book_page",
+      "from": null,
+      "searched": [],
+      "note": null
+    },
+    {
+      "deed": "rec-6100-12",
+      "found_by": "cited",
+      "from": "rec-25494-271",
+      "searched": [],
+      "note": null
+    },
+    {
+      "deed": "rec-4700-8",
+      "found_by": "grantor_index",
+      "from": "rec-6100-12",
+      "searched": [
+        "registry/registry-search/168-48-s01.html"
+      ],
+      "note": null
+    }
+  ],
+  "end": {
+    "reason": "before_1930",
+    "note": "Book 4700 Page 8 was recorded before 1930.",
+    "searched": []
+  },
+  "line_2014": null,
+  "line_1930": null,
+  "plan_lots": {
+    "rec-6100-12": "plan-512-33-0001"
+  },
+  "walker": "fixture-walker",
+  "date": "2026-12-07"
+}

@@ -1,0 +1,10 @@
+{
+  "prefixes": [
+    "C/O",
+    "C /O",
+    "ATTN",
+    "ATT:",
+    "%"
+  ],
+  "note": "Fixture copy of data/city/mailing-contacts.json."
+}
