@@ -6,7 +6,7 @@ A bead that finds this contract wrong creates a bead `discovered-from` itself to
 
 ## Rules for every file
 
-- **Coordinates.** Files the browser reads, and every committed polygon or point, are in WGS84 (EPSG:4326), GeoJSON order `[longitude, latitude]`. Areas, distances, overlaps, buffers and hex tiles are computed in Massachusetts State Plane Mainland meters (EPSG:26986). The city's own GIS files come in Massachusetts State Plane Mainland US feet (EPSG:2249); read each file's declared coordinate system and convert, never assume.
+- **Coordinates.** Files the browser reads, and every committed polygon or point, are in WGS84 (EPSG:4326), GeoJSON order `[longitude, latitude]`. Areas, distances, overlaps, buffers and hex tiles are computed in Massachusetts State Plane Mainland meters (EPSG:26986). Read each file's declared coordinate system and convert, never assume. The City GIS GeoJSON copies saved on 2026-12-07 (parcels, city boundary, street centerlines, address points) have no `crs` member and hold WGS84 `[longitude, latitude]`, the GeoJSON default. A copy that declares another system in a `crs` member, such as Massachusetts State Plane Mainland US feet (EPSG:2249), is converted from that system.
 - **Sheet pixels.** A pixel position on an atlas sheet is `[x, y]` in the full-resolution saved copy named by its manifest row (matched by sha256): origin at the top-left corner, x to the right, y down.
 - **Times and dates.** `fetched_at` and other times are ISO 8601 in UTC, such as `2026-12-07T13:05:00Z`. Dates are `YYYY-MM-DD`.
 - **Text.** Files are UTF-8. JSON files are indented with 2 spaces and end with a newline, so diffs stay readable. A `.jsonl` file holds one JSON object per line.
@@ -18,12 +18,12 @@ A bead that finds this contract wrong creates a bead `discovered-from` itself to
 
 | Id | Form | Example |
 |---|---|---|
-| dataset id | `city-<dataset name>[-fy<year>]`, or `atlas-<era>-<publisher>` | `city-parcels-fy2026`, `city-property-fy2026`, `city-boundary`, `city-streets`, `atlas-1873-hopkins`, `atlas-1854-walling` |
+| dataset id | `city-<dataset name>[-fy<year>]`, or `atlas-<era>-<publisher>` | `city-parcels-fy2027`, `city-property-fy2027`, `city-boundary`, `city-streets`, `city-address-points`, `atlas-1873-hopkins`, `atlas-1854-walling` |
 | era id | the edition's year as a string; `today` for the city data | `1873`, `today` |
 | sheet id | `<era>-p<plate, zero-padded to 2>`; a sheet with no plate number uses its kind, such as `<era>-title` | `1873-p07` |
 | past lot id | `<sheet id>-<serial, zero-padded to 4>` | `1873-p07-0012` |
 | name point id | `<sheet id>-n<serial, zero-padded to 4>` | `1873-p07-n0003` |
-| today's lot id | the city's map-lot ID of the parcel (`ML` in the parcels, `gisid` in the property database) | `14-1038` |
+| today's lot id | the city's map-lot ID of the parcel (`ML` in the parcels, `GISID` in the property database) | `14-1038` |
 | area id | lower-case words joined by hyphens, chosen by the bead that draws the area | `area-1` |
 | owner record id | `<era id>:<name exactly as spelled>` | `1873:<name as spelled>` |
 | source id | `<era id>:<lot id>`, with `:<unit>` added for a condominium unit | `1873:1873-p07-0012`, `today:14-1038:E` |
@@ -35,7 +35,7 @@ An owner record id is never shared across eras: "Owners belong to one era" in th
 
 Every raw file fetched is saved once in the source store, outside the repo. Its root is `source_store` in `config/paths.json` (default `~/.cambridge-land-ownership-history/sources/`). `landmap.paths.source_store()` resolves it: it expands `~`, takes a relative path from the repo root, and the environment variable `CAMBRIDGE_SOURCE_STORE` overrides the file (tests point it at `tests/fixtures/store/`).
 
-Inside the store a saved copy lives at `<group>/<dataset id>/<file name as served>`, such as `city/city-parcels-fy2026/ASSESSING_ParcelsFY2026.geojson` or `atlas-1873/atlas-1873-hopkins/<file>.jpg`. The store is never deleted and never edited; a changed file is a new saved copy with its own manifest row.
+Inside the store a saved copy lives at `<group>/<dataset id>/<file name as served>`, such as `city/city-parcels-fy2027/ASSESSING_ParcelsFY2027.geojson` or `atlas-1873/atlas-1873-hopkins/<file>.jpg`. The store is never deleted and never edited; a changed file is a new saved copy with its own manifest row.
 
 ## Committed data, under `data/`
 
@@ -59,37 +59,66 @@ Before any fetch, the harvest looks the URL up in every manifest and skips it wh
 
 ### City data: what the build reads from the saved copies
 
-The today era comes from two city datasets, joined by map-lot ID. Field names are the city's own.
+**The today era is fiscal year 2027**, the newest city data year (spec: "one era for today (the newest city data year)"). It reads two datasets, joined by map-lot ID: the parcels `city-parcels-fy2027` and the property database `city-property-fy2027`. Its `eras.json` `year` is `2027`. The FY2026 pair, `city-parcels-fy2026` and `city-property-fy2026`, is saved too and read by nothing in slice 1.
 
-**Parcels**, `city-parcels-fy<year>` (newest fiscal year published; data dictionary https://www.cambridgema.gov/GIS/gisdatadictionary/Assessing/FY2025/ASSESSING_ParcelsFY2025; license PDDL 1.0). Polygons, in EPSG:2249 in the city's shapefile.
+Field names below are spelled exactly as the saved copy spells them, case included. All city files were saved on 2026-12-07; the counts below are from those copies.
+
+**Parcels FY2027**, `city-parcels-fy2027`: `ASSESSING_ParcelsFY2027.geojson` from the City GIS repository (github.com/cambridgegis/cambridgegis_data, `Assessing/FY2027/FY2027_Parcels/`). 12,920 features, Polygon or MultiPolygon, WGS84 with no `crs` member. License PDDL 1.0, as the project skeleton recorded it; no saved copy states a license. The `.md` file saved beside it describes the property database's fields, not the parcels'.
 
 | Field | Read for |
 |---|---|
 | `ML` | Today's lot id: map and lot numbers separated by `-` |
 | `MAP`, `LOT` | Map (block) and lot numbers |
+| `POLY_TYPE` | The city's polygon type: empty for most parcels; `TAX`, `PRIV_ROW`, `RAIL_ROW`, `FEE` or `WATER` otherwise |
 | geometry | The lot line |
 
-**Cambridge Property Database FY2026**, `city-property-fy2026` (data.cambridgema.gov id `waa7-ibdu`). On 2026-12-07 it had 30,156 rows: 12,870 distinct `gisid` (parcels) and 28,850 distinct `map_lot`. A parcel has one row per building (`bldgnum`) with `map_lot` equal to `gisid`, and one row per condominium unit with `unit` set and `map_lot` equal to `<gisid>-<unit>`.
+70 features have an `ML` with no map or lot number (such as `---`, `--R`, `--MD`, `RR`), nearly all private or rail rights of way; no property database row has those ids. 12,853 `ML` values are distinct.
+
+**Cambridge Property Database FY2027**, `city-property-fy2027`: `ASSESSING_PropertyDatabase_FY2027.csv` from the same City GIS folder (the open data portal publishes it as id `4xjz-zvc9`; that copy is not saved). 30,255 rows, `YearOfAssessment` `2027` on every row, 12,831 distinct `GISID` and 28,934 distinct `MapLot`. The file starts with a UTF-8 byte order mark: read it as `utf-8-sig`, or the first header reads `﻿PID`.
+
+A parcel has one row per building (`BldgNum`) and one row per condominium unit with `Unit` set. A unit row's `MapLot` is usually `<GISID>-<Unit>` (15,973 of 16,019 unit rows) but not always (`87-82-365/2` for unit `36.5/2`), and 98 rows without a unit have a `MapLot` other than their `GISID` (such as `102-2E`). So rows join to their parcel by `GISID` only; `MapLot` is kept as the city wrote it and never parsed.
 
 | Field | Read for |
 |---|---|
-| `gisid` | Join key to the parcel's `ML` |
-| `map_lot` | The row's own assessor id (a unit's includes its unit) |
-| `pid` | The city's row id, kept in the source record |
-| `bldgnum` | Building number within the parcel |
-| `unit` | A condominium unit as the city designates it |
-| `address` | Today's address, for search and the owner card heading |
-| `propertyclass` | Finds condominium buildings and units |
-| `owner_name` | The owner as the city spells it |
-| `owner_coownername` | A co-owner as the city spells it, shown beside the owner when present |
-| `yearofassessment` | The fiscal year in the source record |
-| `latitude`, `longitude` | Address point for search, when the parcel polygon is missing |
+| `GISID` | Join key to the parcel's `ML` |
+| `MapLot` | The row's own assessor id (a unit's usually includes its unit) |
+| `PID` | The city's row id, kept in the source record |
+| `BldgNum` | Building number within the parcel |
+| `Unit` | A condominium unit as the city designates it |
+| `Address` | Today's address, for search and the owner card heading |
+| `PropertyClass` | Finds condominium buildings and units |
+| `Owner_Name` | The owner as the city spells it |
+| `Owner_CoOwnerName` | A co-owner as the city spells it, shown beside the owner when present |
+| `YearOfAssessment` | The fiscal year in the source record |
+| `Latitude`, `Longitude` | Address point for search, when the parcel polygon is missing |
 
-A parcel is a condominium building when any of its rows has a `propertyclass` value listed in `data/city/condo-classes.json` (`{"building_classes": [...], "note": "..."}`; on 2026-12-07 the building rows carried `CONDO-BLDG`). Its unit owners are its rows with `unit` set. The build never reads the owner field to decide this, and never shows the city's placeholder owner text.
+The FY2026 copy, `Cambridge_Property_Database_FY2026.csv` (portal id `waa7-ibdu`, the portal's CSV export), spells some of the same fields differently: `Map/Lot` for `MapLot`, `Book/Page` for `BookPage`, and adds `Coordinates`. Code reads a CSV by the header names its saved copy spells, never by the portal API's field names (`gisid`, `map_lot`, `owner_name`), which neither saved CSV uses.
 
-The build keeps no other owner field: not `owner_address`, `owner_address2`, `owner_city`, `owner_state`, `owner_zip`, any value, `saleprice`, `saledate` or `book_page` (spec DECIDED on living owners).
+A parcel is a condominium building when any of its rows has a `PropertyClass` value listed in `data/city/condo-classes.json` (`{"building_classes": [...], "note": "..."}`; on 2026-12-07 the building rows carried `CONDO-BLDG`: 3,157 rows in FY2027). Its unit owners are its rows with `Unit` set. The build never reads the owner field to decide this, and never shows the city's placeholder owner text.
 
-**City boundary** `city-boundary` and **street centerlines** `city-streets` (with street names) come from the City GIS. Their field names are not confirmed yet: the harvest bead notes them, and a bead discovered from it adds them here.
+The build keeps no other owner field: not `Owner_Address`, `Owner_Address2`, `Owner_City`, `Owner_State`, `Owner_Zip`, any value or tax amount, `SalePrice`, `SaleDate` or `BookPage` (spec DECIDED on living owners).
+
+**City boundary**, `city-boundary`: `BOUNDARY_CityBoundary.geojson`, one Polygon, WGS84 with no `crs` member. Its only property is `GlobalID`; the outline is the geometry.
+
+**Street centerlines**, `city-streets`: `TRANS_Centerlines.geojson`, 2,643 features (2,642 LineString, 1 MultiLineString), WGS84 with no `crs` member. Every property is listed in the saved `README.md`; the build and the georeferencing tool read these:
+
+| Field | Read for |
+|---|---|
+| `Street_Name` | The street name alone, such as `Cambridge` |
+| `Street` | Name with street type, such as `Cambridge St` (missing on 1 feature) |
+| `Street_Type` | Street type, such as `St` (missing on 67 features) |
+| `Label` | Name for labels on the map, such as `Cambridge St` (missing on 3 features) |
+| `L_From`, `L_To`, `R_From`, `R_To` | Address ranges on the left and right sides |
+
+**Address points**, `city-address-points`: `ADDRESS_AddressPoints.geojson`, 21,124 Points, WGS84 with no `crs` member. Every property is listed in the saved `README.md`; the build reads these:
+
+| Field | Read for |
+|---|---|
+| `Full_Addr` | Full address, such as `18 Clary St` |
+| `ml` | The parcel's map-lot ID, joining to the parcels' `ML` |
+| `StName` | Street name with type |
+| `BldgID` | The city's building ID (missing on 479 points) |
+| geometry | The point; the build reads the geometry, not `lat` and `lon`, which differ from it by up to about 1 meter |
 
 ### Atlas editions: `data/atlas/editions.json`
 
