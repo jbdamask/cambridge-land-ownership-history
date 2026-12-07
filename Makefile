@@ -5,7 +5,7 @@
 PY := .venv/bin/python
 STAMP := .venv/.requirements.stamp
 
-.PHONY: venv test build run
+.PHONY: venv test build run crops crops-check
 
 venv: $(STAMP)
 
@@ -18,11 +18,22 @@ $(STAMP): requirements.txt | $(PY)
 	touch $(STAMP)
 
 # Only tests/: land.py runs infinite-source/tests itself.
+# In parallel (pytest-xdist, one worker per core). Session fixtures run once per worker, each in
+# its own temp folder; the browser tests' server takes a free port, so workers never share one.
 test: venv
-	$(PY) -m pytest -q tests
+	$(PY) -m pytest -q -n auto tests
 
 build: venv
 	$(PY) -m landmap.build
 
 run: build
 	$(PY) -m landmap.serve --open
+
+# Name crops in data/transcription/<era>/crops/ are cut from the saved scans in the source store
+# (infinite-source/GENERATED.json). crops-check exits 1 when one differs from a fresh cut, and
+# skips when the store is absent.
+crops: venv
+	$(PY) -m landmap.trace crops
+
+crops-check: venv
+	$(PY) -m landmap.trace crops --check

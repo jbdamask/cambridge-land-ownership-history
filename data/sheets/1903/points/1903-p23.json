@@ -1,0 +1,169 @@
+{
+  "sheet": "1903-p23",
+  "era": "1903",
+  "image": {
+    "width": 8971,
+    "height": 5746,
+    "sha256": "1821173bf5d1fb2fa5ac393f9539fbad8d377a0ccb54cb2e495e7a0ef4c0a335"
+  },
+  "control_points": [
+    {
+      "px": 1230,
+      "py": 1370,
+      "x": 229946.679,
+      "y": 902792.019,
+      "intersection": "Mount Auburn St & Traill St",
+      "residual_m": 4.763
+    },
+    {
+      "px": 1240,
+      "py": 2060,
+      "x": 230040.799,
+      "y": 902784.695,
+      "intersection": "Mount Auburn St & Channing St",
+      "residual_m": 13.054
+    },
+    {
+      "px": 3000,
+      "py": 1636,
+      "x": 229985.179,
+      "y": 903013.314,
+      "intersection": "Brattle St & Channing St",
+      "residual_m": 3.665
+    },
+    {
+      "px": 2140,
+      "py": 700,
+      "x": 229864.139,
+      "y": 902911.474,
+      "intersection": "Elmwood Ave & Traill St",
+      "residual_m": 5.434
+    },
+    {
+      "px": 2810,
+      "py": 700,
+      "x": 229870.372,
+      "y": 902987.086,
+      "intersection": "Elmwood Ave & Brattle St",
+      "residual_m": 4.828
+    },
+    {
+      "px": 1145,
+      "py": 5350,
+      "x": 230424.896,
+      "y": 902754.312,
+      "intersection": "Mount Auburn St & Sparks St",
+      "residual_m": 3.758
+    },
+    {
+      "px": 1145,
+      "py": 3717,
+      "x": 230222.405,
+      "y": 902770.345,
+      "intersection": "Mount Auburn St & Lowell St",
+      "residual_m": 9.459
+    },
+    {
+      "px": 2440,
+      "py": 3378,
+      "x": 230192.22,
+      "y": 902918.502,
+      "intersection": "Lowell St & Foster St",
+      "residual_m": 11.526
+    },
+    {
+      "px": 2459,
+      "py": 5350,
+      "x": 230440.039,
+      "y": 902914.046,
+      "intersection": "Foster St & Sparks St",
+      "residual_m": 6.859
+    },
+    {
+      "px": 3396,
+      "py": 3115,
+      "x": 230165.203,
+      "y": 903051.219,
+      "intersection": "Brattle St & Lowell St",
+      "residual_m": 4.896
+    },
+    {
+      "px": 3579,
+      "py": 4468,
+      "x": 230343.444,
+      "y": 903067.55,
+      "intersection": "Brattle St & Riedesel Ave",
+      "residual_m": 7.157
+    },
+    {
+      "px": 4716,
+      "py": 1285,
+      "x": 229947.767,
+      "y": 903228.177,
+      "intersection": "Highland St & Reservoir St",
+      "residual_m": 7.347
+    },
+    {
+      "px": 6881,
+      "py": 1498,
+      "x": 229991.71,
+      "y": 903499.154,
+      "intersection": "Reservoir St & Huron Ave",
+      "residual_m": 3.356
+    },
+    {
+      "px": 4961,
+      "py": 2857,
+      "x": 230154.712,
+      "y": 903245.791,
+      "intersection": "Appleton St & Highland St",
+      "residual_m": 7.797
+    },
+    {
+      "px": 6706,
+      "py": 410,
+      "x": 229865.822,
+      "y": 903485.593,
+      "intersection": "Fayerweather St & Huron Ave",
+      "residual_m": 5.019
+    },
+    {
+      "px": 4800,
+      "py": 4924,
+      "x": 230401.838,
+      "y": 903222.038,
+      "intersection": "Sparks St & Brewster St",
+      "residual_m": 4.574
+    },
+    {
+      "px": 5340,
+      "py": 4630,
+      "x": 230363.933,
+      "y": 903294.584,
+      "intersection": "Sparks St & Highland St",
+      "residual_m": 7.474
+    }
+  ],
+  "neatline_px": [
+    [
+      865,
+      380
+    ],
+    [
+      8305,
+      380
+    ],
+    [
+      8305,
+      5355
+    ],
+    [
+      865,
+      5355
+    ],
+    [
+      865,
+      380
+    ]
+  ]
+}

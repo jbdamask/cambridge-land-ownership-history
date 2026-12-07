@@ -1,0 +1,22 @@
+{
+  "editions": [
+    {
+      "era": "1901",
+      "year": 1901,
+      "dataset": "atlas-1901-test",
+      "publisher": "Test Publisher",
+      "title": "Test atlas",
+      "catalog_url": "https://example.org/atlas",
+      "sheets": [
+        {
+          "sheet": "1901-p01",
+          "plate": "1",
+          "kind": "map",
+          "title": "Test plate 1",
+          "image_url": "https://example.org/p01.png",
+          "catalog_url": "https://example.org/p01"
+        }
+      ]
+    }
+  ]
+}

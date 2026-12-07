@@ -1,0 +1,129 @@
+{
+  "sheet": "1886-p15",
+  "era": "1886",
+  "image": {
+    "width": 8775,
+    "height": 5486,
+    "sha256": "b48651d69ceca0226750ec38272e52aa92dc470032c309c433d3953144d84ddf"
+  },
+  "control_points": [
+    {
+      "px": 4520,
+      "py": 2710,
+      "x": 231973.765,
+      "y": 900949.311,
+      "intersection": "Magazine St & Chestnut St",
+      "residual_m": 11.779
+    },
+    {
+      "px": 5216,
+      "py": 2580,
+      "x": 232098.465,
+      "y": 900854.993,
+      "intersection": "Pearl St & Chestnut St",
+      "residual_m": 2.095
+    },
+    {
+      "px": 5946,
+      "py": 2400,
+      "x": 232228.313,
+      "y": 900756.024,
+      "intersection": "Brookline St & Chestnut St",
+      "residual_m": 4.585
+    },
+    {
+      "px": 6570,
+      "py": 2210,
+      "x": 232335.1,
+      "y": 900673.783,
+      "intersection": "Sidney St & Chestnut St",
+      "residual_m": 5.431
+    },
+    {
+      "px": 5094,
+      "py": 2110,
+      "x": 232162.299,
+      "y": 900936.643,
+      "intersection": "Putnam Ave & Pearl St",
+      "residual_m": 2.076
+    },
+    {
+      "px": 5870,
+      "py": 1910,
+      "x": 232292.147,
+      "y": 900837.577,
+      "intersection": "Putnam Ave & Brookline St",
+      "residual_m": 5.583
+    },
+    {
+      "px": 5445,
+      "py": 3595,
+      "x": 231963.868,
+      "y": 900683.086,
+      "intersection": "Pearl St & Granite St",
+      "residual_m": 6.245
+    },
+    {
+      "px": 2455,
+      "py": 2010,
+      "x": 231834.614,
+      "y": 901378.442,
+      "intersection": "Putnam Ave & River St",
+      "residual_m": 4.239
+    },
+    {
+      "px": 7040,
+      "py": 1600,
+      "x": 232499.192,
+      "y": 900679.224,
+      "intersection": "Putnam Ave & Waverly St",
+      "residual_m": 3.106
+    },
+    {
+      "px": 4891,
+      "py": 1306,
+      "x": 232274.137,
+      "y": 901079.259,
+      "intersection": "Pearl St & Hamilton St",
+      "residual_m": 6.796
+    },
+    {
+      "px": 4976,
+      "py": 1628,
+      "x": 232226.234,
+      "y": 901018.394,
+      "intersection": "Pearl St & Allston St",
+      "residual_m": 0.629
+    },
+    {
+      "px": 5712,
+      "py": 1441,
+      "x": 232355.686,
+      "y": 900919.62,
+      "intersection": "Brookline St & Allston St",
+      "residual_m": 2.381
+    }
+  ],
+  "neatline_px": [
+    [
+      600,
+      395
+    ],
+    [
+      8230,
+      395
+    ],
+    [
+      8230,
+      5110
+    ],
+    [
+      600,
+      5110
+    ],
+    [
+      600,
+      395
+    ]
+  ]
+}

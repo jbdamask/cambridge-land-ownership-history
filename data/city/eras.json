@@ -1,0 +1,71 @@
+{
+  "eras": [
+    {
+      "era": "2014",
+      "year": 2014,
+      "fiscal_year": 2015,
+      "as_of": "2014-01-01",
+      "parcels": {
+        "dataset": "city-parcels-fy2015",
+        "file": "ASSESSING_ParcelsFY2015.geojson",
+        "lot_id": "ML"
+      },
+      "property": {
+        "dataset": "city-property-fy2015",
+        "file": "Cambridge_Property_Database_FY2015.csv",
+        "lot_id": "GIS ID",
+        "pid": "Account Number",
+        "building": "Building No",
+        "unit": null,
+        "address": "Location",
+        "address_file": null,
+        "address_join": null,
+        "property_class": "Building Type",
+        "owner": "Owner Name",
+        "co_owner": "Owner's Name2",
+        "no_value": []
+      },
+      "condo_building_classes": [],
+      "condo_units": {
+        "classes": [
+          "CondoUnit",
+          "Comm Condo"
+        ],
+        "unit": "Account Number"
+      },
+      "note": "Saved 2026-12-07. as_of is the date the portal's metadata (crnm-mw9n.json) states: 'current as of January 1, 2014'. Parcels: 13,079 features (13,067 Polygon, 12 MultiPolygon), WGS84 with no crs member, 13,005 distinct ML. Property database: the portal's CSV export, 25,612 rows, no byte order mark, no fiscal year column. The CSV header 'Owner Name' holds the owner; the portal API calls it grantee and calls 'Owner's Name2' owner_s_name, so the API names are not the owner. 'Owner's Name2' is set on 9,067 rows, 1,876 of them starting C/O, ATTN or %. 'Account Number' is the row's own assessor id (the GIS ID, or GIS ID-unit for a condominium unit; 24,797 distinct values) and plays the PID role. 'GIS ID' is the join key the metadata names ('Link the field GIS-ID in the dataset to the ML field'): 12,343 distinct ids other than '0', 12,332 of them in the parcels; 11 are not ('104-155', '152-54', '152-55', '159-3', '159-4', '196-143', '44-95', '76-165', '85-89-3', '89-15-2', '92-131'); 673 parcel ML values have no row. 52 rows have GIS ID '0' (on Concord Ave, Moulton St and Smith Pl; 37 of them condominium units with Account Number 267E-269-<unit>) and 1 row is a fragment with every field empty but Account Number ',SC\"'; none of these joins to a parcel. unit is null: the copy has no unit column (a unit shows only in 'Account Number' and after '#' in 'Location'). condo_building_classes is empty: no row marks a condominium building; units carry 'Building Type' CondoUnit (14,256 rows) or Comm Condo (326 rows) over 2,167 parcels, 3 of which (besides GIS ID '0') also have non-condominium rows. property_class is 'Building Type' because its values name condominium units; 'State Use' is the state's numeric use code. condo_units settles this era's condominium rule (bead cambridge-land-ownership-history-qi7): a unit row is a row whose 'Building Type' is in condo_units.classes, and its unit is its 'Account Number' as written, which every one of the 14,582 unit rows has (a unit taken from after '<GIS ID>-' would fail on 46 of them; 'Location' has no '#' on 125 and a '#' part that differs from the Account Number's on 39). A lot is a condominium when it has rows and every row joined to it by 'GIS ID' is a unit row: 2,159 lots, 14,533 unit rows, each listed as a unit owner; such a lot's address is null, since every row's 'Location' is a unit's. 3 lots (189-9, 93-80, 186-60) each have 1 non-unit row and unit rows whose Account Number begins with another lot's id (189-8, 93-100, 186-80; 5 rows): they are not condominiums, so each shows its non-unit row's owner and lists the 5 unit rows as further owners. 'State Use' is not read: CondoUnit rows carry 102 (11,956), 1021 (2,174) and 15 other codes. Account Number 14-1038-AP is on 2 rows of lot 14-1038 (Building No 1 and 2, same owner), so a unit's source id adds 'Building No'. 25,545 rows join to 12,332 lots; 67 join to none and show on no lot, in no search and in no owner card of this era: the 52 'GIS ID' '0' rows, the fragment row, and 14 rows on the 11 'GIS ID' values the parcels lack (7 of them unit rows: 104-155 3, 76-165 2, 85-89-3 1, 89-15-2 1). The build never joins a row by its Account Number or Location, so lot 267E-269, named by the Account Number of 37 'GIS ID' '0' rows, has no row and shows fog, and lots 85-89 and 89-15 list 2 unit owners each."
+    },
+    {
+      "era": "2020",
+      "year": 2020,
+      "fiscal_year": 2021,
+      "as_of": "2020-01-01",
+      "parcels": {
+        "dataset": "city-parcels-fy2021",
+        "file": "ASSESSING_ParcelsFY2021.geojson",
+        "lot_id": "ML"
+      },
+      "property": {
+        "dataset": "city-property-fy2021",
+        "file": "Cambridge_Property_Database_FY2021.csv",
+        "lot_id": "GISID",
+        "pid": "PID",
+        "building": "BldgNum",
+        "unit": "Unit",
+        "address": "Address",
+        "address_file": "ASSESSING_PropertyDatabase_FY2021.csv",
+        "address_join": "PID",
+        "property_class": "PropertyClass",
+        "owner": "Owner_Name",
+        "co_owner": "Owner_CoOwnerName",
+        "no_value": [
+          "None"
+        ]
+      },
+      "condo_building_classes": [
+        "CONDO-BLDG"
+      ],
+      "note": "Saved 2026-12-07. No saved FY2021 copy states its assessment date; as_of is the spec's (Eras table: 'the FY2021 assessment date, 1 January 2020'), the 1 January before the fiscal year, as the FY2015 copy states for its own year. Parcels: 12,981 features (12,946 Polygon, 35 MultiPolygon), WGS84 with no crs member, 12,913 distinct ML. Property database: the portal's CSV export, 29,394 rows, no byte order mark, YearOfAssessment 2021 on every row; 'Map/Lot' and 'Book/Page' spelled as in the FY2026 copy. 12,903 distinct GISID, 12,868 of them in the parcels and 35 not; 45 parcel ML values have no row. The portal CSV has no address column (neither the CSV nor the portal metadata k3sc-zkk7.json has one), so the address comes from the City GIS repository's copy of the same year, ASSESSING_PropertyDatabase_FY2021.csv (saved 2026-12-07, 29,396 rows, starts with a UTF-8 byte order mark, YearOfAssessment 2021 on every row; its headers are the portal copy's plus Address after BldgNum, where the data dictionary saved beside the parcels lists it, with MapLot and BookPage spelled as in FY2027). Each portal row takes the Address of the GIS copy's rows with the same PID: every portal PID is in the GIS copy, and the GIS copy gives each PID one non-blank Address. Owners stay from the portal CSV: matched on PID, GISID, BldgNum and Unit, the two copies have the same rows, except that the GIS copy repeats two unit rows (PID 190069 unit 4, the same both times; PID 190633 unit 10, once with an owner and once blank, where the portal's Owner_Name is 'None'); outside CONDO-BLDG rows, Unit, Owner_Name and Owner_CoOwnerName agree once 'None' reads as empty; on CONDO-BLDG rows the GIS copy's Owner_Name is blank on 99, 'NONE' on 77 and other text on the rest, where the portal has the city's condominium building text. no_value: the portal CSV writes the text 'None' for no value, and the build reads it as no value in every property column: Unit holds 'None' on 14,185 rows and a unit on 15,209 (the GIS copy is blank on exactly those 14,185); Owner_CoOwnerName holds 'None' on 16,579 rows, is empty on 2,827 and starts C/O, ATTN or % on 1,859; Owner_Name is 'None' on 1 row (PID 190633, GISID 227-25, unit 10), so that unit is listed with no owner named (name null and a no_name_on_unit_row note). Owner_CoOwnerName is 'NA' on 2 rows of the GIS copy only (PID 22038 and 6489, both CONDO-BLDG rows, empty in the portal copy), which the build never reads owners from (bead cambridge-land-ownership-history-3e1). PropertyClass CONDO-BLDG marks 2,827 rows over 2,377 parcels, each with the owner text the city uses for a condominium building; 15,080 unit rows sit in those parcels and 129 outside them. Settled by bead cambridge-land-ownership-history-i9u."
+    }
+  ]
+}

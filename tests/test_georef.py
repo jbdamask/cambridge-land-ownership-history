@@ -10,7 +10,7 @@ import pytest
 from shapely.geometry import Polygon, shape
 
 from landmap.georef import fit as F
-from landmap.georef.__main__ import Streets, main, norm_name
+from landmap.georef.__main__ import Ctx, Streets, main, norm_name
 
 FIX = Path(__file__).parent / "fixtures" / "georef"
 KNOWN = json.loads((FIX / "known.json").read_text())
@@ -207,6 +207,145 @@ def test_streets_meeting_twice_need_a_pick(tree, capsys):
     assert run("drop-point", SHEET, "1") == 0
     pts = json.loads((data / "sheets" / "1901" / "points" / f"{SHEET}.json").read_text())
     assert pts["control_points"] == []
+
+
+SOURCE = "1901-p02"
+SOURCE_ERROR = 5.0
+SHEET_POINTS = [(80, 70), (720, 90), (700, 520), (110, 540), (400, 300)]
+
+
+def placed_source(data):
+    """SOURCE placed through the same known transform as SHEET, with a placement error of SOURCE_ERROR, so a
+    feature at pixel p on SOURCE is at pixel p on SHEET."""
+    pl = json.loads((FIX / "sheets" / "1901" / f"{SHEET}.json").read_text())
+    pl = dict(pl, sheet=SOURCE, residual_m=SOURCE_ERROR)
+    (data / "sheets" / "1901").mkdir(parents=True, exist_ok=True)
+    (data / "sheets" / "1901" / f"{SOURCE}.json").write_text(json.dumps(pl))
+
+
+def add_sheet_points(run, points=SHEET_POINTS):
+    for n, (px, py) in enumerate(points, 1):
+        assert run("add-sheet-point", SHEET, str(px), str(py), "--from", SOURCE, str(px), str(py),
+                   "--feature", f"Test feature {n}") == 0
+    assert run("neatline", SHEET, *[f"{x},{y}" for x, y in KNOWN["neatline_px"][:-1]]) == 0
+
+
+def test_points_from_a_placed_sheet_name_it_and_carry_its_error(tree):
+    data, run = tree
+    placed_source(data)
+    add_sheet_points(run)
+    assert run("fit", SHEET) == 0
+    placed = json.loads((data / "sheets" / "1901" / f"{SHEET}.json").read_text())
+    assert max_error_m(F.from_json(placed)) < 0.5
+    for (px, py), p in zip(SHEET_POINTS, placed["control_points"]):
+        assert p["from_sheet"] == SOURCE and (p["from_px"], p["from_py"]) == (px, py)
+        assert p["feature"].startswith("Test feature") and "intersection" not in p
+        assert p["from_residual_m"] == SOURCE_ERROR
+        assert p["miss_m"] < 0.5
+        assert p["residual_m"] == pytest.approx(p["miss_m"] + SOURCE_ERROR, abs=0.002)
+    # the placement error is the RMS of the points' errors, the source's error included
+    assert SOURCE_ERROR <= placed["residual_m"] < SOURCE_ERROR + 0.5
+
+
+def test_street_and_sheet_points_mix_and_only_sheet_points_add_an_error(tree, streets):
+    data, run = tree
+    placed_source(data)
+    for a, b in INTERSECTIONS[:4]:
+        (x, y), = streets.meet(a, b)
+        run("add-point", SHEET, *map(str, known_to_pixel(x, y)), "--intersection", f"{a} & {b}")
+    add_sheet_points(run, SHEET_POINTS[:1])
+    assert run("fit", SHEET) == 0
+    cps = json.loads((data / "sheets" / "1901" / f"{SHEET}.json").read_text())["control_points"]
+    assert [("from_sheet" in p, "intersection" in p) for p in cps] == [(False, True)] * 4 + [(True, False)]
+    assert all(p["residual_m"] < 0.5 for p in cps[:4]) and cps[4]["residual_m"] >= SOURCE_ERROR
+    placed = json.loads((data / "sheets" / "1901" / f"{SHEET}.json").read_text())
+    assert placed["residual_m"] == pytest.approx(math.sqrt(sum(p["residual_m"] ** 2 for p in cps) / 5), abs=0.01)
+
+
+def test_max_error_writes_errors_but_no_placement(tree):
+    data, run = tree
+    placed_source(data)
+    add_sheet_points(run)
+    assert run("fit", SHEET, "--max-error", str(SOURCE_ERROR - 1)) == 1
+    assert not (data / "sheets" / "1901" / f"{SHEET}.json").exists()
+    pts = json.loads((data / "sheets" / "1901" / "points" / f"{SHEET}.json").read_text())
+    assert all(p["residual_m"] >= SOURCE_ERROR for p in pts["control_points"])
+    assert run("fit", SHEET, "--max-error", str(SOURCE_ERROR + 1)) == 0
+    assert (data / "sheets" / "1901" / f"{SHEET}.json").exists()
+
+
+def test_a_point_from_a_sheet_moves_with_that_sheets_placement(tree):
+    data, run = tree
+    placed_source(data)
+    add_sheet_points(run)
+    pl = json.loads((data / "sheets" / "1901" / f"{SOURCE}.json").read_text())
+    pl["transform"]["to_map"][2] += 10.0  # the source sheet placed again, 10 m further east
+    pl["residual_m"] = 3.0
+    (data / "sheets" / "1901" / f"{SOURCE}.json").write_text(json.dumps(pl))
+    assert run("fit", SHEET) == 0
+    placed = json.loads((data / "sheets" / "1901" / f"{SHEET}.json").read_text())
+    gx, gy = sheet_grid()
+    X, _ = F.from_json(placed).pixel_to_map(gx, gy)
+    kX, _ = known_to_map(gx, gy)
+    assert np.abs(X - kX - 10.0).max() < 0.5
+    assert all(p["from_residual_m"] == 3.0 for p in placed["control_points"])
+
+
+def test_a_point_needs_a_placed_sheet_other_than_itself(tree):
+    data, run = tree
+    with pytest.raises(SystemExit, match="1901-title is not placed"):
+        run("add-sheet-point", SHEET, "10", "10", "--from", "1901-title", "10", "10", "--feature", "x")
+    placed_source(data)
+    with pytest.raises(SystemExit, match="from itself"):
+        run("add-sheet-point", SHEET, "10", "10", "--from", SHEET, "10", "10", "--feature", "x")
+    with pytest.raises(SystemExit, match="outside 1901-p02"):
+        run("add-sheet-point", SHEET, "10", "10", "--from", SOURCE, "900", "10", "--feature", "x")
+    with pytest.raises(SystemExit, match="--feature"):
+        run("add-sheet-point", SHEET, "10", "10", "--from", SOURCE, "10", "10", "--feature", " ")
+
+
+def with_jpeg_row(data, where):
+    """Give SHEET a second, earlier JPEG manifest row (docs/DATA.md "Atlas editions"), saved as a different
+    file, before or after its PNG master row."""
+    man = data / "manifest" / "atlas-1901.jsonl"
+    rows = [json.loads(line) for line in man.read_text().splitlines()]
+    master = next(r for r in rows if r["sheet"] == SHEET)
+    other = next(r for r in rows if r["sheet"] == "1901-title")
+    jpeg = dict(other, url="https://example.org/1901-p01.jpg", sheet=SHEET, title="Test plate 1, JPEG")
+    rows = [jpeg, *rows] if where == "first" else [*rows, jpeg]
+    man.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    return master, jpeg
+
+
+@pytest.mark.parametrize("where", ["first", "last"])
+def test_the_master_row_is_the_one_whose_url_is_the_image_url(tree, where):
+    data, run = tree
+    master, jpeg = with_jpeg_row(data, where)
+    assert master["sha256"] != jpeg["sha256"]
+    assert run("add-point", SHEET, "100", "100", "--intersection", "Alpha St & Kappa Ave") == 0
+    pts = json.loads((data / "sheets" / "1901" / "points" / f"{SHEET}.json").read_text())
+    assert pts["image"] == {"width": 800, "height": 600, "sha256": master["sha256"]}
+
+
+def test_a_sheet_with_no_master_row_has_no_saved_copy(tree, capsys):
+    data, run = tree
+    with_jpeg_row(data, "last")
+    man = data / "manifest" / "atlas-1901.jsonl"
+    rows = [json.loads(line) for line in man.read_text().splitlines()]
+    man.write_text("".join(json.dumps(r) + "\n" for r in rows if r["url"] != "https://example.org/1901-p01.png"))
+    with pytest.raises(SystemExit, match="no saved master copy of sheet 1901-p01"):
+        run("add-point", SHEET, "100", "100", "--intersection", "Alpha St & Kappa Ave")
+    assert run("status", "--edition", "1901") == 0
+    assert capsys.readouterr().out.splitlines()[0].startswith("1901: listed 3, saved 0,")
+
+
+def test_era_of_a_sheet_missing_from_editions_comes_from_its_id(tmp_path):
+    ctx = Ctx(data=tmp_path, store=tmp_path, out=tmp_path)
+    assert ctx.era_of("1873-title-2") == "1873"
+    assert ctx.era_of("1873-pA") == "1873"
+    assert ctx.era_of("1886b-p07") == "1886b"
+    assert ctx.era_of("plan-123-45") == "plans"
+    assert Ctx(data=FIX, store=FIX / "store", out=tmp_path).era_of(SHEET) == "1901"
 
 
 def test_views_render_pngs(tree, capsys):

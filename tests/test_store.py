@@ -148,10 +148,37 @@ def test_verify_local_finds_a_changed_cached_copy(env):
     s, _, _, pages, _ = env
     for url in pages:
         s.fetch(url, "city", "city-x", "x")
-    assert s.verify(local=True) == {"checked": 3, "mismatches": [], "missing": []}
+    assert s.verify(local=True) == {"checked": 3, "mismatches": [], "missing": [], "not_cached": []}
     (s.root / "city/city-x/rows.csv").write_bytes(b"changed")
     r = s.verify(local=True)
     assert r["mismatches"] == ["city/city-x/rows.csv"]
+
+
+def test_verify_local_lists_an_evicted_copy_as_not_cached(env):
+    s, _, _, pages, _ = env
+    for url in pages:
+        s.fetch(url, "city", "city-x", "x")
+    (s.root / "city/city-x/rows.csv").unlink()
+    r = s.verify(local=True)
+    assert r["checked"] == 2 and r["missing"] == [] and r["not_cached"] == ["city/city-x/rows.csv"]
+
+
+def test_verify_without_the_ledger_checks_this_trees_manifest_only(env):
+    s, fetcher, clock, pages, tmp = env
+    for url in pages:
+        s.fetch(url, "city", "city-x", "x")
+    other_tree = _twin(s, tmp / "other-data", fetcher, clock)
+    assert other_tree.verify(local=True, ledger=False)["checked"] == 0
+    assert other_tree.verify(local=True)["checked"] == 3
+
+
+def test_a_cached_copy_is_served_as_it_is_without_the_bucket(env):
+    s, _, _, _, _ = env
+    s.fetch("https://example.org/b/rows.csv", "city", "city-x", "x")
+    (s.root / "city/city-x/rows.csv").write_bytes(b"edited by a test")
+    s.bucket.calls.clear()
+    assert s.get("https://example.org/b/rows.csv").read_bytes() == b"edited by a test"
+    assert s.bucket.calls == []
 
 
 # ---- the bucket ---------------------------------------------------------------

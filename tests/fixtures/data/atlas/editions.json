@@ -1,0 +1,40 @@
+{
+  "editions": [
+    {
+      "era": "1854",
+      "year": 1854,
+      "dataset": "atlas-1854-fixture",
+      "publisher": "Fixture Publisher",
+      "title": "Fixture atlas 1854",
+      "catalog_url": "https://example.org/fixture/1854",
+      "sheets": [
+        {
+          "sheet": "1854-p01",
+          "plate": "1",
+          "kind": "map",
+          "title": "Fixture plate 1, 1854",
+          "image_url": "https://example.org/fixture/1854-p01.png",
+          "catalog_url": "https://example.org/fixture/1854-p01"
+        }
+      ]
+    },
+    {
+      "era": "1873",
+      "year": 1873,
+      "dataset": "atlas-1873-fixture",
+      "publisher": "Fixture Publisher",
+      "title": "Fixture atlas 1873",
+      "catalog_url": "https://example.org/fixture/1873",
+      "sheets": [
+        {
+          "sheet": "1873-p01",
+          "plate": "1",
+          "kind": "map",
+          "title": "Fixture plate 1, 1873",
+          "image_url": "https://example.org/fixture/1873-p01.png",
+          "catalog_url": "https://example.org/fixture/1873-p01"
+        }
+      ]
+    }
+  ]
+}

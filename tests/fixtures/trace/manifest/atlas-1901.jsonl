@@ -1,0 +1,1 @@
+{"url": "https://example.org/p01.png", "fetched_at": "2026-12-07T12:00:00Z", "sha256": "f849a188905fcc1df5150f8c4a1397dd69534de5db0ec0f997f819d299dafade", "bytes": 177148, "store_path": "atlas-1901/atlas-1901-test/1901-p01.png", "dataset": "atlas-1901-test", "sheet": "1901-p01", "title": "Test plate 1", "via": "curl"}

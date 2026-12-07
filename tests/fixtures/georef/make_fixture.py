@@ -110,8 +110,8 @@ def main() -> None:
     (man / "city.jsonl").write_text(json.dumps(row("https://example.org/streets.geojson", sp, store, "city-streets",
                                                    None, "Test street centerlines")) + "\n", encoding="utf-8")
     (man / "atlas-1901.jsonl").write_text("".join(json.dumps(r) + "\n" for r in [
-        row("https://example.org/1901/p01.png", ip, store, "atlas-1901-test", "1901-p01", "Test plate 1"),
-        row("https://example.org/1901/title.png", tp, store, "atlas-1901-test", "1901-title", "Test title page"),
+        row("https://example.org/1901-p01.png", ip, store, "atlas-1901-test", "1901-p01", "Test plate 1"),
+        row("https://example.org/1901-title.png", tp, store, "atlas-1901-test", "1901-title", "Test title page"),
     ]), encoding="utf-8")
 
     sheet = lambda sid, plate, kind: {"sheet": sid, "plate": plate, "kind": kind, "title": f"Test {sid}",  # noqa: E731

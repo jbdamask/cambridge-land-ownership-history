@@ -10,15 +10,21 @@ street intersections that show on both.
       Today's street centerlines with names and a grid in EPSG:26986 meters; prints where the named
       streets meet.
   python -m landmap.georef add-point <sheet> <px> <py> --intersection '<street> & <street>' [--pick N]
+  python -m landmap.georef add-sheet-point <sheet> <px> <py> --from <placed sheet> <fpx> <fpy> --feature '<what>'
+      A control point at a feature both sheets draw (a building, a shore's tip) when the sheet shows too few
+      of today's intersections: its map coordinates come from the placed sheet's placement at <fpx> <fpy>,
+      and that sheet's placement error is added to the point's error at the fit.
   python -m landmap.georef drop-point <sheet> <n>
   python -m landmap.georef neatline <sheet> <px,py> <px,py> <px,py> ...
-  python -m landmap.georef fit <sheet> [--kind affine|poly2]
-      Writes data/sheets/<era>/<sheet id>.json (docs/DATA.md "Sheet placement").
+  python -m landmap.georef fit <sheet> [--kind affine|poly2] [--max-error M]
+      Writes data/sheets/<era>/<sheet id>.json (docs/DATA.md "Sheet placement"). With --max-error, a
+      placement error over M meters writes no placement, only the points' errors into the points file.
   python -m landmap.georef status [--edition YEAR] [--list]
       Per edition, counting map sheets only: listed, saved, placed, not saved, not placed.
 
 Every command takes --data DIR (default data/) and --store DIR (default the source store). Pictures go
-to --out DIR (default the agent's scratch folder). A sheet ties to its manifest row by sheet id.
+to --out DIR (default the agent's scratch folder). A sheet's saved copy is its master: the manifest row
+with its sheet id whose url equals its image_url in data/atlas/editions.json.
 Control points and the neatline are kept, until and after the fit, in data/sheets/<era>/points/<sheet id>.json.
 """
 from __future__ import annotations
@@ -74,17 +80,44 @@ class Ctx:
             return []
         return json.loads(p.read_text(encoding="utf-8")).get("editions", [])
 
-    def era_of(self, sheet: str) -> str:
+    def listed_sheet(self, sheet: str) -> tuple[dict, dict] | None:
+        """The edition and the editions.json entry that list this sheet, or None."""
         for ed in self.editions():
-            if any(s.get("sheet") == sheet for s in ed.get("sheets", [])):
-                return str(ed["era"])
-        return sheet.rsplit("-", 1)[0]  # sheet ids are <era>-p<plate> or <era>-<kind>
+            for s in ed.get("sheets", []):
+                if s.get("sheet") == sheet:
+                    return ed, s
+        return None
+
+    def era_of(self, sheet: str) -> str:
+        listed = self.listed_sheet(sheet)
+        if listed:
+            return str(listed[0]["era"])
+        # docs/DATA.md "Ids": <era>-p<plate>, <era>-<kind>, <era>-<kind>-<n>; a recorded plan's era is "plans"
+        if sheet.startswith("plan-"):
+            return "plans"
+        m = re.match(r"(\d{4}b?)-", sheet)
+        if not m:
+            raise SystemExit(f"sheet {sheet} is not in {self.data / 'atlas' / 'editions.json'} and its id names no era")
+        return m.group(1)
 
     def sheet_row(self, sheet: str) -> dict:
+        """The manifest row of the sheet's master copy: the one whose url equals the sheet's image_url
+        in editions.json (docs/DATA.md "Atlas editions"), never the first or last row with that sheet."""
         hits = [r for r in self.manifest_rows() if r.get("sheet") == sheet]
         if not hits:
             raise SystemExit(f"no saved copy of sheet {sheet}: no manifest row in {self.data / 'manifest'} has sheet {sheet!r}")
-        return hits[-1]
+        listed = self.listed_sheet(sheet)
+        if listed and listed[1].get("image_url"):
+            url = listed[1]["image_url"]
+            master = [r for r in hits if r.get("url") == url]
+            if not master:
+                raise SystemExit(f"no saved master copy of sheet {sheet}: none of its {len(hits)} manifest row(s) "
+                                 f"has url {url}, its image_url in editions.json")
+            return master[-1]
+        if len(hits) > 1:
+            raise SystemExit(f"sheet {sheet} has {len(hits)} manifest rows and no image_url in editions.json "
+                             f"to say which is its master copy")
+        return hits[0]
 
     def sheet_path(self, sheet: str) -> Path:
         return self.local(self.sheet_row(sheet))
@@ -446,20 +479,33 @@ def cmd_street_view(ctx: Ctx, a) -> int:
     return 0
 
 
+def point_label(p: dict) -> str:
+    """Where a control point's map coordinates came from: today's street intersection, or a feature on a
+    placed sheet."""
+    if p.get("from_sheet"):
+        return f"{p.get('feature', '')} (on {p['from_sheet']} at px {p['from_px']:g} {p['from_py']:g})"
+    return p.get("intersection", "")
+
+
+def point_errors(cps: list[dict], misses: list[float]) -> list[float]:
+    """Each control point's error: the fit's miss, plus, for a point taken from a placed sheet, that
+    sheet's placement error (docs/DATA.md "Sheet placement")."""
+    return [m + float(p.get("from_residual_m") or 0.0) for p, m in zip(cps, misses)]
+
+
 def report_points(pts: dict) -> None:
     cps = pts["control_points"]
     res: list[float | None] = [None] * len(cps)
-    rms = None
     if len(cps) >= F.MIN_POINTS["affine"]:
         try:
             fitted = F.fit(cps)
-            res, rms = fitted.residuals_m, fitted.residual_m
-            print(f"fit so far: {fitted.kind}, {len(cps)} points, residual RMS {rms:.2f} m")
+            res = point_errors(cps, fitted.residuals_m)
+            print(f"fit so far: {fitted.kind}, {len(cps)} points, residual RMS {F._rms(res):.2f} m")
         except ValueError as e:
             print(f"no fit yet: {e}")
     for n, (p, r) in enumerate(zip(cps, res), 1):
         rtxt = f"{r:.2f} m" if r is not None else "-"
-        print(f"  {n}: px {p['px']:g} {p['py']:g} -> E {p['x']:.2f} N {p['y']:.2f}  {p['intersection']}  residual {rtxt}")
+        print(f"  {n}: px {p['px']:g} {p['py']:g} -> E {p['x']:.2f} N {p['y']:.2f}  {point_label(p)}  residual {rtxt}")
 
 
 def cmd_add_point(ctx: Ctx, a) -> int:
@@ -493,13 +539,62 @@ def cmd_add_point(ctx: Ctx, a) -> int:
     return 0
 
 
+def from_sheet_point(ctx: Ctx, sheet: str, fpx: float, fpy: float) -> tuple[float, float, float]:
+    """Map coordinates of pixel fpx, fpy on a placed sheet, and that sheet's placement error."""
+    placed = read_json(ctx.placement_path(sheet))
+    if not (placed and placed.get("transform") and placed.get("footprint")):
+        raise SystemExit(f"{sheet} is not placed: no placement at {ctx.placement_path(sheet)}")
+    img = placed.get("image") or {}
+    if not (0 <= fpx <= img.get("width", math.inf) and 0 <= fpy <= img.get("height", math.inf)):
+        raise SystemExit(f"pixel {fpx:g} {fpy:g} is outside {sheet} ({img.get('width')} x {img.get('height')})")
+    x, y = F.from_json(placed).pixel_to_map(fpx, fpy)
+    return float(x), float(y), float(placed["residual_m"])
+
+
+def cmd_add_sheet_point(ctx: Ctx, a) -> int:
+    src, fpx, fpy = a.source
+    fpx, fpy = float(fpx), float(fpy)
+    if src == a.sheet:
+        raise SystemExit("a sheet cannot take a control point from itself")
+    if not a.feature.strip():
+        raise SystemExit("--feature names what both sheets draw at the point")
+    x, y, err = from_sheet_point(ctx, src, fpx, fpy)
+    pts = load_points(ctx, a.sheet)
+    img = pts["image"]
+    if not (0 <= a.px <= img["width"] and 0 <= a.py <= img["height"]):
+        raise SystemExit(f"pixel {a.px:g} {a.py:g} is outside the sheet ({img['width']} x {img['height']})")
+    pts["control_points"].append({"px": _num(a.px), "py": _num(a.py), "x": round(x, 3), "y": round(y, 3),
+                                  "feature": a.feature.strip(), "from_sheet": src,
+                                  "from_px": _num(fpx), "from_py": _num(fpy),
+                                  "from_residual_m": err, "residual_m": None})
+    save_points(ctx, a.sheet, pts)
+    print(f"added point {len(pts['control_points'])} to {ctx.points_path(a.sheet)}")
+    report_points(pts)
+    return 0
+
+
+def refresh_sheet_points(ctx: Ctx, cps: list[dict]) -> list[dict]:
+    """Points taken from a placed sheet, recomputed from that sheet's current placement, so a sheet placed
+    again since passes its new place and error on."""
+    out = []
+    for p in cps:
+        if p.get("from_sheet"):
+            x, y, err = from_sheet_point(ctx, p["from_sheet"], float(p["from_px"]), float(p["from_py"]))
+            if math.hypot(x - p["x"], y - p["y"]) > 0.01 or err != p.get("from_residual_m"):
+                print(f"  {point_label(p)}: {p['from_sheet']} has moved since the point was added; using its "
+                      f"placement now (E {x:.2f} N {y:.2f}, error {err:.2f} m)")
+            p = dict(p, x=round(x, 3), y=round(y, 3), from_residual_m=err)
+        out.append(p)
+    return out
+
+
 def cmd_drop_point(ctx: Ctx, a) -> int:
     pts = load_points(ctx, a.sheet)
     if not 1 <= a.n <= len(pts["control_points"]):
         raise SystemExit(f"{a.sheet} has {len(pts['control_points'])} control points")
     gone = pts["control_points"].pop(a.n - 1)
     save_points(ctx, a.sheet, pts)
-    print(f"dropped point {a.n}: {gone['intersection']}")
+    print(f"dropped point {a.n}: {point_label(gone)}")
     report_points(pts)
     return 0
 
@@ -544,19 +639,37 @@ def cmd_fit(ctx: Ctx, a) -> int:
     actual = sha256_file(ctx.sheet_path(a.sheet))
     if actual != row["sha256"]:
         raise SystemExit(f"the saved copy of {a.sheet} does not match its manifest sha256")
+    cps = refresh_sheet_points(ctx, cps)
     try:
         fitted = F.fit(cps, a.kind)
         foot = F.footprint(fitted, pts["neatline_px"])
     except ValueError as e:
         raise SystemExit(str(e))
-    out_points = [dict(p, residual_m=round(r, 3)) for p, r in zip(cps, fitted.residuals_m)]
+    errors = point_errors(cps, fitted.residuals_m)
+    residual = F._rms(errors)
+    out_points = []
+    for p, miss, err in zip(cps, fitted.residuals_m, errors):
+        q = dict(p, residual_m=round(err, 3))
+        if p.get("from_sheet"):
+            q["miss_m"] = round(miss, 3)
+        out_points.append(q)
+    held = ", ".join(f"{k} {v:.2f} m" if v is not None else f"{k} n/a" for k, v in fitted.held_out_m.items())
+    pts["control_points"] = out_points
+    if a.max_error is not None and residual > a.max_error:
+        save_points(ctx, a.sheet, pts)
+        print(f"not placed {a.sheet}: {fitted.kind}, {len(cps)} points, placement error {residual:.2f} m is over "
+              f"--max-error {a.max_error:g} m (leave-one-out RMS of the misses: {held})")
+        for n, p in enumerate(out_points, 1):
+            print(f"  {n}: {point_label(p)}  error {p['residual_m']:.2f} m")
+        print(f"errors written to {ctx.points_path(a.sheet)}; no placement written")
+        return 1
     placement = {
         "sheet": a.sheet,
         "era": pts["era"],
         "image": pts["image"],
         "control_points": out_points,
         "transform": fitted.transform_json(),
-        "residual_m": round(fitted.residual_m, 3),
+        "residual_m": round(residual, 3),
         "neatline_px": pts["neatline_px"],
         "footprint": foot,
         "placed_by": os.environ.get("BEADS_ACTOR", "").strip() or "unknown",
@@ -564,13 +677,11 @@ def cmd_fit(ctx: Ctx, a) -> int:
     }
     dest = ctx.placement_path(a.sheet)
     write_json(dest, placement)
-    pts["control_points"] = out_points
     save_points(ctx, a.sheet, pts)
-    held = ", ".join(f"{k} {v:.2f} m" if v is not None else f"{k} n/a" for k, v in fitted.held_out_m.items())
-    print(f"placed {a.sheet}: {fitted.kind}, {len(cps)} points, residual RMS {fitted.residual_m:.2f} m "
-          f"(leave-one-out RMS: {held})")
-    for n, (p, r) in enumerate(zip(cps, fitted.residuals_m), 1):
-        print(f"  {n}: {p['intersection']}  residual {r:.2f} m")
+    print(f"placed {a.sheet}: {fitted.kind}, {len(cps)} points, residual RMS {residual:.2f} m "
+          f"(leave-one-out RMS of the misses: {held})")
+    for n, p in enumerate(out_points, 1):
+        print(f"  {n}: {point_label(p)}  residual {p['residual_m']:.2f} m")
     print(dest)
     return 0
 
@@ -583,11 +694,13 @@ def cmd_status(ctx: Ctx, a) -> int:
         print(f"no editions listed in {ctx.data / 'atlas' / 'editions.json'}"
               + (f" for {a.edition}" if a.edition else ""))
         return 1 if a.edition else 0
-    saved_ids = {r.get("sheet") for r in ctx.manifest_rows() if r.get("sheet")}
+    # saved means the master copy is saved: a row whose url equals the sheet's image_url
+    saved_keys = {(r.get("sheet"), r.get("url")) for r in ctx.manifest_rows() if r.get("sheet")}
     for ed in eds:
         era = str(ed["era"])
-        sheets = [s["sheet"] for s in ed.get("sheets", []) if s.get("kind") == "map"]
-        saved = [s for s in sheets if s in saved_ids]
+        listed = [s for s in ed.get("sheets", []) if s.get("kind") == "map"]
+        sheets = [s["sheet"] for s in listed]
+        saved = [s["sheet"] for s in listed if (s["sheet"], s.get("image_url")) in saved_keys]
         placed = []
         for s in sheets:
             p = read_json(ctx.data / "sheets" / era / f"{s}.json")
@@ -635,6 +748,16 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--pick", type=int, help="which meeting point, when the streets meet more than once")
     s.set_defaults(func=cmd_add_point)
 
+    s = sub.add_parser("add-sheet-point", parents=[common],
+                       help="add a control point at a feature this sheet shares with a placed sheet")
+    s.add_argument("sheet")
+    s.add_argument("px", type=float)
+    s.add_argument("py", type=float)
+    s.add_argument("--from", dest="source", nargs=3, required=True, metavar=("SHEET", "FPX", "FPY"),
+                   help="the placed sheet and the feature's pixel on it")
+    s.add_argument("--feature", required=True, help="what both sheets draw at the point")
+    s.set_defaults(func=cmd_add_sheet_point)
+
     s = sub.add_parser("drop-point", parents=[common], help="remove control point N (as numbered by add-point)")
     s.add_argument("sheet")
     s.add_argument("n", type=int)
@@ -648,6 +771,8 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("fit", parents=[common], help="fit the placement and write data/sheets/<era>/<sheet>.json")
     s.add_argument("sheet")
     s.add_argument("--kind", choices=("affine", "poly2"), help="force a kind (default: chosen by held-out error)")
+    s.add_argument("--max-error", type=float, metavar="M",
+                   help="write no placement when the placement error is over M meters")
     s.set_defaults(func=cmd_fit)
 
     s = sub.add_parser("status", parents=[common], help="per edition: listed, saved, placed, not saved, not placed")

@@ -1,0 +1,7 @@
+{
+  "eras": [
+    {"era": "1873", "year": 1873, "kind": "atlas", "label": "1873", "dataset": "atlas-1873-fixture", "title": "Fixture atlas, 1873", "as_of": null, "fiscal_year": null},
+    {"era": "1950", "year": 1950, "kind": "deed", "label": "1950", "dataset": "registry-recorded", "title": "Middlesex South Registry of Deeds", "as_of": "1950-01-01", "fiscal_year": null},
+    {"era": "today", "year": 2027, "kind": "city", "label": "Today", "dataset": "city-property-fixture", "title": "Fixture property database", "as_of": null, "fiscal_year": 2027}
+  ]
+}

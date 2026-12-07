@@ -1,6 +1,30 @@
+"""Fixtures shared by more than one test file.
+
+`_no_aws` (every test): the S3 bucket is replaced by a stand-in that fails the test if it is reached,
+so no test touches AWS; a test that needs a bucket passes a fake one to Store.
+
+`deeds_built`: the deed eras built from the fixture (tests/fixtures/make_deeds_fixture.py says what it holds),
+after the modules that run before `deeds` in the one build command. A deed era borrows a line from the 2014
+era's parcels as the city_eras module builds them. Until that module exists, the 2014 era is stood in for by
+the today fixture's parcels under the same lot ids, so the lines can be tested; once it exists, the real 2014
+fixture era is used.
+"""
+from __future__ import annotations
+
+import importlib
+import importlib.util
+import json
+import shutil
+from pathlib import Path
+
 import pytest
 
 from landmap import store as store_mod
+from landmap.build import deeds, eras, today
+
+FIX = Path(__file__).parent / "fixtures"
+DATA = FIX / "data"
+STORE = FIX / "store"
 
 
 class _NoAWS:
@@ -15,3 +39,37 @@ class _NoAWS:
 @pytest.fixture(autouse=True)
 def _no_aws(monkeypatch):
     monkeypatch.setattr(store_mod, "default_bucket", lambda: _NoAWS())
+
+
+def _stand_in_2014(out: Path) -> None:
+    feats = json.loads((out / "eras" / "today" / "lots.geojson").read_text(encoding="utf-8"))["features"]
+    lots = [{"type": "Feature", "geometry": f["geometry"],
+             "properties": {"kind": "lot", "lot": f["properties"]["lot"], "shade": "fog"}}
+            for f in feats if f["properties"]["kind"] == "lot"]
+    d = out / "eras" / deeds.LINE_2014
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "lots.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": lots}), encoding="utf-8")
+
+
+def build_deeds(data: Path, out: Path) -> Path:
+    """Build today, the past city eras (or the 2014 stand-in), the atlas eras and the deed eras into out."""
+    today.build(data, STORE, out)
+    if importlib.util.find_spec("landmap.build.city_eras") is not None:
+        importlib.import_module("landmap.build.city_eras").build(data, STORE, out)
+    eras.build(data, STORE, out)
+    if not (out / "eras" / deeds.LINE_2014 / "lots.geojson").is_file():
+        _stand_in_2014(out)
+    deeds.build(data, STORE, out)
+    return out
+
+
+@pytest.fixture(scope="session")
+def deeds_built(tmp_path_factory) -> Path:
+    return build_deeds(DATA, tmp_path_factory.mktemp("deeds-build"))
+
+
+@pytest.fixture
+def deeds_data_copy(tmp_path) -> Path:
+    """A copy of the fixture data a test may change."""
+    shutil.copytree(DATA, tmp_path / "data")
+    return tmp_path / "data"

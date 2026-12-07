@@ -176,13 +176,7 @@ class Store:
 
     def all_rows(self) -> list[dict]:
         """Manifest rows, then ledger rows, one per (store_path, sha256)."""
-        seen, out = set(), []
-        for r in self.rows() + self.ledger_rows():
-            k = (r["store_path"], r["sha256"])
-            if k not in seen:
-                seen.add(k)
-                out.append(r)
-        return out
+        return _unique(self.rows() + self.ledger_rows())
 
     def lookup(self, url: str) -> dict | None:
         """The newest manifest row for this URL, else the newest ledger row, else None."""
@@ -329,9 +323,10 @@ class Store:
 
     def path(self, row: dict) -> Path:
         """The row's copy on disk: from the cache, else downloaded from the bucket into the cache.
-        Never a request to the original site."""
+        Never a request to the original site. A cached file is served as it is (files enter the
+        cache whole, through a rename); `verify --local` is what re-hashes them."""
         p = self.root / row["store_path"]
-        if p.is_file() and p.stat().st_size == row["bytes"]:
+        if p.is_file():
             st = p.stat()
             try:
                 os.utime(p, (self.clock(), st.st_mtime))  # last used, for evict --older-than
@@ -377,22 +372,24 @@ class Store:
         return {"sent": sent, "already": already, "mismatches": bad, "missing": missing, "bytes": moved}
 
     # ---- checking --------------------------------------------------------
-    def verify(self, local: bool = False, download: bool = False) -> dict:
-        """Check every listed copy (manifest and ledger rows). By default against the bucket by
+    def verify(self, local: bool = False, download: bool = False, ledger: bool = True) -> dict:
+        """Check every listed copy (manifest rows, and ledger rows unless ledger=False). By default against the bucket by
         size and sha256 (HEAD only); download=True also downloads each object and re-hashes it;
-        local=True re-hashes the cached copies instead. Returns counts and the store paths that
-        failed."""
-        checked, mismatched, missing = 0, [], []
-        for row in self.all_rows():
-            checked += 1
+        local=True re-hashes the copies in the local cache instead; a copy evicted from the cache is
+        listed under not_cached, not as missing. Returns counts and the store paths that failed."""
+        checked, mismatched, missing, not_cached = 0, [], [], []
+        for row in (self.all_rows() if ledger else _unique(self.rows())):
             rel = row["store_path"]
             if local:
                 p = self.root / rel
                 if not p.is_file():
-                    missing.append(rel)
-                elif _sha256_file(p) != row["sha256"] or p.stat().st_size != row["bytes"]:
+                    not_cached.append(rel)
+                    continue
+                checked += 1
+                if _sha256_file(p) != row["sha256"] or p.stat().st_size != row["bytes"]:
                     mismatched.append(rel)
                 continue
+            checked += 1
             h = self.bucket.head(rel)
             if h is None:
                 missing.append(rel)
@@ -406,7 +403,10 @@ class Store:
                         mismatched.append(rel)
                 finally:
                     tmp.unlink(missing_ok=True)
-        return {"checked": checked, "mismatches": mismatched, "missing": missing}
+        out = {"checked": checked, "mismatches": mismatched, "missing": missing}
+        if local:
+            out["not_cached"] = not_cached
+        return out
 
     def evict(self, older_than_days: float | None = None) -> dict:
         """Delete cached copies the bucket holds with a matching sha256. older_than_days=None
@@ -463,6 +463,17 @@ def _served_name(url: str, headers: dict[str, str]) -> str:
     name = unquote(m.group(1)) if m else unquote(Path(urlparse(url).path).name)
     name = name.strip().replace("/", "_") or "index"
     return name
+
+
+def _unique(rows: list[dict]) -> list[dict]:
+    """One row per (store_path, sha256), in first-seen order."""
+    seen, out = set(), []
+    for r in rows:
+        k = (r["store_path"], r["sha256"])
+        if k not in seen:
+            seen.add(k)
+            out.append(r)
+    return out
 
 
 def _sha256(b: bytes) -> str:
@@ -554,9 +565,12 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"MISMATCH {p}")
             for p in r["missing"]:
                 print(f"MISSING {p}")
-            where = "local cache" if args.local else "bucket"
-            print(f"{r['checked']} copies checked in the {where}, {len(r['mismatches'])} mismatches, "
-                  f"{len(r['missing'])} missing")
+            if args.local:
+                print(f"{r['checked']} copies checked in the local cache, {len(r['mismatches'])} mismatches, "
+                      f"{len(r['not_cached'])} not cached (in the bucket only)")
+            else:
+                print(f"{r['checked']} copies checked in the bucket, {len(r['mismatches'])} mismatches, "
+                      f"{len(r['missing'])} missing")
             return 1 if (r["mismatches"] or r["missing"]) else 0
         if args.cmd == "evict":
             r = store.evict(None if args.all else args.older_than)

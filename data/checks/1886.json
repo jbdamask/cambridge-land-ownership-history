@@ -1,0 +1,341 @@
+{
+  "era": "1886",
+  "verdicts": [
+    {
+      "lot": "1886-p01-0003",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Est. of / Saml. Batchelder' (raised l with dot under it written 'l.'). Line: four sides follow drawn lines; the long south side is the diagonal line to the 0013 corner, confirmed on the raw scan with no overlay."
+    },
+    {
+      "lot": "1886-p01-0004",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'A. T. Waitt'. Line: follows Ash St, the D. L. Brown/Hunnewell backs, the West/Baldwin line and the notch where the Balch lot reaches further north than Willard's (raw scan); vertices 0 and 1 are 2 px apart, harmless. Traced 17392 sq ft vs 17274 printed."
+    },
+    {
+      "lot": "1886-p01-0008",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Mrs Lucia Ela' (the tracing page label covers part of it there; the crop is clear). Line: four drawn sides inside the Acacia Ct and Ash St street lines. Traced 12522 sq ft vs 12324 printed."
+    },
+    {
+      "lot": "1886-p01-0009",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "No name written on the lot: only '11539.' (area) and a two-way tie arrow across its east line to 0037 (Est. of Jas. Greenleaf); the tie mark is bead pkn's to read and check. Line: four drawn sides (vertex 4 lies on the east side). Traced 12406 sq ft vs 11539 printed."
+    },
+    {
+      "lot": "1886-p01-0011",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Mrs M. F. Stoughten' (spelled -ten on the sheet). Line: Brattle/Ash corner with its rounded corner, back line to 0031, west line to 0030."
+    },
+    {
+      "lot": "1886-p01-0012",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Emma Fuller' (with '9693'). Line: Hutchings/Richardson/Episl. backs on the north, Hilliard St on the east, and the line shared with S. H. West and L. H. West on the south, which runs between the Fuller and L. H. West houses (raw scan). Traced 9893 sq ft vs 9693 printed."
+    },
+    {
+      "lot": "1886-p01-0013",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'A. Stevens'. Line: Ash St on the east, the Greenleaf line on the north, the 0003 line on the west, and the short south side, confirmed on the raw scan."
+    },
+    {
+      "lot": "1886-p01-0016",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'H. L. Stewart'. Line: Hilliard St, Mount Auburn St, the Direen line, the 0027 back and the F. Hunnewell back with the small step where they meet, all drawn lines on the raw scan."
+    },
+    {
+      "lot": "1886-p01-0017",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Epis! / Theological / School': 'Episl. Theological School' (raised l written 'l.'). Line: Hawthorn St, Acacia Ct, the Batchelder lines on the north and east."
+    },
+    {
+      "lot": "1886-p01-0021",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop read rotated upright: 'Mary A. Direen' (r, then een). Line: four drawn sides between Balch, Baldwin, Stewart and Mount Auburn St (raw scan)."
+    },
+    {
+      "lot": "1886-p01-0022",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Hrs. of D.L.Brown': 'Hrs. of D. L. Brown'. Line: four drawn sides between Thayer, Hunnewell, Waitt and Ash St."
+    },
+    {
+      "lot": "1886-p01-0023",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'C. P. Thayer'. Line: Ash St Ct and Ash St corner lot, four drawn sides."
+    },
+    {
+      "lot": "1886-p01-0025",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop read rotated upright: 'G. H. Lyon'. Line: its north side is the drawn line below the H. Willard strip, east side the Balch line, south Mount Auburn St (raw scan)."
+    },
+    {
+      "lot": "1886-p01-0026",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop rotated about 60 degrees upright reads 'Mrs / P. A. Walus': W, a (crossed by the house outline but an a), l, u, s. Line: four drawn sides between Richardson, the 0039 line, Hilliard St and the Episl. line."
+    },
+    {
+      "lot": "1886-p01-0027",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "No name and no mark on the lot: only a house outline (raw scan, between Baldwin, Hilliard Pl, F. Hunnewell and Stewart). Line: four drawn sides."
+    },
+    {
+      "lot": "1886-p01-0028",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "No name written on the lot: only '94' (house number) and a Z tie mark across its south line to 0029 (Est. of Saml. Batchelder); the tie mark is bead pkn's to read and check. Line: Brattle/Hawthorn corner lot, four drawn sides."
+    },
+    {
+      "lot": "1886-p01-0029",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Est. of Saml. Batchelder' written across the drawn line between 0029 ('Est. of') and 0031 ('Saml. Batchelder'); the name lies on both lots, so both carry it. Line: four drawn sides (raw scan, no overlay)."
+    },
+    {
+      "lot": "1886-p01-0030",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Miss Cary'. Line: Brattle St on the north, the Stoughten and Batchelder lines, the 0028/0029 line on the west (vertex 5 lies on it)."
+    },
+    {
+      "lot": "1886-p01-0031",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Est. of Saml. Batchelder' (raised l written 'l.'), written across the line with 0029. Line: Ash St, Acacia Ct, the Episl./0029 line on the west, and the step around the south end of Miss Cary's lot under Stoughten's lot."
+    },
+    {
+      "lot": "1886-p01-0032",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Mrs / Cornelius'. Line: its north and west sides are drawn lot lines inside the Acacia Ct and Hawthorn St street lines, confirmed on the raw scan."
+    },
+    {
+      "lot": "1886-p01-0033",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'F. B. Gilman'. Line: four drawn sides (raw scan)."
+    },
+    {
+      "lot": "1886-p01-0034",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop rotated upright reads 'Wm B. Holt' with the m raised over a dot: 'Wm. B. Holt' by the raised-letter rule. Line: its east side is the solid line east of the dashed drive (raw scan)."
+    },
+    {
+      "lot": "1886-p01-0035",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop rotated upright reads 'Abby B. Cole'. Line: four drawn sides between Holt, Acacia Ct, Ela and Greenleaf."
+    },
+    {
+      "lot": "1886-p01-0036",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Est. of Jas. Greenleaf'. Line: Ash St, the Ela/Cole/Holt backs, the 0003 line and the Stevens line. Traced 13451 sq ft vs 12694 printed."
+    },
+    {
+      "lot": "1886-p01-0037",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Est. of / Jas. Greenleaf'. Line: Brattle St, Ash St, the 0009 lot, Ash St Ct and the Richardson line; the dashed '10000' outline near Ash St is left inside 0037, as the tracer did, since its tie arrow joins it to Greenleaf and it is not a solid line. Traced 82807 sq ft; with 0009, 95213, against '101000 Sq. ft.' printed."
+    },
+    {
+      "lot": "1886-p01-0038",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'Susan Richardson' (with '36891'). Line: Brattle St, the Greenleaf line (raw scan, no overlay), the backs of 0039, 0026 and 0040, and the Fuller and Hutchings lines. Traced 38046 sq ft vs 36891 printed."
+    },
+    {
+      "lot": "1886-p01-0039",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "No name written on the lot: only '62' (house number) and a Z tie mark across its west line to 0038 (Susan Richardson); the tie mark is bead pkn's to read and check. Line: Brattle/Hilliard corner lot, four drawn sides."
+    },
+    {
+      "lot": "1886-p01-0040",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop rotated about 60 degrees upright reads 'Epis! Theological Sch!': 'Episl. Theological Schl.' (raised l), not 'School' as on 0017. Line: four drawn sides between Walus, Hilliard St, Fuller and Richardson."
+    },
+    {
+      "lot": "1886-p01-0041",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop rotated upright reads 'J. A. Hunnewell'. Line: four drawn sides between Ash St Ct, Willard, Waitt and Thayer/Brown."
+    },
+    {
+      "lot": "1886-p01-0042",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop rotated upright reads 'C. E. Willard'. Line: four drawn sides."
+    },
+    {
+      "lot": "1886-p01-0043",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop rotated upright reads 'Sam! Hutchings': 'Saml. Hutchings'. Line: the south line of Ash St Ct to its east tip, the Richardson line, the Fuller and West corners, the Willard line."
+    },
+    {
+      "lot": "1886-p01-0044",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'S.H.West': 'S. H. West'. Line: the Willard/Hutchings backs, the Fuller line, the L. H. West line, Hilliard Pl's north side with the small step at its west end, and the Baldwin and Waitt lines (raw scan)."
+    },
+    {
+      "lot": "1886-p01-0045",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'L. H. West'. Line: four drawn sides: Fuller, Hilliard St, Hilliard Pl, S. H. West (raw scan)."
+    },
+    {
+      "lot": "1886-p01-0046",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop rotated upright reads 'H. Willard'. Line: an L, wrapping north of G. H. Lyon's lot up to the Waitt line and east to the Balch line; the raw scan shows Lyon's north line stopping at the Balch line, so the strip is Willard's."
+    },
+    {
+      "lot": "1886-p01-0047",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop rotated upright reads 'Hrs. of John Balch' (l with no cross bar). Line: reaches north of the Willard strip to the Waitt line; seven drawn corners (raw scan). Traced 9814 sq ft vs 9523 printed."
+    },
+    {
+      "lot": "1886-p01-0048",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop rotated upright reads 'R. Baldwin'. Line: Waitt and S. H. West on the north, the step around the west end of Hilliard Pl, the 0027 line, Direen, Balch (raw scan)."
+    },
+    {
+      "lot": "1886-p01-0049",
+      "reading": 1,
+      "name": "pass",
+      "line": "pass",
+      "checker": "e-cambridge-land-ownership-history-8i8",
+      "date": "2026-12-07",
+      "note": "Crop reads 'F. Hunnewell'. Line: Hilliard Pl's south side, Hilliard St, the Stewart line, the 0027 line (raw scan)."
+    }
+  ],
+  "areas_done": [
+    "area-1"
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "sheet": "1873-pB",
+  "era": "1873",
+  "image": {
+    "width": 8296,
+    "height": 5080,
+    "sha256": "75b619faed810cfa4e029eec39d03b857961234c56ec2ead03d9568e25b09d82"
+  },
+  "control_points": [
+    {
+      "px": 1825,
+      "py": 1680,
+      "x": 231316.115,
+      "y": 903552.695,
+      "intersection": "Massachusetts Ave & Shepard St",
+      "residual_m": 8.967
+    },
+    {
+      "px": 2097,
+      "py": 2532,
+      "x": 231300.18,
+      "y": 903345.851,
+      "intersection": "Massachusetts Ave & Everett St",
+      "residual_m": 7.728
+    },
+    {
+      "px": 3345,
+      "py": 2224,
+      "x": 231582.044,
+      "y": 903328.331,
+      "intersection": "Oxford St & Everett St",
+      "residual_m": 3.047
+    },
+    {
+      "px": 3036,
+      "py": 836,
+      "x": 231605.203,
+      "y": 903633.653,
+      "intersection": "Oxford St & Sacramento St",
+      "residual_m": 10.224
+    },
+    {
+      "px": 7060,
+      "py": 3655,
+      "x": 232257.51,
+      "y": 902762.228,
+      "intersection": "Cambridge St & Ellery St",
+      "residual_m": 15.781
+    },
+    {
+      "px": 6988,
+      "py": 4720,
+      "x": 232143.795,
+      "y": 902545.585,
+      "intersection": "Broadway & Ellery St",
+      "residual_m": 9.042
+    },
+    {
+      "px": 5682,
+      "py": 3893,
+      "x": 231936.256,
+      "y": 902816.76,
+      "intersection": "Cambridge St & Felton St",
+      "residual_m": 8.575
+    },
+    {
+      "px": 1841,
+      "py": 4520,
+      "x": 231115.998,
+      "y": 902964.323,
+      "intersection": "Garden St & Mason St",
+      "residual_m": 4.908
+    },
+    {
+      "px": 4870,
+      "py": 4327,
+      "x": 231751.678,
+      "y": 902774.798,
+      "intersection": "Broadway & Quincy St #1",
+      "residual_m": 7.711
+    },
+    {
+      "px": 5912,
+      "py": 2650,
+      "x": 232066.101,
+      "y": 903057.354,
+      "intersection": "Kirkland St & Irving St",
+      "residual_m": 12.204
+    },
+    {
+      "px": 5676,
+      "py": 4524,
+      "x": 231891.819,
+      "y": 902679.392,
+      "intersection": "Broadway & Felton St",
+      "residual_m": 6.831
+    },
+    {
+      "px": 6468,
+      "py": 3758,
+      "x": 232115.39,
+      "y": 902786.082,
+      "intersection": "Cambridge St & Trowbridge St",
+      "residual_m": 3.579
+    },
+    {
+      "px": 5493,
+      "py": 2855,
+      "x": 231989.005,
+      "y": 903035.086,
+      "intersection": "Kirkland St & Francis Ave",
+      "residual_m": 12.866
+    },
+    {
+      "px": 3181,
+      "py": 1688,
+      "x": 231590.457,
+      "y": 903442.442,
+      "intersection": "Oxford St & Hammond St",
+      "residual_m": 7.21
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.2045041035850314,
+      -0.06973874118191603,
+      231052.83844248313,
+      -0.07220402328991582,
+      -0.2064881194795092,
+      904026.0457193508
+    ],
+    "to_pixel": [
+      4.365106183266593,
+      -1.4775507448676566,
+      327174.92296129686,
+      -1.525939007518247,
+      -4.325175258694937,
+      4262644.084483993
+    ]
+  },
+  "residual_m": 9.133,
+  "neatline_px": [
+    [
+      845,
+      389
+    ],
+    [
+      3640,
+      389
+    ],
+    [
+      3640,
+      130
+    ],
+    [
+      4830,
+      130
+    ],
+    [
+      4830,
+      389
+    ],
+    [
+      7724,
+      389
+    ],
+    [
+      7724,
+      4899
+    ],
+    [
+      845,
+      4899
+    ],
+    [
+      845,
+      389
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1211331,
+          42.3848462
+        ],
+        [
+          -71.1250023,
+          42.3764749
+        ],
+        [
+          -71.1079489,
+          42.3719464
+        ],
+        [
+          -71.1040777,
+          42.3803172
+        ],
+        [
+          -71.1112527,
+          42.3822229
+        ],
+        [
+          -71.1110304,
+          42.3827036
+        ],
+        [
+          -71.1139808,
+          42.3834871
+        ],
+        [
+          -71.1142031,
+          42.3830063
+        ],
+        [
+          -71.1211331,
+          42.3848462
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-7pb",
+  "placed_at": "2026-12-07"
+}
