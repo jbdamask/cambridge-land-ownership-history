@@ -9,15 +9,17 @@ behind each other re-merging. This takes one lock per repo (in the git directory
 landings go one at a time, and every push is of a merge that passed the fast tests.
 
 Steps: refuse if tracked files have uncommitted changes; refuse if a commit to land carries Claude or Anthropic
-attribution lines; join the queue; take the lock (waits up to --wait seconds); fetch and merge <remote>/<main>
+attribution lines; refuse if a commit to land adds a secret on a text line (an AWS key id, an AWS secret key or session
+token, a private key block), naming sha, file, line and kind but never the value; join the queue; take the lock (waits up to --wait seconds); fetch and merge <remote>/<main>
 (a conflict is aborted and left to you); merge the batch (below); run the team's tests (infinite-source/tests,
 when present) and the project's fast tests on the merged tree; push HEAD to <remote>/<main>; release the lock.
 A push rejected because main moved is retried from the merge, up to three times.
-Exit codes: 0 landed, 1 tests failed, 2 refused (dirty tree, attribution, merge conflict, lock timeout, push failed).
+Exit codes: 0 landed, 1 tests failed, 2 refused (dirty tree, attribution, secret, merge conflict, lock timeout,
+push failed).
 
 Batch rule: every lander, after its own refusals, writes a queue file (its HEAD sha, tree and pid) in the shared
 git directory. Whoever holds the lock merges its own HEAD and then, in queue order, every queued sha whose lander
-is still running; a sha that conflicts or carries attribution lines is skipped and left to its lander. One test
+is still running; a sha that conflicts, carries attribution lines or adds a secret is skipped and left to its lander. One test
 run covers the whole batch. Pass: one push lands them all, and each lander in it exits 0 saying
 "landed in batch <sha>" without testing or pushing again. Fail: the holder drops the batch and lands its own
 work alone, so one bad commit can neither block nor slip past the others; they take the lock in turn.
@@ -45,6 +47,68 @@ import project  # noqa: E402
 
 ATTRIBUTION = re.compile(r"co-authored-by:[^\n]*(claude|anthropic)|claude-session:|generated with \[claude code\]", re.I)
 POLL = 1.0  # seconds between looks at the lock and at this lander's queue file
+
+# Secrets an added line must never carry. Each is (kind, pattern); a match is reported by kind, never by value.
+B64 = r"A-Za-z0-9/+="
+SECRET_NAME = r"aws_?secret_?access_?key|aws_?session_?token|secret_?access_?key|session_?token"
+SECRETS = [
+    ("AWS access key id", re.compile(r"(?<![A-Z0-9])(AKIA|ASIA)[A-Z0-9]{16}(?![A-Z0-9])")),
+    ("AWS secret key or session token assignment",
+     re.compile(rf"(?i)({SECRET_NAME})[\"']?\s*(=|:|=>)\s*[\"']?[{B64}]{{16,}}")),
+    ("private key block", re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY[A-Z ]*-----")),
+]
+SECRET_40 = re.compile(rf"(?<![{B64}])[{B64}]{{40}}(?![{B64}])")  # AWS secret access keys are 40 characters
+SECRET_NAMED = re.compile(r"(?i)secret.?access.?key|session.?token|aws.{0,20}secret")
+MAX_SHOWN = 20
+
+
+def secrets(top: Path, span: str) -> list[tuple[str, str, int, str]]:
+    """(sha, file, line, kind) for each secret on a line added by a commit in span; text files only, values never kept."""
+    r = subprocess.run(["git", "-c", "core.quotePath=false", "log", "-p", "-U0", "--no-color", "--no-ext-diff",
+                        "--no-textconv", "--format=%x00%H", span], cwd=top, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
+    found: list[tuple[str, str, int, str]] = []
+    sha, path, n, in_hunk, prev = "", "", 0, False, ""
+    for line in r.stdout.splitlines():
+        if line.startswith("\x00"):
+            sha, path, in_hunk = line[1:].strip(), "", False
+        elif line.startswith("diff --git "):
+            path, in_hunk = "", False
+        elif not in_hunk and line.startswith("+++ "):
+            p = line[4:].strip().strip('"')
+            path = p[2:] if p.startswith("b/") else p
+        elif line.startswith("@@"):
+            m = re.match(r"@@ -\S+ \+(\d+)", line)
+            n, in_hunk, prev = (int(m.group(1)) if m else 0), True, ""
+        elif in_hunk and line.startswith("+"):
+            text = line[1:]
+            kinds = [kind for kind, rx in SECRETS if rx.search(text)]
+            if not kinds and any(re.search(r"[^0-9a-f]", t) for t in SECRET_40.findall(text)) \
+                    and (SECRET_NAMED.search(text) or SECRET_NAMED.search(prev)):
+                kinds = ["40-character AWS secret next to its name"]
+            found += [(sha, path, n, k) for k in kinds]
+            prev, n = text, n + 1
+        elif in_hunk and line.startswith(" "):
+            prev, n = line[1:], n + 1
+    return found
+
+
+def refused(top: Path, span: str) -> bool:
+    """Say why and return True when a commit in span carries attribution lines or adds a secret."""
+    if ATTRIBUTION.search(git("log", "--format=%B%x00", span, cwd=top).stdout):
+        say("a commit to land carries Claude or Anthropic attribution lines; amend or revert it first")
+        return True
+    found = secrets(top, span)
+    if not found:
+        return False
+    say("refused: a commit to land adds a secret (values are not shown):")
+    for sha, path, n, kind in found[:MAX_SHOWN]:
+        say(f"  {sha[:9]} {path}:{n}: {kind}")
+    if len(found) > MAX_SHOWN:
+        say(f"  ... and {len(found) - MAX_SHOWN} more")
+    say("take it out of the commits (git revert, or a fresh commit without it on a new branch), rotate the key, "
+        "and land again")
+    return True
 
 
 def git(*args: str, cwd: Path, check: bool = False) -> subprocess.CompletedProcess:
@@ -204,6 +268,9 @@ def merge_batch(top: Path, target: str, queue: Path, mine: Path | None) -> list[
         if ATTRIBUTION.search(git("log", "--format=%B%x00", f"{target}..{sha}", cwd=top).stdout):
             say(f"batch: skipped {sha[:9]} ({where}): it carries attribution lines")
             continue
+        if secrets(top, f"{target}..{sha}"):
+            say(f"batch: skipped {sha[:9]} ({where}): it adds a secret; its lander is refused")
+            continue
         if git("merge", "--no-edit", sha, cwd=top).returncode != 0:
             git("merge", "--abort", cwd=top)
             say(f"batch: skipped {sha[:9]} ({where}): it conflicts; its lander lands it alone")
@@ -225,9 +292,7 @@ def land(top: Path, a, remote: str, main_branch: str, fixed: str, queue: Path, m
             return 2
         has_main = git("rev-parse", "--verify", "--quiet", target, cwd=top).returncode == 0
         span = f"{target}..HEAD" if has_main else "HEAD"
-        msgs = git("log", "--format=%B%x00", span, cwd=top).stdout
-        if ATTRIBUTION.search(msgs):
-            say("a commit to land carries Claude or Anthropic attribution lines; amend or revert it first")
+        if refused(top, span):
             return 2
         if not git("rev-list", span, cwd=top).stdout.strip():
             say(f"nothing to land: HEAD is already on {target}")
@@ -283,8 +348,7 @@ def main(argv: list[str]) -> int:
         return 2
     target = f"{remote}/{main_branch}"
     known = git("rev-parse", "--verify", "--quiet", target, cwd=top).returncode == 0
-    if ATTRIBUTION.search(git("log", "--format=%B%x00", f"{target}..HEAD" if known else "HEAD", cwd=top).stdout):
-        say("a commit to land carries Claude or Anthropic attribution lines; amend or revert it first")
+    if refused(top, f"{target}..HEAD" if known else "HEAD"):
         return 2
     queue = common_dir(top) / "infinite-source-land-queue"
     mine = None
