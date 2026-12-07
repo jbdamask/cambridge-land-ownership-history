@@ -130,17 +130,18 @@
             1237
           ]
         ],
-        "reading": 1,
-        "name": "Eda W. Hurlbert",
-        "crop": "data/transcription/1930/crops/1930-p22-0005-r1.png",
+        "reading": 2,
+        "name": "Eda W Hurlbert",
+        "crop": "data/transcription/1930/crops/1930-p22-0005-r2.png",
         "crop_box_px": [
-          4405,
-          1060,
-          4600,
-          1175
+          4400,
+          1030,
+          4605,
+          1180
         ],
         "tracer": "e-cambridge-land-ownership-history-00j",
-        "reader": "e-cambridge-land-ownership-history-00j"
+        "reader": "e-cambridge-land-ownership-history-kpiw",
+        "held_with": null
       },
       "geometry": {
         "type": "Polygon",
@@ -2209,17 +2210,18 @@
             2019
           ]
         ],
-        "reading": 1,
-        "name": "J. I. & E. R. Haffner",
-        "crop": "data/transcription/1930/crops/1930-p22-0138-r1.png",
+        "reading": 2,
+        "name": "J. J. & E. R. Haffner",
+        "crop": "data/transcription/1930/crops/1930-p22-0138-r2.png",
         "crop_box_px": [
-          4245,
-          1970,
-          4425,
+          4240,
+          1960,
+          4428,
           2100
         ],
         "tracer": "e-cambridge-land-ownership-history-00j",
-        "reader": "e-cambridge-land-ownership-history-00j"
+        "reader": "e-cambridge-land-ownership-history-kpiw",
+        "held_with": null
       },
       "geometry": {
         "type": "Polygon",
@@ -2286,17 +2288,18 @@
             1814
           ]
         ],
-        "reading": 1,
-        "name": "Hrs. Wm. B. Holt",
-        "crop": "data/transcription/1930/crops/1930-p22-0139-r1.png",
+        "reading": 2,
+        "name": "Hrs. Wm B. Holt",
+        "crop": "data/transcription/1930/crops/1930-p22-0139-r2.png",
         "crop_box_px": [
           4385,
           1800,
-          4490,
+          4510,
           2065
         ],
         "tracer": "e-cambridge-land-ownership-history-00j",
-        "reader": "e-cambridge-land-ownership-history-00j"
+        "reader": "e-cambridge-land-ownership-history-arm-35",
+        "held_with": null
       },
       "geometry": {
         "type": "Polygon",
@@ -3338,17 +3341,18 @@
             1570
           ]
         ],
-        "reading": 1,
-        "name": "Margt. Coggin",
-        "crop": "data/transcription/1930/crops/1930-p22-0151-r1.png",
+        "reading": 2,
+        "name": "Margt Coggin",
+        "crop": "data/transcription/1930/crops/1930-p22-0151-r2.png",
         "crop_box_px": [
           4940,
-          1535,
-          5080,
+          1518,
+          5090,
           1645
         ],
         "tracer": "e-cambridge-land-ownership-history-00j",
-        "reader": "e-cambridge-land-ownership-history-00j"
+        "reader": "e-cambridge-land-ownership-history-arm-35",
+        "held_with": null
       },
       "geometry": {
         "type": "Polygon",
@@ -3480,17 +3484,18 @@
             1499
           ]
         ],
-        "reading": 1,
+        "reading": 2,
         "name": "Frank M. Hunnewell",
-        "crop": "data/transcription/1930/crops/1930-p22-0153-r1.png",
+        "crop": "data/transcription/1930/crops/1930-p22-0153-r2.png",
         "crop_box_px": [
-          5150,
-          1500,
-          5272,
-          1705
+          5108,
+          1498,
+          5268,
+          1712
         ],
         "tracer": "e-cambridge-land-ownership-history-00j",
-        "reader": "e-cambridge-land-ownership-history-00j"
+        "reader": "e-cambridge-land-ownership-history-kpiw",
+        "held_with": null
       },
       "geometry": {
         "type": "Polygon",
@@ -3906,8 +3911,8 @@
             1314
           ],
           [
-            5935,
-            1355
+            5957,
+            1365
           ],
           [
             5930,
@@ -3931,7 +3936,8 @@
           5910,
           1435
         ],
-        "tracer": "e-cambridge-land-ownership-history-00j",
+        "held_with": null,
+        "tracer": "e-cambridge-land-ownership-history-par6",
         "reader": "e-cambridge-land-ownership-history-00j"
       },
       "geometry": {
@@ -3951,8 +3957,8 @@
               42.3744083
             ],
             [
-              -71.1232394,
-              42.3744863
+              -71.1232221,
+              42.3744606
             ],
             [
               -71.1234066,
@@ -4149,7 +4155,7 @@
             1668
           ],
           [
-            5888,
+            5872,
             1780
           ],
           [
@@ -4170,7 +4176,8 @@
           5845,
           1760
         ],
-        "tracer": "e-cambridge-land-ownership-history-00j",
+        "held_with": null,
+        "tracer": "e-cambridge-land-ownership-history-par6",
         "reader": "e-cambridge-land-ownership-history-00j"
       },
       "geometry": {
@@ -4186,8 +4193,8 @@
               42.3743317
             ],
             [
-              -71.1237266,
-              42.3741358
+              -71.1237464,
+              42.3741479
             ],
             [
               -71.1236135,
@@ -4238,17 +4245,18 @@
             1818
           ]
         ],
-        "reading": 1,
-        "name": "Hrs. Rich. Baldwin",
-        "crop": "data/transcription/1930/crops/1930-p22-0163-r1.png",
+        "reading": 2,
+        "name": "Hrs. Rich Baldwin",
+        "crop": "data/transcription/1930/crops/1930-p22-0163-r2.png",
         "crop_box_px": [
-          5475,
-          1810,
-          5550,
-          1970
+          5450,
+          1800,
+          5552,
+          1972
         ],
         "tracer": "e-cambridge-land-ownership-history-00j",
-        "reader": "e-cambridge-land-ownership-history-00j"
+        "reader": "e-cambridge-land-ownership-history-kpiw",
+        "held_with": null
       },
       "geometry": {
         "type": "Polygon",
@@ -4319,17 +4327,18 @@
             1806
           ]
         ],
-        "reading": 1,
+        "reading": 2,
         "name": "E. W. Emerson",
-        "crop": "data/transcription/1930/crops/1930-p22-0164-r1.png",
+        "crop": "data/transcription/1930/crops/1930-p22-0164-r2.png",
         "crop_box_px": [
-          5615,
-          1790,
-          5680,
-          1945
+          5600,
+          1785,
+          5690,
+          1950
         ],
         "tracer": "e-cambridge-land-ownership-history-00j",
-        "reader": "e-cambridge-land-ownership-history-00j"
+        "reader": "e-cambridge-land-ownership-history-kpiw",
+        "held_with": null
       },
       "geometry": {
         "type": "Polygon",
@@ -4457,6 +4466,10 @@
             2118
           ],
           [
+            5671,
+            1940
+          ],
+          [
             5687,
             1937
           ],
@@ -4465,17 +4478,18 @@
             1908
           ]
         ],
-        "reading": 1,
-        "name": "Jere. O'Meara",
-        "crop": "data/transcription/1930/crops/1930-p22-0166-r1.png",
+        "reading": 2,
+        "name": "Jere O'Meara",
+        "crop": "data/transcription/1930/crops/1930-p22-0166-r2.png",
         "crop_box_px": [
-          5700,
+          5682,
           1920,
-          5775,
-          2080
+          5778,
+          2088
         ],
-        "tracer": "e-cambridge-land-ownership-history-00j",
-        "reader": "e-cambridge-land-ownership-history-00j"
+        "held_with": null,
+        "tracer": "e-cambridge-land-ownership-history-par6",
+        "reader": "e-cambridge-land-ownership-history-arm-35"
       },
       "geometry": {
         "type": "Polygon",
@@ -4488,6 +4502,10 @@
             [
               -71.1241345,
               42.374145
+            ],
+            [
+              -71.1241574,
+              42.3741544
             ],
             [
               -71.1242899,
@@ -4538,12 +4556,18 @@
             1981
           ]
         ],
-        "reading": 1,
-        "name": null,
-        "crop": null,
-        "crop_box_px": null,
+        "reading": 2,
+        "name": "John Shaw Co.",
+        "crop": "data/transcription/1930/crops/1930-p22-0167-r2.png",
+        "crop_box_px": [
+          5495,
+          1962,
+          5610,
+          2125
+        ],
         "tracer": "e-cambridge-land-ownership-history-00j",
-        "reader": "e-cambridge-land-ownership-history-00j"
+        "reader": "e-cambridge-land-ownership-history-kpiw",
+        "held_with": "1930-p22-0168"
       },
       "geometry": {
         "type": "Polygon",
@@ -4655,8 +4679,8 @@
             1954
           ],
           [
-            5687,
-            1937
+            5671,
+            1940
           ],
           [
             5709,
@@ -4671,17 +4695,18 @@
             1954
           ]
         ],
-        "reading": 1,
-        "name": "Wm. F. Haley",
-        "crop": "data/transcription/1930/crops/1930-p22-0169-r1.png",
+        "reading": 2,
+        "name": "Wm F. Haley",
+        "crop": "data/transcription/1930/crops/1930-p22-0169-r2.png",
         "crop_box_px": [
           5615,
-          1955,
+          1925,
           5680,
-          2140
+          2145
         ],
-        "tracer": "e-cambridge-land-ownership-history-00j",
-        "reader": "e-cambridge-land-ownership-history-00j"
+        "held_with": null,
+        "tracer": "e-cambridge-land-ownership-history-par6",
+        "reader": "e-cambridge-land-ownership-history-arm-35"
       },
       "geometry": {
         "type": "Polygon",
@@ -4700,8 +4725,8 @@
               42.373964
             ],
             [
-              -71.1241345,
-              42.374145
+              -71.1241574,
+              42.3741544
             ],
             [
               -71.1242721,
@@ -5464,8 +5489,8 @@
             1086
           ],
           [
-            5988,
-            1274
+            5980,
+            1288
           ],
           [
             5866,
@@ -5485,7 +5510,8 @@
           6040,
           1280
         ],
-        "tracer": "e-cambridge-land-ownership-history-00j",
+        "held_with": null,
+        "tracer": "e-cambridge-land-ownership-history-par6",
         "reader": "e-cambridge-land-ownership-history-00j"
       },
       "geometry": {
@@ -5501,8 +5527,8 @@
               42.3746302
             ],
             [
-              -71.1230918,
-              42.3745198
+              -71.1231159,
+              42.3745132
             ],
             [
               -71.122845,
