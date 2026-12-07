@@ -1,0 +1,145 @@
+{
+  "sheet": "1916-p21",
+  "era": "1916",
+  "image": {
+    "width": 8505,
+    "height": 5399,
+    "sha256": "29e67df8999f370ffeb4abef483e2aac306fbce76cbf3363a50490ce35c552c8"
+  },
+  "control_points": [
+    {
+      "px": 4577,
+      "py": 3462,
+      "x": 231115.998,
+      "y": 902964.323,
+      "intersection": "Garden St & Mason St",
+      "residual_m": 8.749
+    },
+    {
+      "px": 3858,
+      "py": 4574,
+      "x": 230916.18,
+      "y": 902899.3,
+      "intersection": "Mason St & Brattle St",
+      "residual_m": 6.669
+    },
+    {
+      "px": 5453,
+      "py": 3392,
+      "x": 231215.265,
+      "y": 902899.3,
+      "intersection": "Appian Way & Garden St",
+      "residual_m": 3.983
+    },
+    {
+      "px": 5401,
+      "py": 4587,
+      "x": 231103.626,
+      "y": 902774.6,
+      "intersection": "Appian Way & Brattle St",
+      "residual_m": 2.588
+    },
+    {
+      "px": 4085,
+      "py": 4098,
+      "x": 231003.274,
+      "y": 902928.201,
+      "intersection": "James St & Mason St",
+      "residual_m": 10.161
+    },
+    {
+      "px": 1505,
+      "py": 1870,
+      "x": 230877.68,
+      "y": 903358.022,
+      "intersection": "Shepard St & Garden St",
+      "residual_m": 3.646
+    },
+    {
+      "px": 1931,
+      "py": 2083,
+      "x": 230907.868,
+      "y": 903307.053,
+      "intersection": "Walker St & Garden St",
+      "residual_m": 1.485
+    },
+    {
+      "px": 1621,
+      "py": 2597,
+      "x": 230824.039,
+      "y": 903279.74,
+      "intersection": "Craigie St & Concord Ave",
+      "residual_m": 8.507
+    },
+    {
+      "px": 1193,
+      "py": 3254,
+      "x": 230729.624,
+      "y": 903235.797,
+      "intersection": "Craigie St & Berkeley St",
+      "residual_m": 4.369
+    },
+    {
+      "px": 3215,
+      "py": 2651,
+      "x": 231018.416,
+      "y": 903146.725,
+      "intersection": "Follen St & Concord Ave",
+      "residual_m": 4.095
+    },
+    {
+      "px": 3654,
+      "py": 2931,
+      "x": 231034.744,
+      "y": 903085.164,
+      "intersection": "Berkeley St & Garden St",
+      "residual_m": 9.408
+    },
+    {
+      "px": 5842,
+      "py": 4742,
+      "x": 231140.839,
+      "y": 902726.996,
+      "intersection": "Farwell Pl & Brattle St",
+      "residual_m": 1.132
+    },
+    {
+      "px": 7172,
+      "py": 3783,
+      "x": 231390.34,
+      "y": 902729.371,
+      "intersection": "Church St & Massachusetts Ave",
+      "residual_m": 1.003
+    },
+    {
+      "px": 2159,
+      "py": 514,
+      "x": 231050.481,
+      "y": 903454.122,
+      "intersection": "Walker St & Shepard St",
+      "residual_m": 0.606
+    }
+  ],
+  "neatline_px": [
+    [
+      885,
+      400
+    ],
+    [
+      7780,
+      400
+    ],
+    [
+      7780,
+      5040
+    ],
+    [
+      885,
+      5040
+    ],
+    [
+      885,
+      400
+    ]
+  ]
+}

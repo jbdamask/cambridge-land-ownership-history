@@ -1,0 +1,129 @@
+{
+  "sheet": "1894-p21",
+  "era": "1894",
+  "image": {
+    "width": 8197,
+    "height": 5220,
+    "sha256": "abc8a8a2c6719663d8b90197f157041b13925ef4600dc8c2796df3f4e07fbece"
+  },
+  "control_points": [
+    {
+      "px": 840,
+      "py": 790,
+      "x": 231307.9,
+      "y": 903442.345,
+      "intersection": "Massachusetts Ave & Mellen St",
+      "residual_m": 1.291
+    },
+    {
+      "px": 6575,
+      "py": 1397,
+      "x": 231282.663,
+      "y": 902722.345,
+      "intersection": "Church St & Palmer St",
+      "residual_m": 3.456
+    },
+    {
+      "px": 6050,
+      "py": 2830,
+      "x": 231103.626,
+      "y": 902774.6,
+      "intersection": "Appian Way & Brattle St",
+      "residual_m": 2.775
+    },
+    {
+      "px": 4760,
+      "py": 3480,
+      "x": 231003.274,
+      "y": 902928.201,
+      "intersection": "Mason St & James St",
+      "residual_m": 4.329
+    },
+    {
+      "px": 1580,
+      "py": 900,
+      "x": 231300.18,
+      "y": 903345.851,
+      "intersection": "Massachusetts Ave & Everett St",
+      "residual_m": 2.267
+    },
+    {
+      "px": 6890,
+      "py": 2350,
+      "x": 231175.282,
+      "y": 902674.244,
+      "intersection": "Church St & Brattle St",
+      "residual_m": 6.244
+    },
+    {
+      "px": 3445,
+      "py": 1710,
+      "x": 231215.265,
+      "y": 903106.244,
+      "intersection": "Follen St & Waterhouse St",
+      "residual_m": 2.815
+    },
+    {
+      "px": 1735,
+      "py": 1960,
+      "x": 231167.957,
+      "y": 903321.601,
+      "intersection": "Langdon St & Chauncy St",
+      "residual_m": 1.607
+    },
+    {
+      "px": 3880,
+      "py": 3005,
+      "x": 231059.784,
+      "y": 903046.665,
+      "intersection": "Waterhouse St & Garden St",
+      "residual_m": 3.046
+    },
+    {
+      "px": 1295,
+      "py": 4290,
+      "x": 230877.68,
+      "y": 903358.022,
+      "intersection": "Garden St & Shepard St",
+      "residual_m": 5.56
+    },
+    {
+      "px": 4950,
+      "py": 4190,
+      "x": 230916.18,
+      "y": 902899.3,
+      "intersection": "Mason St & Brattle St",
+      "residual_m": 3.947
+    },
+    {
+      "px": 2925,
+      "py": 3445,
+      "x": 230989.615,
+      "y": 903159.392,
+      "intersection": "Garden St & Concord Ave",
+      "residual_m": 4.294
+    }
+  ],
+  "neatline_px": [
+    [
+      727,
+      368
+    ],
+    [
+      7662,
+      373
+    ],
+    [
+      7655,
+      4818
+    ],
+    [
+      727,
+      4800
+    ],
+    [
+      727,
+      368
+    ]
+  ]
+}

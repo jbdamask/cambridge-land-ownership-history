@@ -1,0 +1,202 @@
+{
+  "sheet": "1894-p24",
+  "era": "1894",
+  "image": {
+    "width": 8180,
+    "height": 5222,
+    "sha256": "3211a6341fedc4bcc540220b2bf832e9d2b862f403db7fe7628e069944a85042"
+  },
+  "control_points": [
+    {
+      "px": 2232,
+      "py": 4250,
+      "x": 230193.607,
+      "y": 903056.266,
+      "intersection": "Brattle St & Appleton St",
+      "residual_m": 7.156
+    },
+    {
+      "px": 2570,
+      "py": 3230,
+      "x": 230154.712,
+      "y": 903245.791,
+      "intersection": "Highland St & Appleton St",
+      "residual_m": 3.214
+    },
+    {
+      "px": 1910,
+      "py": 1290,
+      "x": 229865.822,
+      "y": 903485.593,
+      "intersection": "Fayerweather St & Huron Ave",
+      "residual_m": 6.382
+    },
+    {
+      "px": 2560,
+      "py": 1610,
+      "x": 229991.71,
+      "y": 903499.154,
+      "intersection": "Reservoir St & Huron Ave",
+      "residual_m": 3.055
+    },
+    {
+      "px": 6235,
+      "py": 3395,
+      "x": 230738.53,
+      "y": 903573.281,
+      "intersection": "Garden St & Linnaean St",
+      "residual_m": 6.259
+    },
+    {
+      "px": 7330,
+      "py": 3363,
+      "x": 230911.925,
+      "y": 903680.068,
+      "intersection": "Linnaean St & Walker St",
+      "residual_m": 0.944
+    },
+    {
+      "px": 7350,
+      "py": 4750,
+      "x": 231050.481,
+      "y": 903454.122,
+      "intersection": "Walker St & Shepard St",
+      "residual_m": 7.354
+    },
+    {
+      "px": 6272,
+      "py": 4750,
+      "x": 230877.68,
+      "y": 903358.022,
+      "intersection": "Garden St & Shepard St",
+      "residual_m": 2.588
+    },
+    {
+      "px": 7400,
+      "py": 1480,
+      "x": 230746.449,
+      "y": 903989.346,
+      "intersection": "Raymond St & Bellevue Ave",
+      "residual_m": 5.185
+    },
+    {
+      "px": 3255,
+      "py": 1030,
+      "x": 230041.984,
+      "y": 903657.107,
+      "intersection": "Walden St & Hutchinson St",
+      "residual_m": 6.12
+    },
+    {
+      "px": 4915,
+      "py": 2850,
+      "x": 230488.535,
+      "y": 903528.646,
+      "intersection": "Concord Ave & Madison St",
+      "residual_m": 4.953
+    },
+    {
+      "px": 3675,
+      "py": 4022,
+      "x": 230401.838,
+      "y": 903222.038,
+      "intersection": "Sparks St & Brewster St",
+      "residual_m": 2.592
+    },
+    {
+      "px": 4695,
+      "py": 2255,
+      "x": 230387.488,
+      "y": 903609.9,
+      "intersection": "Concord Ave & Huron Ave",
+      "residual_m": 7.758
+    },
+    {
+      "px": 4912,
+      "py": 4092,
+      "x": 230610.959,
+      "y": 903330.907,
+      "intersection": "Parker St & Healey St",
+      "residual_m": 8.031
+    },
+    {
+      "px": 6250,
+      "py": 3848,
+      "x": 230788.511,
+      "y": 903500.44,
+      "intersection": "Garden St & Bond St",
+      "residual_m": 1.734
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.15720613754218596,
+      0.0964114985252152,
+      229436.3163458001,
+      0.09593662091469927,
+      -0.15900956224660842,
+      903511.59915933
+    ],
+    "to_pixel": [
+      4.642623480631151,
+      2.8150702781748196,
+      -3608634.619406596,
+      2.8005395018850927,
+      -4.588477355270655,
+      3503197.947617442
+    ]
+  },
+  "residual_m": 5.389,
+  "neatline_px": [
+    [
+      716,
+      385
+    ],
+    [
+      7631,
+      405
+    ],
+    [
+      7626,
+      4809
+    ],
+    [
+      713,
+      4817
+    ],
+    [
+      716,
+      385
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1407336,
+          42.3816173
+        ],
+        [
+          -71.1355873,
+          42.375254
+        ],
+        [
+          -71.1223657,
+          42.3811936
+        ],
+        [
+          -71.1274748,
+          42.387519
+        ],
+        [
+          -71.1407336,
+          42.3816173
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-3mi",
+  "placed_at": "2026-12-07"
+}

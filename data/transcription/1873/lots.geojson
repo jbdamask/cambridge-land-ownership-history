@@ -4458,17 +4458,17 @@
             1638
           ]
         ],
-        "reading": 1,
-        "name": "Wm Saunders Est.",
-        "crop": "data/transcription/1873/crops/1873-pA-0018-r1.png",
+        "reading": 2,
+        "name": "Wm. Saunders Est.",
+        "crop": "data/transcription/1873/crops/1873-pA-0018-r2.png",
         "crop_box_px": [
-          2088,
-          1680,
-          2216,
-          1838
+          2084,
+          1676,
+          2220,
+          1844
         ],
         "tracer": "e-cambridge-land-ownership-history-bao",
-        "reader": "e-cambridge-land-ownership-history-bao"
+        "reader": "e-cambridge-land-ownership-history-arm-22"
       },
       "geometry": {
         "type": "Polygon",
