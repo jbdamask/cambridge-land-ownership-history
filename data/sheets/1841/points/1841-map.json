@@ -1,0 +1,111 @@
+{
+  "sheet": "1841-map",
+  "era": "1841",
+  "image": {
+    "width": 8280,
+    "height": 7024,
+    "sha256": "5222a4556548ec31681c4e0dff1117b1bd2a96fec69af4721115d516dc0a9195"
+  },
+  "control_points": [
+    {
+      "px": 3440,
+      "py": 1240,
+      "x": 229119.22,
+      "y": 903525.29,
+      "feature": "Fresh Pond Hotel, the main building",
+      "from_sheet": "1879-pI",
+      "from_px": 3530,
+      "from_py": 5738,
+      "from_residual_m": 14.956,
+      "residual_m": 44.986,
+      "miss_m": 30.03
+    },
+    {
+      "px": 3470,
+      "py": 2330,
+      "x": 229032.526,
+      "y": 903658.375,
+      "feature": "tip of the hotel peninsula",
+      "from_sheet": "1879-pI",
+      "from_px": 3800,
+      "from_py": 5395,
+      "from_residual_m": 14.956,
+      "residual_m": 56.965,
+      "miss_m": 42.009
+    },
+    {
+      "px": 4335,
+      "py": 6455,
+      "x": 228685.348,
+      "y": 904410.064,
+      "feature": "north cove's end beside the Concord Turnpike",
+      "from_sheet": "1879-pI",
+      "from_px": 5450,
+      "from_py": 3830,
+      "from_residual_m": 14.956,
+      "residual_m": 23.969,
+      "miss_m": 9.013
+    },
+    {
+      "px": 4380,
+      "py": 6592,
+      "x": 228698.59,
+      "y": 904426.749,
+      "feature": "ice railroad crossing the Concord Turnpike",
+      "from_sheet": "1879-pI",
+      "from_px": 5505,
+      "from_py": 3850,
+      "from_residual_m": 14.956,
+      "residual_m": 34.565,
+      "miss_m": 19.609
+    },
+    {
+      "px": 6775,
+      "py": 1975,
+      "x": 228430.34,
+      "y": 903505.782,
+      "feature": "east tip of the Cushing arm (Cider Mill Pond in 1879)",
+      "from_sheet": "1879-pI",
+      "from_px": 2875,
+      "from_py": 3955,
+      "from_residual_m": 14.956,
+      "residual_m": 27.644,
+      "miss_m": 12.688
+    },
+    {
+      "px": 1310,
+      "py": 4930,
+      "x": 229319.386,
+      "y": 904269.241,
+      "feature": "outlet brook crossing the Concord Turnpike",
+      "from_sheet": "1879-pI",
+      "from_px": 5640,
+      "from_py": 5610,
+      "from_residual_m": 14.956,
+      "residual_m": 30.692,
+      "miss_m": 15.736
+    }
+  ],
+  "neatline_px": [
+    [
+      230,
+      215
+    ],
+    [
+      8005,
+      215
+    ],
+    [
+      8005,
+      6780
+    ],
+    [
+      230,
+      6780
+    ],
+    [
+      230,
+      215
+    ]
+  ]
+}

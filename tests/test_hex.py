@@ -79,6 +79,22 @@ def test_every_era_has_tiles_whose_winner_is_an_owner_of_that_era_or_a_shade(out
                 assert t["owner"] is None and t["color_index"] is None
 
 
+def test_the_deed_eras_and_the_2014_and_2020_eras_have_hex_tiles_like_the_others(out):
+    """The tests above run over every built era; the fixture's eras include deed eras and past city eras."""
+    kinds = {e["era"]: e["kind"] for e in _load(out / "eras.json")["eras"]}
+    built = set(_eras(out))
+    deed = [e for e in built if kinds[e] == "deed"]
+    assert deed and {"2014", "2020", "today"} <= built
+    for era in deed:
+        shades = {t["shade"] for t in _load(out / "eras" / era / "hex.json").values()}
+        # a deed era draws its traced lines in their owners' colors, and the rest "not yet transcribed"
+        assert "not_yet_transcribed" in shades, era
+    assert any(t["shade"] == "owner" for era in deed for t in _load(out / "eras" / era / "hex.json").values())
+    for era in ("2014", "2020"):
+        shades = {t["shade"] for t in _load(out / "eras" / era / "hex.json").values()}
+        assert {"owner", "condo"} <= shades, era
+
+
 def _key(p):
     return (p["shade"], p["owner"] if p["shade"] == "owner" else None)
 

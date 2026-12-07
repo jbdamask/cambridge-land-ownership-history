@@ -233,6 +233,83 @@ def test_every_reading_is_kept_and_earlier_crops_are_cut_again(tree, capsys):
     assert "reading 4: not in" in capsys.readouterr().out
 
 
+KEY = "1901-key"
+
+
+@pytest.fixture
+def key_tree(tree):
+    """The fixture edition with a key page, 1901-key (kind key), saved as a second copy of the scan: an
+    atlas that prints owners in a key list, as the 1900 Stadly atlas does."""
+    data, run = tree
+    ed_path = data / "atlas" / "editions.json"
+    ed = json.loads(ed_path.read_text())
+    ed["editions"][0]["sheets"].append({"sheet": KEY, "plate": None, "kind": "key",
+                                        "title": "Names of property owners plate No. 1",
+                                        "image_url": "https://example.org/key.png",
+                                        "catalog_url": "https://example.org/key"})
+    ed_path.write_text(json.dumps(ed))
+    man = data / "manifest" / "atlas-1901.jsonl"
+    row = json.loads(man.read_text().splitlines()[0])
+    row.update(url="https://example.org/key.png", sheet=KEY, title="Names of property owners plate No. 1")
+    man.write_text(man.read_text() + json.dumps(row) + "\n")
+    return data, run
+
+
+def test_a_name_from_a_key_page_keeps_both_crops_and_crops_check_cuts_both(key_tree, capsys):
+    data, run = key_tree
+    lot = extracted(data, run)[0]["properties"]["lot"]
+    run("tracer-t", "keep", lot)
+    name = ("reader-r", "name", lot, "Testowner K", "--box", "140", "240", "260", "270")
+    # the key page must be a key page of this edition, its box inside it, and both flags given together
+    assert "go together" in refused(run, *name[1:], "--key", KEY, who="reader-r")
+    assert "not a key page" in refused(run, *name[1:], "--key", SHEET, "--key-box", "0", "0", "10", "10",
+                                       who="reader-r")
+    assert "inside" in refused(run, *name[1:], "--key", KEY, "--key-box", "0", "0", "99999", "10", who="reader-r")
+    assert run(*name, "--key", KEY, "--key-box", "600", "100", "700", "130") == 0
+
+    p = next(f for f in lots(data) if f["properties"]["lot"] == lot)["properties"]
+    assert p["name"] == "Testowner K" and p["sheet"] == SHEET and p["crop_box_px"] == [140, 240, 260, 270]
+    key_rel = f"data/transcription/{ERA}/crops/{lot}-r1-key.png"
+    assert p["key"] == {"sheet": KEY, "crop": key_rel, "crop_box_px": [600, 100, 700, 130]}
+    [r] = readings(data)
+    assert r["sheet"] == SHEET and r["key"] == p["key"]
+    scan = np.asarray(Image.open(SCAN).convert("RGB"))
+    assert (np.asarray(Image.open(data.parent / key_rel)) == scan[100:130, 600:700]).all()
+    assert (np.asarray(Image.open(data.parent / p["crop"])) == scan[240:270, 140:260]).all()
+
+    # crops --check cuts the key row's crop again from the key page, byte for byte
+    capsys.readouterr()
+    assert run(None, "crops", "--check") == 0
+    assert "2 crops cut again" in capsys.readouterr().out
+    key_png = data.parent / key_rel
+    good = key_png.read_bytes()
+    im = Image.open(key_png).convert("RGB")
+    im.putpixel((0, 0), tuple(255 - v for v in im.getpixel((0, 0))))
+    im.save(key_png)
+    assert run(None, "crops", "--check") == 1
+    assert f"{lot}-r1-key.png: differs" in capsys.readouterr().out
+    assert run(None, "crops") == 0 and key_png.read_bytes() == good
+
+    # the checker's page shows both crops and names the key page
+    assert run(None, "page", "--era", ERA) == 0
+    index = (data.parent / "out" / "trace" / ERA / "index.html").read_text()
+    assert f"{lot}-r1.png" in index and f"{lot}-r1-key.png" in index and f"key list {KEY}" in index
+
+    # a later reading from the plate alone, or no-name, drops the key; the earlier key crop is still cut again
+    run("reader-s", "no-name", lot)
+    p = next(f for f in lots(data) if f["properties"]["lot"] == lot)["properties"]
+    assert "key" not in p and "key" not in readings(data)[-1]
+    assert run(None, "crops", "--check") == 0
+    # lots.geojson out of step with its reading's key is a difference
+    run("reader-s", "name", *name[2:], "--key", KEY, "--key-box", "600", "100", "700", "130")
+    fc = json.loads((data / "transcription" / ERA / "lots.geojson").read_text())
+    next(f for f in fc["features"] if f["properties"].get("lot") == lot)["properties"]["key"]["sheet"] = SHEET
+    (data / "transcription" / ERA / "lots.geojson").write_text(json.dumps(fc))
+    capsys.readouterr()
+    assert run(None, "crops", "--check") == 1
+    assert "disagree" in capsys.readouterr().out
+
+
 # ---- checking ----------------------------------------------------------------------------------
 def test_check_refuses_the_tracer_and_the_reader_as_checker(tree):
     data, run = tree
