@@ -208,10 +208,23 @@ Every edition and map that names owners, the 1854 Walling map included, so the e
 
 `kind` is `map`, `title`, `index` or `key`. Only `map` sheets are placed, traced and counted.
 
+- **`partial`** (optional, default false): true for a map that names owners on only part of the city (a sale plan, a survey of one district). See "Partial eras" below.
 - **`other_copies`** (optional): catalog URLs of other scans of the same edition, such as the State Library of Massachusetts scans, and for 1854 the Harvard georeferenced raster and the City GIS layer. They are listed so a reader can check a sheet against another scan; nothing is harvested or placed from them.
 - **`plate`** is a string, as the atlas prints it: `"7"` for a numbered plate, a letter for a lettered one (the 1873 Hopkins plates are lettered `A` to `R`, sheet ids `1873-pA` to `1873-pR`), and null for a page with no plate number.
 - **Pages with no plate number.** Title pages and business-notice pages have kind `title`; tables of contents, street indexes and the index map have kind `index`. Their sheet ids follow "Ids": `<era>-<kind>` for the first such page in page order, then `<era>-<kind>-2`, `-3`. The catalog's index map is always `<era>-index`, whatever its place in page order, so the table of contents before it is `<era>-index-2` (1873: `1873-title`, `1873-index-2` (contents), `1873-index` (index map), the plates, then `1873-title-2` to `1873-title-4` (business notices)). A single map with no plates, such as the 1854 Walling map, is `<era>-map`.
 - **`image_url`** is the IIIF lossless PNG at full size (`.../full/full/0/default.png`). The manifest row whose `url` equals it is the sheet's master copy, the one placed and traced. A sheet can have more than one manifest row: `1854-map` also has an earlier JPEG row (`.../full/full/0/default.jpg`). A tool that needs a sheet's saved copy takes the row whose `url` equals the sheet's `image_url`, never the first or last row with that `sheet`.
+
+#### Partial eras
+
+A map becomes an era when it prints owners' names on Cambridge lots, whether it covers the whole city or only part of it (lead's decision on bead zj9; goal "Data: everything we can get"). A map that prints none (insurance maps that give building materials and the firms inside, street plans that label only streets, institutions and a few residents' houses) is not an era; the reason for each map judged is a note on bead zj9.
+
+- **Kind and list.** A partial map is an edition like any other, with `partial: true`; its era's `kind` is `atlas`, and it takes its place in the era list by its year. Its sheets are harvested, placed, traced, read and checked as for a whole-city atlas.
+- **Coverage.** A partial era's coverage is the union of the `footprint`s of its placed `map` sheets (`data/sheets/<era>/*.json`), clipped to the city outline. Inside it the era is built like any atlas era: owners on checked lots, "not yet transcribed" ground, and fog with `no_name_on_sheet` where the map draws ground or a lot with no name (the numbered sale lots of the 1850 Craigie Estate plan, for example).
+- **Outside the coverage** the ground is fog with the note "No owner found: no map of this year covers this ground." It is logged as one `area` row in the gap log for the era, id `gap-<era>-outside-map`, reason `no_sheet_covers`, geometry the city outline less the coverage; it is never split into lot or ground rows. Until the map's sheets are placed, the coverage is empty and that row covers the whole city.
+- **Same year as a whole-city atlas.** A map naming owners in the year of a whole-city atlas edition is not a new era: its sheets are added to that edition's `sheets` (with the map's own `catalog_url`), and its names are a second source in that era.
+- **Era ids.** As for every edition, the era id is the year (`1841`, `1850`, `1879`), and a second era in one year takes `<year>b` (see "Ids").
+
+The partial eras so far: 1841 (Map of Fresh Pond, Geo. A. Parker: the proprietors' division lines across the pond), 1850 (Plan of the Craigie Estate, F. E. White: the abutters' names around the sale lots) and 1879 (Plan of Fresh Pond and surroundings, W. S. Barbour, plate I: owners around Fresh Pond and in North Cambridge, part of it in Belmont until 1880). The 1841 map makes 1841 the first era.
 
 ### Sheet placement: `data/sheets/<era>/<sheet id>.json`
 
