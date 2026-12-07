@@ -1,0 +1,97 @@
+{
+  "sheet": "1873-pE",
+  "era": "1873",
+  "image": {
+    "width": 8321,
+    "height": 5086,
+    "sha256": "6f3584f3584dc9a1be8519cf6b2836bdc98e94ec30bbd874cf5984eef0cd3139"
+  },
+  "control_points": [
+    {
+      "px": 4387,
+      "py": 475,
+      "x": 229870.372,
+      "y": 902987.086,
+      "intersection": "Brattle St & Elmwood Ave",
+      "residual_m": 16.764
+    },
+    {
+      "px": 5389,
+      "py": 984,
+      "x": 230040.799,
+      "y": 902784.695,
+      "intersection": "Mount Auburn St & Channing St",
+      "residual_m": 3.336
+    },
+    {
+      "px": 4030,
+      "py": 1773,
+      "x": 229672.532,
+      "y": 902777.767,
+      "intersection": "Mount Auburn St & Coolidge Ave",
+      "residual_m": 9.508
+    },
+    {
+      "px": 6117,
+      "py": 650,
+      "x": 230222.405,
+      "y": 902770.345,
+      "intersection": "Mount Auburn St & Lowell St",
+      "residual_m": 4.326
+    },
+    {
+      "px": 3963,
+      "py": 769,
+      "x": 229773.284,
+      "y": 902961.455,
+      "intersection": "Brattle St & Lakeview Ave",
+      "residual_m": 6.562
+    },
+    {
+      "px": 3588,
+      "py": 1114,
+      "x": 229669.167,
+      "y": 902933.742,
+      "intersection": "Brattle St & Lexington Ave",
+      "residual_m": 13.126
+    }
+  ],
+  "neatline_px": [
+    [
+      850,
+      390
+    ],
+    [
+      7520,
+      390
+    ],
+    [
+      7520,
+      4630
+    ],
+    [
+      4470,
+      4630
+    ],
+    [
+      4470,
+      3090
+    ],
+    [
+      2070,
+      3090
+    ],
+    [
+      2070,
+      4630
+    ],
+    [
+      850,
+      4630
+    ],
+    [
+      850,
+      390
+    ]
+  ]
+}

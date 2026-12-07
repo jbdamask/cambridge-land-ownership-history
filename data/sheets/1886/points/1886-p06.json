@@ -1,0 +1,113 @@
+{
+  "sheet": "1886-p06",
+  "era": "1886",
+  "image": {
+    "width": 8720,
+    "height": 5466,
+    "sha256": "ca497217e89f71a0bd28724b67ba8e26ef62145c5e07ef9880a23d08f60ef264"
+  },
+  "control_points": [
+    {
+      "px": 5177,
+      "py": 4114,
+      "x": 229900.953,
+      "y": 903697.289,
+      "intersection": "Vassal Ln & Fayerweather St",
+      "residual_m": 8.957
+    },
+    {
+      "px": 5995,
+      "py": 3722,
+      "x": 230084.047,
+      "y": 903708.472,
+      "intersection": "Walden St & Saville St",
+      "residual_m": 4.107
+    },
+    {
+      "px": 3566,
+      "py": 4257,
+      "x": 229552.782,
+      "y": 903821.002,
+      "intersection": "Vassal Ln & Lakeview Ave",
+      "residual_m": 12.197
+    },
+    {
+      "px": 3768,
+      "py": 4636,
+      "x": 229573.96,
+      "y": 903709.759,
+      "intersection": "Lakeview Ave & Worthington St",
+      "residual_m": 11.113
+    },
+    {
+      "px": 6412,
+      "py": 2196,
+      "x": 230285.45,
+      "y": 903955.894,
+      "intersection": "Walden St & Garden St",
+      "residual_m": 5.924
+    },
+    {
+      "px": 8320,
+      "py": 2700,
+      "x": 230633.721,
+      "y": 903702.139,
+      "intersection": "Madison St & Garden St",
+      "residual_m": 4.38
+    },
+    {
+      "px": 6567,
+      "py": 3440,
+      "x": 230219.735,
+      "y": 903714.114,
+      "intersection": "Concord Ave & Appleton St",
+      "residual_m": 4.738
+    },
+    {
+      "px": 7055,
+      "py": 3501,
+      "x": 230308.212,
+      "y": 903659.781,
+      "intersection": "Concord Ave & Royal Ave",
+      "residual_m": 7.718
+    },
+    {
+      "px": 6087,
+      "py": 3378,
+      "x": 230132.147,
+      "y": 903767.457,
+      "intersection": "Concord Ave & Walden St",
+      "residual_m": 4.827
+    },
+    {
+      "px": 6528,
+      "py": 3758,
+      "x": 230188.362,
+      "y": 903644.339,
+      "intersection": "Saville St & Appleton St",
+      "residual_m": 8.13
+    }
+  ],
+  "neatline_px": [
+    [
+      793,
+      295
+    ],
+    [
+      8306,
+      427
+    ],
+    [
+      8200,
+      5090
+    ],
+    [
+      687,
+      4950
+    ],
+    [
+      793,
+      295
+    ]
+  ]
+}

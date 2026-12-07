@@ -1,0 +1,91 @@
+{
+  "deed": "rec-9800-77",
+  "office": "recorded",
+  "instrument": "deed",
+  "book": "9800",
+  "page": "77",
+  "document": null,
+  "certificate": null,
+  "images": [
+    {
+      "store_path": "registry/registry-recorded/rec-9800-77/p01.png",
+      "sha256": "9f2ad8aa7f8df6465fe4d19d575b0bcae36cd70a02fe4eef2b14eed04b36a3b5",
+      "image_page": 1
+    }
+  ],
+  "reading": 1,
+  "grantors": [
+    "Basil W. Unknownprior"
+  ],
+  "grantees": [
+    "Vera N. Searchley"
+  ],
+  "recorded": "1958-04-22",
+  "cites": [],
+  "premises": "same",
+  "plans": [],
+  "crops": {
+    "book_page": [
+      {
+        "path": "data/deeds/crops/rec-9800-77-book_page-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          101,
+          200,
+          126
+        ]
+      }
+    ],
+    "recorded": [
+      {
+        "path": "data/deeds/crops/rec-9800-77-recorded-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          160,
+          329,
+          182
+        ]
+      }
+    ],
+    "grantors": [
+      {
+        "path": "data/deeds/crops/rec-9800-77-grantors-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          220,
+          226,
+          246
+        ]
+      }
+    ],
+    "grantees": [
+      {
+        "path": "data/deeds/crops/rec-9800-77-grantees-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          341,
+          187,
+          366
+        ]
+      }
+    ],
+    "premises": [
+      {
+        "path": "data/deeds/crops/rec-9800-77-premises-1-r1.png",
+        "image_page": 1,
+        "box_px": [
+          36,
+          400,
+          424,
+          426
+        ]
+      }
+    ]
+  },
+  "reader": "fixture-deed-reader",
+  "note": null
+}

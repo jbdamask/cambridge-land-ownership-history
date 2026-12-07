@@ -1,0 +1,129 @@
+{
+  "sheet": "1886-p05",
+  "era": "1886",
+  "image": {
+    "width": 8743,
+    "height": 5464,
+    "sha256": "0911b77b1ccd0a017447a05127fa3c97704d17465b86825142d1aa1934dc736c"
+  },
+  "control_points": [
+    {
+      "px": 5410,
+      "py": 3289,
+      "x": 229870.372,
+      "y": 902987.086,
+      "intersection": "Brattle St & Elmwood Ave",
+      "residual_m": 4.092
+    },
+    {
+      "px": 5926,
+      "py": 3099,
+      "x": 229985.179,
+      "y": 903013.314,
+      "intersection": "Brattle St & Channing St",
+      "residual_m": 2.336
+    },
+    {
+      "px": 6298,
+      "py": 4104,
+      "x": 230040.799,
+      "y": 902784.695,
+      "intersection": "Mt Auburn St & Channing St",
+      "residual_m": 4.876
+    },
+    {
+      "px": 7175,
+      "py": 4085,
+      "x": 230222.405,
+      "y": 902770.345,
+      "intersection": "Mt Auburn St & Lowell St",
+      "residual_m": 5.913
+    },
+    {
+      "px": 8103,
+      "py": 3297,
+      "x": 230440.039,
+      "y": 902914.046,
+      "intersection": "Sparks St & Foster St",
+      "residual_m": 5.012
+    },
+    {
+      "px": 8117,
+      "py": 2434,
+      "x": 230457.952,
+      "y": 903103.772,
+      "intersection": "Brattle St & Sparks St",
+      "residual_m": 5.395
+    },
+    {
+      "px": 6778,
+      "py": 2814,
+      "x": 230165.203,
+      "y": 903051.219,
+      "intersection": "Brattle St & Lowell St",
+      "residual_m": 1.686
+    },
+    {
+      "px": 5683,
+      "py": 2100,
+      "x": 229947.767,
+      "y": 903228.177,
+      "intersection": "Highland St & Reservoir St",
+      "residual_m": 3.286
+    },
+    {
+      "px": 5100,
+      "py": 2267,
+      "x": 229821.879,
+      "y": 903211.647,
+      "intersection": "Fayerweather St & Reservoir St",
+      "residual_m": 3.712
+    },
+    {
+      "px": 4167,
+      "py": 1267,
+      "x": 229645.317,
+      "y": 903442.741,
+      "intersection": "Lakeview Ave & Huron Ave",
+      "residual_m": 2.874
+    },
+    {
+      "px": 3550,
+      "py": 3965,
+      "x": 229476.18,
+      "y": 902881.884,
+      "intersection": "Brattle St & Larch Rd",
+      "residual_m": 5.054
+    },
+    {
+      "px": 4933,
+      "py": 3466,
+      "x": 229773.284,
+      "y": 902961.455,
+      "intersection": "Lakeview Ave & Brattle St",
+      "residual_m": 5.709
+    }
+  ],
+  "neatline_px": [
+    [
+      716,
+      432
+    ],
+    [
+      8243,
+      432
+    ],
+    [
+      8245,
+      5070
+    ],
+    [
+      711,
+      5100
+    ],
+    [
+      716,
+      432
+    ]
+  ]
+}
