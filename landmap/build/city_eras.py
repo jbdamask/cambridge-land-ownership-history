@@ -26,6 +26,18 @@ the name and it is not a mailing contact (lead's rule, bead cambridge-land-owner
 of the text, the mailing address, is never kept. A lot none of whose rows reads stays fog
 with the reason `no_owner_read`; so does a unit row that does not read, in the unit list.
 
+An era with `later_grantee` (2014) also checks each property row's owner against the date (docs/DATA.md "A later
+grantee is not the owner on the era's date"; rule decided by the lead in bead
+cambridge-land-ownership-history-8e4v): when the owner-text copy's row for the row's own map-lot (its
+`row_map_lot` cell; with several, the one with the same building number), on the same lot, does not begin with
+the row's owner name, and either the `deeds` copy's row for that map-lot names that owner on a deed dated on or
+after `as_of`, or that owner-text row names it right after a `care_of` prefix (C/O), the row's owner is a later
+grantee and is not shown. The row's owner is read instead from that owner-text row by the rule above, with the
+`later_grantee.names` copies (the FY2014 copy) added after the `owner_text` names copies, and its source record
+is that owner-text row with `name_from`. A row that reads no name names no owner: a lot none of whose rows
+names one is fog, and a unit is listed with no owner named, each with a note with the reason `later_grantee`
+that names the later grantee.
+
 Writes (docs/DATA.md "Built files"): eras/<era>/lots.geojson, owners.json, sources.json and notes.json for
 each era.
 
@@ -51,10 +63,14 @@ TEXT_ROLES = ("file", "lot_id", "map_lot", "pid", "unit", "address", "property_c
               "condo_building_classes", "names")
 NAME_ROLES = ("dataset", "file", "map_lot", "owner", "co_owner", "pid", "fiscal_year", "sale_date", "sale_date_format",
               "no_value")
+LATER_ROLES = ("row_map_lot", "row_building", "text_building", "care_of", "deeds", "names")
+DEED_ROLES = ("dataset", "file", "map_lot", "owner", "fiscal_year", "fiscal_years", "sale_date", "sale_date_format")
 NO_READ = "no_owner_read"  # code in REASONS
+LATER_REASON = "later_grantee"  # code in REASONS
 READ = "\x00read"  # the key a text row's read owner is kept under: never a header, never written out
 CO_READ = "\x00co_read"  # the key of a text row's read co-owner
 NAME_FROM = "\x00name_from"  # the key of the name row a text row was read by
+LATER = "\x00later"  # the key a property row whose owner is a later grantee keeps what replaced it under
 
 
 def _unwrap(v: str | None) -> str | None:
@@ -169,13 +185,15 @@ def text_config(e: dict) -> dict | None:
     return t
 
 
-def _text_rows(store: Store, manifest: list[dict], e: dict, lots: set[str]) -> tuple[dict, dict[str, list[dict]]]:
-    """(the owner-text copy's manifest row, its rows whose lot id is in `lots`, grouped by lot id). Each row
-    keeps only the headers `owner_text` names, every cell read through `_unwrap`, the address with runs of
-    spaces collapsed as the 2020 era's address file is read."""
+def _text_rows(store: Store, manifest: list[dict], e: dict, lots: set[str],
+               key: str = "lot_id", extra: tuple[str, ...] = ()) -> tuple[dict, dict[str, list[dict]]]:
+    """(the owner-text copy's manifest row, its rows whose `key` cell (an `owner_text` role, the lot id by
+    default) is in `lots`, grouped by that cell). Each row keeps only the headers `owner_text` names, and the
+    `extra` headers, every cell read through `_unwrap`, the address with runs of spaces collapsed as the 2020
+    era's address file is read."""
     t = e["owner_text"]
     trow = _row_for(manifest, e["property"]["dataset"], t["file"])
-    keep = [h for h in dict.fromkeys(t[k] for k in TEXT_ROLES[1:-2]) if h]
+    keep = [h for h in dict.fromkeys([t[k] for k in TEXT_ROLES[1:-2]] + list(extra)) if h]
     by_lot: dict[str, list[dict]] = {}
     with open(store.path(trow), encoding="utf-8-sig", newline="") as f:
         rd = csv.DictReader(f)
@@ -183,7 +201,7 @@ def _text_rows(store: Store, manifest: list[dict], e: dict, lots: set[str]) -> t
         if lacking:
             raise SystemExit(f"{trow['store_path']} has no header {', '.join(lacking)}")
         for r in rd:
-            lot = _unwrap(r[t["lot_id"]])
+            lot = _unwrap(r[t[key]])
             if lot in lots:
                 row = {h: _unwrap(r[h]) for h in keep}
                 if t["address"] and row[t["address"]]:
@@ -192,16 +210,19 @@ def _text_rows(store: Store, manifest: list[dict], e: dict, lots: set[str]) -> t
     return trow, by_lot
 
 
-def _names(store: Store, manifest: list[dict], e: dict, map_lots: set[str]) -> dict[str, dict[str, dict]]:
-    """For each map-lot in `map_lots`, the owner names the `names` copies spell for it (runs of spaces collapsed)
-    with the record of the row that spells it. A row counts when its `map_lot` cell is that map-lot, its owner
-    cell is not empty or a `no_value` text, and, in a copy with a `sale_date` header, its sale date is before the
-    era's `as_of` (a row whose date does not read counts not). A name several rows spell keeps the first copy's
-    row in `names` order, then the row of the lowest fiscal year."""
+def _names(store: Store, manifest: list[dict], e: dict, map_lots: set[str],
+           entries: list[dict] | None = None) -> dict[str, dict[str, dict]]:
+    """For each map-lot in `map_lots`, the owner names the `names` copies (`entries`; the era's `owner_text`
+    names by default) spell for it (runs of spaces collapsed) with the record of the row that spells it. A row
+    counts when its `map_lot` cell is that map-lot, its owner cell is not empty or a `no_value` text, and, in a
+    copy with a `sale_date` header, its sale date is before the era's `as_of` (a row whose date does not read
+    counts not). A name several rows spell keeps the first copy's row in `names` order, then the row of the
+    lowest fiscal year. A copy with no fiscal year header has the fiscal year its `copy_fiscal_year` gives, else
+    the era's."""
     as_of = dt.date.fromisoformat(e["as_of"])
     out: dict[str, dict[str, dict]] = {}
     rank: dict[tuple[str, str], tuple[int, int]] = {}
-    for order, n in enumerate(e["owner_text"]["names"]):
+    for order, n in enumerate(e["owner_text"]["names"] if entries is None else entries):
         mrow = _row_for(manifest, n["dataset"], n["file"])
         no_value = set(n["no_value"])
         with open(store.path(mrow), encoding="utf-8-sig", newline="") as f:
@@ -230,7 +251,7 @@ def _names(store: Store, manifest: list[dict], e: dict, map_lots: set[str]) -> d
                     except ValueError:
                         continue
                 fy = cell(r, n["fiscal_year"]) or ""
-                fy = int(fy) if fy.isdigit() else int(e["fiscal_year"])
+                fy = int(fy) if fy.isdigit() else int(n.get("copy_fiscal_year") or e["fiscal_year"])
                 key, r_rank = _collapse(name), (order, fy)
                 if (ml, key) in rank and rank[(ml, key)] <= r_rank:
                     continue
@@ -296,14 +317,80 @@ class _TextEra(T._Era):
 
 
 class _CityEra(T._Era):
-    """A past city era: a lot its property copy has no row for is read from the owner-text copy, if any."""
+    """A past city era: a lot its property copy has no row for is read from the owner-text copy, if any; a row
+    whose owner is a later grantee (`later_grantee`) shows the owner read from the owner-text copy instead."""
     text: _TextEra | None = None
     text_rows: dict[str, list[dict]] = {}
+    later: dict | None = None  # set by _attach_later: the copies and headers the later-grantee rule reads
+
+    def _source(self, sid: str, row: dict | None, unit: str | None, name: str | None, co: str | None,
+                address: str | None = None) -> dict:
+        """A row whose owner is a later grantee: when a name was read, its source record is the owner-text row
+        the name was read from, with `name_from`; else the property row, naming no owner."""
+        src = super()._source(sid, row, unit, name, co, address)
+        info = (row or {}).get(LATER)
+        if info is None:
+            return src
+        self.later["sids"][sid] = info
+        tr = info["text_row"]
+        if name is not None and tr is not None:
+            t, prop = self.later["text"], self.later["text_prop"]
+            fy = tr.get(t["fiscal_year"]) or ""
+            src.update(dataset=prop["dataset"], title=prop["title"], url=prop["url"], store_path=prop["store_path"],
+                       fetched_at=prop["fetched_at"], fiscal_year=int(fy) if fy.isdigit() else self.year,
+                       pid=T._blank(tr.get(t["pid"])), map_lot=T._blank(tr.get(t["map_lot"])))
+            if self.row_address:
+                src["address"] = T._blank(tr.get(t["address"]))
+            src["name_from"] = info["name_from"]
+        return src
+
+    def _later_note(self, nid: str, lot: str, unit: str | None, infos: list[dict]) -> None:
+        """Rewrite note `nid` (a fog lot's, or a unit's with no owner named) to say its rows name only a later
+        grantee and no owner on the era's date is read."""
+        L = self.later
+        day = L["as_of_text"]
+        where = f"unit {unit} of map-lot ID {lot}" if unit else f"map-lot ID {lot}"
+        grantees = "; ".join(dict.fromkeys(i["grantee"] for i in infos))
+        why = []
+        if any(i["by_deed"] for i in infos):
+            why.append(f"whose deed the city's {L['deeds_prop']['title']} dates on or after {day}")
+        if any(i["by_care_of"] for i in infos):
+            why.append(f"whom the city's {L['text_prop']['title']}, which names the owner of record on that date, "
+                       f"names only after C/O")
+        if any(i["text_row"] is not None for i in infos):
+            read = (f"the owner text of the {L['text_prop']['title']} row for it, which runs the owner's name and "
+                    f"mailing address together, begins with no owner name a city record spells for that map-lot")
+        else:
+            read = f"the city's {L['text_prop']['title']} has no row for it on this lot"
+        text = (f"No owner on {day} read: the city's {self.prop['title']} names {grantees} for {where}, "
+                f"{', and '.join(why)}, so that name is not shown for {day}; {read}.")
+        later = self.reasons[LATER_REASON]
+        searched = [_searched(self.prop, later)]
+        if any(i["by_deed"] for i in infos):
+            searched.append(_searched(L["deeds_prop"], later))
+        seen = {self.prop["store_path"], L["deeds_prop"]["store_path"]}
+        for p in [L["text_prop"]] + L["name_props"]:
+            if p["store_path"] not in seen:
+                seen.add(p["store_path"])
+                searched.append(_searched(p, self.reasons[NO_READ]))
+        self.notes[nid] = {"id": nid, "era": self.era, "text": text, "reason": LATER_REASON, "searched": searched}
 
     def lot(self, lot: str, rows: list[dict], condo_classes: set[str]) -> dict:
         if self.text is not None and not rows and self.text_rows.get(lot):
             return self.text.text_lot(lot, self.text_rows[lot])
-        return super().lot(lot, rows, condo_classes)
+        props = super().lot(lot, rows, condo_classes)
+        if self.later is None or not any(r.get(LATER) for r in rows):
+            return props
+        if props["shade"] == "fog":
+            self._later_note(props["note"], lot, None, [r[LATER] for r in rows if r.get(LATER)])
+        elif props["shade"] == "condo":
+            for u in self.sources[props["source"]]["units"]:
+                if u["name"] is None and u["source"] in self.later["sids"]:
+                    self._later_note(u["note"], lot, u["unit"], [self.later["sids"][u["source"]]])
+        else:
+            self.later["unread_on_owned_lots"] += sum(
+                1 for r in rows if r.get(LATER) and not self._owner_of(r))
+        return props
 
 
 def _attach_text(era: _CityEra, e: dict, store: Store, manifest: list[dict], lots: set[str]) -> None:
@@ -334,6 +421,114 @@ def _attach_text(era: _CityEra, e: dict, store: Store, manifest: list[dict], lot
     era.text_rows = rows
 
 
+def later_config(e: dict) -> dict | None:
+    """The era's `later_grantee` from data/city/eras.json, or None; the build stops when it lacks a key or the
+    era has no `owner_text` to read the owner on the era's date from."""
+    lg = e.get("later_grantee")
+    if lg is None:
+        return None
+    missing = [k for k in LATER_ROLES if k not in lg]
+    missing += [f"deeds.{k}" for k in DEED_ROLES if k not in (lg.get("deeds") or {})]
+    missing += [f"names.{k}" for n in lg.get("names") or [] for k in NAME_ROLES if k not in n]
+    if e.get("owner_text") is None:
+        missing.append("owner_text")
+    if missing:
+        raise SystemExit(f"data/city/eras.json era {e['era']} later_grantee lacks {', '.join(missing)}")
+    return lg
+
+
+def care_of(text: str | None, name: str, prefixes: list[str]) -> bool:
+    """True when the owner text names `name` right after one of `prefixes` (a C/O line), with or without a space
+    between, the prefix starting the text or a word and the name ending at a space, a comma or the text's end
+    (runs of spaces read as one)."""
+    if not text:
+        return False
+    t, n = _collapse(text), _collapse(name)
+    for p in prefixes:
+        for k in (f"{p} {n}", f"{p}{n}"):
+            i = t.find(k)
+            while i >= 0:
+                j = i + len(k)
+                if (i == 0 or t[i - 1] == " ") and (j == len(t) or t[j] in " ,"):
+                    return True
+                i = t.find(k, i + 1)
+    return False
+
+
+def _deeds(store: Store, manifest: list[dict], e: dict, lg: dict, map_lots: set[str]) -> tuple[dict, dict]:
+    """(the deeds copy's manifest row, for each map-lot in `map_lots` the owner names, runs of spaces collapsed,
+    that its rows of the `fiscal_years` name on a deed dated on or after the era's `as_of`). A row whose sale
+    date does not read in `sale_date_format` names no such deed."""
+    d = lg["deeds"]
+    as_of = dt.date.fromisoformat(e["as_of"])
+    drow = _row_for(manifest, d["dataset"], d["file"])
+    years = set(d["fiscal_years"])
+    out: dict[str, set[str]] = {}
+    with open(store.path(drow), encoding="utf-8-sig", newline="") as f:
+        rd = csv.DictReader(f)
+        lacking = [d[k] for k in ("map_lot", "owner", "fiscal_year", "sale_date") if d[k] not in (rd.fieldnames or [])]
+        if lacking:
+            raise SystemExit(f"{drow['store_path']} has no header {', '.join(lacking)}")
+        for r in rd:
+            ml = r[d["map_lot"]]
+            if ml not in map_lots or r[d["fiscal_year"]] not in years or not (r[d["owner"]] or "").strip():
+                continue
+            try:
+                day = dt.datetime.strptime(r[d["sale_date"]] or "", d["sale_date_format"]).date()
+            except ValueError:
+                continue
+            if day >= as_of:
+                out.setdefault(ml, set()).add(_collapse(r[d["owner"]]))
+    return drow, out
+
+
+def _attach_later(era: _CityEra, e: dict, store: Store, manifest: list[dict], by_lot: dict[str, list[dict]]) -> None:
+    """Find the property rows whose owner is a later grantee (docs/DATA.md "A later grantee is not the owner on
+    the era's date") and replace each one's owner and co-owner with those read from the owner-text row for its
+    map-lot, or none; the row keeps what replaced it under LATER, for its source record and note."""
+    lg = later_config(e)
+    if lg is None:
+        return
+    if not (era.reasons.get(LATER_REASON) or "").strip() or not (era.reasons.get(NO_READ) or "").strip():
+        raise SystemExit(f"data/gaps/reasons.json gives no sentence for {LATER_REASON} or {NO_READ}")
+    t, p = e["owner_text"], e["property"]
+    owned = [(lot, r) for lot, rs in by_lot.items() for r in rs if era._owner_of(r)]
+    mls = {r[lg["row_map_lot"]] for _, r in owned if r.get(lg["row_map_lot"])}
+    trow, text = _text_rows(store, manifest, e, mls, key="map_lot", extra=(lg["text_building"],))
+    drow, deeds = _deeds(store, manifest, e, lg, mls)
+    entries = list(t["names"]) + list(lg["names"])
+    names = _names(store, manifest, e, mls, entries)
+    condo = set(t["condo_building_classes"])
+    day = dt.date.fromisoformat(e["as_of"])
+    era.later = {"text": t, "text_prop": trow, "deeds_prop": drow, "sids": {}, "unread_on_owned_lots": 0,
+                 "name_props": [_row_for(manifest, n["dataset"], n["file"]) for n in entries],
+                 "as_of_text": f"{day.day} {day.strftime('%B')} {day.year}", "rows": 0}
+    for lot, r in owned:
+        grantee, ml = r[p["owner"]], r.get(lg["row_map_lot"])
+        g = [x for x in text.get(ml, []) if x[t["lot_id"]] == lot]
+        if len(g) > 1:
+            g = [x for x in g if x[lg["text_building"]] == r.get(p["building"])]
+        texts = [x[t["owners"]] for x in g]
+        if any(read_owner(x, {_collapse(grantee): True}) for x in texts):
+            continue  # the owner-of-record text begins with the same name: the copies agree
+        by_deed = _collapse(grantee) in deeds.get(ml, set())
+        by_care_of = any(care_of(x, grantee, lg["care_of"]) for x in texts)
+        if not (by_deed or by_care_of):
+            continue
+        tr = g[0] if len(g) == 1 else None
+        text_ = tr[t["owners"]] if tr is not None else None
+        rec = (read_owner(text_, names.get(ml, {}))
+               if tr is not None and tr[t["property_class"]] not in condo else None)
+        co = read_co_owner(text_, rec, era.mailing)
+        r[LATER] = {"grantee": grantee, "by_deed": by_deed, "by_care_of": by_care_of,
+                    "text_row": {k: v for k, v in tr.items() if k != t["owners"]} if tr is not None else None,
+                    "name_from": {**rec, "co_owner": co} if rec else None}
+        r[p["owner"]] = rec["name"] if rec else None
+        if p["co_owner"]:
+            r[p["co_owner"]] = co
+        era.later["rows"] += 1
+
+
 def _unjoined_hint(era: T._Era, lot: str, by_lot: dict[str, list[dict]], parcel_lots: set[str]) -> str | None:
     """A sentence naming the rows that join no parcel but whose row id begins this lot's id, or None."""
     c = era.cols
@@ -357,6 +552,7 @@ def build_era(e: dict, data_dir: Path, store: Store, out_dir: Path, manifest: li
     lid = e["parcels"]["lot_id"]
     no_row = {str(f["properties"].get(lid) or "") for f in parcels.get("features", [])} - set(by_lot) - skip
     _attach_text(era, e, store, manifest, no_row)
+    _attach_later(era, e, store, manifest, by_lot)
     feats = T.lot_features(era, parcels, by_lot, set(e["condo_building_classes"]), areas,
                            lot_id=lid, skip=skip)
     parcel_lots = {f["properties"]["lot"] for f in feats}

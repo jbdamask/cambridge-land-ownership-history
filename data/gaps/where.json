@@ -23,6 +23,10 @@
       {"where": "Harvard Geospatial Library, 2008 Cambridge parcels", "what": "Lot lines for 2008, restricted to Harvard users", "url": "https://hgl.harvard.edu/catalog/harvard-cambridge09-parcels"},
       {"where": "Middlesex South Registry of Deeds, recorded land", "what": "Each lot's chain of title, read one lot at a time", "url": "https://www.masslandrecords.com/MiddlesexSouth/"}
     ],
+    "later_grantee": [
+      {"where": "City of Cambridge Assessing Department, by public records request", "what": "The year's owner of record for the lot or unit on the era's date, as a name alone", "url": null},
+      {"where": "Middlesex South Registry of Deeds, recorded land", "what": "The later grantee's deed, whose grantor held the lot on the era's date, found by the book and page the next year's city row gives", "url": "https://www.masslandrecords.com/MiddlesexSouth/"}
+    ],
     "no_owner_read": [
       {"where": "City of Cambridge Assessing Department, by public records request", "what": "The year's owner of record for the lot, as a name alone", "url": null},
       {"where": "Middlesex South Registry of Deeds, recorded land", "what": "The deed whose grantee held the lot on the era's date, found by the book and page the city's row gives", "url": "https://www.masslandrecords.com/MiddlesexSouth/"}

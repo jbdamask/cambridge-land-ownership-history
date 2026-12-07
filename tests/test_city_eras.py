@@ -76,10 +76,20 @@ def _unit(e, row):
     return _cell(e, row, "unit")
 
 
+LATER_KEY = "\x00later"  # what _by_lot keeps on a row whose owner is a later grantee (test-side only)
+
+
 def _by_lot(e):
+    """The property rows of each lot, as the era shows them: a row whose owner is a later grantee (_later) has
+    the owner and co-owner read for the era's date instead, or none, and keeps what replaced it under LATER_KEY."""
+    p = e["property"]
+    later = _later(e)[0] if e.get("later_grantee") else {}
     out = {}
     for r in _rows(e):
-        out.setdefault(r[e["property"]["lot_id"]], []).append(r)
+        L = later.get((r[p["lot_id"]], r[p["pid"]], r[p["building"]]))
+        if L is not None:
+            r = {**r, p["owner"]: L["read"][2] if L["read"] else "", p["co_owner"]: L["co"] or "", LATER_KEY: L}
+        out.setdefault(r[p["lot_id"]], []).append(r)
     return out
 
 
@@ -141,7 +151,7 @@ def test_every_parcel_shows_an_owner_the_condominium_shade_or_fog_with_a_note(bu
     b = built["eras"][e["era"]]
     prop = _row(e["property"]["dataset"], e["property"]["file"])
     text_lots = _text_rows(e)
-    tprop = _row(e["property"]["dataset"], e["owner_text"]["file"]) if text_lots else None
+    tprop = _row(e["property"]["dataset"], e["owner_text"]["file"]) if e.get("owner_text") else None
     parcels = _parcels(e)
     assert len(b["lots"]) == len(parcels)
     for f, p in zip(b["lots"], parcels):
@@ -163,6 +173,12 @@ def test_every_parcel_shows_an_owner_the_condominium_shade_or_fog_with_a_note(bu
                 assert note["searched"][0]["result"] == REASONS[today.NO_ROW]
                 assert all(s["result"] == REASONS[city_eras.NO_READ] for s in note["searched"][1:])
                 continue
+            if note["reason"] == city_eras.LATER_REASON:
+                # its rows name only a later grantee, and no owner on the era's date reads: test_a_later_grantee_*
+                assert note["searched"][0]["url"] == prop["url"]
+                assert note["searched"][0]["result"] == REASONS[city_eras.LATER_REASON]
+                assert tprop["url"] in [s["url"] for s in note["searched"]]
+                continue
             [s] = note["searched"]
             assert s["dataset"] == prop["dataset"] and s["url"] == prop["url"]
             assert s["result"].startswith(REASONS[note["reason"]])
@@ -179,8 +195,10 @@ def test_every_parcel_shows_an_owner_the_condominium_shade_or_fog_with_a_note(bu
             srcs += [b["sources"][u["source"]] for u in units]
         for src in srcs:
             assert src["kind"] == "city" and src["era"] == e["era"]
-            assert (src["dataset"], src["url"], src["store_path"]) == (want["dataset"], want["url"], want["store_path"])
-            assert src["fetched_at"] == want["fetched_at"] and src["fiscal_year"] == e["fiscal_year"]
+            # a row whose owner is a later grantee shows the name read from the owner-text row: its source
+            w = tprop if src.get("name_from") else want
+            assert (src["dataset"], src["url"], src["store_path"]) == (w["dataset"], w["url"], w["store_path"])
+            assert src["fetched_at"] == w["fetched_at"] and src["fiscal_year"] == e["fiscal_year"]
 
 
 @pytest.mark.parametrize("e", ERAS, ids=lambda e: e["era"])
@@ -201,11 +219,13 @@ def test_every_unit_of_a_condominium_is_listed(built, e):
         units = b["sources"][shown[lot]["source"]]["units"]
         assert sorted(((u["unit"], u["name"], u["co_owner"]) for u in units), key=key) == expected, lot
         assert len({u["source"] for u in units}) == len(units), f"{lot}: two units share a source id"
+        later = {_unit(e, r) for r in by_lot[lot] if r.get(LATER_KEY)}
         for u in units:
             src = b["sources"][u["source"]]
             assert (src["unit"], src["name"], src["co_owner"]) == (u["unit"], u["name"], u["co_owner"])
             if u["name"] is None:
-                assert b["notes"][u["note"]]["reason"] == today.NO_UNIT_NAME and u["note"] == u["source"]
+                reason = city_eras.LATER_REASON if u["unit"] in later else today.NO_UNIT_NAME
+                assert b["notes"][u["note"]]["reason"] == reason and u["note"] == u["source"]
             else:
                 assert u["note"] is None
                 assert [lot, u["unit"]] in b["owners"][f"{e['era']}:{u['name']}"]["units"]
@@ -319,12 +339,14 @@ def test_owners_come_from_the_owner_copy_never_the_address_file(built):
 
 
 def _built_without_owner_text(tmp_path) -> dict:
-    """The eras built from a copy of the fixture data whose eras.json has no owner_text."""
+    """The eras built from a copy of the fixture data whose eras.json has no owner_text (nor later_grantee, which
+    reads the owner on the era's date from it)."""
     data = tmp_path / "data"
     shutil.copytree(DATA, data)
     doc = _load(data / "city" / "eras.json")
     for e in doc["eras"]:
         e.pop("owner_text", None)
+        e.pop("later_grantee", None)
     (data / "city" / "eras.json").write_text(json.dumps(doc), encoding="utf-8")
     out = tmp_path / "out"
     city_eras.build(data, STORE, out)
@@ -453,12 +475,13 @@ def _collapse(v: str) -> str:
     return " ".join(v.split())
 
 
-def _name_rows(e) -> dict[str, list[tuple]]:
-    """Each map-lot's (copy order, fiscal year, name, row, manifest row) over the `names` copies' rows that
-    count: a name that is not empty or a no-value text, and, where the copy has a sale date, a sale before as_of."""
+def _name_rows(e, extra: list[dict] = ()) -> dict[str, list[tuple]]:
+    """Each map-lot's (copy order, fiscal year, name, row, manifest row) over the `names` copies' rows (and the
+    `extra` names copies after them) that count: a name that is not empty or a no-value text, and, where the copy
+    has a sale date, a sale before as_of."""
     as_of = dt.date.fromisoformat(e["as_of"])
     out: dict[str, list[tuple]] = {}
-    for order, n in enumerate(e["owner_text"]["names"]):
+    for order, n in enumerate(list(e["owner_text"]["names"]) + list(extra)):
         m = _row(n["dataset"], n["file"])
         for r in _csv(n["dataset"], n["file"]):
             name = r[n["owner"]]
@@ -470,7 +493,7 @@ def _name_rows(e) -> dict[str, list[tuple]]:
                         continue
                 except ValueError:
                     continue
-            fy = int(r[n["fiscal_year"]]) if n["fiscal_year"] else e["fiscal_year"]
+            fy = int(r[n["fiscal_year"]]) if n["fiscal_year"] else (n.get("copy_fiscal_year") or e["fiscal_year"])
             out.setdefault(r[n["map_lot"]], []).append((order, fy, name, r, m, n))
     return out
 
@@ -646,9 +669,15 @@ def test_a_lot_with_a_property_row_never_reads_the_owner_text(built, e):
         if _unwrap(r[t["lot_id"]]) in by_lot:
             both.add(_unwrap(r[t["lot_id"]]))
     assert both, "the fixture's owner-text copy has rows for a lot the property copy has rows for"
+    # only a row whose owner is a later grantee reads its owner-text row (test_a_later_grantee_* below)
+    later_reads = {}
+    for lot, rows in by_lot.items():
+        for r in rows:
+            if r.get(LATER_KEY) and r[LATER_KEY]["read"]:
+                later_reads.setdefault(lot, set()).add(r[LATER_KEY]["read"][2])
     for sid, src in b["sources"].items():
         lot = sid.split(":")[1]
-        if lot in both:
+        if lot in both and src["name"] not in later_reads.get(lot, set()):
             assert src["store_path"] != tpath and not src.get("name_from"), sid
 
 
@@ -665,6 +694,198 @@ def test_owner_text_lacking_a_key_stops_the_build():
     del e["owner_text"]["names"][1]["co_owner"]
     with pytest.raises(SystemExit, match="names.co_owner"):
         city_eras.text_config(e)
+
+
+# ---- a later grantee is not the owner on the era's date (docs/DATA.md; lead's rule, bead 8e4v) ----
+
+LATER_ERAS = [e for e in ERAS if e.get("later_grantee")]
+
+
+def _begins(text: str, name: str) -> bool:
+    t, n = _collapse(text), _collapse(name)
+    return t == n or t.startswith(n + " ") or t.startswith(n + ",")
+
+
+def _later(e) -> tuple[dict, dict]:
+    """(the property rows whose owner is a later grantee, keyed by (lot, pid, building), each with what the era
+    shows instead; and for each map-lot the names the deeds copy's rows name on a deed dated on or after as_of).
+    A row's owner is a later grantee when the owner-text row for its own map-lot on its lot (with several, the one
+    of its building number) does not begin with it, and a deeds row of the named fiscal years names it on a deed
+    dated on or after as_of, or that owner-text row names it right after C/O. What is shown instead is the name
+    read from that owner-text row by the owner-text rule, with the later_grantee names copies added."""
+    lg, t, p = e["later_grantee"], e["owner_text"], e["property"]
+    as_of = dt.date.fromisoformat(e["as_of"])
+    text = {}
+    for r in _csv(p["dataset"], t["file"]):
+        r = {h: _unwrap(v) for h, v in r.items()}
+        text.setdefault(r[t["map_lot"]], []).append(r)
+    d = lg["deeds"]
+    deeds = {}
+    for r in _csv(d["dataset"], d["file"]):
+        if r[d["fiscal_year"]] not in d["fiscal_years"] or not r[d["owner"]].strip():
+            continue
+        try:
+            day = dt.datetime.strptime(r[d["sale_date"]], d["sale_date_format"]).date()
+        except ValueError:
+            continue
+        if day >= as_of:
+            deeds.setdefault(r[d["map_lot"]], set()).add(_collapse(r[d["owner"]]))
+    names = _name_rows(e, lg["names"])
+    out = {}
+    for r in _rows(e):
+        owner = _shown(e, r, "owner")
+        if not owner:
+            continue
+        lot, ml = r[p["lot_id"]], r[lg["row_map_lot"]]
+        g = [x for x in text.get(ml, []) if x[t["lot_id"]] == lot]
+        if len(g) > 1:
+            g = [x for x in g if x[lg["text_building"]] == r[p["building"]]]
+        if any(_begins(x[t["owners"]], owner) for x in g):
+            continue
+        by_deed = _collapse(owner) in deeds.get(ml, set())
+        care = "|".join(re.escape(c) for c in lg["care_of"])
+        by_care_of = any(re.search(rf"(^| )({care}) ?{re.escape(_collapse(owner))}($|[ ,])", _collapse(x[t["owners"]]))
+                         for x in g)
+        if not (by_deed or by_care_of):
+            continue
+        tr = g[0] if len(g) == 1 else None
+        c = _expected_read(e, tr, names) if tr is not None else None
+        out[(lot, r[p["pid"]], r[p["building"]])] = {
+            "row": r, "grantee": owner, "by_deed": by_deed, "by_care_of": by_care_of, "text_row": tr, "read": c,
+            "co": _expected_co(e, tr, c) if c else None}
+    return out, deeds
+
+
+@pytest.mark.parametrize("e", LATER_ERAS, ids=lambda e: e["era"])
+def test_a_later_grantee_is_not_shown_for_the_eras_date(built, e):
+    """A property row whose owner took title after as_of (a deed the deeds copy dates on or after it, or a name
+    the owner-of-record text gives only after C/O) shows the owner read from that owner-of-record text instead,
+    with the owner-text row as its source and the name row as name_from; with none read, the lot is fog, or the
+    unit is listed with no owner named, under a later_grantee note naming the later grantee."""
+    t, p = e["owner_text"], e["property"]
+    b = built["eras"][e["era"]]
+    prop, tprop = _row(p["dataset"], p["file"]), _row(p["dataset"], t["file"])
+    dprop = _row(e["later_grantee"]["deeds"]["dataset"], e["later_grantee"]["deeds"]["file"])
+    later, deeds = _later(e)
+    shown = {f["properties"]["lot"]: f["properties"] for f in b["lots"]}
+    seen = {"deed": 0, "care_of": 0, "deed+care_of": 0, "read_lot": 0, "read_unit": 0, "unread_lot": 0,
+            "unread_unit": 0, "co_shown": 0}
+    for (lot, pid, bldg), L in later.items():
+        if lot not in shown:
+            continue
+        r, f = L["row"], shown[lot]
+        unit = _unit(e, r)
+        seen["deed+care_of" if L["by_deed"] and L["by_care_of"] else "deed" if L["by_deed"] else "care_of"] += 1
+        u = None
+        if unit:
+            assert f["shade"] == "condo", lot
+            [u] = [u for u in b["sources"][f["source"]]["units"] if u["unit"] == unit]
+        if L["read"]:
+            name, tr = L["read"][2], L["text_row"]
+            if u is not None:
+                assert u["name"] == name and u["co_owner"] == L["co"], (lot, unit)
+                src = b["sources"][u["source"]]
+            else:
+                assert f["shade"] == "owner" and f"{e['era']}:{name}" in f["owners"], lot
+                [src] = [b["sources"][s] for s in b["owners"][f"{e['era']}:{name}"]["sources"]
+                         if s.split(":")[1] == lot]
+            assert (src["dataset"], src["store_path"], src["fetched_at"]) == (
+                tprop["dataset"], tprop["store_path"], tprop["fetched_at"])
+            assert src["pid"] == tr[t["pid"]] and src["map_lot"] == tr[t["map_lot"]]
+            assert src["fiscal_year"] == int(tr[t["fiscal_year"]]) and src["unit"] == unit
+            assert src["address"] == (_collapse(tr[t["address"]]) or None)
+            assert src["name"] == name and src["co_owner"] == L["co"]
+            assert src["name_from"] == _name_from(L["read"], L["co"])
+            seen["co_shown"] += bool(L["co"])
+            seen["read_unit" if unit else "read_lot"] += 1
+        else:
+            if u is not None:
+                assert u["name"] is None and u["co_owner"] is None
+                note = b["notes"][u["note"]]
+            else:
+                assert f["shade"] == "fog", lot
+                note = b["notes"][f["note"]]
+            assert note["reason"] == city_eras.LATER_REASON and L["grantee"] in note["text"]
+            urls = [s["url"] for s in note["searched"]]
+            assert urls[0] == prop["url"] and note["searched"][0]["result"] == REASONS[city_eras.LATER_REASON]
+            assert tprop["url"] in urls and (dprop["url"] in urls) == L["by_deed"]
+            seen["unread_unit" if unit else "unread_lot"] += 1
+    assert all(seen.values()), f"the fixture holds each case: {seen}"
+    # rows the rule must not take: a deed dated after as_of to the row's own owner whose owner-of-record text
+    # begins with that name (the copies agree), and a deed dated after as_of to someone else
+    agree = other = 0
+    for lot, rows in _by_lot(e).items():
+        for r in rows:
+            ml = r[e["later_grantee"]["row_map_lot"]]
+            if r.get(LATER_KEY) or not deeds.get(ml) or not _shown(e, r, "owner"):
+                continue
+            agree += _collapse(r[p["owner"]]) in deeds[ml]
+            other += _collapse(r[p["owner"]]) not in deeds[ml]
+            if lot in shown and not _unit(e, r):
+                assert f"{e['era']}:{r[p['owner']]}" in shown[lot]["owners"], lot
+    assert agree >= 1 and other >= 1
+
+
+@pytest.mark.parametrize("e", LATER_ERAS, ids=lambda e: e["era"])
+def test_a_later_grantees_owner_text_and_deed_are_never_kept(built, e):
+    """Only the name read for the era's date reaches a built file: not the owner-of-record text, its mailing
+    address, nor the later deed's sale date or book and page."""
+    t, d = e["owner_text"], e["later_grantee"]["deeds"]
+    b = built["eras"][e["era"]]
+    text = "\n".join(p.read_text(encoding="utf-8") for p in b["dir"].iterdir() if p.is_file())
+    later, _ = _later(e)
+    checked = 0
+    for L in later.values():
+        tr = L["text_row"]
+        if tr is None:
+            continue
+        whole = _collapse(tr[t["owners"]])
+        assert whole not in text
+        rest = whole[len(_collapse(L["read"][2])):].lstrip(" ,") if L["read"] else whole
+        if L["co"]:
+            rest = rest[len(_collapse(L["co"])):].lstrip(" ,")
+        if len(rest) >= 6:
+            assert rest not in text, rest
+            checked += 1
+    mls = {L["row"][e["later_grantee"]["row_map_lot"]] for L in later.values()}
+    for r in _csv(d["dataset"], d["file"]):
+        if r[d["map_lot"]] in mls:
+            for h in (d["sale_date"], "Book/Page"):
+                if r.get(h) and len(r[h].strip()) >= 6:
+                    assert r[h] not in text, (h, r[h])
+                    checked += 1
+    assert checked >= 5
+
+
+def test_later_grantee_lacking_a_key_stops_the_build():
+    e = json.loads(json.dumps(LATER_ERAS[0]))
+    del e["later_grantee"]["care_of"]
+    with pytest.raises(SystemExit, match="care_of"):
+        city_eras.later_config(e)
+    e = json.loads(json.dumps(LATER_ERAS[0]))
+    del e["later_grantee"]["deeds"]["sale_date"]
+    with pytest.raises(SystemExit, match="deeds.sale_date"):
+        city_eras.later_config(e)
+    e = json.loads(json.dumps(LATER_ERAS[0]))
+    del e["later_grantee"]["names"][0]["co_owner"]
+    with pytest.raises(SystemExit, match="names.co_owner"):
+        city_eras.later_config(e)
+    e = json.loads(json.dumps(LATER_ERAS[0]))
+    del e["owner_text"]
+    with pytest.raises(SystemExit, match="owner_text"):
+        city_eras.later_config(e)
+
+
+def test_care_of_finds_the_name_right_after_c_o_only():
+    assert city_eras.care_of("WURZUL, JAIME C/O CAMPBELL, CATARINA D. & JASON D. 23 NEWMAN ST",
+                             "CAMPBELL, CATARINA D. &", ["C/O"])
+    assert city_eras.care_of("BRAUN, RICHARD K. C/O 51 CEDAR STREET LLC 165 SHARON ST.", "51 CEDAR STREET LLC", ["C/O"])
+    assert city_eras.care_of("MSJ-BK LLC C/OTAG ASSOCIATED 1 MAIN", "TAG ASSOCIATED", ["C/O"])  # no space after C/O
+    assert city_eras.care_of("A, B  C/O  KAY,  ANN 1 MAIN", "KAY, ANN", ["C/O"])  # runs of spaces read as one
+    assert not city_eras.care_of("KAY, ANN 1 MAIN ST", "KAY, ANN", ["C/O"])  # the text begins with it: no C/O
+    assert not city_eras.care_of("A, B C/O KAY, ANNE 1 MAIN", "KAY, ANN", ["C/O"])  # ends inside a word
+    assert not city_eras.care_of("A, B XC/O KAY, ANN 1 MAIN", "KAY, ANN", ["C/O"])  # C/O inside a word
+    assert not city_eras.care_of(None, "KAY, ANN", ["C/O"]) and not city_eras.care_of("", "KAY, ANN", ["C/O"])
 
 
 def test_read_owner_takes_the_longest_name_ending_at_a_word():

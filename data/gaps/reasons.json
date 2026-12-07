@@ -3,6 +3,7 @@
     "chain_stops": "The chain of title stops at a deed whose earlier link no online record names.",
     "index_stops": "The online index or record series stops at a year, so records past it cannot be searched online.",
     "no_city_row": "No row of the city's property database for that year can be joined to the lot by its map-lot ID.",
+    "later_grantee": "The city's property database for that year names, for the lot or unit, an owner whose deed the city dates on or after the era's date, or whom the city's copy naming the owner of record on that date names only after C/O; that copy's owner text runs the owner's name and mailing address together, and no city record for that map-lot spells a name it begins with, so no owner on that date is read.",
     "no_citywide_list": "The search found no public record that lists every Cambridge owner for these years.",
     "no_lot_line_on_sheet": "The atlas sheet writes an owner's name on this ground and draws no lot line around it, so where that owner's ground ends is not known.",
     "no_name_on_city_row": "The city's property database for that year has rows for the lot's map-lot ID, and none of them names an owner.",

@@ -79,7 +79,43 @@
         ],
         "note": "Fixture entry: the keys of data/city/eras.json's 2014 owner_text, over a cut of the 2026-12-07 copies (bead cambridge-land-ownership-history-m5u)."
       },
-      "note": "Fixture entry: the keys of data/city/eras.json's 2014 era, over a cut of the 2026-12-07 copies (bead cambridge-land-ownership-history-3e1). The cut keeps every row of 25 FY2015 parcels: the 20 of the today fixture's block (165-59 has no row; 168-33 and 168-38 have only unit rows, so they are condominiums), 189-9 (one non-unit row and two unit rows whose Account Number begins 189-8), 14-1038 (Account Number 14-1038-AP on two unit rows, Building No 1 and 2), 267E-269, 29-45 and 261-65 (no row). It adds 3 rows with GIS ID 0 whose Account Number begins 267E-269, 1 other GIS ID 0 row and the fragment row, none of which joins a parcel. The GIS repository's FY2015 copy is cut to 13 rows: 7 of 267E-269 (its first CONDO-BLDG row and units 101 to 104, 303 and 501), 29-45, 261-65 and the 4 of 254-100, a lot the portal copy has rows for. The FY2016-FY2027 copy is cut to 9 rows: 29-45 in FY2016 (CAMBRIDGE REDEVELOPMENT AUTHORITY, sale 01/01/1900) and FY2020 (UNITED STATES OF AMERICA, sale 07/07/1976, a name the owner text does not begin with); 261-65 in FY2016 and FY2019 (sales 07/22/2014 and 04/20/2017, after the era's date); 267E-269 units 104 (sale 10/23/2007), 303 (no sale date) and 501 (FY2016 sale 09/11/2014, FY2027 sale 07/15/2016); and 254-100-41B in FY2016."
+      "later_grantee": {
+        "row_map_lot": "Account Number",
+        "row_building": "Building No",
+        "text_building": "BldgNum",
+        "care_of": [
+          "C/O"
+        ],
+        "deeds": {
+          "dataset": "city-property-fy2016-fy2027",
+          "file": "eey2-rv59.csv",
+          "map_lot": "Map/Lot",
+          "owner": "Owner_Name",
+          "fiscal_year": "YearOfAssessment",
+          "fiscal_years": [
+            "2016"
+          ],
+          "sale_date": "SaleDate",
+          "sale_date_format": "%m/%d/%Y"
+        },
+        "names": [
+          {
+            "dataset": "city-property-fy2014",
+            "file": "m7ew-safu.csv",
+            "map_lot": "Account Number",
+            "owner": "Grantee",
+            "co_owner": "Cograntee's Name",
+            "pid": "Account Number",
+            "fiscal_year": null,
+            "copy_fiscal_year": 2014,
+            "sale_date": null,
+            "sale_date_format": null,
+            "no_value": []
+          }
+        ],
+        "note": "Fixture entry: the keys of data/city/eras.json's 2014 later_grantee, over a cut of the 2026-12-07 copies (bead cambridge-land-ownership-history-8e4v)."
+      },
+      "note": "Fixture entry: the keys of data/city/eras.json's 2014 era, over a cut of the 2026-12-07 copies (bead cambridge-land-ownership-history-3e1; bead cambridge-land-ownership-history-8e4v added 5 lots for the later-grantee rule: every row of 186-21, 100-13, 191-20, 109-42 and 191-11 in the portal and GIS repository FY2015 copies, their FY2016 and FY2017 rows of the FY2016-FY2027 copy, and their rows of the FY2014 portal copy m7ew-safu, cut to those map-lots). The cut keeps every row of 25 FY2015 parcels: the 20 of the today fixture's block (165-59 has no row; 168-33 and 168-38 have only unit rows, so they are condominiums), 189-9 (one non-unit row and two unit rows whose Account Number begins 189-8), 14-1038 (Account Number 14-1038-AP on two unit rows, Building No 1 and 2), 267E-269, 29-45 and 261-65 (no row). It adds 3 rows with GIS ID 0 whose Account Number begins 267E-269, 1 other GIS ID 0 row and the fragment row, none of which joins a parcel. The GIS repository's FY2015 copy is cut to 13 rows: 7 of 267E-269 (its first CONDO-BLDG row and units 101 to 104, 303 and 501), 29-45, 261-65 and the 4 of 254-100, a lot the portal copy has rows for. The FY2016-FY2027 copy is cut to 9 rows: 29-45 in FY2016 (CAMBRIDGE REDEVELOPMENT AUTHORITY, sale 01/01/1900) and FY2020 (UNITED STATES OF AMERICA, sale 07/07/1976, a name the owner text does not begin with); 261-65 in FY2016 and FY2019 (sales 07/22/2014 and 04/20/2017, after the era's date); 267E-269 units 104 (sale 10/23/2007), 303 (no sale date) and 501 (FY2016 sale 09/11/2014, FY2027 sale 07/15/2016); and 254-100-41B in FY2016."
     },
     {
       "era": "2020",
