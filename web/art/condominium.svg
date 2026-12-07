@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <title>Condominium, many owners, tiles seamlessly: pale ground ruled into small units, on a parcel the city marks as a condominium building</title>
+  <rect width="24" height="24" fill="#ebe6dc"/>
+  <g fill="none" stroke="#2a2118" stroke-opacity="0.5" stroke-width="1.2">
+    <rect x="2.5" y="2.5" width="7" height="7"/>
+    <rect x="14.5" y="2.5" width="7" height="7"/>
+    <rect x="2.5" y="14.5" width="7" height="7"/>
+    <rect x="14.5" y="14.5" width="7" height="7"/>
+  </g>
+</svg>

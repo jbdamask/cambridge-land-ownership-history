@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <title>Not yet transcribed, tiles seamlessly: light parchment with sepia diagonal hatching, on ground a placed atlas sheet covers whose owners nobody has read yet</title>
+  <rect width="32" height="32" fill="#d8c7a0"/>
+  <path d="M-8,8 L8,-8 M-8,24 L24,-8 M-8,40 L40,-8 M8,40 L40,8 M24,40 L40,24" stroke="#7a5c2e" stroke-opacity="0.75" stroke-width="2.5" fill="none"/>
+</svg>

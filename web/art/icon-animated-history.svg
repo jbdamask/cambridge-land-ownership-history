@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <title>Animated history: a play mark inside a turning arrow, used as a CSS mask so it takes the text color</title>
+  <path d="M34.93,10.98 A17,17 0 1 1 10.98,13.07" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="15.8,6.6 5.6,10.6 13.6,18.6"/>
+  <polygon points="20,16 32,24 20,32"/>
+</svg>

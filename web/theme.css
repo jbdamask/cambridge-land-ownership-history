@@ -1,0 +1,170 @@
+/* Lot by Lot: the product's look. Every file named here, and where it came from, is listed in docs/ART.md.
+   Paths are relative to this file (web/). A url() held in a custom property resolves against the file
+   that uses the var(), so use the *-texture and *-pattern variables from a page or stylesheet in web/.
+   The icon masks need the page served over http: a browser refuses masks on file:// pages. */
+
+@font-face {
+  font-family: "Alegreya";
+  src: url("fonts/Alegreya-wght.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Fonts */
+  --font-ui: "Alegreya", Georgia, "Times New Roman", serif;
+  --font-size-ui: 16px;
+  --font-size-banner: 28px;
+
+  /* Ink and parchment: text, rules, panels */
+  --ink: #2a2118;
+  --ink-soft: #5a4a36;
+  --parchment: #efe2bf;
+  --parchment-dark: #cfb57e;
+  --highlight: #fff6dc;
+  --paper-texture: url("art/paper-grain.svg");
+
+  /* Owner palette: --owner-<color_index> for color_index 0 to 23 (build/eras/<era>/lots.geojson).
+     Picked by greedy farthest-point in CIELAB; the closest two differ by CIEDE2000 15.7,
+     and each is at least 17 from the three shades and the ink (docs/ART.md). */
+  --owner-palette-size: 24;
+  --owner-0: #c33c2d;
+  --owner-1: #d278f0;
+  --owner-2: #00a5ff;
+  --owner-3: #007800;
+  --owner-4: #00b4a5;
+  --owner-5: #966900;
+  --owner-6: #a51e78;
+  --owner-7: #ff9696;
+  --owner-8: #69c34b;
+  --owner-9: #5a69d2;
+  --owner-10: #ff963c;
+  --owner-11: #007869;
+  --owner-12: #b4c3ff;
+  --owner-13: #969600;
+  --owner-14: #f03c78;
+  --owner-15: #5ad2f0;
+  --owner-16: #f0b4e1;
+  --owner-17: #b4785a;
+  --owner-18: #d2d23c;
+  --owner-19: #0078a5;
+  --owner-20: #a56996;
+  --owner-21: #69692d;
+  --owner-22: #5a9669;
+  --owner-23: #2de1a5;
+
+  /* The three shades: a flat color for small marks and legends, and a texture for areas.
+     Fog is dark and cloudy; not yet transcribed is light and hatched, so the two read apart at a glance. */
+  --shade-fog: #3e4452;
+  --shade-fog-texture: url("art/fog.svg");
+  --shade-not-yet-transcribed: #d8c7a0;
+  --shade-not-yet-transcribed-ink: #7a5c2e;
+  --shade-not-yet-transcribed-texture: url("art/not-yet-transcribed.svg");
+  --shade-condominium: #ebe6dc;
+  --shade-condominium-texture: url("art/condominium.svg");
+
+  /* Hex tiles and territory borders */
+  --hex-tile-overlay: url("art/hex-tile.svg");
+  --territory-border-pattern: url("art/territory-border.svg");
+  --territory-border-ink: #2a2118;
+  --territory-border-width: 6px;
+  --lot-line-ink: rgba(42, 33, 24, 0.7);
+  --lot-line-width: 1px;
+}
+
+/* Parchment panel: owner card, source panel, search results */
+.parchment {
+  background: var(--parchment) var(--paper-texture) repeat;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-ui);
+  border: 2px solid var(--ink);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Product name */
+.product-name {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+/* Era banner: the ribbon stretches to fit the era's label */
+.era-banner {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 280px;
+  height: 80px;
+  padding: 8px 16px 0;
+  border-style: solid;
+  border-width: 0 67px;
+  border-image: url("art/era-banner.svg") 0 80 fill / 0 67px stretch;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-banner);
+  font-weight: 700;
+  line-height: 36px;
+  text-align: center;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.era-banner .era-banner-detail {
+  display: block;
+  margin-top: -2px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--ink-soft);
+}
+
+/* Buttons: previous, next, Animated history, pause, back */
+.map-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-width: 48px;
+  height: 48px;
+  padding: 0 12px;
+  border-style: solid;
+  border-width: 12px;
+  border-image: url("art/button-plaque.svg") 16 fill / 12px stretch;
+  background: none;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-ui);
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+.map-button::before {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask: var(--map-button-icon) center / contain no-repeat;
+  mask: var(--map-button-icon) center / contain no-repeat;
+}
+.map-button:hover { filter: brightness(1.08); }
+.map-button:active { filter: brightness(0.92); }
+.map-button:focus-visible { outline: 3px solid var(--owner-2); outline-offset: 2px; }
+.map-button:disabled { color: var(--ink-soft); opacity: 0.55; cursor: default; filter: none; }
+.map-button--previous { --map-button-icon: url("art/icon-previous.svg"); }
+.map-button--next { --map-button-icon: url("art/icon-next.svg"); }
+.map-button--animated-history { --map-button-icon: url("art/icon-animated-history.svg"); }
+.map-button--pause { --map-button-icon: url("art/icon-pause.svg"); }
+.map-button--back { --map-button-icon: url("art/icon-back.svg"); }
+
+/* Legend swatches for the three shades */
+.shade-swatch {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--ink);
+  vertical-align: middle;
+}
+.shade-swatch--fog { background: var(--shade-fog) var(--shade-fog-texture) 0 0 / 128px repeat; }
+.shade-swatch--not-yet-transcribed { background: var(--shade-not-yet-transcribed) var(--shade-not-yet-transcribed-texture) repeat; }
+.shade-swatch--condominium { background: var(--shade-condominium) var(--shade-condominium-texture) repeat; }
