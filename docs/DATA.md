@@ -466,7 +466,7 @@ Each field is `pass` or `fail`, compared with its crops and the page image. A de
 }
 ```
 
-`links` checks each link whose `found_by` is not `cited` against its saved search pages; the line fields check the named lot against the deeds' descriptions, and are null when the chain names no such lot. A chain's lines count only after the chain's last verdict passes them.
+`links` checks each link whose `found_by` is not `cited` against its saved search pages; the line fields check the named lot against the deeds' descriptions, and are null when the chain names no such lot. A chain's lines count only after the chain's last verdict passes them, and so does an owner a deed era reaches through a link whose `found_by` is not `city_book_page` or `cited` ("A deed era, lot by lot", step 3).
 
 ### Links between eras: `data/links/<link id>.json`
 
@@ -636,7 +636,7 @@ In a deed era, ground outside the transcribed areas, and ground whose line no so
 **A deed era, lot by lot.** For each of today's lots, the `deeds` module takes the era's `as_of` date and the lot's chain:
 1. No chain file, or the lot lies outside every transcribed area: `ground`, `not_yet_transcribed`, `registry.deed` null.
 2. The deed in force is the newest link recorded on or before `as_of`. When there is none: if `end.reason` is `no_online_link`, `ground` under `fog`, with a note listing every deed opened and every search page; otherwise `ground`, `not_yet_transcribed`, `registry.deed` the oldest link.
-3. The deed in force does not count: `ground`, `not_yet_transcribed`, `registry.deed` that deed.
+3. The deed in force does not count, or it is reached through a link whose `found_by` is not `city_book_page` or `cited` (the deed in force's own link or any newer one) and the chain's last verdict does not pass `links`: `ground`, `not_yet_transcribed`, `registry.deed` that deed. A deed that counts proves who it names, but a name search, the grantor index or a certificate trail can land on a namesake's deed; only the chain's check shows it is this lot's. A link older than the deed in force does not hold it back.
 4. Otherwise the owner is its grantees, and the line is the first of these that applies, once the chain's checks pass it: `line_2014`, when every deed newer than the deed in force, up to and including the deed in force on 2014-01-01, counts and has `premises` `same`; `line_1930`, when every deed newer than the chain's oldest link (recorded before 1930), up to and including the deed in force, counts and has `premises` `same`; the `plan_lots` entry for the deed in force, when that plan lot's latest verdict passes. `line.deeds` lists the deeds the rule went through.
 5. No line applies: `ground`, `not_yet_transcribed`, `registry.deed` the deed in force; the owner card still lists the chain.
 

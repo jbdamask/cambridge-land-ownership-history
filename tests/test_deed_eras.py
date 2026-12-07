@@ -167,6 +167,51 @@ def test_inside_the_area_a_lot_waits_on_the_deed_it_needs(deeds_built):
                    for e in _era_ids() for props in _by_chain(deeds_built, e["era"]).values())
 
 
+def _chain_verdict(data: Path, lot: str, **fields) -> None:
+    """Append a chain verdict for lot (verdicts are appended, never edited), copying the last one's fields."""
+    p = data / "checks" / "chains" / f"{lot}.json"
+    c = _load(p)
+    c["verdicts"].append({**c["verdicts"][-1], **fields, "checker": "test-checker", "note": "test verdict"})
+    p.write_text(json.dumps(c, indent=2), encoding="utf-8")
+
+
+def test_a_name_search_link_shows_its_grantee_only_after_the_chain_check_passes_it(deeds_built,
+                                                                                 deeds_data_copy, tmp_path):
+    # passing verdict (the fixture): 1960 shows the 1958 grantee reached by name search
+    chain = _load(DATA / "chains" / "168-51.json")
+    assert [x["found_by"] for x in chain["links"]] == ["city_book_page", "name_search"]
+    assert _by_chain(deeds_built, "1960")["168-51"][0]["shade"] == "owner"
+    # the chain's last verdict fails the links: the same lot waits, naming the deed
+    _chain_verdict(deeds_data_copy, "168-51", links="fail")
+    out = build_deeds(deeds_data_copy, tmp_path / "out")
+    p = _by_chain(out, "1960")["168-51"][0]
+    assert p["shade"] == "not_yet_transcribed" and p["owner"] is None and p["kind"] == "ground"
+    assert p["registry"]["deed"] == "rec-9800-77" and _counted("rec-9800-77", deeds_data_copy)
+    assert not any(o["name"] in _load(DATA / "deeds" / "rec-9800-77.json")["grantees"]
+                   for o in _load(out / "eras" / "1960" / "owners.json").values())
+
+
+def test_a_verdict_that_has_not_checked_the_links_holds_a_name_search_owner(deeds_data_copy, tmp_path):
+    _chain_verdict(deeds_data_copy, "168-51", links=None)  # the line still passes; only the links wait
+    out = build_deeds(deeds_data_copy, tmp_path / "out")
+    p = _by_chain(out, "1960")["168-51"][0]
+    assert p["shade"] == "not_yet_transcribed" and p["registry"]["deed"] == "rec-9800-77"
+
+
+def test_city_book_page_and_cited_links_need_no_links_verdict(deeds_data_copy, tmp_path):
+    # 168-47 is reached by city_book_page and cited links only; 168-48's grantor index link is older than the
+    # deed in force, so it holds nothing back
+    assert [x["found_by"] for x in _load(DATA / "chains" / "168-48.json")["links"]][2] == "grantor_index"
+    for lot in ("168-47", "168-48"):
+        _chain_verdict(deeds_data_copy, lot, links="fail")
+    out = build_deeds(deeds_data_copy, tmp_path / "out")
+    srcs = {era: _load(out / "eras" / era / "sources.json") for era in ("1940", "1960")}
+    for (era, lot), deed in {("1940", "168-47"): "rec-4800-50", ("1960", "168-47"): "rec-24000-100",
+                             ("1940", "168-48"): "rec-6100-12", ("1960", "168-48"): "rec-6100-12"}.items():
+        p = _by_chain(out, era)[lot][0]
+        assert p["shade"] == "owner" and srcs[era][p["source"]]["deed"] == deed, (era, lot)
+
+
 def test_a_link_not_yet_read_holds_every_era_it_might_be_in_force_in(deeds_data_copy, tmp_path):
     (deeds_data_copy / "deeds" / "rec-24000-100.json").unlink()
     out = build_deeds(deeds_data_copy, tmp_path / "out")

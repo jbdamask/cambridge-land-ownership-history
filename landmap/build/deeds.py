@@ -15,7 +15,9 @@ A deed era, lot by lot (docs/DATA.md "A deed era, lot by lot"; spec "Owners afte
    every deed opened and every search page when the chain ends with no online link (reason chain_stops),
    else "not yet transcribed" naming the oldest link. A link not yet read has no recording date, so the
    ground waits on it.
-3. The deed in force does not count (its reading has not passed every field): "not yet transcribed" naming it.
+3. The deed in force does not count (its reading has not passed every field), or it is reached through a link
+   found by name search, grantor index or certificate trail (it or any newer link) and the chain's last
+   verdict does not pass `links`: "not yet transcribed" naming it.
 4. Otherwise its first grantee is the owner, drawn on the first line that applies once the chain's checks
    pass it: the 2014 parcel (`line_2014`), the traced 1930 lot (`line_1930`), or the traced plan lot the deed
    cites (`plan_lots`). A deed in force that is a master deed shows the condominium shade instead (step 8).
@@ -56,6 +58,9 @@ BEFORE = "1930-01-01"  # a walk stops at the first deed recorded before this dat
 CHECKED_FIELDS = ("grantors", "grantees", "recorded", "book_page", "cites", "premises", "plans")
 SHOWN_CROPS = ("grantors", "grantees", "recorded", "book_page", "cites")  # the crops of what is shown
 FOUND_BY = ("city_book_page", "cited", "name_search", "grantor_index", "certificate")
+# links whose deed is the book and page (or certificate) a record names: no search could land on a namesake.
+# A link found any other way waits on the chain's `links` verdict before an owner it reaches is shown.
+NAMED_LINKS = ("city_book_page", "cited")
 END_REASONS = ("before_1930", "no_online_link")
 DATASET = {"rec": "registry-recorded", "reg": "registry-registered", "cert": "registry-registered"}
 BOOK_PAGE = re.compile(r"^\d+/\d+$")
@@ -108,6 +113,14 @@ def deed_counts(deed: dict | None, verdicts: list[dict]) -> bool:
 def chain_passes(verdicts: list[dict], field: str) -> bool:
     """A chain's lines (and links) count only after its last verdict passes them."""
     return bool(verdicts) and verdicts[-1].get(field) == "pass"
+
+
+def links_reach(links: list[dict], k: int, verdicts: list[dict]) -> bool:
+    """Whether the deed in force (links[k]) is shown as this lot's: every link from the newest down to it was
+    found by a book and page a record names (`city_book_page`, `cited`), or the chain's last verdict passes
+    `links`. A deed found by a search proves who it names, not that it is this lot's deed (docs/DATA.md
+    "A deed era, lot by lot" step 3)."""
+    return all(x.get("found_by") in NAMED_LINKS for x in links[:k + 1]) or chain_passes(verdicts, "links")
 
 
 def _lot_passes(verdicts: list[dict], lot: str, reading: int) -> bool:
@@ -322,9 +335,10 @@ class _DeedEra:
             return self._waiting(lot, polys, area, links[-1]["deed"] if links else None)
         deed_id = links[k]["deed"]
         deed = reg.deeds[deed_id]
-        if not reg.counts(deed_id) or not deed.get("grantees"):
+        cverdicts = reg.chain_verdicts.get(lot, [])
+        if not reg.counts(deed_id) or not deed.get("grantees") or not links_reach(links, k, cverdicts):
             return self._waiting(lot, polys, area, deed_id)
-        line, geom = ctx.lines.line(chain, k, reg, reg.chain_verdicts.get(lot, []))
+        line, geom = ctx.lines.line(chain, k, reg, cverdicts)
         if line is None:
             return self._waiting(lot, polys, area, deed_id)
         if line["kind"] == "plan":
