@@ -1,0 +1,145 @@
+{
+  "sheet": "1886-p07",
+  "era": "1886",
+  "image": {
+    "width": 8782,
+    "height": 5498,
+    "sha256": "99237fd80a4dfaa35d29b1a331203bbcd6d1570a489c8a400f86a80fd52a9053"
+  },
+  "control_points": [
+    {
+      "px": 6806,
+      "py": 2536,
+      "x": 230238.044,
+      "y": 905493.281,
+      "intersection": "Massachusetts Ave & Clarendon Ave",
+      "residual_m": 12.8
+    },
+    {
+      "px": 6723,
+      "py": 4775,
+      "x": 230569.393,
+      "y": 905124.226,
+      "intersection": "Massachusetts Ave & Norris St",
+      "residual_m": 9.642
+    },
+    {
+      "px": 4736,
+      "py": 3090,
+      "x": 230029.615,
+      "y": 905085.333,
+      "intersection": "Dudley St & Jackson St",
+      "residual_m": 2.892
+    },
+    {
+      "px": 5030,
+      "py": 3386,
+      "x": 230114.926,
+      "y": 905088.104,
+      "intersection": "Dudley St & Clay St",
+      "residual_m": 1.514
+    },
+    {
+      "px": 5324,
+      "py": 3680,
+      "x": 230200.337,
+      "y": 905090.972,
+      "intersection": "Dudley St & Montgomery St",
+      "residual_m": 3.987
+    },
+    {
+      "px": 5616,
+      "py": 3980,
+      "x": 230285.745,
+      "y": 905093.941,
+      "intersection": "Dudley St & Reed St",
+      "residual_m": 8.405
+    },
+    {
+      "px": 5950,
+      "py": 4290,
+      "x": 230392.337,
+      "y": 905097.406,
+      "intersection": "Dudley St & Cedar St",
+      "residual_m": 11.177
+    },
+    {
+      "px": 6500,
+      "py": 3790,
+      "x": 230388.972,
+      "y": 905253.281,
+      "intersection": "Cedar St & Harvey St",
+      "residual_m": 3.263
+    },
+    {
+      "px": 6170,
+      "py": 3360,
+      "x": 230280.305,
+      "y": 905261.694,
+      "intersection": "Reed St & Harvey St",
+      "residual_m": 4.297
+    },
+    {
+      "px": 5900,
+      "py": 3036,
+      "x": 230194.497,
+      "y": 905268.424,
+      "intersection": "Montgomery St & Harvey St",
+      "residual_m": 6.317
+    },
+    {
+      "px": 5610,
+      "py": 2730,
+      "x": 230108.888,
+      "y": 905275.352,
+      "intersection": "Clay St & Harvey St",
+      "residual_m": 4.841
+    },
+    {
+      "px": 6470,
+      "py": 1197,
+      "x": 230008.831,
+      "y": 905640.152,
+      "intersection": "Massachusetts Ave & Columbus Ave",
+      "residual_m": 5.748
+    },
+    {
+      "px": 6142,
+      "py": 1167,
+      "x": 229957.366,
+      "y": 905604.326,
+      "intersection": "Madison Ave & Columbus Ave",
+      "residual_m": 9.828
+    },
+    {
+      "px": 5591,
+      "py": 1833,
+      "x": 229960.237,
+      "y": 905402.627,
+      "intersection": "Whittemore Ave & Madison Ave",
+      "residual_m": 12.057
+    }
+  ],
+  "neatline_px": [
+    [
+      690,
+      425
+    ],
+    [
+      8300,
+      425
+    ],
+    [
+      8300,
+      5107
+    ],
+    [
+      690,
+      5107
+    ],
+    [
+      690,
+      425
+    ]
+  ]
+}

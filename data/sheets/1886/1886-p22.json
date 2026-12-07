@@ -1,0 +1,210 @@
+{
+  "sheet": "1886-p22",
+  "era": "1886",
+  "image": {
+    "width": 8754,
+    "height": 5462,
+    "sha256": "46fcb76db3a09e96ac2333da328ca2a3e8e884b69d1cc7c9060f462b2ffb2ac6"
+  },
+  "control_points": [
+    {
+      "px": 4471,
+      "py": 494,
+      "x": 233124.28,
+      "y": 901910.402,
+      "intersection": "Harvard St & Columbia St",
+      "residual_m": 2.16
+    },
+    {
+      "px": 4471,
+      "py": 1194,
+      "x": 233096.074,
+      "y": 901842.507,
+      "intersection": "Columbia St & Worcester St",
+      "residual_m": 2.309
+    },
+    {
+      "px": 4471,
+      "py": 1742,
+      "x": 233073.805,
+      "y": 901788.768,
+      "intersection": "Columbia St & Suffolk St",
+      "residual_m": 2.12
+    },
+    {
+      "px": 2876,
+      "py": 1194,
+      "x": 232940.79,
+      "y": 901905.056,
+      "intersection": "Norfolk St & Worcester St",
+      "residual_m": 2.026
+    },
+    {
+      "px": 2866,
+      "py": 1742,
+      "x": 232914.169,
+      "y": 901852.801,
+      "intersection": "Norfolk St & Suffolk St",
+      "residual_m": 3.14
+    },
+    {
+      "px": 6300,
+      "py": 615,
+      "x": 233297.279,
+      "y": 901821.824,
+      "intersection": "Harvard St & Windsor St",
+      "residual_m": 2.497
+    },
+    {
+      "px": 2740,
+      "py": 3248,
+      "x": 232843.108,
+      "y": 901713.354,
+      "intersection": "Bishop Allen Dr & Norfolk St",
+      "residual_m": 1.719
+    },
+    {
+      "px": 1755,
+      "py": 2950,
+      "x": 232756.612,
+      "y": 901782.038,
+      "intersection": "Bishop Allen Dr & Essex St",
+      "residual_m": 1.875
+    },
+    {
+      "px": 1120,
+      "py": 448,
+      "x": 232803.819,
+      "y": 902054.204,
+      "intersection": "Harvard St & Prospect St",
+      "residual_m": 3.53
+    },
+    {
+      "px": 927,
+      "py": 2712,
+      "x": 232688.123,
+      "y": 901836.174,
+      "intersection": "Bishop Allen Dr & Prospect St",
+      "residual_m": 4.111
+    },
+    {
+      "px": 4537,
+      "py": 3696,
+      "x": 232992.85,
+      "y": 901594.491,
+      "intersection": "Bishop Allen Dr & Columbia St",
+      "residual_m": 6.558
+    },
+    {
+      "px": 5820,
+      "py": 2112,
+      "x": 233189.105,
+      "y": 901693.164,
+      "intersection": "Cherry St & Washington St",
+      "residual_m": 1.349
+    },
+    {
+      "px": 5117,
+      "py": 2190,
+      "x": 233121.016,
+      "y": 901712.266,
+      "intersection": "Pine St & Washington St",
+      "residual_m": 4.407
+    },
+    {
+      "px": 5842,
+      "py": 2742,
+      "x": 233171.488,
+      "y": 901629.33,
+      "intersection": "Cherry St & Eaton St",
+      "residual_m": 5.666
+    },
+    {
+      "px": 7880,
+      "py": 3410,
+      "x": 233339.043,
+      "y": 901479.191,
+      "intersection": "Main St & Osborn St",
+      "residual_m": 2.132
+    },
+    {
+      "px": 2505,
+      "py": 4290,
+      "x": 232777.789,
+      "y": 901623.49,
+      "intersection": "Massachusetts Ave & Norfolk St",
+      "residual_m": 4.109
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.09765061082354616,
+      -0.041515317385934815,
+      232709.5664134454,
+      -0.04189645743634273,
+      -0.09782682595082946,
+      902144.3812328451
+    ],
+    "to_pixel": [
+      8.661632999942983,
+      -3.6755536907217046,
+      1300236.0700988797,
+      -3.709347131705414,
+      -8.645407360526736,
+      8662606.817488289
+    ]
+  },
+  "residual_m": 3.43,
+  "neatline_px": [
+    [
+      600,
+      330
+    ],
+    [
+      8420,
+      330
+    ],
+    [
+      8420,
+      5150
+    ],
+    [
+      600,
+      5150
+    ],
+    [
+      600,
+      330
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1023402,
+          42.368598
+        ],
+        [
+          -71.1047961,
+          42.3643613
+        ],
+        [
+          -71.0955448,
+          42.3613796
+        ],
+        [
+          -71.0930884,
+          42.365616
+        ],
+        [
+          -71.1023402,
+          42.368598
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-j0u",
+  "placed_at": "2026-12-07"
+}
