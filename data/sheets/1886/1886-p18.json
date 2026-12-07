@@ -1,0 +1,146 @@
+{
+  "sheet": "1886-p18",
+  "era": "1886",
+  "image": {
+    "width": 8764,
+    "height": 5472,
+    "sha256": "7b48f15676f0f00b45164f6cb2d4c14237bcdd5101fd75332bc072eb7e01d724"
+  },
+  "control_points": [
+    {
+      "px": 5710,
+      "py": 630,
+      "x": 232704.85,
+      "y": 902250.459,
+      "intersection": "Broadway & Inman St",
+      "residual_m": 0.989
+    },
+    {
+      "px": 7395,
+      "py": 470,
+      "x": 232862.707,
+      "y": 902167.324,
+      "intersection": "Broadway & Prospect St",
+      "residual_m": 3.22
+    },
+    {
+      "px": 3050,
+      "py": 3535,
+      "x": 232302.739,
+      "y": 902154.062,
+      "intersection": "Centre St & Hancock St",
+      "residual_m": 0.104
+    },
+    {
+      "px": 7045,
+      "py": 3890,
+      "x": 232632.503,
+      "y": 901880.513,
+      "intersection": "Bishop Allen Dr & Temple St",
+      "residual_m": 1.727
+    },
+    {
+      "px": 5862,
+      "py": 1900,
+      "x": 232644.677,
+      "y": 902129.023,
+      "intersection": "Harvard St & Inman St",
+      "residual_m": 0.695
+    },
+    {
+      "px": 3185,
+      "py": 2455,
+      "x": 232378.945,
+      "y": 902246.499,
+      "intersection": "Hancock St & Harvard St",
+      "residual_m": 5.026
+    },
+    {
+      "px": 975,
+      "py": 2960,
+      "x": 232153.494,
+      "y": 902329.634,
+      "intersection": "Dana St & Harvard St",
+      "residual_m": 0.711
+    },
+    {
+      "px": 4030,
+      "py": 800,
+      "x": 232547.488,
+      "y": 902333.197,
+      "intersection": "Broadway & Lee St",
+      "residual_m": 4.266
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.0877738788046992,
+      -0.05815944764936918,
+      232240.6779594566,
+      -0.060197205790802295,
+      -0.08858822450110045,
+      902650.9106707275
+    ],
+    "to_pixel": [
+      7.8562683087376275,
+      -5.1558255090582,
+      2829366.1407412756,
+      -5.336994648435926,
+      -7.779603726983523,
+      8261735.166181178
+    ]
+  },
+  "residual_m": 2.711,
+  "neatline_px": [
+    [
+      600,
+      420
+    ],
+    [
+      8400,
+      420
+    ],
+    [
+      8400,
+      4980
+    ],
+    [
+      600,
+      4980
+    ],
+    [
+      600,
+      420
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1082076,
+          42.3730351
+        ],
+        [
+          -71.1114499,
+          42.3694093
+        ],
+        [
+          -71.1031645,
+          42.3651538
+        ],
+        [
+          -71.0999219,
+          42.3687794
+        ],
+        [
+          -71.1082076,
+          42.3730351
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-j0u",
+  "placed_at": "2026-12-07"
+}
