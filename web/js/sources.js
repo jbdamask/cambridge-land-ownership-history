@@ -8,6 +8,8 @@
 //   init(app)        called once by card.js
 //   files(era)       resolves to that era's {sources, notes, owners} (sources.json, notes.json, owners.json),
 //                    each {} when the build has none; fetched once per era
+//   owners(era)      resolves to that era's owners.json alone ({} when absent), the same copy files(era) holds
+//   forget()         a new build landed (live.js): the next files(), owners(), overlap() and chains() fetch again
 //   overlap()        resolves to build/overlap.json (rule 8 rows), {} when absent
 //   show(item)       opens the panel on an item. An item is a plain object:
 //                      {era, source: <source id>, unit: <unit or null>, feature: <lot properties or null>}
@@ -34,6 +36,7 @@ let app = null;
 let item = null;
 let token = 0;
 const cache = new Map(); // era -> Promise of {sources, notes, owners}
+const ownersCache = new Map(); // era -> Promise of owners.json, which the legend reads without the rest
 let overlapPromise = null;
 let chainsPromise = null;
 
@@ -49,10 +52,24 @@ async function fetchJSON(path) {
 export function files(era) {
   if (!cache.has(era)) {
     const base = `${app.build}eras/${encodeURIComponent(era)}/`;
-    cache.set(era, Promise.all(["sources", "notes", "owners"].map((n) => fetchJSON(`${base}${n}.json`)))
-      .then(([sources, notes, owners]) => ({sources: sources || {}, notes: notes || {}, owners: owners || {}})));
+    cache.set(era, Promise.all([fetchJSON(`${base}sources.json`), fetchJSON(`${base}notes.json`), owners(era)])
+      .then(([sources, notes, own]) => ({sources: sources || {}, notes: notes || {}, owners: own})));
   }
   return cache.get(era);
+}
+
+export function owners(era) {
+  if (!ownersCache.has(era)) {
+    ownersCache.set(era, fetchJSON(`${app.build}eras/${encodeURIComponent(era)}/owners.json`).then((o) => o || {}));
+  }
+  return ownersCache.get(era);
+}
+
+export function forget() {
+  cache.clear();
+  ownersCache.clear();
+  overlapPromise = null;
+  chainsPromise = null;
 }
 
 export function overlap() {

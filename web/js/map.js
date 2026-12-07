@@ -19,6 +19,20 @@
 //                              on every click on the map. lot is the properties of the lot, ground or name
 //                              point under the click in the era on show (a lot before ground), or null;
 //                              feature is that GeoJSON feature. Returns an unsubscribe function
+//   outlineOwner(owner)        outlines every lot and hex tile of that owner record id in the era on show,
+//                              without moving the map; null clears. outlined() is the owner outlined, or null
+//   inView()                   the ground in view in the era on show, for the legend: {era, zoom, ready, total,
+//                              owners}. At city zoom it counts the hex tiles whose center is in view, at lot
+//                              zoom the area of each lot and ground clipped to the view. owners is every owner
+//                              in view, most ground first: [{owner, color_index, ground, points}], ground in the
+//                              same unit as total; points counts its name points in view (lot zoom). ready is
+//                              false at lot zoom while the era's lots are still loading
+//   onDrawn(handler)           handler() after the era on show's hex tiles or lots are drawn, and after each move
+//                              or zoom ends; returns an unsubscribe function
+//   onHover(handler)           handler({x, y, place}) as the pointer moves over the map, x and y in pixels from
+//                              the map's top left; place is what the map draws under the pointer in the era on
+//                              show: the properties of the hex tile (city zoom) or of the name point, lot or
+//                              ground (lot zoom), or null. handler(null) when the pointer leaves the map
 //   view() / moveTo(view)      the map's {center: [lon, lat], zoom}; moveTo jumps there without animation
 //   lotsOf(era)                resolves to that era's built lots FeatureCollection (empty when not built)
 //   settled()                  resolves when the era on show is drawn and the map is idle
@@ -40,11 +54,14 @@ let mapObj = null;
 let grid = EMPTY;
 let gridIndex = null;
 const eras = new Map(); // era id -> {hex: Promise of {hex, borders}, lots: Promise of {built, lots, boxes}}
-let current = null; // the drawn era: {era, lots, boxes}; lots is empty until its lots.geojson is drawn
+let current = null; // the drawn era: {era, lots, boxes, areas, loading}; lots is empty until its lots.geojson is drawn
+let currentHex = EMPTY; // the drawn era's hex tiles
 let showing = null; // {era, tiles, promise}: tiles resolves when its hex tiles are drawn, promise when all is
 let highlightIds = [];
 let territoryOwner = null;
 const clickHandlers = [];
+const drawnHandlers = [];
+const hoverHandlers = [];
 const areaMarkers = [];
 let generation = 0; // reload() adds one, so a draw begun on the build before it is dropped
 
@@ -114,12 +131,67 @@ function union(a, b) {
 function prepareLots(fc) {
   const features = (fc && fc.features) || [];
   const boxes = [];
+  const areas = [];
   for (const f of features) {
     const p = f.properties || (f.properties = {});
     p.owners_key = SEP + (p.owners || []).join(SEP) + SEP;
     boxes.push(f.geometry ? bboxOfCoords(f.geometry.coordinates) : null);
+    areas.push(areaOf(f.geometry, null));
   }
-  return {lots: {type: "FeatureCollection", features}, boxes};
+  return {lots: {type: "FeatureCollection", features}, boxes, areas};
+}
+
+// ---------- area in view ----------
+
+function clipRing(ring, [w, s, e, n]) {
+  // Sutherland-Hodgman against the view's box; the ring may be concave, and its clipped area is still exact
+  const sides = [
+    [(p) => p[0] >= w, (a, b) => [w, a[1] + ((b[1] - a[1]) * (w - a[0])) / (b[0] - a[0])]],
+    [(p) => p[0] <= e, (a, b) => [e, a[1] + ((b[1] - a[1]) * (e - a[0])) / (b[0] - a[0])]],
+    [(p) => p[1] >= s, (a, b) => [a[0] + ((b[0] - a[0]) * (s - a[1])) / (b[1] - a[1]), s]],
+    [(p) => p[1] <= n, (a, b) => [a[0] + ((b[0] - a[0]) * (n - a[1])) / (b[1] - a[1]), n]],
+  ];
+  let out = ring;
+  for (const [inside, cut] of sides) {
+    const input = out;
+    out = [];
+    for (let i = 0; i < input.length; i++) {
+      const cur = input[i];
+      const prev = input[(i + input.length - 1) % input.length];
+      if (inside(cur)) {
+        if (!inside(prev)) out.push(cut(prev, cur));
+        out.push(cur);
+      } else if (inside(prev)) {
+        out.push(cut(prev, cur));
+      }
+    }
+    if (!out.length) break;
+  }
+  return out;
+}
+
+function ringArea(ring) {
+  let a = 0;
+  for (let i = 0; i < ring.length; i++) {
+    const [x1, y1] = ring[i];
+    const [x2, y2] = ring[(i + 1) % ring.length];
+    a += x1 * y2 - x2 * y1;
+  }
+  return Math.abs(a) / 2;
+}
+
+function areaOf(g, box) {
+  // in square degrees, enough for shares of one view; box clips it, null does not
+  if (!g) return 0;
+  const polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
+  let total = 0;
+  for (const rings of polys) {
+    rings.forEach((ring, k) => {
+      const a = ringArea(box ? clipRing(ring, box) : ring);
+      total += k === 0 ? a : -a;
+    });
+  }
+  return Math.max(0, total);
 }
 
 function hexFeatures(hex) {
@@ -473,11 +545,37 @@ export async function init(a) {
     for (const h of [...clickHandlers]) h(event);
   });
   mapObj.on("mousemove", (e) => {
-    mapObj.getCanvas().style.cursor = lotAt([e.lngLat.lng, e.lngLat.lat]) ? "pointer" : "";
+    const lot = lotAt([e.lngLat.lng, e.lngLat.lat]);
+    mapObj.getCanvas().style.cursor = lot ? "pointer" : "";
+    if (!hoverHandlers.length) return;
+    const event = {x: e.point.x, y: e.point.y, place: placeAt(e.point, lot)};
+    for (const h of [...hoverHandlers]) h(event);
   });
+  mapObj.getCanvas().addEventListener("mouseleave", () => {
+    for (const h of [...hoverHandlers]) h(null);
+  });
+  mapObj.on("moveend", drawn);
   app.state.on("era", ({value}) => show(value));
   show(app.state.get().era);
   await showing.tiles;
+}
+
+function drawn() {
+  for (const h of [...drawnHandlers]) h();
+}
+
+function placeAt(px, lot) {
+  // what the map draws under a pixel: a hex tile at city zoom; a name point, else a lot or ground, at lot zoom
+  if (mapObj.getZoom() < LOT_ZOOM) {
+    const hit = mapObj.queryRenderedFeatures(px, {layers: ["hex-fill", "hex-texture"]})[0];
+    return hit ? {...hit.properties} : null;
+  }
+  const point = mapObj.queryRenderedFeatures(px, {layers: ["name-points"]})[0];
+  if (point) {
+    const f = current && current.lots.features.find((x) => x.properties.lot === point.properties.lot);
+    if (f) return {...f.properties};
+  }
+  return lot ? {...lot.properties} : null;
 }
 
 function show(era, inPlace = false) {
@@ -491,13 +589,15 @@ function show(era, inPlace = false) {
     if (stale()) return false;
     mapObj.getSource("hex").setData(h.hex);
     mapObj.getSource("hex-borders").setData(h.borders);
+    currentHex = h.hex;
     if (!inPlace) {
       // the last era's lot lines go now, so lot zoom never shows them under this era's banner; a reload
       // of the same era keeps them until the new ones come
-      current = {era, lots: EMPTY, boxes: []};
+      current = {era, lots: EMPTY, boxes: [], areas: [], loading: true};
       mapObj.getSource("lots").setData(EMPTY);
     }
     applyFilters();
+    drawn();
     return true;
   })();
   const promise = (async () => {
@@ -506,9 +606,10 @@ function show(era, inPlace = false) {
     if (stale()) return;
     const d = await data.lots();
     if (stale()) return;
-    current = {era, lots: d.lots, boxes: d.boxes};
+    current = {era, lots: d.lots, boxes: d.boxes, areas: d.areas};
     mapObj.getSource("lots").setData(d.lots);
     applyFilters();
+    drawn();
     document.body.dataset.eraBuilt = String(d.built);
     await idle();
     if (app.state.get().era === era) document.body.dataset.eraShown = era;
@@ -579,6 +680,78 @@ export async function showTerritory(era, owner) {
   });
   fitTo(box);
   return box;
+}
+
+export function outlineOwner(owner) {
+  territoryOwner = owner || null;
+  applyFilters();
+}
+
+export function outlined() {
+  return territoryOwner;
+}
+
+export function inView() {
+  const zoom = mapObj.getZoom() >= LOT_ZOOM ? "lot" : "city";
+  const era = current ? current.era : null;
+  const b = mapObj.getBounds();
+  const box = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
+  const owners = new Map();
+  const add = (p, ground, points) => {
+    let o = owners.get(p.owner);
+    if (!o) owners.set(p.owner, (o = {owner: p.owner, color_index: p.color_index, ground: 0, points: 0}));
+    o.ground += ground;
+    o.points += points;
+  };
+  let total = 0;
+  let ready = true;
+  if (zoom === "city") {
+    if (!gridIndex && currentHex.features.length) gridIndex = buildGridIndex();
+    for (const f of currentHex.features) {
+      const g = gridIndex && gridIndex.rings.get(f.properties.hex);
+      if (!g) continue;
+      const [x, y] = g.center;
+      if (x < box[0] || x > box[2] || y < box[1] || y > box[3]) continue;
+      total += 1;
+      if (f.properties.shade === "owner" && f.properties.owner) add(f.properties, 1, 0);
+    }
+  } else if (!current || current.loading) {
+    ready = false;
+  } else {
+    current.lots.features.forEach((f, i) => {
+      const p = f.properties;
+      const fb = current.boxes[i];
+      if (!fb || fb[2] < box[0] || fb[0] > box[2] || fb[3] < box[1] || fb[1] > box[3]) return;
+      if (p.kind === "name_point") {
+        if (p.shade === "owner" && p.owner) add(p, 0, 1);
+        return;
+      }
+      const whole = fb[0] >= box[0] && fb[2] <= box[2] && fb[1] >= box[1] && fb[3] <= box[3];
+      const a = whole ? current.areas[i] : areaOf(f.geometry, box);
+      if (a <= 0) return;
+      total += a;
+      if (p.shade === "owner" && p.owner) add(p, a, 0);
+    });
+  }
+  const list = [...owners.values()].sort((x, y) => y.ground - x.ground || y.points - x.points
+    || (x.owner < y.owner ? -1 : x.owner > y.owner ? 1 : 0));
+  return {era, zoom, ready, total, owners: list};
+}
+
+export function onDrawn(handler) {
+  drawnHandlers.push(handler);
+  return () => {
+    const i = drawnHandlers.indexOf(handler);
+    if (i >= 0) drawnHandlers.splice(i, 1);
+  };
+}
+
+export function onHover(handler) {
+  hoverHandlers.push(handler);
+  return () => {
+    const i = hoverHandlers.indexOf(handler);
+    if (i >= 0) hoverHandlers.splice(i, 1);
+  };
 }
 
 export function onLotClick(handler) {
