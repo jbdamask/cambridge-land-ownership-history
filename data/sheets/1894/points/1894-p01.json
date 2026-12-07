@@ -1,0 +1,97 @@
+{
+  "sheet": "1894-p01",
+  "era": "1894",
+  "image": {
+    "width": 8112,
+    "height": 5191,
+    "sha256": "7fa1d1d1612da0eeab1204d4ffffb8f42bf1362c0175b83a60845c670c738c55"
+  },
+  "control_points": [
+    {
+      "px": 2665,
+      "py": 489,
+      "x": 234218.547,
+      "y": 901729.27,
+      "intersection": "Fifth St & Munroe St",
+      "residual_m": 3.886
+    },
+    {
+      "px": 3850,
+      "py": 490,
+      "x": 234370.302,
+      "y": 901704.347,
+      "intersection": "Third St & Munroe St",
+      "residual_m": 5.962
+    },
+    {
+      "px": 2665,
+      "py": 1250,
+      "x": 234202.452,
+      "y": 901627.745,
+      "intersection": "Fifth St & Potter St",
+      "residual_m": 8.574
+    },
+    {
+      "px": 3657,
+      "py": 1663,
+      "x": 234312.305,
+      "y": 901566.187,
+      "intersection": "Third St & Potter St",
+      "residual_m": 2.615
+    },
+    {
+      "px": 3275,
+      "py": 2900,
+      "x": 234241.542,
+      "y": 901435.251,
+      "intersection": "Third St & Broadway",
+      "residual_m": 5.585
+    },
+    {
+      "px": 1045,
+      "py": 2040,
+      "x": 233986.202,
+      "y": 901579.943,
+      "intersection": "Ames St & Broadway",
+      "residual_m": 4.136
+    },
+    {
+      "px": 800,
+      "py": 3345,
+      "x": 233925.239,
+      "y": 901423.967,
+      "intersection": "Ames St & Main St",
+      "residual_m": 3.626
+    },
+    {
+      "px": 5760,
+      "py": 457,
+      "x": 234595.952,
+      "y": 901666.54,
+      "intersection": "Second St & Linskey Way",
+      "residual_m": 3.133
+    }
+  ],
+  "neatline_px": [
+    [
+      560,
+      330
+    ],
+    [
+      7800,
+      330
+    ],
+    [
+      7800,
+      4720
+    ],
+    [
+      560,
+      4720
+    ],
+    [
+      560,
+      330
+    ]
+  ]
+}

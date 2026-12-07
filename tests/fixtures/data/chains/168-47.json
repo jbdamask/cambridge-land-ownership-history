@@ -1,0 +1,49 @@
+{
+  "lot": "168-47",
+  "start": {
+    "dataset": "city-property-fy2027",
+    "pids": [
+      "13177"
+    ],
+    "book_page": [
+      "53750/198"
+    ],
+    "unit_deed": null
+  },
+  "links": [
+    {
+      "deed": "rec-53750-198",
+      "found_by": "city_book_page",
+      "from": null,
+      "searched": [],
+      "note": null
+    },
+    {
+      "deed": "rec-24000-100",
+      "found_by": "cited",
+      "from": "rec-53750-198",
+      "searched": [],
+      "note": null
+    },
+    {
+      "deed": "rec-4800-50",
+      "found_by": "cited",
+      "from": "rec-24000-100",
+      "searched": [],
+      "note": null
+    }
+  ],
+  "end": {
+    "reason": "before_1930",
+    "note": "Book 4800 Page 50 was recorded before 1930.",
+    "searched": []
+  },
+  "line_2014": {
+    "lot": "168-47",
+    "note": "Every deed since 1925 conveys the same premises."
+  },
+  "line_1930": null,
+  "plan_lots": {},
+  "walker": "fixture-walker",
+  "date": "2026-12-07"
+}

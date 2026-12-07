@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lot by Lot: Cambridge, 1854 to today</title>
+  <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    [hidden] { display: none !important; }
+    html, body { margin: 0; height: 100%; overflow: hidden; }
+    body { background: var(--parchment-dark); color: var(--ink); font-family: var(--font-ui); font-size: var(--font-size-ui); }
+    #map { position: absolute; inset: 0; }
+
+    /* Top left: the name and the search box */
+    #top-left { position: absolute; top: 12px; left: 12px; z-index: 3; width: 340px; padding: 10px 12px; }
+    #top-left .product-name { display: block; font-size: 24px; line-height: 28px; margin-bottom: 6px; }
+    #search { box-sizing: border-box; width: 100%; padding: 6px 8px; font: inherit; color: var(--ink);
+      background: var(--highlight); border: 1px solid var(--ink); }
+    #search:focus { outline: 3px solid var(--owner-2); outline-offset: 1px; }
+    #search-results { margin-top: 8px; max-height: 50vh; overflow: auto; }
+
+    /* Top center: the era banner */
+    #banner-wrap { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 2; pointer-events: none; }
+    #era-banner { pointer-events: auto; }
+
+    /* Bottom: the era stepper */
+    #era-stepper { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 3; display: flex;
+      align-items: center; gap: 8px; padding: 6px 10px; }
+    #era-list { display: flex; gap: 4px; flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; overflow-x: auto; }
+    .era-list-item { display: flex; flex-direction: column; align-items: center; min-width: 52px; padding: 2px 6px;
+      font-family: var(--font-ui); color: var(--ink); background: transparent; border: 1px solid transparent; cursor: pointer; }
+    .era-list-item:hover { border-color: var(--ink-soft); }
+    .era-list-item[aria-pressed="true"] { background: var(--highlight); border-color: var(--ink); }
+    .era-list-label { font-size: 17px; font-weight: 700; line-height: 20px; }
+    .era-list-kind { font-size: 11px; line-height: 13px; color: var(--ink-soft); white-space: nowrap; }
+
+    /* Right: the owner card and the source panel */
+    #side-panel { position: absolute; top: 12px; right: 12px; bottom: 96px; z-index: 3; width: 380px;
+      display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+    #side-panel > section { pointer-events: auto; overflow: auto; padding: 10px 12px; }
+    #side-panel > section[hidden] { display: none; }
+
+    /* Bottom left above the stepper: the legend */
+    #legend { position: absolute; left: 12px; bottom: 92px; z-index: 2; padding: 6px 10px; font-size: 14px; }
+    #legend div { display: flex; align-items: center; gap: 6px; line-height: 24px; }
+
+    #map-status { position: absolute; top: 112px; left: 50%; transform: translateX(-50%); z-index: 2; padding: 6px 12px; }
+    #map-status[hidden] { display: none; }
+
+    /* Transcribed area labels on the map (rule 7) */
+    .area-label { padding: 1px 6px; font-family: var(--font-ui); font-size: 14px; font-weight: 700; color: var(--ink);
+      background: var(--highlight); border: 1px solid var(--ink); white-space: nowrap; pointer-events: none; }
+
+    .maplibregl-ctrl-bottom-right { bottom: 88px; }
+  </style>
+</head>
+<body>
+  <div id="map" aria-label="Map of Cambridge"></div>
+
+  <div id="top-left" class="parchment">
+    <span class="product-name">Lot by Lot</span>
+    <input id="search" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Address, street or owner" aria-label="Search by address, street or owner">
+    <div id="search-results" hidden></div>
+  </div>
+
+  <div id="banner-wrap">
+    <div id="era-banner" class="era-banner" role="status" aria-live="polite">
+      <span id="era-banner-label"></span>
+      <span class="era-banner-detail"><span id="era-banner-kind"></span>, from <span id="era-banner-source"></span></span>
+    </div>
+  </div>
+
+  <div id="map-status" class="parchment" role="status" hidden></div>
+
+  <div id="legend" class="parchment">
+    <div id="zoom-note"></div>
+    <div><span class="shade-swatch shade-swatch--fog"></span> Fog: no saved source names an owner</div>
+    <div><span class="shade-swatch shade-swatch--not-yet-transcribed"></span> Not yet transcribed</div>
+    <div><span class="shade-swatch shade-swatch--condominium"></span> Condominium, many owners</div>
+  </div>
+
+  <nav id="era-stepper" class="parchment" aria-label="Eras">
+    <button id="back" type="button" class="map-button map-button--back" disabled>Back</button>
+    <button id="era-previous" type="button" class="map-button map-button--previous" aria-label="Previous era"></button>
+    <ol id="era-list"></ol>
+    <button id="era-next" type="button" class="map-button map-button--next" aria-label="Next era"></button>
+    <!-- history.js shows this button -->
+    <button id="animated-history" type="button" class="map-button map-button--animated-history" hidden>Animated history</button>
+  </nav>
+
+  <aside id="side-panel">
+    <!-- card.js fills these -->
+    <section id="owner-card" class="parchment" aria-label="Owner card" hidden></section>
+    <section id="source-panel" class="parchment" aria-label="Source" hidden></section>
+  </aside>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

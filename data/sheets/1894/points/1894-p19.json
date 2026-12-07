@@ -1,0 +1,121 @@
+{
+  "sheet": "1894-p19",
+  "era": "1894",
+  "image": {
+    "width": 8196,
+    "height": 5230,
+    "sha256": "301093767aea35fbcebf10dde4593e91970c1837bde47bfbefb2c8733d5cb4bc"
+  },
+  "control_points": [
+    {
+      "px": 1238,
+      "py": 1940,
+      "x": 230845.021,
+      "y": 902710.863,
+      "intersection": "Ash St & Mount Auburn St",
+      "residual_m": 1.274
+    },
+    {
+      "px": 2210,
+      "py": 1919,
+      "x": 230954.283,
+      "y": 902657.221,
+      "intersection": "Hilliard St & Mount Auburn St",
+      "residual_m": 0.884
+    },
+    {
+      "px": 2804,
+      "py": 508,
+      "x": 231103.626,
+      "y": 902774.6,
+      "intersection": "Hilliard St & Brattle St",
+      "residual_m": 0.541
+    },
+    {
+      "px": 7360,
+      "py": 1600,
+      "x": 231541.17,
+      "y": 902393.965,
+      "intersection": "Plympton St & Mount Auburn St",
+      "residual_m": 1.564
+    },
+    {
+      "px": 5668,
+      "py": 1630,
+      "x": 231352.535,
+      "y": 902486.499,
+      "intersection": "Dunster St & Mount Auburn St",
+      "residual_m": 1.479
+    },
+    {
+      "px": 5765,
+      "py": 2612,
+      "x": 231306.416,
+      "y": 902374.171,
+      "intersection": "South St & Dunster St",
+      "residual_m": 1.339
+    },
+    {
+      "px": 7430,
+      "py": 2750,
+      "x": 231484.264,
+      "y": 902264.611,
+      "intersection": "Mill St & Plympton St",
+      "residual_m": 1.969
+    },
+    {
+      "px": 1266,
+      "py": 1060,
+      "x": 230902.82,
+      "y": 902804.291,
+      "intersection": "Ash St & Ash Street Pl",
+      "residual_m": 1.788
+    }
+  ],
+  "neatline_px": [
+    [
+      690,
+      369
+    ],
+    [
+      1025,
+      369
+    ],
+    [
+      1025,
+      300
+    ],
+    [
+      2900,
+      300
+    ],
+    [
+      3000,
+      369
+    ],
+    [
+      7633,
+      369
+    ],
+    [
+      7633,
+      5040
+    ],
+    [
+      2030,
+      5040
+    ],
+    [
+      2030,
+      4822
+    ],
+    [
+      690,
+      4822
+    ],
+    [
+      690,
+      369
+    ]
+  ]
+}

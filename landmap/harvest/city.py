@@ -81,6 +81,10 @@ FILES = [
      f"{PORTAL}/api/views/k3sc-zkk7/rows.csv?accessType=DOWNLOAD"),
     ("city-property-fy2021", "Cambridge Property Database FY2021 (portal metadata, k3sc-zkk7)",
      f"{PORTAL}/api/views/k3sc-zkk7.json"),
+    # The portal's FY2021 CSV has no address column; the GIS repository's copy of the same year is
+    # saved for its Address (docs/DATA.md "Past city eras", bead cambridge-land-ownership-history-i9u).
+    ("city-property-fy2021", "Assessing Property Database FY2021 (CSV, City GIS repository)",
+     f"{GIS}/Assessing/FY2021/FY2021_Parcels/ASSESSING_PropertyDatabase_FY2021.csv"),
     ("city-parcels-fy2021", "Assessing Parcels FY2021 (GeoJSON)",
      f"{GIS}/Assessing/FY2021/FY2021_Parcels/ASSESSING_ParcelsFY2021.geojson"),
     ("city-parcels-fy2021", "Assessing Parcels FY2021 data dictionary",
