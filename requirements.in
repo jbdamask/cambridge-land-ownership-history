@@ -14,5 +14,7 @@ opencv-python-headless
 Pillow
 # Harvest of saved copies (landmap.store)
 requests
+# The source store's bucket on S3 (landmap.store; credentials from the AWS profile in config/paths.json)
+boto3
 # Reading the city's shapefile downloads where no GeoJSON is offered
 pyshp

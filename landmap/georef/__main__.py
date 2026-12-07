@@ -49,7 +49,7 @@ import numpy as np
 
 from landmap import paths
 from landmap.georef import fit as F
-from landmap.store import Store
+from landmap.store import Store, StoreError
 
 STREETS_DATASET = "city-streets"
 # The city's street centerline fields (README saved beside the GeoJSON in the source store).
@@ -124,10 +124,14 @@ class Ctx:
         return hits[0]
 
     def sheet_path(self, sheet: str) -> Path:
-        p = self.store / self.sheet_row(sheet)["store_path"]
-        if not p.is_file():
-            raise SystemExit(f"saved copy missing from the source store: {p}")
-        return p
+        return self.local(self.sheet_row(sheet))
+
+    def local(self, row: dict) -> Path:
+        """The row's saved copy on disk; a copy evicted from the local cache comes back from S3."""
+        try:
+            return Store(root=self.store, data_dir=self.data).path(row)
+        except StoreError as e:
+            raise SystemExit(f"saved copy missing from the source store: {e}")
 
     def placement_path(self, sheet: str) -> Path:
         return self.data / "sheets" / self.era_of(sheet) / f"{sheet}.json"
@@ -234,7 +238,7 @@ class Streets:
                 if r.get("dataset") == STREETS_DATASET and r["store_path"].lower().endswith((".geojson", ".json"))]
         if not rows:
             raise SystemExit(f"no saved copy of {STREETS_DATASET} in {ctx.data / 'manifest'}")
-        return cls(ctx.store / rows[-1]["store_path"])
+        return cls(ctx.local(rows[-1]))
 
     def find(self, name: str) -> str:
         key = norm_name(name)

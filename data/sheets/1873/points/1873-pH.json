@@ -1,0 +1,81 @@
+{
+  "sheet": "1873-pH",
+  "era": "1873",
+  "image": {
+    "width": 8350,
+    "height": 5084,
+    "sha256": "8e73d7d4d161fe3d8c5427f79d70462aab6864245ccea9edd7c51bde376af4eb"
+  },
+  "control_points": [
+    {
+      "px": 6983,
+      "py": 4633,
+      "x": 230132.147,
+      "y": 903767.457,
+      "intersection": "Concord Ave & Walden St",
+      "residual_m": 2.403
+    },
+    {
+      "px": 7412,
+      "py": 3002,
+      "x": 230387.29,
+      "y": 904027.647,
+      "intersection": "Walden St & Sherman St",
+      "residual_m": 4.7
+    },
+    {
+      "px": 3782,
+      "py": 718,
+      "x": 229951.33,
+      "y": 904862.947,
+      "intersection": "Rindge Ave & Clifton St",
+      "residual_m": 2.077
+    },
+    {
+      "px": 5924,
+      "py": 1021,
+      "x": 230309.203,
+      "y": 904570.494,
+      "intersection": "Sargent St & Pemberton St",
+      "residual_m": 4.373
+    }
+  ],
+  "neatline_px": [
+    [
+      780,
+      360
+    ],
+    [
+      4150,
+      360
+    ],
+    [
+      4150,
+      40
+    ],
+    [
+      6200,
+      40
+    ],
+    [
+      6200,
+      360
+    ],
+    [
+      7930,
+      360
+    ],
+    [
+      7930,
+      4710
+    ],
+    [
+      780,
+      4710
+    ],
+    [
+      780,
+      360
+    ]
+  ]
+}

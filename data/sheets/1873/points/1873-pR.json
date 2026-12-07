@@ -1,0 +1,73 @@
+{
+  "sheet": "1873-pR",
+  "era": "1873",
+  "image": {
+    "width": 4416,
+    "height": 5079,
+    "sha256": "4465fd91672e0e51f7d7bb730547f6c055ec7578f0b18ea31b2af455a7df3a6b"
+  },
+  "control_points": [
+    {
+      "px": 590,
+      "py": 2868,
+      "x": 234845.947,
+      "y": 902323.401,
+      "intersection": "Cambridge St & First St",
+      "residual_m": 4.926
+    },
+    {
+      "px": 782,
+      "py": 3317,
+      "x": 234833.38,
+      "y": 902245.116,
+      "intersection": "First St & Otis St",
+      "residual_m": 2.005
+    },
+    {
+      "px": 982,
+      "py": 3702,
+      "x": 234820.712,
+      "y": 902170.095,
+      "intersection": "First St & Thorndike St",
+      "residual_m": 0.88
+    },
+    {
+      "px": 844,
+      "py": 2543,
+      "x": 234919.977,
+      "y": 902339.433,
+      "intersection": "East St & Monsignor OBrien Hwy",
+      "residual_m": 6.165
+    },
+    {
+      "px": 1230,
+      "py": 2550,
+      "x": 234958.476,
+      "y": 902296.38,
+      "intersection": "Monsignor OBrien Hwy & Cambridge St #2",
+      "residual_m": 3.143
+    }
+  ],
+  "neatline_px": [
+    [
+      380,
+      411
+    ],
+    [
+      3772,
+      411
+    ],
+    [
+      3772,
+      4785
+    ],
+    [
+      380,
+      4785
+    ],
+    [
+      380,
+      411
+    ]
+  ]
+}
