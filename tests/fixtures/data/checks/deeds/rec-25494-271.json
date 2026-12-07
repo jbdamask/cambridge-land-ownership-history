@@ -1,0 +1,18 @@
+{
+  "deed": "rec-25494-271",
+  "verdicts": [
+    {
+      "reading": 1,
+      "grantors": "pass",
+      "grantees": "pass",
+      "recorded": "pass",
+      "book_page": "pass",
+      "cites": "pass",
+      "premises": "pass",
+      "plans": "pass",
+      "checker": "fixture-deed-checker",
+      "date": "2026-12-07",
+      "note": "Fixture verdict: each field compared with its crop and the page image."
+    }
+  ]
+}
