@@ -1,0 +1,194 @@
+{
+  "sheet": "1930-p30",
+  "era": "1930",
+  "image": {
+    "width": 8804,
+    "height": 5426,
+    "sha256": "6c2f018989113a75f61e67be63d216d31e27e6bec8e583acedc8dc61bf20c79f"
+  },
+  "control_points": [
+    {
+      "px": 1838,
+      "py": 3705,
+      "x": 229801.49,
+      "y": 905415.591,
+      "intersection": "Whittemore Ave & Kimball St",
+      "residual_m": 2.146
+    },
+    {
+      "px": 3602,
+      "py": 3990,
+      "x": 230032.88,
+      "y": 905398.964,
+      "intersection": "Whittemore Ave & Magoun St",
+      "residual_m": 4.288
+    },
+    {
+      "px": 3071,
+      "py": 2355,
+      "x": 229957.366,
+      "y": 905604.326,
+      "intersection": "Madison Ave & Columbus Ave",
+      "residual_m": 4.29
+    },
+    {
+      "px": 3648,
+      "py": 2150,
+      "x": 230030.207,
+      "y": 905626.991,
+      "intersection": "Magoun St & Massachusetts Ave",
+      "residual_m": 4.425
+    },
+    {
+      "px": 4070,
+      "py": 1583,
+      "x": 230085.729,
+      "y": 905707.352,
+      "intersection": "Foch St & Gladstone St",
+      "residual_m": 0.794
+    },
+    {
+      "px": 5037,
+      "py": 1564,
+      "x": 230212.41,
+      "y": 905718.239,
+      "intersection": "Murray Hill Rd & Muller Ave",
+      "residual_m": 1.71
+    },
+    {
+      "px": 5399,
+      "py": 2333,
+      "x": 230264.269,
+      "y": 905621.249,
+      "intersection": "Muller Ave & Churchill Ave",
+      "residual_m": 0.761
+    },
+    {
+      "px": 6638,
+      "py": 4229,
+      "x": 230436.277,
+      "y": 905388.671,
+      "intersection": "Camp St & Fair Oaks St",
+      "residual_m": 1.64
+    },
+    {
+      "px": 7252,
+      "py": 3549,
+      "x": 230509.713,
+      "y": 905479.821,
+      "intersection": "Camp St & Seven Pines Ave",
+      "residual_m": 2.802
+    },
+    {
+      "px": 4412,
+      "py": 2683,
+      "x": 230138.975,
+      "y": 905564.342,
+      "intersection": "Brookford St & Massachusetts Ave",
+      "residual_m": 5.554
+    },
+    {
+      "px": 5622,
+      "py": 3801,
+      "x": 230300.196,
+      "y": 905433.406,
+      "intersection": "Massachusetts Ave & Washburn Ave",
+      "residual_m": 1.751
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.1314852165525514,
+      0.004370278348736828,
+      229543.47372261883,
+      0.007784630521433035,
+      -0.12793327636840768,
+      905877.4163673011
+    ],
+    "to_pixel": [
+      7.589542481177054,
+      0.2597586216597009,
+      -1977438.9301502982,
+      0.46186992284792766,
+      -7.796822501468352,
+      6956947.518543639
+    ]
+  },
+  "residual_m": 3.156,
+  "neatline_px": [
+    [
+      1013,
+      350
+    ],
+    [
+      6335,
+      350
+    ],
+    [
+      6335,
+      1258
+    ],
+    [
+      7152,
+      2495
+    ],
+    [
+      8030,
+      2497
+    ],
+    [
+      7995,
+      5045
+    ],
+    [
+      1000,
+      5012
+    ],
+    [
+      1013,
+      350
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1394949,
+          42.402513
+        ],
+        [
+          -71.1392988,
+          42.397142
+        ],
+        [
+          -71.1281233,
+          42.3975587
+        ],
+        [
+          -71.1281854,
+          42.400496
+        ],
+        [
+          -71.1295881,
+          42.4004413
+        ],
+        [
+          -71.1309506,
+          42.4018131
+        ],
+        [
+          -71.1309927,
+          42.4028591
+        ],
+        [
+          -71.1394949,
+          42.402513
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-0nt",
+  "placed_at": "2026-12-07"
+}
