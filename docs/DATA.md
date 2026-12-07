@@ -36,9 +36,35 @@ An owner record id is never shared across eras: "Owners belong to one era" in th
 
 ## Source store
 
-Every raw file fetched is saved once in the source store, outside the repo. Its root is `source_store` in `config/paths.json` (default `~/.cambridge-land-ownership-history/sources/`). `landmap.paths.source_store()` resolves it: it expands `~`, takes a relative path from the repo root, and the environment variable `CAMBRIDGE_SOURCE_STORE` overrides the file (tests point it at `tests/fixtures/store/`).
+Every raw file fetched is saved once in the source store, outside the repo. The store has two parts:
 
-Inside the store a saved copy lives at `<group>/<dataset id>/<file name as served>`, such as `city/city-parcels-fy2027/ASSESSING_ParcelsFY2027.geojson` or `atlas-1873/atlas-1873-hopkins/<file>.jpg`. The store is never deleted and never edited; a changed file is a new saved copy with its own manifest row.
+- **The bucket**, the store of record: the private S3 bucket `source_bucket` in `config/paths.json` (`cambridge-land-ownership-history-sources`, region `source_region`), reached with the credentials of the AWS profile `source_profile` (`sandbox`). No key is in the repo. The template and costs are in `infra/README.md`.
+- **The local cache**, one folder on this machine that every worktree shares, so agents can read the bytes from disk. Its root is `source_store` in `config/paths.json` (default `~/.cambridge-land-ownership-history/sources/`), never inside a worktree. `landmap.paths.source_store()` resolves it: it expands `~`, takes a relative path from the repo root, and the environment variable `CAMBRIDGE_SOURCE_STORE` overrides the file (tests point it at `tests/fixtures/store/`). The cache also holds `ledger.jsonl` (the manifest rows of every copy saved through this cache, so a tree whose manifest has not landed yet still finds them) and `.fetch.lock` (the time of the last request to a site, shared by every agent for the pace).
+
+A saved copy lives at `<group>/<dataset id>/<file name as served>`, such as `city/city-parcels-fy2027/ASSESSING_ParcelsFY2027.geojson` or `atlas-1873/atlas-1873-hopkins/<file>.jpg`. That path is both its object key in the bucket and its path in the cache. Its object carries its sha256 twice: S3's own SHA-256 checksum, which S3 checks on upload, and the metadata field `sha256` in hexadecimal. The store is never edited, and the bucket keeps every version of every object; a changed file is a new saved copy with its own manifest row.
+
+`landmap.store` does all reading and writing:
+
+- **A fetch** looks the URL up in every manifest and the ledger. A listed copy comes from the cache, or, when the cache lacks it, is downloaded from the bucket into the cache; the original site is not asked again. An unlisted URL is fetched at one request every 5 seconds or slower, saved in the cache, recorded in the manifest and the ledger, then uploaded. A fetch is done only when the bucket holds the bytes with the row's sha256. If the upload fails, the row stays recorded and the copy stays in the cache, the fetch raises an error, and `upload` sends the copy later.
+- **Code that reads a saved copy** calls `Store.path(row)` (or `Store.get(url)`) rather than joining the cache root and `store_path` itself, so an evicted copy comes back from the bucket. A file in the cache is served as it is; `verify --local` is what re-hashes it. Every build module (each makes one `Store(root=store_dir, data_dir=data_dir)`; `landmap.build.sources` takes it for the sheet and page web copies), `landmap.georef`, `landmap.trace` and `landmap.gaps.sync` read this way, so a build runs on an evicted cache (`tests/test_evicted_build.py`). The local server's `/store/` route does not yet: it serves only what is in the cache, so a source whose copy was evicted does not open until it is read once through `Store.path` or `get`. It will serve from the cache, and from the bucket on a miss.
+
+| Command (`.venv/bin/python -m landmap.store ...`) | What it does |
+|---|---|
+| `get <url>` | Prints the saved copy's path in the cache, downloading it from the bucket first when the cache lacks it |
+| `where [<url>]` | Prints the cache root, or where the URL's copy goes in the cache, without downloading |
+| `add <file> <url> <group> --dataset <id> --title <title> [--sheet <id>]` | Registers a copy saved through the Claude in Chrome extension: copies it into the cache, records the row and uploads it |
+| `add <file> <url> registry-<lot> --dataset <id> --title <title> (--deed <id> --image-page <n> \| --query '<json>')` | The same for a registry copy: saved at its registry store path (below), its row carrying `deed`, `image_page` and `query`; refused when a row already holds that deed and image page, or that query |
+| `where (--deed <id> --image-page <n> \| --query '<json>')` | Prints where a registry page image or search page is in the cache, or exits 1 when none is saved: the look-up before any registry fetch |
+| `upload` | Sends every copy listed in a manifest or the ledger that the bucket lacks. A cached copy whose sha256 differs from its row is reported and not sent |
+| `verify` | Checks every listed copy against the bucket by size and sha256, with one HEAD request per copy and no download |
+| `verify --download` | Also downloads each object and re-hashes its bytes |
+| `verify --local` | Re-hashes the copies in the local cache instead, and counts the copies evicted from it as "not cached" rather than missing |
+| `evict --all` | Deletes from the cache every copy the bucket holds with a matching sha256 |
+| `evict --older-than DAYS` | The same, only for copies not read or written in DAYS days (the file's access time; `get` and every read through `Store.path` update it) |
+
+Eviction keeps a copy the bucket lacks or holds with different bytes, the ledger, the lock and any file no row lists (such as a `.part` file a running harvest is still writing). Nothing in the bucket is ever deleted by these commands.
+
+The fast tests never touch AWS: `Store` takes the bucket as an argument, the tests pass an in-memory fake, and `tests/conftest.py` makes any test that reaches the real bucket fail.
 
 The registry's site serves files under names it generates for each session, so registry copies are named by what they hold instead:
 
@@ -116,6 +142,12 @@ A parcel is a condominium building when any of its rows has a `PropertyClass` va
 **Every unit row is listed.** The owner card lists each unit row of a condominium, including a unit whose row names no owner (its owner field is empty, or holds a mailing contact, below). Such a unit is listed with `name` null, so the card writes "No owner named" for it, and with a note (`notes.json`, reason `no_name_on_unit_row`) saying what its row holds, such as "its owner field names only a mailing contact, not an owner". The unit keeps its source record (`pid`, `map_lot`, `unit`, with `name` and `co_owner` null), has no owner record, and has a gap log row under its note id. The build never cuts `C/O` or another prefix off a value to make a name. In the 2026-12-07 FY2027 copy, 1 unit of 15,928 has no owner named: unit 2 at map-lot ID `117-74`.
 
 **Mailing contacts are not owners.** An owner or co-owner value that starts with a prefix listed in `data/city/mailing-contacts.json` (`{"prefixes": [...], "note": "..."}`: `C/O`, `C /O`, `ATTN`, `ATT:` and `%`; leading spaces and letter case ignored) is a "care of" or "attention" line for mail, not an owner. Every city era's build (`today` and the past city eras below) reads such a field as empty, so the value is in no built file: no `co_owner`, no owner record, no unit and no source record holds it. The rule lives in `landmap.build.today.mailing_prefixes` and `mailing_contact`. A lot whose only owner values are mailing contacts is fog, its note saying the rows name only a mailing contact; a condominium unit whose owner value is one is listed with no owner named and a note ("Every unit row is listed", above). In the 2026-12-07 copies the co-owner field matches on 1,540 FY2027 rows, 1,864 FY2021 rows and 1,881 FY2015 rows, and the owner field on 1 row of each (a condominium unit at map-lot ID `117-74`). A value with `C/O` or `ATTN` later in the text, such as a trust name followed by `C/O`, is not matched and is shown as the city spells it.
+
+**Streets are not lots.** A parcel polygon whose map-lot ID is listed in `data/city/not-lots.json` (`{"lot_ids": [...], "note": "..."}`) is not a lot (term "Lot"). Every city era's build (`today` and the past city eras below) leaves it out of `lots.geojson`, so it is not drawn, not fog, has no note and no gap log row; the map shows the ground there as it shows any ground between lots. The rule lives in `landmap.build.today.not_lots`, which `lot_features` takes as `skip`. The list holds one id:
+
+- `ROAD`: the city's public streets. In the 2026-12-07 copies only the FY2015 parcels (the 2014 era) carry it: 6 polygons (5 Polygon, 1 MultiPolygon), 3,150,237 square meters, with no `MAP` or `LOT` and no property database row. 87.3% of the length of the street centerlines (`city-streets`) lies inside them, and they overlap the FY2021 and FY2027 parcels on 1.0% and 1.1% of their area. The FY2021 and FY2027 parcels draw no street polygon, so the 2020 and today eras show streets as the space between lots, and leaving `ROAD` out makes 2014 show them the same way.
+
+Water, rail rights of way and private ways are lots, and stay off the list. They are owned land, drawn with a map-lot ID: water is `266-31` (Fresh Pond, `POLY_TYPE` `WATER` in FY2021 and FY2027), whose row names the city as owner; rail rights of way are the `RAIL_ROW` polygons (14 in FY2027, 4 of them with a row naming an owner) and the ids `--R`, `--RR` and `RR`; private ways are the `PRIV_ROW` polygons (66 in FY2027, none with a row) and the ids `-`, `--`, `---` and `--MD`. One with no row naming an owner is fog with a gap row, as any lot, because no saved source names its owner.
 
 The build keeps no other owner field: not `Owner_Address`, `Owner_Address2`, `Owner_City`, `Owner_State`, `Owner_Zip`, any value or tax amount, `SalePrice` or `SaleDate` (spec DECIDED on living owners). It keeps `BookPage` from the newest property database only, and only as the chain of title's start and the "not yet transcribed" pointer in the deed eras; it is never shown as a detail of today's owner, and no other year's `BookPage` is kept.
 
@@ -210,14 +242,16 @@ The 2014 and 2020 eras, one entry each, so the era list and every header name co
 - `condo_units` is present only for an era whose copy marks units but no condominium building (2014, below). With it, a unit row is a row whose `property_class` value is in `classes`, and its unit is the value of the `unit` header there, as written. Without it, the today era's rule holds: a parcel is a condominium when a row has a `condo_building_classes` value, and its unit owners are its rows with `unit` set.
 - The build keeps from these copies only the fields their `property` keys name: no owner address, value, tax, sale price, sale date or book and page.
 - An `owner` or `co_owner` value that is a mailing contact (`data/city/mailing-contacts.json`, "Mailing contacts are not owners" above) is read as empty, as in the `today` era.
+- A parcel polygon whose `lot_id` is listed in `data/city/not-lots.json` ("Streets are not lots" above) is left out, as in the `today` era: the 2014 era draws 13,073 of the FY2015 parcels' 13,079 polygons, without the 6 `ROAD` polygons.
 - If a copy lacks a column a rule needs (no `unit` column, so no unit owners to list), the saving bead creates a bead `discovered-from` itself to settle that era's rule; the build never fills a value in.
 
 What the saved copies hold (counts from the 2026-12-07 copies; `data/city/eras.json` gives each era's full note):
 
 | Copy | File | Counts | Coordinate system |
 |---|---|---|---|
-| `city-parcels-fy2015` | `ASSESSING_ParcelsFY2015.geojson` | 13,079 features (13,067 Polygon, 12 MultiPolygon); 13,005 distinct `ML`; properties `MAP`, `LOT`, `ML`, `LOC_ID`, `UYEAR`, `GlobalID` (no `POLY_TYPE`) | WGS84, no `crs` member |
+| `city-parcels-fy2015` | `ASSESSING_ParcelsFY2015.geojson` | 13,079 features (13,067 Polygon, 12 MultiPolygon); 13,005 distinct `ML`; properties `MAP`, `LOT`, `ML`, `LOC_ID`, `UYEAR`, `GlobalID` on nearly all, and `POLY_TYPE` on 153 only (`TAX` 152, `FEE` 1); 6 features have `ML` `ROAD`, the streets ("Streets are not lots") | WGS84, no `crs` member |
 | `city-property-fy2015` | `Cambridge_Property_Database_FY2015.csv` | 25,612 rows; 12,343 distinct `GIS ID` other than `0`, 12,332 of them in the FY2015 parcels; 52 rows with `GIS ID` `0` and 1 fragment row that join to no parcel | (no geometry) |
+| `city-property-fy2015` | `ASSESSING_PropertyDatabase_FY2015.csv` (City GIS repository, with its `README.md`; saved 2026-12-07, not read by the build yet) | 28,803 rows, `YearOfAssessment` `2015` on every row; every `GISID` written as `="<id>"`; 13,004 distinct `GISID`, 12,950 of them in the FY2015 parcels, which is every lot the portal copy has rows for and 618 more; `Owners` holds the owner, any co-owner or `C/O` line and the mailing address as one text, with no separator (the README: "Name of owner of record for the date of assessment") | (no geometry) |
 | `city-parcels-fy2021` | `ASSESSING_ParcelsFY2021.geojson` | 12,981 features (12,946 Polygon, 35 MultiPolygon); 12,913 distinct `ML`; properties as FY2027 plus `SOURCE` and `last_edited_date` | WGS84, no `crs` member |
 | `city-property-fy2021` | `Cambridge_Property_Database_FY2021.csv` | 29,394 rows, `YearOfAssessment` `2021` on every row; 12,903 distinct `GISID`, 12,868 of them in the FY2021 parcels | (no geometry) |
 | `city-property-fy2021` | `ASSESSING_PropertyDatabase_FY2021.csv` (City GIS repository; read for `Address` only) | 29,396 rows, `YearOfAssessment` `2021` on every row; the same 28,130 distinct `PID` as the portal copy; headers as the portal copy's plus `Address` (after `BldgNum`), with `MapLot` and `BookPage` spelled as in FY2027 | (no geometry) |
@@ -236,6 +270,7 @@ Neither portal CSV starts with a byte order mark; the GIS repository's `ASSESSIN
 - **Lot with unit and non-unit rows**: 3 lots (`189-9`, `93-80`, `186-60`) each have one non-unit row, whose `Account Number` is the lot's own id, and unit rows whose `Account Number` begins with another lot's id (`189-8`, `93-100`, `186-80`; 5 rows in all). These are not condominium lots: each shows its non-unit row's owner, as any lot does, and lists the 5 unit rows as further owners, each source record keeping its unit. Taking the condominium shade would show 15 Brookford St, 502 Massachusetts Ave and 27 Richard Ave with no owner of their own.
 - **Same `Account Number` on two rows**: `14-1038-AP` is on two unit rows of lot `14-1038` (`Building No` `1` and `2`, the same owner). Both are listed; a unit's source id adds `Building No`, since `pid` is `Account Number` too.
 - **Rows that join no lot**: 25,545 rows join to 12,332 lots. The other 67 show on no lot, in no search result and on no owner card in the 2014 era: the 52 rows with `GIS ID` `0`, the fragment row (`Account Number` `,SC"`, every other field empty but the market area), and 14 rows on the 11 `GIS ID` values the FY2015 parcels lack (7 of them unit rows: `104-155` 3, `76-165` 2, `85-89-3` 1, `89-15-2` 1). The build never joins a row by its `Account Number` or `Location`. So lot `267E-269`, which the `Account Number` of 37 `GIS ID` `0` rows begins with, has no row and shows fog with the usual note, and lots `85-89` and `89-15` each list the 2 unit owners joined to them.
+- **Why the 2014 era has more fog than 2020** (bead cambridge-land-ownership-history-m5u, measured on a build of 2026-12-07): 739 lots, 19.4% of the era's ground inside the city, against 1.5% in 2020 and today. The join is not at fault: every portal row whose `GIS ID` is a parcel `ML` joins. The portal copy has no row for those lots: mostly land with no building (city, state and MBTA land, parks, parking lots, vacant lots; Fresh Pond, `266-31`, alone is 4.5%). The GIS repository's `ASSESSING_PropertyDatabase_FY2015.csv` has rows for 620 of them (17.8% of the ground), but its `Owners` text runs owner and mailing address together, and the build shows no owner address; no rule yet says how to read the owner out of it. The other 119 lots (1.6%) are named by no saved FY2015 copy, as the rail and private ways are in 2020.
 
 ### Atlas editions: `data/atlas/editions.json`
 
@@ -294,6 +329,7 @@ One file per placed sheet, written by the georeferencing tool.
 | `transform` | object | `kind` (`affine` or `poly2`), `to_map` and `to_pixel` coefficients (below) |
 | `residual_m` | number | Root mean square of the control points' `residual_m`, in meters: the sheet's placement error |
 | `neatline_px` | list | The map's border on the sheet, a closed ring of `[x, y]` pixels |
+| `panels` | list, optional | Only on a sheet cut into panels and mounted on linen: each `{"id": "<panel id>", "ring_px": [[x, y], ...], "offset_px": [dx, dy]}` (below). With no `panels` field the scan is one piece and every pixel goes straight to the transform |
 | `footprint` | GeoJSON Polygon | The neatline mapped to WGS84 |
 | `placed_by`, `placed_at` | string | Agent name and date |
 
@@ -301,7 +337,24 @@ Coefficients: for `affine`, 6 numbers `[a, b, c, d, e, f]` with `X = a·px + b·
 
 The transform kind is chosen by leave-one-out error, the root mean square of each control point's miss when the fit is made from the other points. An affine is always fitted. A `poly2` is tried when there are at least 6 points and kept only when its leave-one-out error is lower than the affine's. Comparing in-sample residuals instead would always pick `poly2`, which fits 6 points exactly and would report a placement error of 0 m. `fit --kind affine|poly2` forces a kind. See the docstring of `landmap/georef/fit.py`.
 
-**Points taken from a placed sheet.** A sheet that shows too few of today's street intersections (the 1841 Map of Fresh Pond draws the pond, the turnpike and a few houses) takes control points from features it shares with a sheet already placed: a building, a shore's tip, a road meeting a railroad (lead's decision on bead y93). `add-sheet-point <sheet> <px> <py> --from <placed sheet> <fpx> <fpy> --feature '<what>'` adds one; its `x`, `y` are the placed sheet's placement at `fpx`, `fpy`. Such a point has, instead of `intersection`:
+A traced lot's or name point's WGS84 geometry is its sheet pixels put through its sheet's placement. When a sheet is placed again (a new fit, or panels set), `python -m landmap.trace re-place <era>` puts them through the new placement; a fast test fails while any committed lot is more than 5 cm from where its sheet's current placement puts it.
+
+#### Panels
+
+Some sheets were cut into panels and glued to linen so they fold. On the scan the panels sit a little apart: a strip of linen shows between them, and every line that crosses a cut steps there. One smooth transform would count that strip as ground and spread the step over the ground around it (on 1854-map, a 50 to 72 pixel strip moved ground near it 18 to 33 m). `panels` puts the pieces back together before the transform:
+
+- `ring_px` is the panel's paper on the scan, a closed ring of `[x, y]` pixels drawn along its cut edges, leaving out the linen.
+- `offset_px` is the shift, in pixels, that moves the panel's pixels onto one continuous sheet. One panel has `[0, 0]`; each other panel is shifted to meet it.
+- Pixel to map: a scan pixel inside a panel's ring has that panel's `offset_px` added, then `to_map` is applied. A pixel inside no ring (the linen) takes the offset of the nearest ring. Where rings overlap, the first listed wins.
+- Map to pixel: `to_pixel` gives a pixel of the continuous sheet. The panel is the one whose shifted ring (`ring_px` plus `offset_px`) holds it, else the nearest shifted ring, the first listed winning ties; its `offset_px` is subtracted to give the scan pixel.
+- Every other pixel in the data (control points' `px` and `py`, `neatline_px`, a lot's `polygon_px`, crop boxes) stays a scan pixel, as picked. The fit runs on the shifted pixels of the control points; `residual_m` and the leave-one-out choice of kind are computed as without panels.
+- `footprint`: the neatline is cut into short pieces, the points on linen are dropped, and the rest go through the panels and the transform. Anything else that warps the scan onto the map, such as the historical map, applies the panels the same way.
+
+The offsets are read off the scan, never fitted to the control points: the step in the printed border where it crosses a cut gives the shift along the cut, the width of the linen strip gives the shift across it, and street lines that cross the cut confirm both. Paper stretches unevenly when it is mounted, so a step can change along a cut; then the offset is read from the street lines nearest the ground to be traced, and the change is noted on the bead that set it. The offsets are checked by junctions on both sides of each cut, held out of the fit. A full placement per panel was rejected because a panel can hold too few junctions that exist both then and today to be fitted alone. `georef panel` sets a panel in the points file; `fit` copies the list into the placement.
+
+#### Points taken from a placed sheet
+
+A sheet that shows too few of today's street intersections (the 1841 Map of Fresh Pond draws the pond, the turnpike and a few houses) takes control points from features it shares with a sheet already placed: a building, a shore's tip, a road meeting a railroad (lead's decision on bead y93). `add-sheet-point <sheet> <px> <py> --from <placed sheet> <fpx> <fpy> --feature '<what>'` adds one; its `x`, `y` are the placed sheet's placement at `fpx`, `fpy`. Such a point has, instead of `intersection`:
 
 | Field | Type | Meaning |
 |---|---|---|
@@ -315,7 +368,7 @@ Its `residual_m` is `miss_m` plus `from_residual_m`: the placed sheet's own erro
 
 #### Points file: `data/sheets/<era>/points/<sheet id>.json`
 
-The georeferencing tool keeps a sheet's control points and neatline here while they are picked, before the fit, and after it. `add-point`, `add-sheet-point`, `drop-point` and `neatline` edit it; `fit` reads it, writes the placement above, and writes the fitted residuals back into it.
+The georeferencing tool keeps a sheet's control points, neatline and panels here while they are picked, before the fit, and after it. `add-point`, `add-sheet-point`, `drop-point`, `neatline` and `panel` edit it; `fit` reads it, writes the placement above, and writes the fitted residuals back into it.
 
 | Field | Type | Meaning |
 |---|---|---|
@@ -323,6 +376,7 @@ The georeferencing tool keeps a sheet's control points and neatline here while t
 | `image` | object | `width`, `height` in pixels and `sha256` of the saved copy the points were picked on |
 | `control_points` | list | The same fields as the placement's; `residual_m` is null until the first fit |
 | `neatline_px` | list | The map's border on the sheet, a closed ring of `[x, y]` pixels; empty until set |
+| `panels` | list, optional | The placement's `panels`, as set by `panel`; absent on a sheet in one piece |
 
 `fit` refuses a points file with fewer than 4 control points or no neatline, and one whose `image.sha256` differs from the manifest's copy of the sheet. A points file is not a placement: it has no `transform` or `footprint`. A sheet counts as placed only when `data/sheets/<era>/<sheet id>.json` exists with both. Code that lists placed sheets globs `data/sheets/<era>/*.json` without descending into subfolders, so the `points/` folder is never counted; `georef status` reads each sheet's placement file by its id.
 
@@ -347,6 +401,7 @@ A **lot** feature has a WGS84 Polygon geometry and these properties:
 | `name` | string or null | The owner as spelled, with `[?]` for each letter that cannot be read; null when the sheet writes no name on the lot |
 | `crop` | string or null | Path of the name crop, `data/transcription/<era>/crops/<lot id>-r<reading>.png` |
 | `crop_box_px` | list or null | `[x0, y0, x1, y1]` on the sheet the crop was cut from |
+| `held_with` | string or null | Lot id of the named lot a tie mark holds this lot with ("Tie marks", below). With a `name`, the lot takes that lot's owner; with `name` null, a possible tie mark the check could not confirm. Null on every other lot; a missing key reads as null |
 | `key` | object, only on a name read from a key list | `{"sheet", "crop", "crop_box_px"}`: the key page, the crop of its row that names the owner (`data/transcription/<era>/crops/<lot id>-r<reading>-key.png`), and that crop's box on the key page. Absent otherwise |
 | `tracer`, `reader` | string or null | Agent names, from `BEADS_ACTOR` |
 
@@ -354,16 +409,23 @@ A **lot** feature has a WGS84 Polygon geometry and these properties:
 
 A **name point** (a name the sheet writes with no drawn boundary around it) has a WGS84 Point geometry and properties `kind` (`name_point`), `id` (name point id), `sheet`, `point_px` (`[x, y]`), `reading`, `name`, `crop`, `crop_box_px` and `reader`.
 
+**Tie marks.** DECIDED (lead, bead cambridge-land-ownership-history-pkn, 2026-12-07): a tie mark carries the neighbor's name. An atlas draws a tie mark, a Z across a lot line or a two-way arrow across it, to print that the two lots are held together. A lot with no name of its own and a tie mark to a named lot is therefore named by the saved sheet, not by us, so it is not left under fog (spec acceptance 22):
+- The reader records it with `tie <lot> --with <named lot> --box x0 y0 x1 y1`. The lot takes the named lot's `name` exactly as spelled and `held_with` that lot's id; the box must take in the mark and the named lot's name, and the crop cut from it is the lot's source. The named lot must be on the same sheet, have a name read, and not itself take its name from a tie mark. A lot with no name and no mark is still read with `no-name`.
+- The mark is checked against the image like any name (spec acceptance 6): the checker passes the name only when the crop shows the mark across the line between the two lots and the named lot's name as spelled.
+- A mark the check cannot confirm: the checker fails the name, and the reader reads the lot again with `no-name <lot> --possible-tie <named lot>`. Once that passes, the lot is fog, and its note says that a mark that may tie it to that lot is drawn but was not confirmed.
+- The build shows a tied lot's owner only while the lot it is held with is traced, has passed, and carries the same name; otherwise the tied lot is "not yet transcribed". Its source record has `held_with`, and the owner card's row for it says "held with lot <lot id>: tie mark on the sheet".
+- Every era's readings follow this rule: a reader who meets a tie mark uses `tie`, and a no-name lot later found to carry a tie mark is read again with `tie`.
+
 **Names as printed.** A reader writes `name` by one rule in every atlas era, so the same owner is spelled the same way on the 1873 and 1886 sheets:
 
-- **Letters and punctuation** are written as the sheet prints them: no abbreviation is expanded and no missing period is added. The sheet prints `Mrs Lucia Ela` (1886-p01-0008) and `Wm Saunders Est.` (1873-pA-0018), so those are the names.
+- **Letters and punctuation** are written as the sheet prints them: no abbreviation is expanded and no missing period is added. The sheet prints `Mrs Lucia Ela` (1886-p01-0008) and `Mrs Cole.` (1873-pC-0011), so those are the names.
 - **One space follows each period or colon** inside a name, whatever spacing the engraver left. The sheet prints `T.E. Colburn` and `Jas.Greenleaf`; the names are `T. E. Colburn` (1873-pA-0010) and `Est. of Jas. Greenleaf` (1886-p01-0036).
 - **A raised (superscript) letter** is written inline where it stands, followed by the mark printed beneath it: a dot becomes `.`, a colon becomes `:`, and no mark adds nothing. `Sam` with a raised `l` over a dot is `Saml.` (1886-p01-0003); `W` with a raised `m` over a dot is `Wm.` (1886-p01-0034); `Soc` with a raised `y` over a colon is `Socy:` (1873-pA-0020).
 - **A letter that cannot be read** is `[?]`, one per letter, and the marks around it are still written. A raised letter that could be `l` or `v`, over a dot, gives `Sam[?]. Hutchings` (1873-pA-0006); a letter hidden under a house gives `A[?]el Willard` (1873-pA-0029).
 - **A name lettered across a drawn line** is the name of every lot it crosses, each with the whole name and the same `crop_box_px`. `Mrs. Jas. Greenleaf` crosses a dashed line between 1873-pA-0011 and 1873-pA-0012; `Est. of Saml. Batchelder` crosses the line between 1886-p01-0029 and 1886-p01-0031.
 - **A name written up or down the page** is read on a copy of its crop turned until the letters stand upright. The crop file stays as cut, unturned, so `crops --check` still matches it. Read unturned, 1886-p01-0026 `Mrs P. A. Walus` looked like `Wellus`.
 
-A feature's `name`, `crop`, `crop_box_px` and `reader` are its latest reading's. Every reading, earlier ones included, is kept in `readings.jsonl` (below).
+A feature's `name`, `crop`, `crop_box_px`, `held_with` and `reader` are its latest reading's. Every reading, earlier ones included, is kept in `readings.jsonl` (below).
 
 **Readings** are kept in `data/transcription/<era>/readings.jsonl`, one line per reading of a lot or name point, appended by `name`, `no-name` and `name-point` and never edited, so a re-read lot or a deleted one keeps what each earlier reading saw:
 
@@ -371,7 +433,7 @@ A feature's `name`, `crop`, `crop_box_px` and `reader` are its latest reading's.
 {"lot": "1873-pG-0012", "sheet": "1873-pG", "reading": 1, "name": "J. Brown", "crop": "data/transcription/1873/crops/1873-pG-0012-r1.png", "crop_box_px": [140, 240, 260, 270], "reader": "<agent name>", "date": "2026-12-07"}
 ```
 
-`lot` is the lot id or the name point id; `name`, `crop` and `crop_box_px` are null for a no-name reading. A name read from a key list also has `key`, as in the feature; `sheet` stays the lot's own sheet. A verdict in the checks file judges the reading with the same `lot` and `reading`, so the pair is one of check 3's stored cases: the name as read, the crop it was read from, and the checked answer. The feature in `lots.geojson` matches its latest line here.
+`lot` is the lot id or the name point id; `name`, `crop` and `crop_box_px` are null for a no-name reading. A lot's row also has `held_with` (null unless the reading is a `tie`, or a `no-name --possible-tie`); a name point's row has none. A name read from a key list also has `key`, as in the feature; `sheet` stays the lot's own sheet. A verdict in the checks file judges the reading with the same `lot` and `reading`, so the pair is one of check 3's stored cases: the name as read, the crop it was read from, and the checked answer. The feature in `lots.geojson` matches its latest line here.
 
 **Crops** are PNGs in `data/transcription/<era>/crops/`, cut at full resolution with no scaling from the saved scan at `crop_box_px`. They are generated from the store, so a re-cut must match byte for byte. `crops --check` cuts again every crop that `readings.jsonl` names, earlier readings' included, and a key-list reading's row from its key page at `key.crop_box_px`, and exits 1 on any difference, on a crop in `crops/` that no reading names, and on a feature that disagrees with its latest reading.
 
@@ -432,7 +494,7 @@ One file per deed or certificate opened, read once however many chains pass thro
 | `reader` | string | Agent name, from `BEADS_ACTOR` |
 | `note` | string or null | What the reader could not settle |
 
-Crops are cut at full resolution with no scaling from the saved page image at `box_px`, like atlas crops, and so that they show the field read and not the consideration: where a party's name and the price share a line, the crop ends before the price. No file holds the consideration (price), a mortgage, or any party's address or other details (spec "Owners after 1930", step 9); the reader does not transcribe them.
+Crops are cut at full resolution with no scaling from the saved page image at `box_px`, like atlas crops, and so that they show the field read and not the consideration: where a party's name and the price share a line, the crop ends before the price. No file holds the consideration (price), a mortgage, or any party's address or other details (spec "Owners after 1930", step 9); the reader does not transcribe them. Crops are generated from the store: `crops --check` cuts every crop a deed file names again and exits 1 on any difference and on a crop in `data/deeds/crops/` no deed file names. A deed file keeps only its latest reading, so a re-reading removes the earlier reading's crop files (git keeps them).
 
 ### Chains of title: `data/chains/<today's lot id>.json`
 
@@ -452,6 +514,7 @@ One file per today's lot whose chain is walked, written by the bead that walks i
   "line_1930": {"lot": "<past lot id on a 1930 sheet>", "note": "<why>"},
   "plan_lots": {"<deed id>": "<plan lot id>"},
   "walker": "<agent name>",
+  "lines_by": "<agent name>",
   "date": "2026-12-07"
 }
 ```
@@ -459,7 +522,9 @@ One file per today's lot whose chain is walked, written by the bead that walks i
 - `start` holds what the newest property database gives: the parcel's `PID`s and its `BookPage` values as written. For a condominium parcel, whose building row holds `NULL`, `unit_deed` names the deed id of one unit's deed opened from that unit's `BookPage`; the master deed it cites is the first link, `found_by` `cited`, `from` that unit deed.
 - `links` run newest first. `found_by` is `city_book_page` (the deed `start.book_page` names), `cited` (the deed `from` cites it), `name_search` (a registry name search for the `from` deed's grantor as grantee), `grantor_index` (the 1896 to 1973 grantor index) or `certificate` (the Land Court certificate trail). `searched` lists the store paths of the saved search pages that found it; it is empty only for `city_book_page` and `cited`. A walk never uses a value from `BookPage` that is not `<digits>/<digits>` as a link; such a lot starts by name search for today's owner as grantee, and the note says so.
 - `end.reason` is `before_1930` when the oldest link was recorded before 1930-01-01, `no_online_link` when no online record names the next link (`searched` then lists every search page saved for it), or null while the walk is not finished.
-- `line_2014` and `line_1930` name the lot whose line a deed era may borrow (spec step 7), or are null; `plan_lots` maps a deed to the traced lot on the plan it cites. The walker sets them; the chain's checker checks them.
+- `line_2014` and `line_1930` name the lot whose line a deed era may borrow (spec step 7), or are null; `plan_lots` maps a deed to the traced lot on the plan it cites. The walker (or another agent) sets them; the chain's checker checks them.
+- `walker` is the agent that started and walked the chain (`start`, `link`, `end`); `lines_by` is the agent that set `line_2014`, `line_1930` and `plan_lots`, or null while none is set. Each is one agent: the tool refuses `link` and `end` to any agent but the walker, and `line` to any agent but `lines_by` once it is set, so that the chain's checker, who is never either of them, is never an agent who did part of the work. `date` is the day of the last change by either. Files written before `lines_by` existed omit it; a missing field reads as null.
+- `.venv/bin/python -m landmap.deeds` writes these files, the deed files and the deed and chain checks: `start`, `link`, `end`, `line`, `view`, `read`, `check-deed`, `check-chain`, `status`, `validate` (exit 1 on any key in `data/deeds/`, `data/chains/` or their checks that this file does not list) and `crops [--check]` (its module docstring gives each command's arguments).
 
 ### Recorded plans
 
@@ -508,7 +573,7 @@ One file per link joining owner records of two eras, each citing a saved source 
 
 ### Gap log: `data/gaps/`
 
-Every fog lot and fog ground in every era, every condominium with no unit rows, every condominium unit whose row names no owner, and every gap wider than a lot, has one row in the gap log (spec "The gap log"; term "Gap" in infinite-source/DEFINITIONS.jsonl). A research agent works from `data/gaps/` alone, with no build and no source store. Ground shown "not yet transcribed" has no row. A row names today's lots and their addresses, never today's owners.
+Every fog lot and fog ground in every era, every condominium with no unit rows, every condominium unit whose row names no owner, and every gap wider than a lot, has one row in the gap log (spec "The gap log"; term "Gap" in infinite-source/DEFINITIONS.jsonl). A research agent works from `data/gaps/` alone, with no build and no source store. Ground shown "not yet transcribed" has no row, nor does a parcel polygon that is not a lot ("Streets are not lots"). A row names today's lots and their addresses, never today's owners.
 
 **`data/gaps/gaps.jsonl`**: one GeoJSON Feature per line, `{"type": "Feature", "geometry": ..., "properties": {...}}`, rows in order of `id` so diffs stay small. The geometry is the WGS84 Polygon or MultiPolygon of the lot, ground or area the gap covers, or null for a gap in a source or a span of years. Properties:
 
@@ -610,11 +675,11 @@ The hex grid is pointy-top, in axial coordinates `q`, `r` laid in EPSG:26986 fro
 
 ## Built files, under `build/` (git-ignored)
 
-What the browser and the assistant tools read. `make build` writes them all; nothing in `build/` is edited by hand. Lots and ground are drawn from `build/eras/<era>/`.
+What the browser and the assistant tools read. `make build` writes them all but `version.json`, which only `make live` writes; nothing in `build/` is edited by hand. Lots and ground are drawn from `build/eras/<era>/`.
 
 | File | Written by | Holds |
 |---|---|---|
-| `eras.json` | eras | The era list in order |
+| `eras.json` | eras; hex adds each era's `filled` | The era list in order, with how much of each era is filled in |
 | `city.geojson` | today | The city outline |
 | `areas.geojson` | eras | Transcribed areas and the eras each is done in |
 | `eras/<era>/lots.geojson` | today for `today`, city_eras for the 2014 and 2020 eras, eras for atlas eras, deeds for deed eras; colors fills `color_index` | Lots and ground of one era, with owner or shade |
@@ -629,8 +694,11 @@ What the browser and the assistant tools read. `make build` writes them all; not
 | `eras/<era>/hex.json` | hex | Each hex tile's majority owner or shade in one era |
 | `search.json` | search | The search index |
 | `overlap.json` | overlap | Rule 8 rows |
+| `version.json` | `make live` only (landmap/live.py), never `make build` | `{"commit", "subject", "built_at"}`: the commit on main the build was made from, its subject line and the UTC time the build finished; the page reads it every 30 seconds to pick up a new build (web/js/live.js) |
 
 **`eras.json`**: `{"eras": [...]}` in year order, each `{"era", "year", "kind", "label", "dataset", "title", "as_of", "fiscal_year"}`. `kind` is `atlas`, `deed` or `city`; the era banner shows it as "atlas", "deeds" or "city data". Every city era, the today era included, has `kind` `city`; there is no `today` kind. `as_of` is the date the era shows owners on (null for an atlas era); the today era's comes from `data/city/today.json` and is null when that file gives the today era's fiscal year none; `fiscal_year` is the city dataset's fiscal year (null unless `kind` is `city`). The today era's `year` is the city dataset's fiscal year (2027); the 2014 and 2020 eras' `year` is their era id. A deed era's `dataset` is `registry-recorded` and its `title` names the Middlesex South Registry of Deeds. The list is built from `data/atlas/editions.json`, `data/deeds/eras.json`, `data/city/eras.json`, and the today era with `data/city/today.json`.
+
+Each era also has `filled`, which the `hex` module adds once every era is drawn: `{"owner", "not_yet_transcribed", "fog"}`, the shares, by area, of the ground the era draws inside the city outline that have an owner from a saved source (its `lot` and `ground` features with `shade` `owner` or `condo`), are "not yet transcribed", and are fog. Each is a fraction from 0 to 1, rounded to 6 decimal places, and the three sum to 1 within that rounding. The ground the era draws is the union of its `lot` and `ground` features, clipped to the city outline: ground no feature covers (streets and water a city era draws no parcel on) is in none of the three, and ground two features cover is counted once, under the first of `owner`, `not_yet_transcribed`, `fog` that covers it. A name point has no area and is not counted. `filled` is null for an era with no built lots. The era stepper draws `filled` as a meter under each era and gives the numbers on hover or keyboard focus, such as "1886: 0.2% owners from the atlas, 88% not yet transcribed, 11% fog".
 
 **`city.geojson`**: a FeatureCollection with one (Multi)Polygon feature, properties `dataset`.
 
@@ -670,7 +738,7 @@ Two of today's lots whose chains borrow the same older lot in one era are both d
 
 **`eras/<era>/owners.json`**: `{"<owner record id>": {"id", "era", "name", "co_owner" (or null), "lots": [lot ids, and name point ids in an atlas era], "units": [[lot id, unit], ...], "sources": [source ids], "color_index"}}`. In a city era, `co_owner` is the co-owner when every row of that name gives the same one, else null (256 FY2027 owner records, whose rows give different co-owners); each source record keeps its own row's `co_owner`. In a deed era, `name` is the deed's first grantee as spelled and `co_owner` the other grantees joined by `; `, or null.
 
-**`eras/<era>/sources.json`**: `{"<source id>": {...}}` with `id`, `kind` (`atlas`, `city` or `deed`), `era`, `dataset`, `title`, `url`, `store_path`, `fetched_at`, and by kind: atlas: `sheet`, `plate`, `crop` (repo path), `sheet_image` (`sheets/<sheet id>.jpg`), `sheet_scale` (web copy pixels per sheet pixel), `outline_px` (the lot's ring in sheet pixels; null for a name point), `point_px` (a name point's `[x, y]` in sheet pixels; null for a lot), `key` (null unless the name was read from a key list, as in the 1900 Stadly atlas; then the key page: `{"sheet", "title", "url", "store_path", "fetched_at", "crop", "crop_box_px"}`, where `sheet` is the key page's sheet id, `title`, `url`, `store_path` and `fetched_at` come from its manifest row, `crop` is the repo path of the key row's crop, the name the owner card shows, and `crop_box_px` is where that row sits on the key page; the source's own `crop` is then the lot's printed number on the plate, and the owner card and source panel show both crops, with the key page's saved copy and original URL beside the plate's. A name read from a key page with no manifest row is not shown); city: `fiscal_year`, `pid`, `map_lot`, `unit`, `name`, `co_owner`, and in the 2014 and 2020 eras `address` (the row's address as that era's `address` rule reads it, null on the unit list of a 2014 condominium). In those two eras `fiscal_year` is the era's and `map_lot` is null, since `data/city/eras.json` names no such column; deed: `deed`, `office`, `book`, `page`, `certificate`, `recorded`, `grantors`, `grantees`, `cites`, `crops` (field to list of repo paths), `images` (`deeds/<deed id>/p<nn>.jpg`, in page order) and `chain`. For a deed source, `url` and `store_path` are those of its first page image. A condominium's unit list is the source `<era>:<lot id>` with `units`: a list of `{"unit", "name", "co_owner", "source", "note"}`, one per unit row. `name` is null for a unit whose row names no owner, and `note` is then its note id; else `note` is null.
+**`eras/<era>/sources.json`**: `{"<source id>": {...}}` with `id`, `kind` (`atlas`, `city` or `deed`), `era`, `dataset`, `title`, `url`, `store_path`, `fetched_at`, and by kind: atlas: `sheet`, `plate`, `crop` (repo path), `sheet_image` (`sheets/<sheet id>.jpg`), `sheet_scale` (web copy pixels per sheet pixel), `outline_px` (the lot's ring in sheet pixels; null for a name point), `point_px` (a name point's `[x, y]` in sheet pixels; null for a lot), `held_with` (the lot id a tie mark holds this lot with, whose name it shows, or null; "Tie marks"), `key` (null unless the name was read from a key list, as in the 1900 Stadly atlas; then the key page: `{"sheet", "title", "url", "store_path", "fetched_at", "crop", "crop_box_px"}`, where `sheet` is the key page's sheet id, `title`, `url`, `store_path` and `fetched_at` come from its manifest row, `crop` is the repo path of the key row's crop, the name the owner card shows, and `crop_box_px` is where that row sits on the key page; the source's own `crop` is then the lot's printed number on the plate, and the owner card and source panel show both crops, with the key page's saved copy and original URL beside the plate's. A name read from a key page with no manifest row is not shown); city: `fiscal_year`, `pid`, `map_lot`, `unit`, `name`, `co_owner`, and in the 2014 and 2020 eras `address` (the row's address as that era's `address` rule reads it, null on the unit list of a 2014 condominium). In those two eras `fiscal_year` is the era's and `map_lot` is null, since `data/city/eras.json` names no such column; deed: `deed`, `office`, `book`, `page`, `certificate`, `recorded`, `grantors`, `grantees`, `cites`, `crops` (field to list of repo paths), `images` (`deeds/<deed id>/p<nn>.jpg`, in page order) and `chain`. For a deed source, `url` and `store_path` are those of its first page image. A condominium's unit list is the source `<era>:<lot id>` with `units`: a list of `{"unit", "name", "co_owner", "source", "note"}`, one per unit row. `name` is null for a unit whose row names no owner, and `note` is then its note id; else `note` is null.
 
 A deed source holds exactly the keys listed above and nothing else; the acceptance 28 test fails on any other key in a deed era's `sources.json`, `lots.geojson` or `owners.json`, or in `chains.json`, beyond those this section lists.
 

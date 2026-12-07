@@ -1,0 +1,162 @@
+{
+  "sheet": "1930-p27",
+  "era": "1930",
+  "image": {
+    "width": 8782,
+    "height": 5398,
+    "sha256": "730927dd4925cd084dcd9cc82d6b4d51cd55299f460b7d65a24953091c13198c"
+  },
+  "control_points": [
+    {
+      "px": 1278,
+      "py": 3757,
+      "x": 230668.56,
+      "y": 904165.612,
+      "intersection": "Raymond St & Walden St",
+      "residual_m": 5.641
+    },
+    {
+      "px": 1855,
+      "py": 3757,
+      "x": 230731.998,
+      "y": 904192.926,
+      "intersection": "Walden St & Whittier St",
+      "residual_m": 2.239
+    },
+    {
+      "px": 1858,
+      "py": 4752,
+      "x": 230783.165,
+      "y": 904078.22,
+      "intersection": "Upland Rd & Whittier St",
+      "residual_m": 2.098
+    },
+    {
+      "px": 4838,
+      "py": 1125,
+      "x": 230968.734,
+      "y": 904651.647,
+      "intersection": "Massachusetts Ave & Russell St",
+      "residual_m": 3.346
+    },
+    {
+      "px": 1283,
+      "py": 2466,
+      "x": 230602.942,
+      "y": 904318.519,
+      "intersection": "Raymond St & Hubbard Ave",
+      "residual_m": 4.28
+    },
+    {
+      "px": 2859,
+      "py": 4737,
+      "x": 230903.214,
+      "y": 904129.39,
+      "intersection": "Upland Rd & Mt Pleasant St",
+      "residual_m": 3.74
+    },
+    {
+      "px": 2880,
+      "py": 3515,
+      "x": 230842.845,
+      "y": 904270.915,
+      "intersection": "Walden St & Mt Pleasant St",
+      "residual_m": 6.2
+    },
+    {
+      "px": 6108,
+      "py": 666,
+      "x": 231099.965,
+      "y": 904774.766,
+      "intersection": "Russell St & Orchard St",
+      "residual_m": 3.337
+    },
+    {
+      "px": 6784,
+      "py": 2724,
+      "x": 231292.164,
+      "y": 904568.812,
+      "intersection": "Orchard St & Beech St",
+      "residual_m": 5.169
+    },
+    {
+      "px": 6248,
+      "py": 3919,
+      "x": 231286.918,
+      "y": 904393.042,
+      "intersection": "Massachusetts Ave & Davenport St",
+      "residual_m": 4.908
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.12317626155802766,
+      0.050161344686676476,
+      230317.1299042899,
+      0.05047559138146579,
+      -0.1180025585342926,
+      904543.4586374619
+    ],
+    "to_pixel": [
+      6.91186671296068,
+      2.939807463655349,
+      -4251103.457191186,
+      2.9561662698883175,
+      -7.2156519131598005,
+      5846016.095581673
+    ]
+  },
+  "residual_m": 4.303,
+  "neatline_px": [
+    [
+      1092,
+      367
+    ],
+    [
+      8052,
+      357
+    ],
+    [
+      8079,
+      4992
+    ],
+    [
+      1107,
+      5048
+    ],
+    [
+      1092,
+      367
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.129944,
+          42.3909118
+        ],
+        [
+          -71.1270992,
+          42.3859366
+        ],
+        [
+          -71.1166849,
+          42.3891301
+        ],
+        [
+          -71.1195192,
+          42.3940512
+        ],
+        [
+          -71.129944,
+          42.3909118
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-0nt",
+  "placed_at": "2026-12-07"
+}

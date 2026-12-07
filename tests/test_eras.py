@@ -13,6 +13,7 @@ from PIL import Image
 from shapely.geometry import Point, shape
 
 from landmap.build import eras, sources, today
+from landmap.store import Store
 
 FIX = Path(__file__).parent / "fixtures"
 DATA = FIX / "data"
@@ -383,11 +384,70 @@ def test_fog_ground_keeps_the_id_of_its_open_gap_row(tmp_path, built):
     assert f"{era}:ground-0008" in ids and shape(other["geometry"]).equals_exact(ids[f"{era}:ground-0008"], 1e-9)
 
 
+# ---- tie marks (docs/DATA.md "Tie marks") --------------------------------------------------------
+def _tie(tmp_path, *, named_again=None, confirmed=True):
+    """The done era's first no-name lot read again (reading 2) as held with its first named lot through a tie
+    mark, and passed; or, with confirmed=False, read again as no-name noting a possible tie mark. With
+    named_again, the named lot is read again under that spelling and passed. Returns (built era, tied lot,
+    named lot's properties)."""
+    era = _done_era()
+    d = _copy_data(tmp_path)
+    tp = d / "transcription" / era / "lots.geojson"
+    fc = _load(tp)
+    lots = [f["properties"] for f in fc["features"] if f["properties"]["kind"] == "lot"]
+    tied = next(p for p in lots if p["name"] is None)
+    named = next(p for p in lots if p["name"] is not None and p["sheet"] == tied["sheet"])
+    tied["reading"] = 2
+    tied["held_with"] = named["lot"]
+    if confirmed:
+        tied["name"], tied["crop"], tied["crop_box_px"] = named["name"], named["crop"], named["crop_box_px"]
+    verdict = {"name": "pass", "line": "pass", "checker": "test", "date": "2026-12-07", "note": "Test verdict."}
+    cp = d / "checks" / f"{era}.json"
+    checks = _load(cp)
+    checks["verdicts"].append({"lot": tied["lot"], "reading": 2, **verdict})
+    if named_again:
+        named["name"] = named_again
+        named["reading"] += 1
+        checks["verdicts"].append({"lot": named["lot"], "reading": named["reading"], **verdict})
+    tp.write_text(json.dumps(fc), encoding="utf-8")
+    cp.write_text(json.dumps(checks), encoding="utf-8")
+    return _build(d, tmp_path / "build")[era], era, tied["lot"], named
+
+
+def test_a_lot_held_with_a_named_lot_by_a_tie_mark_shows_that_owner_with_the_mark_as_source(tmp_path):
+    b, era, lot, named = _tie(tmp_path)
+    got = {f["properties"]["lot"]: f["properties"] for f in b["lots"] if f["properties"]["kind"] == "lot"}
+    p = got[lot]
+    assert p["shade"] == "owner" and p["owner"] == f"{era}:{named['name']}" and p["note"] is None
+    assert got[named["lot"]]["owner"] == p["owner"], "both lots show one owner record"
+    assert {lot, named["lot"]} <= set(b["owners"][p["owner"]]["lots"])
+    src = b["sources"][p["source"]]
+    assert src["held_with"] == named["lot"] and src["crop"] and src["outline_px"]
+    assert b["sources"][got[named["lot"]]["source"]]["held_with"] is None
+    assert f"{era}:{lot}" not in b["notes"]
+
+
+def test_a_tied_lot_waits_while_the_lot_it_is_held_with_carries_another_name(tmp_path):
+    b, era, lot, named = _tie(tmp_path, named_again="Someone Else Test")
+    assert lot not in {f["properties"]["lot"] for f in b["lots"] if f["properties"]["kind"] == "lot"}
+    assert f"{era}:{lot}" not in b["notes"]
+
+
+def test_a_possible_tie_mark_the_check_could_not_confirm_leaves_fog_with_a_note_saying_so(tmp_path):
+    b, era, lot, named = _tie(tmp_path, confirmed=False)
+    p = next(f["properties"] for f in b["lots"] if f["properties"]["lot"] == lot)
+    assert p["shade"] == "fog" and p["owner"] is None and p["note"] == f"{era}:{lot}"
+    note = b["notes"][p["note"]]
+    assert note["reason"] == "no_name_on_sheet"
+    assert named["lot"] in note["text"] and "could not confirm" in note["text"]
+    assert named["lot"] in note["searched"][0]["result"]
+
+
 def test_sheet_web_copy_is_downscaled_with_its_scale(tmp_path, monkeypatch):
     rows = sources.manifest_rows(DATA)
     row = next(r for r in rows if r.get("sheet"))
     monkeypatch.setattr(sources, "WEB_MAX_SIDE", 300)
-    scale = sources.sheet_web_copy(STORE, row, tmp_path)
+    scale = sources.sheet_web_copy(Store(root=STORE, data_dir=DATA), row, tmp_path)
     with Image.open(STORE / row["store_path"]) as full, Image.open(tmp_path / "sheets" / f"{row['sheet']}.jpg") as web:
         assert web.format == "JPEG" and max(web.size) == 300
         assert abs(scale - web.size[0] / full.size[0]) < 1e-9 and scale < 1

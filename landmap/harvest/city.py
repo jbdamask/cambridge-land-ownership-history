@@ -77,6 +77,13 @@ FILES = [
      f"{GIS}/Assessing/FY2015/FY2015_Parcels/ASSESSING_ParcelsFY2015.geojson"),
     ("city-parcels-fy2015", "Assessing Parcels FY2015 data dictionary",
      f"{GIS}/Assessing/FY2015/FY2015_Parcels/ASSESSING_ParcelsFY2015.md"),
+    # The portal's FY2015 CSV has rows for 12,332 of the FY2015 parcels' lots; the GIS repository's copy
+    # of the same year is saved with its README to find owners for the rest (bead
+    # cambridge-land-ownership-history-m5u; listed in Assessing/FY2015/FY2015_Parcels on 2026-12-07).
+    ("city-property-fy2015", "Assessing Property Database FY2015 (CSV, City GIS repository)",
+     f"{GIS}/Assessing/FY2015/FY2015_Parcels/ASSESSING_PropertyDatabase_FY2015.csv"),
+    ("city-property-fy2015", "Assessing Parcels FY2015 README (City GIS repository)",
+     f"{GIS}/Assessing/FY2015/FY2015_Parcels/README.md"),
     ("city-property-fy2021", "Cambridge Property Database FY2021 (CSV export, k3sc-zkk7)",
      f"{PORTAL}/api/views/k3sc-zkk7/rows.csv?accessType=DOWNLOAD"),
     ("city-property-fy2021", "Cambridge Property Database FY2021 (portal metadata, k3sc-zkk7)",

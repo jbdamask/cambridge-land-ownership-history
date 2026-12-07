@@ -1,0 +1,218 @@
+{
+  "sheet": "1916-p03",
+  "era": "1916",
+  "image": {
+    "width": 8421,
+    "height": 5465,
+    "sha256": "9e85caae14a813d467cab0fe00dd3f6ae71ae9d2e74204af1a5757bc898f36d7"
+  },
+  "control_points": [
+    {
+      "px": 3245,
+      "py": 3050,
+      "x": 232434.069,
+      "y": 900598.366,
+      "intersection": "Waverly St & Chestnut St",
+      "residual_m": 2.646
+    },
+    {
+      "px": 3696,
+      "py": 2250,
+      "x": 232450.497,
+      "y": 900716.537,
+      "intersection": "Putnam Ave & Grove Ave",
+      "residual_m": 4.838
+    },
+    {
+      "px": 4210,
+      "py": 1434,
+      "x": 232462.671,
+      "y": 900837.872,
+      "intersection": "Sidney St & Allston St",
+      "residual_m": 4.265
+    },
+    {
+      "px": 4402,
+      "py": 1867,
+      "x": 232513.344,
+      "y": 900797.493,
+      "intersection": "Allston St & Grove Ave",
+      "residual_m": 3.765
+    },
+    {
+      "px": 5132,
+      "py": 924,
+      "x": 232550.954,
+      "y": 900950.697,
+      "intersection": "Sidney St & Erie St",
+      "residual_m": 1.861
+    },
+    {
+      "px": 5659,
+      "py": 725,
+      "x": 232600.24,
+      "y": 901004.736,
+      "intersection": "Sidney St & Merriam St",
+      "residual_m": 2.175
+    },
+    {
+      "px": 6077,
+      "py": 1515,
+      "x": 232693.469,
+      "y": 900929.913,
+      "intersection": "Waverly St & Merriam St",
+      "residual_m": 3.092
+    },
+    {
+      "px": 4986,
+      "py": 2130,
+      "x": 232593.607,
+      "y": 900799.077,
+      "intersection": "Waverly St & Reardon St",
+      "residual_m": 1.259
+    },
+    {
+      "px": 3957,
+      "py": 2707,
+      "x": 232499.192,
+      "y": 900679.224,
+      "intersection": "Waverly St & Putnam Ave",
+      "residual_m": 3.669
+    },
+    {
+      "px": 4562,
+      "py": 2363,
+      "x": 232552.932,
+      "y": 900747.414,
+      "intersection": "Waverly St & Talbot St",
+      "residual_m": 2.892
+    },
+    {
+      "px": 3715,
+      "py": 4759,
+      "x": 232575.1,
+      "y": 900416.76,
+      "intersection": "Amesbury St & Memorial Dr",
+      "residual_m": 1.558
+    },
+    {
+      "px": 2202,
+      "py": 4185,
+      "x": 232366.772,
+      "y": 900401.221,
+      "intersection": "Vassar St & Memorial Dr",
+      "residual_m": 3.148
+    },
+    {
+      "px": 2186,
+      "py": 2561,
+      "x": 232277.502,
+      "y": 900599.555,
+      "intersection": "Sidney St & Henry St",
+      "residual_m": 4.575
+    },
+    {
+      "px": 5571,
+      "py": 1810,
+      "x": 232649.526,
+      "y": 900871.422,
+      "intersection": "Erie St & Waverly St",
+      "residual_m": 2.61
+    },
+    {
+      "px": 5746,
+      "py": 2129,
+      "x": 232681.494,
+      "y": 900847.769,
+      "intersection": "Erie St & Albany St",
+      "residual_m": 6.677
+    },
+    {
+      "px": 3484,
+      "py": 1829,
+      "x": 232399.035,
+      "y": 900755.628,
+      "intersection": "Sidney St & Putnam Ave",
+      "residual_m": 1.043
+    },
+    {
+      "px": 2790,
+      "py": 2190,
+      "x": 232335.1,
+      "y": 900673.783,
+      "intersection": "Sidney St & Chestnut St",
+      "residual_m": 0.685
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.11943849421591983,
+      0.05100589902133925,
+      231889.4861386274,
+      0.05432842791689612,
+      -0.11913653914255666,
+      900783.2143481626
+    ],
+    "to_pixel": [
+      7.005004697568214,
+      3.001023288067003,
+      -4327656.582544492,
+      3.1909064147729587,
+      -7.021838944170639,
+      5585220.111787333
+    ]
+  },
+  "residual_m": 3.345,
+  "neatline_px": [
+    [
+      707,
+      393
+    ],
+    [
+      7727,
+      398
+    ],
+    [
+      7727,
+      5125
+    ],
+    [
+      710,
+      5130
+    ],
+    [
+      707,
+      393
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1116454,
+          42.3568166
+        ],
+        [
+          -71.1087397,
+          42.3517274
+        ],
+        [
+          -71.0985487,
+          42.3551298
+        ],
+        [
+          -71.1014433,
+          42.3602099
+        ],
+        [
+          -71.1116454,
+          42.3568166
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-cwd",
+  "placed_at": "2026-12-07"
+}

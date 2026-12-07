@@ -1,0 +1,105 @@
+{
+  "sheet": "1873-pO",
+  "era": "1873",
+  "image": {
+    "width": 4435,
+    "height": 5077,
+    "sha256": "d73958c0c27fb66c141c09ba98a2e593d3bf430b9ccf294771018930a728b783"
+  },
+  "control_points": [
+    {
+      "px": 882,
+      "py": 547,
+      "x": 233050.647,
+      "y": 901733.346,
+      "intersection": "Washington St & Columbia St",
+      "residual_m": 4.515
+    },
+    {
+      "px": 1227,
+      "py": 556,
+      "x": 233121.016,
+      "y": 901712.266,
+      "intersection": "Washington St & Pine St",
+      "residual_m": 0.4
+    },
+    {
+      "px": 1884,
+      "py": 537,
+      "x": 233256.701,
+      "y": 901674.459,
+      "intersection": "Washington St & Windsor St",
+      "residual_m": 5.593
+    },
+    {
+      "px": 3129,
+      "py": 633,
+      "x": 233513.328,
+      "y": 901566.879,
+      "intersection": "Washington St & Portland St",
+      "residual_m": 3.253
+    },
+    {
+      "px": 3090,
+      "py": 1093,
+      "x": 233474.533,
+      "y": 901465.634,
+      "intersection": "Main St & Portland St",
+      "residual_m": 4.481
+    },
+    {
+      "px": 1962,
+      "py": 1363,
+      "x": 233221.865,
+      "y": 901490.377,
+      "intersection": "Main St & Windsor St",
+      "residual_m": 5.131
+    },
+    {
+      "px": 800,
+      "py": 2463,
+      "x": 232889.032,
+      "y": 901339.943,
+      "intersection": "Sidney St & Franklin St",
+      "residual_m": 3.229
+    },
+    {
+      "px": 1259,
+      "py": 1206,
+      "x": 233082.715,
+      "y": 901574.499,
+      "intersection": "School St & Pine St",
+      "residual_m": 2.891
+    }
+  ],
+  "neatline_px": [
+    [
+      373,
+      405
+    ],
+    [
+      4050,
+      405
+    ],
+    [
+      4050,
+      1000
+    ],
+    [
+      3759,
+      1000
+    ],
+    [
+      3759,
+      4794
+    ],
+    [
+      373,
+      4794
+    ],
+    [
+      373,
+      405
+    ]
+  ]
+}

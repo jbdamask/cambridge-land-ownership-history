@@ -162,6 +162,77 @@ def test_no_name_and_name_point(tree):
     assert pts[0]["geometry"]["type"] == "Point" and (data.parent / q["crop"]).is_file()
 
 
+def test_tie_gives_a_no_name_lot_its_named_neighbor_and_a_crop_of_the_mark(tree, capsys):
+    """docs/DATA.md "Tie marks"."""
+    data, run = tree
+    run("tracer-t", "add", SHEET, "700,460", "740,460", "740,520", "700,520")
+    run("tracer-t", "add", SHEET, "740,460", "780,460", "780,520", "740,520")
+    run("tracer-t", "add", SHEET, "780,460", "820,460", "820,520", "780,520")
+    a, b, c = sorted(f["properties"]["lot"] for f in lots(data) if f["properties"]["tracer"] == "tracer-t")
+    box = ("--box", "700", "460", "780", "520")
+    assert "no name read" in refused(run, "tie", a, "--with", b, *box, who="reader-r")
+    run("reader-r", "name", b, "Q. Tiewell", "--box", "740", "470", "780", "490")
+    assert "other lot" in refused(run, "tie", a, "--with", a, *box, who="reader-r")
+    assert "misses" in refused(run, "tie", a, "--with", b, "--box", "700", "460", "730", "520", who="reader-r")
+    assert run("reader-r", "tie", a, "--with", b, *box) == 0
+    p = next(f for f in lots(data) if f["properties"]["lot"] == a)["properties"]
+    assert p["reading"] == 1 and p["name"] == "Q. Tiewell" and p["held_with"] == b
+    assert p["crop_box_px"] == [700, 460, 780, 520] and (data.parent / p["crop"]).is_file()
+    # a chain of ties is refused: c is tied to the lot whose name is written
+    assert "tie mark to" in refused(run, "tie", c, "--with", a, "--box", "700", "460", "820", "520", who="reader-r")
+    rows = readings(data)
+    assert rows[-1]["held_with"] == b and rows[0]["held_with"] is None
+    assert run(None, "crops", "--check") == 0
+
+    # the check cannot confirm the mark: the lot is read again as no-name, noting the possible tie
+    run("checker-c", "check", a, "--name", "fail", "--line", "pass", "--note", "no mark across the line")
+    assert run("reader-s", "no-name", a, "--possible-tie", b) == 0
+    p = next(f for f in lots(data) if f["properties"]["lot"] == a)["properties"]
+    assert p["reading"] == 2 and p["name"] is None and p["crop"] is None and p["held_with"] == b
+    # a name read later clears the tie
+    run("reader-s", "name", a, "R. Ownname", "--box", "700", "470", "740", "490")
+    p = next(f for f in lots(data) if f["properties"]["lot"] == a)["properties"]
+    assert p["held_with"] is None and readings(data)[-1]["held_with"] is None
+    assert run(None, "crops", "--check") == 0
+
+
+def test_re_place_follows_a_new_placement_with_panels(tree, capsys):
+    data, run = tree
+    lot = extracted(data, run)[0]["properties"]["lot"]
+    assert run("reader-r", "name-point", SHEET, "700,480", "Sample C", "--box", "680", "470", "760", "495") == 0
+    assert run(None, "re-place", ERA, "--check") == 0  # as traced: where the placement puts it
+    before = {f["properties"].get("lot") or f["properties"]["id"]: shape(f["geometry"]) for f in lots(data)}
+
+    # the sheet placed again: its right part (x >= 400) is now a panel 20 pixels off
+    pl_path = data / "sheets" / ERA / f"{SHEET}.json"
+    pl = json.loads(pl_path.read_text())
+    w, h = pl["image"]["width"], pl["image"]["height"]
+    pl["panels"] = [{"id": "left", "ring_px": [[0, 0], [400, 0], [400, h], [0, h], [0, 0]], "offset_px": [0, 0]},
+                    {"id": "right", "ring_px": [[400, 0], [w, 0], [w, h], [400, h], [400, 0]], "offset_px": [-20, 0]}]
+    pl_path.write_text(json.dumps(pl))
+    capsys.readouterr()
+    assert run(None, "re-place", ERA, "--check") == 1
+    assert run(None, "re-place", ERA, "--sheet", SHEET) == 0
+    assert "moved" in capsys.readouterr().out
+    assert run(None, "re-place", ERA, "--check") == 0
+    fitted = F.from_json(pl)
+    after = {f["properties"].get("lot") or f["properties"]["id"]: f for f in lots(data)}
+    pt = after[f"{SHEET}-n0001"]
+    x, y = fitted.pixel_to_map(700, 480)
+    assert np.allclose(pt["geometry"]["coordinates"], F.to_wgs84(float(x), float(y)), atol=1e-6)
+    assert not shape(pt["geometry"]).equals_exact(before[f"{SHEET}-n0001"], 1e-7)  # 20 px moved it
+    assert shape(after[lot]["geometry"]).is_valid
+
+
+def test_committed_lots_sit_where_their_sheets_placements_put_them():
+    """A sheet placed again (georef fit, panels) must be followed by trace re-place, so no committed
+    lot keeps the map geometry of an earlier placement."""
+    data = Path(__file__).resolve().parents[1] / "data"
+    eras = sorted(p.name for p in (data / "transcription").iterdir() if (p / "lots.geojson").is_file())
+    for era in eras:
+        assert main(["re-place", era, "--check", "--data", str(data)]) == 0, era
+
+
 def test_crops_check_matches_byte_for_byte_and_skips_without_a_store(tree, tmp_path, capsys):
     data, run = tree
     lot = extracted(data, run)[0]["properties"]["lot"]

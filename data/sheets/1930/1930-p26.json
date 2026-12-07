@@ -1,0 +1,194 @@
+{
+  "sheet": "1930-p26",
+  "era": "1930",
+  "image": {
+    "width": 8768,
+    "height": 5385,
+    "sha256": "861844faf5a2b79afce9e88ab1d8b59d0b5f1ec9ee0528fdb9308515fc6c811c"
+  },
+  "control_points": [
+    {
+      "px": 1183,
+      "py": 347,
+      "x": 230719.428,
+      "y": 904049.819,
+      "intersection": "Raymond St & Upland Rd",
+      "residual_m": 4.725
+    },
+    {
+      "px": 1250,
+      "py": 3605,
+      "x": 230889.854,
+      "y": 903666.014,
+      "intersection": "Raymond St & Linnaean St",
+      "residual_m": 1.383
+    },
+    {
+      "px": 3105,
+      "py": 3290,
+      "x": 231096.503,
+      "y": 903797.249,
+      "intersection": "Linnaean St & Washington Ave",
+      "residual_m": 5.583
+    },
+    {
+      "px": 3040,
+      "py": 1537,
+      "x": 231005.55,
+      "y": 904001.422,
+      "intersection": "Washington Ave & Arlington St",
+      "residual_m": 1.18
+    },
+    {
+      "px": 3946,
+      "py": 367,
+      "x": 231054.44,
+      "y": 904186.394,
+      "intersection": "Walnut Ave & Upland Rd",
+      "residual_m": 1.923
+    },
+    {
+      "px": 3948,
+      "py": 1597,
+      "x": 231118.177,
+      "y": 904040.019,
+      "intersection": "Walnut Ave & Arlington St",
+      "residual_m": 1.915
+    },
+    {
+      "px": 4588,
+      "py": 4196,
+      "x": 231332.345,
+      "y": 903767.756,
+      "intersection": "Massachusetts Ave & Garfield St",
+      "residual_m": 3.71
+    },
+    {
+      "px": 6224,
+      "py": 3532,
+      "x": 231492.972,
+      "y": 903932.736,
+      "intersection": "Forest St & Frost St",
+      "residual_m": 3.325
+    },
+    {
+      "px": 6984,
+      "py": 3957,
+      "x": 231609.458,
+      "y": 903923.433,
+      "intersection": "Forest St & Oxford St",
+      "residual_m": 2.706
+    },
+    {
+      "px": 6743,
+      "py": 2409,
+      "x": 231505.344,
+      "y": 904094.353,
+      "intersection": "Frost St & Roseland St",
+      "residual_m": 4.707
+    },
+    {
+      "px": 5969,
+      "py": 1389,
+      "x": 231356.989,
+      "y": 904165.414,
+      "intersection": "Massachusetts Ave & Mt Vernon St",
+      "residual_m": 4.818
+    },
+    {
+      "px": 6117,
+      "py": 702,
+      "x": 231338.384,
+      "y": 904254.882,
+      "intersection": "Massachusetts Ave & Upland Rd",
+      "residual_m": 3.666
+    },
+    {
+      "px": 6716,
+      "py": 4603,
+      "x": 231613.518,
+      "y": 903828.719,
+      "intersection": "Oxford St & Prentiss St",
+      "residual_m": 3.926
+    },
+    {
+      "px": 5197,
+      "py": 3044,
+      "x": 231346.202,
+      "y": 903944.614,
+      "intersection": "Forest St & Massachusetts Ave",
+      "residual_m": 8.335
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.12261850937428119,
+      0.050729501218483984,
+      230553.84015721074,
+      0.05146001277462459,
+      -0.11730129019386303,
+      904025.9357627127
+    ],
+    "to_pixel": [
+      6.902000214504633,
+      2.9835543588675906,
+      -4288492.859410172,
+      3.0280133889007317,
+      -7.212503523000066,
+      5822170.3802919
+    ]
+  },
+  "residual_m": 4.14,
+  "neatline_px": [
+    [
+      1082,
+      358
+    ],
+    [
+      8028,
+      402
+    ],
+    [
+      8022,
+      5040
+    ],
+    [
+      1047,
+      5035
+    ],
+    [
+      1082,
+      358
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1271219,
+          42.3862604
+        ],
+        [
+          -71.1243222,
+          42.381296
+        ],
+        [
+          -71.113914,
+          42.3844877
+        ],
+        [
+          -71.1167326,
+          42.3893978
+        ],
+        [
+          -71.1271219,
+          42.3862604
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-0nt",
+  "placed_at": "2026-12-07"
+}

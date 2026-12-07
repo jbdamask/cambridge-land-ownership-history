@@ -1,26 +1,48 @@
-"""The source store: every raw file is fetched once, saved outside the repo, and listed in a manifest.
+"""The source store: every raw file is fetched once, kept in an S3 bucket, and listed in a manifest.
 
-Manifests are the committed files data/manifest/<group>.jsonl (docs/DATA.md "Manifest"). The store
-also keeps its own ledger, <store>/ledger.jsonl, with the same rows: worktrees share one store but
+The bucket (config/paths.json source_bucket) is the store of record. Each saved copy's object key is
+its store_path. This machine keeps one local cache of the bucket at config source_store, outside
+the repo and shared by every worktree, so agents can read the bytes from disk. The cache's layout
+is the store_path layout, the same as before the bucket existed.
+
+Manifests are the committed files data/manifest/<group>.jsonl (docs/DATA.md "Manifest"). The cache
+also keeps its own ledger, <cache>/ledger.jsonl, with the same rows: worktrees share one cache but
 each has its own data/, so a copy saved by an agent whose manifest has not landed yet is still
 found, and its row is copied into this tree's manifest instead of fetching again.
 
 fetch() looks the URL up in every manifest and in the ledger first, and returns the saved copy with
-no request when one exists. Otherwise it waits until at least PACE_SECONDS have passed since the
-last request made by anyone using this store (a lock file in the store holds that time, so agents
-running side by side share the pace), fetches, saves and records the row.
+no request to the site when one exists (from the cache, else downloaded from the bucket). Otherwise
+it waits until at least PACE_SECONDS have passed since the last request made by anyone using this
+cache (a lock file in the cache holds that time, so agents running side by side share the pace),
+fetches, saves into the cache, records the row and uploads the bytes to the bucket. A fetch is done
+only once the bucket holds the bytes and their sha256 matches the row; S3 checks the sha256 on
+upload. If the upload fails the row is still recorded (the bytes are safe in the cache and the site
+is never asked twice) and fetch() raises; `upload` sends it later.
+
+Registry copies (docs/DATA.md "Source store") are saved through Chrome under session URLs, so they are named
+and looked up by what they hold: a page image by its deed (or plan sheet) id and image page, a search page
+by the search form's fields as submitted. Their rows carry `deed`, `image_page` and `query`, and go in
+data/manifest/registry-<today's lot id>.jsonl.
 
 CLI:
   .venv/bin/python -m landmap.store add <file> <url> <group> --dataset <id> --title <title> [--sheet <id>]
-  .venv/bin/python -m landmap.store verify
+  .venv/bin/python -m landmap.store add <file> <url> registry-<lot> --dataset <id> --title <title>
+                                        (--deed <deed or plan sheet id> --image-page <n> | --query '<json>')
+  .venv/bin/python -m landmap.store get <url>
   .venv/bin/python -m landmap.store where [<url>]
+  .venv/bin/python -m landmap.store where (--deed <id> --image-page <n> | --query '<json>')
+  .venv/bin/python -m landmap.store upload
+  .venv/bin/python -m landmap.store verify [--download | --local]
+  .venv/bin/python -m landmap.store evict (--older-than DAYS | --all)
 """
 from __future__ import annotations
 
 import argparse
+import base64
 import fcntl
 import hashlib
 import json
+import os
 import re
 import shutil
 import sys
@@ -28,7 +50,7 @@ import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Protocol
 from urllib.parse import unquote, urlparse
 
 from landmap import paths
@@ -38,16 +60,88 @@ LOCK_NAME = ".fetch.lock"
 LEDGER_NAME = "ledger.jsonl"
 USER_AGENT = "cambridge-land-ownership-history harvest (one request every 5 s; each URL fetched once)"
 ROW_FIELDS = ("url", "fetched_at", "sha256", "bytes", "store_path", "dataset", "sheet", "title", "via")
+REGISTRY_FIELDS = ("deed", "image_page", "query")  # registry copies only (docs/DATA.md "Manifest")
+REGISTRY_GROUP = "registry-"  # registry-<today's lot id>: the copies saved while walking that lot's chain
+SEARCH_DATASET = "registry-search"
+# The dataset a page image belongs in, by the prefix of its deed id (or plan sheet id): docs/DATA.md "Ids".
+REGISTRY_DATASET = {"rec": "registry-recorded", "reg": "registry-registered", "cert": "registry-registered",
+                    "plan": "registry-plans"}
+REGISTRY_ID = re.compile(r"^(?:(?:rec|reg|plan)-[^-/\s]+-[^-/\s]+|cert-[^-/\s]+)$")
 
 # A fetcher takes a URL and returns (body bytes, response headers).
 Fetcher = Callable[[str], "tuple[bytes, dict[str, str]]"]
 
 
+class StoreError(Exception):
+    pass
+
+
+class Bucket(Protocol):
+    """The store of record. Keys are store paths."""
+
+    def head(self, key: str) -> dict | None:
+        """{"bytes": int, "sha256": hex or None} for the object, or None when there is none."""
+
+    def put(self, key: str, path: Path, sha256: str) -> None:
+        """Upload the file; raise unless the bucket confirms the sha256."""
+
+    def download(self, key: str, dest: Path) -> None:
+        """Write the object's bytes to dest."""
+
+
+class S3Bucket:
+    """The S3 bucket named in config/paths.json, reached with the configured AWS profile."""
+
+    def __init__(self, bucket: str, region: str | None = None, profile: str | None = None):
+        self.bucket, self.region, self.profile = bucket, region, profile
+        self._client = None
+
+    @property
+    def client(self):
+        if self._client is None:
+            import boto3
+
+            self._client = boto3.Session(profile_name=self.profile, region_name=self.region).client("s3")
+        return self._client
+
+    def head(self, key: str) -> dict | None:
+        from botocore.exceptions import ClientError
+
+        try:
+            r = self.client.head_object(Bucket=self.bucket, Key=key, ChecksumMode="ENABLED")
+        except ClientError as e:
+            if e.response.get("Error", {}).get("Code") in ("404", "NoSuchKey", "NotFound"):
+                return None
+            raise
+        sha = (r.get("Metadata") or {}).get("sha256")
+        if not sha and r.get("ChecksumSHA256") and "-" not in r["ChecksumSHA256"]:
+            sha = base64.b64decode(r["ChecksumSHA256"]).hex()
+        return {"bytes": r["ContentLength"], "sha256": sha}
+
+    def put(self, key: str, path: Path, sha256: str) -> None:
+        # S3 recomputes the SHA-256 of the bytes it receives and refuses the upload if it differs.
+        with open(path, "rb") as f:
+            self.client.put_object(
+                Bucket=self.bucket,
+                Key=key,
+                Body=f,
+                ChecksumSHA256=base64.b64encode(bytes.fromhex(sha256)).decode(),
+                Metadata={"sha256": sha256},
+            )
+
+    def download(self, key: str, dest: Path) -> None:
+        self.client.download_file(self.bucket, key, str(dest))
+
+
+def default_bucket() -> Bucket:
+    return S3Bucket(**paths.source_bucket())
+
+
 @dataclass
 class Result:
-    path: Path  # absolute path of the saved copy
+    path: Path  # absolute path of the saved copy in the local cache
     row: dict
-    requested: bool  # True when this call made a request
+    requested: bool  # True when this call made a request to the site
 
 
 class Store:
@@ -59,14 +153,22 @@ class Store:
         clock: Callable[[], float] = time.time,
         sleep: Callable[[float], None] = time.sleep,
         pace: float = PACE_SECONDS,
+        bucket: Bucket | None = None,
     ):
-        self.root = Path(root) if root else paths.source_store()
+        self.root = Path(root) if root else paths.source_store()  # the local cache
         self.data_dir = Path(data_dir) if data_dir else paths.DATA_DIR
         self.fetcher = fetcher or http_fetch
         self.clock = clock
         self.sleep = sleep
         self.pace = pace
-        self.requests = 0  # requests made through this Store object
+        self._bucket = bucket
+        self.requests = 0  # requests to the site made through this Store object
+
+    @property
+    def bucket(self) -> Bucket:
+        if self._bucket is None:  # made only when needed, so cache hits never touch AWS
+            self._bucket = default_bucket()
+        return self._bucket
 
     # ---- manifests -------------------------------------------------------
     @property
@@ -87,6 +189,10 @@ class Store:
     def ledger_rows(self) -> list[dict]:
         return _read_jsonl(self.root / LEDGER_NAME)
 
+    def all_rows(self) -> list[dict]:
+        """Manifest rows, then ledger rows, one per (store_path, sha256)."""
+        return _unique(self.rows() + self.ledger_rows())
+
     def lookup(self, url: str) -> dict | None:
         """The newest manifest row for this URL, else the newest ledger row, else None."""
         for source in (self.rows(), self.ledger_rows()):
@@ -94,6 +200,60 @@ class Store:
             if hits:
                 return hits[-1]
         return None
+
+    def lookup_registry(self, deed: str | None = None, image_page: int | None = None,
+                        query: dict | None = None) -> dict | None:
+        """A registry copy by what it holds, as the site's session URLs cannot find it: a page image by deed
+        (or plan sheet) id and image page, a search page by its query. Newest manifest row, else ledger row."""
+        if (query is None) == (deed is None):
+            raise ValueError("look a registry copy up by deed and image page, or by query")
+
+        def hit(r: dict) -> bool:
+            if query is not None:
+                return r.get("dataset") == SEARCH_DATASET and r.get("query") == query
+            return r.get("deed") == deed and r.get("image_page") == image_page
+
+        for source in (self.rows(), self.ledger_rows()):
+            hits = [r for r in source if hit(r)]
+            if hits:
+                return hits[-1]
+        return None
+
+    def registry_path(self, group: str, dataset: str, name: str, deed: str | None, image_page: int | None,
+                      query: dict | None) -> str:
+        """Where a registry copy goes in the store (docs/DATA.md "Source store"): a page image at
+        registry/<dataset>/<deed id>/p<nn>.<extension as served>, a search page at
+        registry/registry-search/<today's lot id>-s<nn>.html."""
+        if not group.startswith(REGISTRY_GROUP) or group == REGISTRY_GROUP:
+            raise ValueError(f"registry copies go in the group registry-<today's lot id>, not {group!r}")
+        lot = group[len(REGISTRY_GROUP):]
+        if query is not None:
+            if deed is not None or image_page is not None:
+                raise ValueError("a search page has --query only, no --deed or --image-page")
+            if dataset != SEARCH_DATASET:
+                raise ValueError(f"a search page's dataset is {SEARCH_DATASET}, not {dataset!r}")
+            if not isinstance(query, dict) or not query:
+                raise ValueError("--query is the search form's fields as submitted: a JSON object keyed by label")
+            pat = re.compile(rf"^registry/{SEARCH_DATASET}/{re.escape(lot)}-s(\d+)\.html$")
+            used = [int(m.group(1)) for r in self.all_rows() if (m := pat.match(r.get("store_path", "")))]
+            d = self.root / "registry" / SEARCH_DATASET
+            used += [int(m.group(1)) for p in (d.glob(f"{lot}-s*.html") if d.is_dir() else [])
+                     if (m := pat.match(f"registry/{SEARCH_DATASET}/{p.name}"))]
+            return f"registry/{SEARCH_DATASET}/{lot}-s{max(used, default=0) + 1:02d}.html"
+        if deed is None or image_page is None:
+            raise ValueError("a page image needs --deed and --image-page; a search page needs --query")
+        if not REGISTRY_ID.match(deed):
+            raise ValueError(f"{deed!r} is not a deed id (rec-<book>-<page>, reg-<book>-<page>, cert-<number>) "
+                             f"or a plan sheet id (plan-<book>-<number>); write any / as _")
+        want = REGISTRY_DATASET[deed.split("-", 1)[0]]
+        if dataset != want:
+            raise ValueError(f"{deed}'s page images belong in dataset {want}, not {dataset!r}")
+        if int(image_page) < 1:
+            raise ValueError("--image-page counts from 1")
+        ext = Path(name).suffix
+        if not ext:
+            raise ValueError(f"{name} has no extension; save the image under the extension the site served")
+        return f"registry/{dataset}/{deed}/p{int(image_page):02d}{ext}"
 
     def _record(self, group: str, row: dict, ledger: bool = True) -> None:
         mp = self.manifest_path(group)
@@ -150,17 +310,18 @@ class Store:
                 self._record(group, row)
             finally:
                 fcntl.flock(lock, fcntl.LOCK_UN)
+        self._send(row)
         return Result(dest, row, requested=True)
 
     def _saved(self, url: str, group: str) -> Result | None:
-        """The saved copy of url with no request, or None. A row found only in the store's ledger
-        (saved from another tree) is copied into this tree's manifest for the group."""
+        """The saved copy of url with no request to the site, or None. A row found only in the
+        cache's ledger (saved from another tree) is copied into this tree's manifest for the group."""
         hit = self.lookup(url)
         if hit is None:
             return None
         if not any(r == hit for r in self.rows()):
             self._record(group, hit, ledger=False)
-        return Result(self.root / hit["store_path"], hit, requested=False)
+        return Result(self.path(hit), hit, requested=False)
 
     def add(
         self,
@@ -171,18 +332,42 @@ class Store:
         title: str,
         sheet: str | None = None,
         fetched_at: str | None = None,
+        deed: str | None = None,
+        image_page: int | None = None,
+        query: dict | None = None,
     ) -> Result:
         """Register a file saved through the Claude in Chrome extension (via: chrome).
 
-        The file is copied into the store at <group>/<dataset>/<its name> unless it is already there.
+        The file is copied into the cache at <group>/<dataset>/<its name> unless it is already
+        there, then uploaded to the bucket. A registry copy (deed and image_page, or query, given) is
+        looked up by those instead of its session URL, and copied to its registry store path.
         """
         path = Path(path).resolve()
-        hit = self.lookup(url)
-        if hit is not None:
-            raise ValueError(f"already listed: {url} -> {hit['store_path']}")
+        registry = deed is not None or image_page is not None or query is not None
+        if registry:
+            if image_page is not None:
+                image_page = int(image_page)
+            rel_want = self.registry_path(group, dataset, path.name, deed, image_page, query)
+            hit = self.lookup_registry(deed=deed, image_page=image_page, query=query)
+            if hit is not None:
+                what = f"{deed} image page {image_page}" if query is None else f"the search {json.dumps(query)}"
+                raise ValueError(f"already saved: {what} -> {hit['store_path']}")
+        else:
+            hit = self.lookup(url)
+            if hit is not None:
+                raise ValueError(f"already listed: {url} -> {hit['store_path']}")
         body = path.read_bytes()
         root = self.root.resolve()
-        if path.is_relative_to(root):
+        if registry:
+            rel = rel_want
+            dest = self.root / rel
+            if dest.exists() and _sha256(dest.read_bytes()) != _sha256(body):
+                raise ValueError(f"{dest} already holds other bytes that no row lists; the store is never "
+                                 f"overwritten, so look at that file first")
+            if not dest.exists():
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(path, dest)
+        elif path.is_relative_to(root):
             rel = path.relative_to(root).as_posix()
         else:
             rel = self._free_path(group, dataset, path.name, body)
@@ -192,7 +377,10 @@ class Store:
                 shutil.copyfile(path, dest)
         when = fetched_at or _utc(datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).timestamp())
         row = _row(url, when, body, rel, dataset, sheet, title, "chrome")
+        if registry:
+            row |= {"deed": deed, "image_page": image_page, "query": query}
         self._record(group, row)
+        self._send(row)
         return Result(self.root / rel, row, requested=False)
 
     def _free_path(self, group: str, dataset: str, name: str, body: bytes) -> str:
@@ -206,18 +394,134 @@ class Store:
         alt = f"{stem}.{_sha256(body)[:12]}.{ext}" if dot else f"{name}.{_sha256(body)[:12]}"
         return f"{group}/{dataset}/{alt}"
 
-    # ---- checking --------------------------------------------------------
-    def verify(self) -> dict:
-        """Re-hash every listed copy. Returns counts and the store paths that failed."""
-        checked, mismatched, missing = 0, [], []
-        for row in self.rows():
+    # ---- the bucket --------------------------------------------------------
+    def in_bucket(self, row: dict) -> bool:
+        """True when the bucket holds the row's object with its size and sha256."""
+        h = self.bucket.head(row["store_path"])
+        return h is not None and h["bytes"] == row["bytes"] and h["sha256"] == row["sha256"]
+
+    def _send(self, row: dict) -> None:
+        """Upload the row's cached copy unless the bucket already holds it."""
+        try:
+            if self.in_bucket(row):
+                return
+            self.bucket.put(row["store_path"], self.root / row["store_path"], row["sha256"])
+            ok = self.in_bucket(row)
+        except Exception as e:  # the bytes stay in the cache and the row stays recorded
+            raise StoreError(
+                f"saved {row['store_path']} in the local cache but not in the bucket ({e}); "
+                "run: python -m landmap.store upload"
+            ) from e
+        if not ok:
+            raise StoreError(f"bucket copy of {row['store_path']} does not match sha256 {row['sha256']}")
+
+    def path(self, row: dict) -> Path:
+        """The row's copy on disk: from the cache, else downloaded from the bucket into the cache.
+        Never a request to the original site. A cached file is served as it is (files enter the
+        cache whole, through a rename); `verify --local` is what re-hashes them."""
+        p = self.root / row["store_path"]
+        if p.is_file():
+            st = p.stat()
+            try:
+                os.utime(p, (self.clock(), st.st_mtime))  # last used, for evict --older-than
+            except OSError:
+                pass  # a read-only cache (a test fixture) still serves the copy
+            return p
+        if self.bucket.head(row["store_path"]) is None:
+            raise StoreError(f"{row['store_path']} is neither in the local cache nor in the bucket")
+        p.parent.mkdir(parents=True, exist_ok=True)
+        tmp = p.with_name(f"{p.name}.{os.getpid()}.part")
+        self.bucket.download(row["store_path"], tmp)
+        if _sha256_file(tmp) != row["sha256"]:
+            tmp.unlink(missing_ok=True)
+            raise StoreError(f"bucket copy of {row['store_path']} does not match sha256 {row['sha256']}")
+        os.replace(tmp, p)
+        return p
+
+    def get(self, url: str) -> Path:
+        """The saved copy of url on disk, restored from the bucket when the cache lacks it."""
+        hit = self.lookup(url)
+        if hit is None:
+            raise StoreError(f"not saved: {url}")
+        return self.path(hit)
+
+    def upload(self) -> dict:
+        """Send every listed copy the bucket lacks. A cached copy whose sha256 differs from its row
+        is not sent."""
+        sent, already, bad, missing, moved = [], 0, [], [], 0
+        for row in self.all_rows():
+            if self.in_bucket(row):
+                already += 1
+                continue
             p = self.root / row["store_path"]
-            checked += 1
             if not p.is_file():
                 missing.append(row["store_path"])
-            elif _sha256_file(p) != row["sha256"] or p.stat().st_size != row["bytes"]:
-                mismatched.append(row["store_path"])
-        return {"checked": checked, "mismatches": mismatched, "missing": missing}
+                continue
+            if p.stat().st_size != row["bytes"] or _sha256_file(p) != row["sha256"]:
+                bad.append(row["store_path"])
+                continue
+            self._send(row)
+            sent.append(row["store_path"])
+            moved += row["bytes"]
+        return {"sent": sent, "already": already, "mismatches": bad, "missing": missing, "bytes": moved}
+
+    # ---- checking --------------------------------------------------------
+    def verify(self, local: bool = False, download: bool = False, ledger: bool = True) -> dict:
+        """Check every listed copy (manifest rows, and ledger rows unless ledger=False). By default against the bucket by
+        size and sha256 (HEAD only); download=True also downloads each object and re-hashes it;
+        local=True re-hashes the copies in the local cache instead; a copy evicted from the cache is
+        listed under not_cached, not as missing. Returns counts and the store paths that failed."""
+        checked, mismatched, missing, not_cached = 0, [], [], []
+        for row in (self.all_rows() if ledger else _unique(self.rows())):
+            rel = row["store_path"]
+            if local:
+                p = self.root / rel
+                if not p.is_file():
+                    not_cached.append(rel)
+                    continue
+                checked += 1
+                if _sha256_file(p) != row["sha256"] or p.stat().st_size != row["bytes"]:
+                    mismatched.append(rel)
+                continue
+            checked += 1
+            h = self.bucket.head(rel)
+            if h is None:
+                missing.append(rel)
+            elif h["bytes"] != row["bytes"] or h["sha256"] != row["sha256"]:
+                mismatched.append(rel)
+            elif download:
+                tmp = self.root / f".verify.{os.getpid()}.part"
+                try:
+                    self.bucket.download(rel, tmp)
+                    if _sha256_file(tmp) != row["sha256"]:
+                        mismatched.append(rel)
+                finally:
+                    tmp.unlink(missing_ok=True)
+        out = {"checked": checked, "mismatches": mismatched, "missing": missing}
+        if local:
+            out["not_cached"] = not_cached
+        return out
+
+    def evict(self, older_than_days: float | None = None) -> dict:
+        """Delete cached copies the bucket holds with a matching sha256. older_than_days=None
+        evicts every such copy; otherwise only copies not used (read or written) in that many
+        days. A copy the bucket lacks, the ledger and any file no row lists are kept."""
+        cutoff = None if older_than_days is None else self.clock() - older_than_days * 86400
+        evicted, kept, freed = 0, [], 0
+        for row in self.all_rows():
+            p = self.root / row["store_path"]
+            if not p.is_file():
+                continue
+            st = p.stat()
+            if cutoff is not None and max(st.st_atime, st.st_mtime) > cutoff:
+                continue
+            if not self.in_bucket(row):
+                kept.append(row["store_path"])
+                continue
+            p.unlink()
+            evicted += 1
+            freed += st.st_size
+        return {"evicted": evicted, "bytes": freed, "kept_not_in_bucket": kept}
 
     def where(self, url: str) -> Path | None:
         hit = self.lookup(url)
@@ -255,6 +559,17 @@ def _served_name(url: str, headers: dict[str, str]) -> str:
     return name
 
 
+def _unique(rows: list[dict]) -> list[dict]:
+    """One row per (store_path, sha256), in first-seen order."""
+    seen, out = set(), []
+    for r in rows:
+        k = (r["store_path"], r["sha256"])
+        if k not in seen:
+            seen.add(k)
+            out.append(r)
+    return out
+
+
 def _sha256(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
@@ -287,7 +602,23 @@ def _read_jsonl(p: Path) -> list[dict]:
 def _append_jsonl(p: Path, row: dict) -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
     with open(p, "a", encoding="utf-8") as f:
-        f.write(json.dumps({k: row.get(k) for k in ROW_FIELDS}, ensure_ascii=False) + "\n")
+        # a registry row carries deed, image_page and query too; other rows keep the fields they always had
+        keys = ROW_FIELDS + (REGISTRY_FIELDS if any(k in row for k in REGISTRY_FIELDS) else ())
+        f.write(json.dumps({k: row.get(k) for k in keys}, ensure_ascii=False) + "\n")
+
+
+def _query(text: str) -> dict:
+    try:
+        q = json.loads(text)
+    except json.JSONDecodeError as e:
+        raise argparse.ArgumentTypeError(f"--query is not JSON: {e}")
+    if not isinstance(q, dict) or not q:
+        raise argparse.ArgumentTypeError("--query is a JSON object of the search form's fields, keyed by label")
+    return q
+
+
+def _gb(n: int) -> str:
+    return f"{n / 1e9:.2f} GB"
 
 
 # ---- CLI -------------------------------------------------------------------
@@ -301,25 +632,94 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--dataset", required=True)
     a.add_argument("--title", required=True)
     a.add_argument("--sheet")
-    sub.add_parser("verify", help="re-hash every listed copy")
-    w = sub.add_parser("where", help="print the store root, or the saved copy of a URL")
+
+    def registry_args(p):
+        p.add_argument("--deed", help="registry page image: the deed id (or plan sheet id) it is a page of")
+        p.add_argument("--image-page", dest="image_page", type=int, help="registry page image: its page, from 1")
+        p.add_argument("--query", type=_query, help="registry search page: the form's fields as submitted, "
+                                                    "a JSON object keyed by their labels on the page")
+
+    registry_args(a)
+    g = sub.add_parser("get", help="print the saved copy of a URL on disk, restoring it from the bucket if needed")
+    g.add_argument("url")
+    w = sub.add_parser("where", help="print the cache root, or where the saved copy of a URL (or of a registry "
+                                     "page or search) is in it")
     w.add_argument("url", nargs="?")
+    registry_args(w)
+    sub.add_parser("upload", help="send every listed copy the bucket lacks")
+    v = sub.add_parser("verify", help="check every listed copy against the bucket (size and sha256)")
+    how = v.add_mutually_exclusive_group()
+    how.add_argument("--download", action="store_true", help="also download each object and re-hash it")
+    how.add_argument("--local", action="store_true", help="re-hash the local cache's copies instead")
+    e = sub.add_parser("evict", help="free the local cache of copies the bucket holds")
+    which = e.add_mutually_exclusive_group(required=True)
+    which.add_argument("--older-than", type=float, metavar="DAYS", help="only copies not used in DAYS days")
+    which.add_argument("--all", action="store_true")
     args = ap.parse_args(argv)
     store = Store()
 
-    if args.cmd == "add":
-        res = store.add(Path(args.file), args.url, args.group, args.dataset, args.title, args.sheet)
-        print(f"added {res.row['store_path']} sha256 {res.row['sha256']}")
-        return 0
-    if args.cmd == "verify":
-        r = store.verify()
-        for p in r["mismatches"]:
-            print(f"MISMATCH {p}")
-        for p in r["missing"]:
-            print(f"MISSING {p}")
-        print(f"{r['checked']} copies checked, {len(r['mismatches'])} mismatches, {len(r['missing'])} missing")
-        return 1 if (r["mismatches"] or r["missing"]) else 0
+    try:
+        if args.cmd == "add":
+            try:
+                res = store.add(Path(args.file), args.url, args.group, args.dataset, args.title, args.sheet,
+                                deed=args.deed, image_page=args.image_page, query=args.query)
+            except ValueError as err:
+                print(str(err), file=sys.stderr)
+                return 1
+            print(f"added {res.row['store_path']} sha256 {res.row['sha256']}")
+            return 0
+        if args.cmd == "get":
+            print(store.get(args.url))
+            return 0
+        if args.cmd == "upload":
+            r = store.upload()
+            for p in r["mismatches"]:
+                print(f"MISMATCH (not sent) {p}")
+            for p in r["missing"]:
+                print(f"MISSING (not sent) {p}")
+            print(f"{len(r['sent'])} copies sent ({r['bytes']} bytes, {_gb(r['bytes'])}), "
+                  f"{r['already']} already in the bucket")
+            return 1 if (r["mismatches"] or r["missing"]) else 0
+        if args.cmd == "verify":
+            r = store.verify(local=args.local, download=args.download)
+            for p in r["mismatches"]:
+                print(f"MISMATCH {p}")
+            for p in r["missing"]:
+                print(f"MISSING {p}")
+            if args.local:
+                print(f"{r['checked']} copies checked in the local cache, {len(r['mismatches'])} mismatches, "
+                      f"{len(r['not_cached'])} not cached (in the bucket only)")
+            else:
+                print(f"{r['checked']} copies checked in the bucket, {len(r['mismatches'])} mismatches, "
+                      f"{len(r['missing'])} missing")
+            return 1 if (r["mismatches"] or r["missing"]) else 0
+        if args.cmd == "evict":
+            r = store.evict(None if args.all else args.older_than)
+            for p in r["kept_not_in_bucket"]:
+                print(f"KEPT (not in the bucket) {p}")
+            print(f"{r['evicted']} copies evicted, {r['bytes']} bytes freed ({_gb(r['bytes'])})")
+            return 0
+    except StoreError as err:
+        print(str(err), file=sys.stderr)
+        return 1
     if args.cmd == "where":
+        if args.deed is not None or args.image_page is not None or args.query is not None:
+            if args.url:
+                print("give a URL, or --deed and --image-page, or --query; not both", file=sys.stderr)
+                return 2
+            if args.query is None and (args.deed is None or args.image_page is None):
+                print("a registry page image is looked up by --deed and --image-page together", file=sys.stderr)
+                return 2
+            try:
+                hit = store.lookup_registry(deed=args.deed, image_page=args.image_page, query=args.query)
+            except ValueError as err:
+                print(str(err), file=sys.stderr)
+                return 2
+            if hit is None:
+                print("not saved", file=sys.stderr)
+                return 1
+            print(store.root / hit["store_path"])
+            return 0
         if not args.url:
             print(store.root)
             return 0

@@ -1,0 +1,218 @@
+{
+  "sheet": "1873-pG",
+  "era": "1873",
+  "image": {
+    "width": 8345,
+    "height": 5082,
+    "sha256": "67ec62fcd44bf2b4f46694ade055a0030328136e3abc8a8a1603fff689ce3d7f"
+  },
+  "control_points": [
+    {
+      "px": 2723,
+      "py": 1921,
+      "x": 230569.393,
+      "y": 905124.226,
+      "intersection": "Massachusetts Ave & Norris St",
+      "residual_m": 2.41
+    },
+    {
+      "px": 3706,
+      "py": 1848,
+      "x": 230709.729,
+      "y": 904957.564,
+      "intersection": "Massachusetts Ave & Dover St",
+      "residual_m": 4.9
+    },
+    {
+      "px": 4688,
+      "py": 1751,
+      "x": 230849.971,
+      "y": 904790.106,
+      "intersection": "Massachusetts Ave & Chester St",
+      "residual_m": 1.872
+    },
+    {
+      "px": 5494,
+      "py": 1676,
+      "x": 230968.734,
+      "y": 904651.647,
+      "intersection": "Massachusetts Ave & Russell St",
+      "residual_m": 5.384
+    },
+    {
+      "px": 3668,
+      "py": 1061,
+      "x": 230836.904,
+      "y": 905060.294,
+      "intersection": "Dover St & Orchard St",
+      "residual_m": 5.079
+    },
+    {
+      "px": 6479,
+      "py": 4029,
+      "x": 230668.56,
+      "y": 904165.612,
+      "intersection": "Walden St & Raymond St",
+      "residual_m": 7.659
+    },
+    {
+      "px": 5810,
+      "py": 3893,
+      "x": 230602.942,
+      "y": 904318.519,
+      "intersection": "Raymond St & Hubbard Ave",
+      "residual_m": 9.513
+    },
+    {
+      "px": 6692,
+      "py": 670,
+      "x": 231292.164,
+      "y": 904568.812,
+      "intersection": "Orchard St & Beech St",
+      "residual_m": 3.467
+    },
+    {
+      "px": 2342,
+      "py": 2617,
+      "x": 230392.337,
+      "y": 905097.406,
+      "intersection": "Cedar St & Dudley St",
+      "residual_m": 5.018
+    },
+    {
+      "px": 6230,
+      "py": 2468,
+      "x": 230924.69,
+      "y": 904427.878,
+      "intersection": "Walden St & Mead St",
+      "residual_m": 11.927
+    },
+    {
+      "px": 7035,
+      "py": 1128,
+      "x": 231248.321,
+      "y": 904443.813,
+      "intersection": "Massachusetts Ave & Allen St",
+      "residual_m": 9.656
+    },
+    {
+      "px": 6733,
+      "py": 1222,
+      "x": 231207.149,
+      "y": 904489.835,
+      "intersection": "Massachusetts Ave & Beech St",
+      "residual_m": 4.848
+    },
+    {
+      "px": 6420,
+      "py": 2857,
+      "x": 230874.315,
+      "y": 904331.186,
+      "intersection": "Walden St & Richdale Ave #1",
+      "residual_m": 4.782
+    }
+  ],
+  "transform": {
+    "kind": "affine",
+    "to_map": [
+      0.12712649853427033,
+      -0.1781537066078336,
+      230564.1026400571,
+      -0.1803336502040813,
+      -0.12891961786530987,
+      905860.9384796435
+    ],
+    "to_pixel": [
+      2.656855838364887,
+      -3.671628079039915,
+      2713409.4961446635,
+      -3.7148096497390664,
+      -2.618844665007262,
+      3228811.9555920437
+    ]
+  },
+  "residual_m": 6.542,
+  "neatline_px": [
+    [
+      790,
+      360
+    ],
+    [
+      5340,
+      360
+    ],
+    [
+      5340,
+      180
+    ],
+    [
+      7590,
+      180
+    ],
+    [
+      7590,
+      360
+    ],
+    [
+      7920,
+      360
+    ],
+    [
+      7920,
+      4860
+    ],
+    [
+      790,
+      4860
+    ],
+    [
+      790,
+      360
+    ]
+  ],
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -71.1283018,
+          42.4009608
+        ],
+        [
+          -71.1380697,
+          42.3957691
+        ],
+        [
+          -71.1271289,
+          42.3841585
+        ],
+        [
+          -71.117362,
+          42.3893493
+        ],
+        [
+          -71.1178683,
+          42.3898868
+        ],
+        [
+          -71.1174775,
+          42.3900944
+        ],
+        [
+          -71.1209294,
+          42.3937587
+        ],
+        [
+          -71.1213201,
+          42.3935511
+        ],
+        [
+          -71.1283018,
+          42.4009608
+        ]
+      ]
+    ]
+  },
+  "placed_by": "e-cambridge-land-ownership-history-7pb",
+  "placed_at": "2026-12-07"
+}

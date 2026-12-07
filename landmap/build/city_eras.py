@@ -4,9 +4,10 @@ every unit owner, or fog with a note.
 
 Reads (docs/DATA.md "Past city eras"): for each era in data/city/eras.json, the parcels and property database
 copies it names (their manifest rows in data/manifest/city.jsonl), and, when `address_file` is set, the
-addresses of that other copy joined by `address_join`; data/city/mailing-contacts.json, data/gaps/reasons.json
-and data/areas/areas.geojson. Rows join to parcels by the era's `lot_id` header only: never by an account
-number or an address.
+addresses of that other copy joined by `address_join`; data/city/mailing-contacts.json, data/city/not-lots.json,
+data/gaps/reasons.json and data/areas/areas.geojson. Rows join to parcels by the era's `lot_id` header only:
+never by an account number or an address. A parcel polygon whose id is in not-lots.json (2014's street
+polygon) is left out, as in the today era.
 
 Keeps only the columns the era's `property` keys name, with `no_value` texts read as empty: no owner address,
 value, tax, sale price, sale date or book and page (spec DECIDED on living owners). Each source record keeps its
@@ -30,6 +31,7 @@ from pathlib import Path
 
 from landmap import paths
 from landmap.build import today as T
+from landmap.store import Store
 
 ERAS = "city/eras.json"
 ROLES = ("lot_id", "pid", "building", "unit", "address", "property_class", "owner", "co_owner")
@@ -67,7 +69,7 @@ def columns(e: dict) -> T.Columns:
                      unit_classes=frozenset(units["classes"]) if units else None, unit_from=unit_from)
 
 
-def _read_rows(store_dir: Path, manifest: list[dict], e: dict) -> tuple[dict, dict[str, list[dict]]]:
+def _read_rows(store: Store, manifest: list[dict], e: dict) -> tuple[dict, dict[str, list[dict]]]:
     """(property manifest row, rows grouped by lot id). Each row keeps only the headers its role keys name;
     with `address_file`, a row's address is that file's non-blank address for its `address_join` value,
     with runs of spaces collapsed, or none when the file gives none or more than one."""
@@ -78,7 +80,7 @@ def _read_rows(store_dir: Path, manifest: list[dict], e: dict) -> tuple[dict, di
     if p.get("address_file"):
         arow = _row_for(manifest, p["dataset"], p["address_file"])
         found: dict[str, set] = {}
-        with open(store_dir / arow["store_path"], encoding="utf-8-sig", newline="") as f:
+        with open(store.path(arow), encoding="utf-8-sig", newline="") as f:
             for r in csv.DictReader(f):
                 v = r[p["address"]]
                 if v and v.strip() and v not in p["no_value"]:
@@ -86,7 +88,7 @@ def _read_rows(store_dir: Path, manifest: list[dict], e: dict) -> tuple[dict, di
         addresses = {k: next(iter(v)) if len(v) == 1 else None for k, v in found.items()}
 
     by_lot: dict[str, list[dict]] = {}
-    with open(store_dir / prop["store_path"], encoding="utf-8-sig", newline="") as f:
+    with open(store.path(prop), encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
             row = {h: r.get(h) for h in keep if h in r}
             if addresses is not None:
@@ -107,15 +109,16 @@ def _unjoined_hint(era: T._Era, lot: str, by_lot: dict[str, list[dict]], parcel_
             f"in this year's parcels, so they are not joined here: the build never joins a row by its {c.pid}.")
 
 
-def build_era(e: dict, data_dir: Path, store_dir: Path, out_dir: Path, manifest: list[dict],
-              reasons: dict[str, str], mailing: tuple[str, ...], areas: list) -> None:
+def build_era(e: dict, data_dir: Path, store: Store, out_dir: Path, manifest: list[dict],
+              reasons: dict[str, str], mailing: tuple[str, ...], areas: list,
+              skip: frozenset[str] = frozenset()) -> None:
     cols = columns(e)
-    prop, by_lot = _read_rows(store_dir, manifest, e)
+    prop, by_lot = _read_rows(store, manifest, e)
     parcels_row = _row_for(manifest, e["parcels"]["dataset"], e["parcels"]["file"])
-    parcels = T._read_geojson_wgs84(store_dir / parcels_row["store_path"])
+    parcels = T._read_geojson_wgs84(store.path(parcels_row))
     era = T._Era(prop, int(e["fiscal_year"]), reasons, mailing, era=e["era"], cols=cols, row_address=True)
     feats = T.lot_features(era, parcels, by_lot, set(e["condo_building_classes"]), areas,
-                           lot_id=e["parcels"]["lot_id"])
+                           lot_id=e["parcels"]["lot_id"], skip=skip)
     parcel_lots = {f["properties"]["lot"] for f in feats}
     for note in era.notes.values():
         if note["reason"] != T.NO_ROW:
@@ -136,8 +139,10 @@ def build(data_dir: Path, store_dir: Path, out_dir: Path) -> None:
     reasons = T._reasons(data_dir)
     mailing = T.mailing_prefixes(data_dir)
     areas = T._areas(data_dir)
+    skip = T.not_lots(data_dir)
+    store = Store(root=store_dir, data_dir=data_dir)  # a copy evicted from the cache comes back from the bucket
     for e in eras:
-        build_era(e, data_dir, store_dir, out_dir, manifest, reasons, mailing, areas)
+        build_era(e, data_dir, store, out_dir, manifest, reasons, mailing, areas, skip)
 
 
 def main(argv: list[str] | None = None) -> int:

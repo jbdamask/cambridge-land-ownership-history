@@ -1,0 +1,121 @@
+{
+  "sheet": "1873-pK",
+  "era": "1873",
+  "image": {
+    "width": 8347,
+    "height": 5082,
+    "sha256": "c36937bb12c201cbf5e2a68900b9638194beb0fc7dae113b6e52e1d5db44ade2"
+  },
+  "control_points": [
+    {
+      "px": 2161,
+      "py": 999,
+      "x": 232062.736,
+      "y": 902145.949,
+      "intersection": "Massachusetts Ave & Dana St",
+      "residual_m": 8.206
+    },
+    {
+      "px": 3898,
+      "py": 924,
+      "x": 232235.537,
+      "y": 902497.884,
+      "intersection": "Broadway & Dana St",
+      "residual_m": 3.162
+    },
+    {
+      "px": 5169,
+      "py": 872,
+      "x": 232364.79,
+      "y": 902743.919,
+      "intersection": "Cambridge St & Dana St",
+      "residual_m": 1.41
+    },
+    {
+      "px": 1702,
+      "py": 4136,
+      "x": 232620.034,
+      "y": 901750.467,
+      "intersection": "Massachusetts Ave & Prospect St",
+      "residual_m": 2.87
+    },
+    {
+      "px": 3893,
+      "py": 4182,
+      "x": 232862.707,
+      "y": 902167.324,
+      "intersection": "Broadway & Prospect St",
+      "residual_m": 1.715
+    },
+    {
+      "px": 6233,
+      "py": 4086,
+      "x": 233097.955,
+      "y": 902619.712,
+      "intersection": "Cambridge St & Prospect St",
+      "residual_m": 4.659
+    },
+    {
+      "px": 3238,
+      "py": 2459,
+      "x": 232464.948,
+      "y": 902214.928,
+      "intersection": "Harvard St & Lee St",
+      "residual_m": 4.925
+    },
+    {
+      "px": 3891,
+      "py": 2989,
+      "x": 232636.264,
+      "y": 902286.483,
+      "intersection": "Broadway & Antrim St",
+      "residual_m": 3.141
+    },
+    {
+      "px": 2011,
+      "py": 2724,
+      "x": 232370.432,
+      "y": 901953.65,
+      "intersection": "Massachusetts Ave & Clinton St",
+      "residual_m": 8.044
+    },
+    {
+      "px": 3897,
+      "py": 1689,
+      "x": 232381.716,
+      "y": 902420.687,
+      "intersection": "Broadway & Highland Ave",
+      "residual_m": 3.428
+    },
+    {
+      "px": 5443,
+      "py": 1715,
+      "x": 232553.822,
+      "y": 902711.951,
+      "intersection": "Cambridge St & Highland Ave",
+      "residual_m": 2.023
+    }
+  ],
+  "neatline_px": [
+    [
+      790,
+      442
+    ],
+    [
+      7640,
+      442
+    ],
+    [
+      7640,
+      4808
+    ],
+    [
+      790,
+      4808
+    ],
+    [
+      790,
+      442
+    ]
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "sheet": "1873-pL",
+  "era": "1873",
+  "image": {
+    "width": 5081,
+    "height": 4359,
+    "sha256": "e985a19388bccfe68ff831a7694b817095c46219d9e1cc9e7385134f2329f26b"
+  },
+  "control_points": [
+    {
+      "px": 556,
+      "py": 1440,
+      "x": 233601.906,
+      "y": 901779.267,
+      "intersection": "Broadway & Portland St",
+      "residual_m": 3.231
+    },
+    {
+      "px": 475,
+      "py": 2971,
+      "x": 233474.533,
+      "y": 901465.634,
+      "intersection": "Main St & Portland St",
+      "residual_m": 1.316
+    },
+    {
+      "px": 525,
+      "py": 1977,
+      "x": 233558.064,
+      "y": 901673.965,
+      "intersection": "Harvard St & Portland St",
+      "residual_m": 3.0
+    },
+    {
+      "px": 2851,
+      "py": 2337,
+      "x": 234014.509,
+      "y": 901414.763,
+      "intersection": "Main St & Dock St",
+      "residual_m": 3.254
+    },
+    {
+      "px": 3803,
+      "py": 1908,
+      "x": 234241.542,
+      "y": 901435.251,
+      "intersection": "Broadway & Third St",
+      "residual_m": 1.442
+    },
+    {
+      "px": 2527,
+      "py": 1698,
+      "x": 233986.202,
+      "y": 901579.943,
+      "intersection": "Broadway & Ames St",
+      "residual_m": 5.395
+    }
+  ],
+  "neatline_px": [
+    [
+      444,
+      619
+    ],
+    [
+      4730,
+      619
+    ],
+    [
+      4730,
+      2794
+    ],
+    [
+      3810,
+      2794
+    ],
+    [
+      3810,
+      3020
+    ],
+    [
+      444,
+      3020
+    ],
+    [
+      444,
+      619
+    ]
+  ]
+}
