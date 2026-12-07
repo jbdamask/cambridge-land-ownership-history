@@ -1,0 +1,113 @@
+{
+  "sheet": "1930-p04",
+  "era": "1930",
+  "image": {
+    "width": 8699,
+    "height": 5408,
+    "sha256": "8643fbd120f1692d096729f499d4fc9c612196a340537356f1b4cb9c5a068e9a"
+  },
+  "control_points": [
+    {
+      "px": 4495,
+      "py": 542,
+      "x": 232039.084,
+      "y": 901030.269,
+      "intersection": "Putnam Ave & Magazine St",
+      "residual_m": 0.955
+    },
+    {
+      "px": 4500,
+      "py": 1352,
+      "x": 231973.765,
+      "y": 900949.311,
+      "intersection": "Chestnut St & Magazine St",
+      "residual_m": 1.818
+    },
+    {
+      "px": 4495,
+      "py": 3070,
+      "x": 231836.495,
+      "y": 900779.482,
+      "intersection": "Granite St & Magazine St",
+      "residual_m": 1.916
+    },
+    {
+      "px": 6925,
+      "py": 1308,
+      "x": 232228.313,
+      "y": 900756.024,
+      "intersection": "Chestnut St & Brookline St",
+      "residual_m": 0.513
+    },
+    {
+      "px": 5685,
+      "py": 2460,
+      "x": 232009.195,
+      "y": 900741.08,
+      "intersection": "Glenwood Ave & Pearl St",
+      "residual_m": 1.02
+    },
+    {
+      "px": 3530,
+      "py": 1345,
+      "x": 231876.677,
+      "y": 901027.794,
+      "intersection": "Chestnut St & Whitney Ave",
+      "residual_m": 0.644
+    },
+    {
+      "px": 6925,
+      "py": 2125,
+      "x": 232164.774,
+      "y": 900674.079,
+      "intersection": "Henry St & Brookline St",
+      "residual_m": 1.481
+    },
+    {
+      "px": 4470,
+      "py": 3740,
+      "x": 231782.853,
+      "y": 900713.569,
+      "intersection": "Magazine St & Memorial Dr",
+      "residual_m": 0.789
+    },
+    {
+      "px": 855,
+      "py": 915,
+      "x": 231635.982,
+      "y": 901289.172,
+      "intersection": "River St & Memorial Dr",
+      "residual_m": 0.91
+    },
+    {
+      "px": 3112,
+      "py": 520,
+      "x": 231899.043,
+      "y": 901142.499,
+      "intersection": "Putnam Ave & Pleasant St",
+      "residual_m": 1.646
+    }
+  ],
+  "neatline_px": [
+    [
+      870,
+      377
+    ],
+    [
+      7835,
+      377
+    ],
+    [
+      7841,
+      5050
+    ],
+    [
+      878,
+      5058
+    ],
+    [
+      870,
+      377
+    ]
+  ]
+}
