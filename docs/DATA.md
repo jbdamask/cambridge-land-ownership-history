@@ -170,7 +170,7 @@ The date the today era shows owners on, as a saved city source states it, so `er
 
 ### Past city eras: `data/city/eras.json`
 
-The 2014 and 2020 eras, one entry each, so the era list and every header name come from data. Each header is spelled exactly as its saved copy spells it. All four copies were saved on 2026-12-07 by `landmap.harvest.city`, the property databases as the portal's CSV export with the portal's metadata (`crnm-mw9n.json`, `k3sc-zkk7.json`) beside them, the parcels from the City GIS repository (`Assessing/FY2015/FY2015_Parcels/`, `Assessing/FY2021/FY2021_Parcels/`) with their `.md` data dictionaries.
+The 2014 and 2020 eras, one entry each, so the era list and every header name come from data. Each header is spelled exactly as its saved copy spells it. All five copies were saved on 2026-12-07 by `landmap.harvest.city`: the property databases as the portal's CSV export with the portal's metadata (`crnm-mw9n.json`, `k3sc-zkk7.json`) beside them; the parcels from the City GIS repository (`Assessing/FY2015/FY2015_Parcels/`, `Assessing/FY2021/FY2021_Parcels/`) with their `.md` data dictionaries; and, for the 2020 era's addresses only, the GIS repository's FY2021 property database (`Assessing/FY2021/FY2021_Parcels/ASSESSING_PropertyDatabase_FY2021.csv`), saved under `city-property-fy2021` beside the portal's copy.
 
 | Era | Owners | Lot lines |
 |---|---|---|
@@ -188,8 +188,10 @@ The 2014 and 2020 eras, one entry each, so the era list and every header name co
       "parcels": {"dataset": "city-parcels-fy2015", "file": "<file name as saved>", "lot_id": "<header>"},
       "property": {"dataset": "city-property-fy2015", "file": "<file name as saved>",
                    "lot_id": "<header>", "pid": "<header>", "building": "<header or null>",
-                   "unit": "<header or null>", "address": "<header>", "property_class": "<header>",
-                   "owner": "<header>", "co_owner": "<header or null>"},
+                   "unit": "<header or null>", "address": "<header>",
+                   "address_file": "<file name as saved, or null>", "address_join": "<header, or null>",
+                   "property_class": "<header>", "owner": "<header>", "co_owner": "<header or null>",
+                   "no_value": ["<text the copy writes for no value>"]},
       "condo_building_classes": ["<class value as that copy spells it>"],
       "condo_units": {"classes": ["<class value as that copy spells it>"], "unit": "<header>"},
       "note": "<what the saved copy showed, with counts>"
@@ -200,6 +202,8 @@ The 2014 and 2020 eras, one entry each, so the era list and every header name co
 
 - `as_of` is the assessment date the dataset states; the owner shown is the owner on that date.
 - Each `property` key names the column that plays that part, as the saved copy spells its header; null when the copy has no such column. The roles are those of the FY2027 table above. The portal API's field names (such as `owner_s_name` and `gis_id` for FY2015) are used only when the saved copy's header is spelled that way.
+- `address_file` and `address_join` are null when `address` is a column of `file`. When they are set, `address` is a column of `address_file`, another saved copy of the same dataset, and each row of `file` takes the `address` of the `address_file` rows whose `address_join` column holds the same value (the header is spelled the same in both files). The build takes no other column from `address_file`. A row whose value is missing from `address_file`, or blank there, has no address; the build never takes one from another row.
+- `no_value` lists the exact texts, case included, that the copy writes in a cell for no value. The build reads a cell holding one of them as empty in every column it keeps, so it never shows one as an owner, co-owner, unit or address. Any other text is kept as written.
 - `condo_building_classes` lists the property class values that mark a condominium building in that copy; the `today` era keeps `data/city/condo-classes.json`.
 - `condo_units` is present only for an era whose copy marks units but no condominium building (2014, below). With it, a unit row is a row whose `property_class` value is in `classes`, and its unit is the value of the `unit` header there, as written. Without it, the today era's rule holds: a parcel is a condominium when a row has a `condo_building_classes` value, and its unit owners are its rows with `unit` set.
 - The build keeps from these copies only the fields their `property` keys name: no owner address, value, tax, sale price, sale date or book and page.
@@ -214,11 +218,13 @@ What the saved copies hold (counts from the 2026-12-07 copies; `data/city/eras.j
 | `city-property-fy2015` | `Cambridge_Property_Database_FY2015.csv` | 25,612 rows; 12,343 distinct `GIS ID` other than `0`, 12,332 of them in the FY2015 parcels; 52 rows with `GIS ID` `0` and 1 fragment row that join to no parcel | (no geometry) |
 | `city-parcels-fy2021` | `ASSESSING_ParcelsFY2021.geojson` | 12,981 features (12,946 Polygon, 35 MultiPolygon); 12,913 distinct `ML`; properties as FY2027 plus `SOURCE` and `last_edited_date` | WGS84, no `crs` member |
 | `city-property-fy2021` | `Cambridge_Property_Database_FY2021.csv` | 29,394 rows, `YearOfAssessment` `2021` on every row; 12,903 distinct `GISID`, 12,868 of them in the FY2021 parcels | (no geometry) |
+| `city-property-fy2021` | `ASSESSING_PropertyDatabase_FY2021.csv` (City GIS repository; read for `Address` only) | 29,396 rows, `YearOfAssessment` `2021` on every row; the same 28,130 distinct `PID` as the portal copy; headers as the portal copy's plus `Address` (after `BldgNum`), with `MapLot` and `BookPage` spelled as in FY2027 | (no geometry) |
 
-Neither CSV starts with a byte order mark. What each era lacks:
+Neither portal CSV starts with a byte order mark; the GIS repository's `ASSESSING_PropertyDatabase_FY2021.csv` does, so it is read as `utf-8-sig`. What each era lacks:
 
 - **2014 (FY2015).** No unit column and no row that marks a condominium building: units are rows whose `Building Type` is `CondoUnit` (14,256) or `Comm Condo` (326), over 2,167 parcels, with the unit inside `Account Number` (`<GIS ID>-<unit>`) and after `#` in `Location`. So `unit` is null, `condo_building_classes` is empty, and `condo_units` gives the rule below. The owner is the CSV header `Owner Name`, which the portal API names `grantee`; the API's `owner_s_name` is the CSV's `Owner's Name2`, the co-owner line (1,876 of its 9,067 values start `C/O`, `ATTN` or `%`). `Account Number` plays the PID role.
-- **2020 (FY2021).** No address column, though the data dictionary saved beside the parcels lists `Address`; so `address` is null. The copy writes the text `None` for no value (`Unit` on 14,185 rows, `Owner_CoOwnerName` on 16,579, `Owner_Name` on 1). Both are settled by bead cambridge-land-ownership-history-i9u. `CONDO-BLDG` marks 2,827 rows over 2,377 parcels. No saved FY2021 copy states its assessment date; `as_of` `2020-01-01` is the spec's Eras table.
+- **2020 (FY2021).** The portal CSV has no address column, though the data dictionary saved beside the parcels lists `Address` after `BldgNum`, where the GIS repository's copy of the same year has it. So owners come from the portal CSV and addresses from the GIS copy, joined by `PID` (`address_file`, `address_join`). Every portal `PID` is in the GIS copy, and the GIS copy gives each `PID` one non-blank `Address`. On 80 of its rows the address has no house number (such as `Alewife Brook Pkwy`), and on 78 it has a leading or trailing space; the build keeps them as written, with runs of spaces collapsed as `landmap.build.search` does for today. The owners stay from the portal CSV because its rows are one per building or unit and its `CONDO-BLDG` rows carry the city's condominium building text. The GIS copy repeats two unit rows (`PID` 190069 unit 4, the same both times; `PID` 190633 unit 10, once with an owner and once blank), and on `CONDO-BLDG` rows its `Owner_Name` is blank (99), `NONE` (77) or other text. Matched on `PID`, `GISID`, `BldgNum` and `Unit`, the two copies otherwise have the same rows, and outside `CONDO-BLDG` rows they agree on `Unit`, `Owner_Name` and `Owner_CoOwnerName` once `None` is read as empty.
+  The portal CSV writes the text `None` for no value: `Unit` on 14,185 rows (the GIS copy leaves exactly those blank), `Owner_CoOwnerName` on 16,579, `Owner_Name` on 1. `no_value` is `["None"]`, so all of these read as empty: a row with `Unit` `None` is a building row, not a unit, and a `None` co-owner shows no co-owner. The one `Owner_Name` `None` is `PID` 190633, `GISID` `227-25`, unit 10 (187-197 Concord Ave): that unit is listed with no owner. The build does not take the owner named on one of the GIS copy's two rows for it, because the copies disagree. `Owner_CoOwnerName` is `NA` on 2 rows in both copies; `NA` is not in `no_value`, so it is kept as written. `CONDO-BLDG` marks 2,827 rows over 2,377 parcels. No saved FY2021 copy states its assessment date; `as_of` `2020-01-01` is the spec's Eras table. Settled by bead cambridge-land-ownership-history-i9u.
 
 **The 2014 condominium rule** (bead cambridge-land-ownership-history-qi7; counts from the 2026-12-07 FY2015 copy). Rows join to a lot by `GIS ID` only, as today's join by `GISID`.
 
@@ -256,10 +262,23 @@ Every edition and map that names owners, the 1854 Walling map included, so the e
 
 `kind` is `map`, `title`, `index` or `key`. Only `map` sheets are placed, traced and counted.
 
+- **`partial`** (optional, default false): true for a map that names owners on only part of the city (a sale plan, a survey of one district). See "Partial eras" below.
 - **`other_copies`** (optional): catalog URLs of other scans of the same edition, such as the State Library of Massachusetts scans, and for 1854 the Harvard georeferenced raster and the City GIS layer. They are listed so a reader can check a sheet against another scan; nothing is harvested or placed from them.
 - **`plate`** is a string, as the atlas prints it: `"7"` for a numbered plate, a letter for a lettered one (the 1873 Hopkins plates are lettered `A` to `R`, sheet ids `1873-pA` to `1873-pR`), and null for a page with no plate number.
 - **Pages with no plate number.** Title pages and business-notice pages have kind `title`; tables of contents, street indexes and the index map have kind `index`. Their sheet ids follow "Ids": `<era>-<kind>` for the first such page in page order, then `<era>-<kind>-2`, `-3`. The catalog's index map is always `<era>-index`, whatever its place in page order, so the table of contents before it is `<era>-index-2` (1873: `1873-title`, `1873-index-2` (contents), `1873-index` (index map), the plates, then `1873-title-2` to `1873-title-4` (business notices)). A single map with no plates, such as the 1854 Walling map, is `<era>-map`.
 - **`image_url`** is the IIIF lossless PNG at full size (`.../full/full/0/default.png`). The manifest row whose `url` equals it is the sheet's master copy, the one placed and traced. A sheet can have more than one manifest row: `1854-map` also has an earlier JPEG row (`.../full/full/0/default.jpg`). A tool that needs a sheet's saved copy takes the row whose `url` equals the sheet's `image_url`, never the first or last row with that `sheet`.
+
+#### Partial eras
+
+A map becomes an era when it prints owners' names on Cambridge lots, whether it covers the whole city or only part of it (lead's decision on bead zj9; goal "Data: everything we can get"). A map that prints none (insurance maps that give building materials and the firms inside, street plans that label only streets, institutions and a few residents' houses) is not an era; the reason for each map judged is a note on bead zj9.
+
+- **Kind and list.** A partial map is an edition like any other, with `partial: true`; its era's `kind` is `atlas`, and it takes its place in the era list by its year. Its sheets are harvested, placed, traced, read and checked as for a whole-city atlas.
+- **Coverage.** A partial era's coverage is the union of the `footprint`s of its placed `map` sheets (`data/sheets/<era>/*.json`), clipped to the city outline. Inside it the era is built like any atlas era: owners on checked lots, "not yet transcribed" ground, and fog with `no_name_on_sheet` where the map draws ground or a lot with no name (the numbered sale lots of the 1850 Craigie Estate plan, for example).
+- **Outside the coverage** the ground is fog with the note "No owner found: no map of this year covers this ground." It is logged as one `area` row in the gap log for the era, id `gap-<era>-outside-map`, reason `no_sheet_covers`, geometry the city outline less the coverage; it is never split into lot or ground rows. Until the map's sheets are placed, the coverage is empty and that row covers the whole city.
+- **Same year as a whole-city atlas.** A map naming owners in the year of a whole-city atlas edition is not a new era: its sheets are added to that edition's `sheets` (with the map's own `catalog_url`), and its names are a second source in that era.
+- **Era ids.** As for every edition, the era id is the year (`1841`, `1850`, `1879`), and a second era in one year takes `<year>b` (see "Ids").
+
+The partial eras so far: 1841 (Map of Fresh Pond, Geo. A. Parker: the proprietors' division lines across the pond), 1850 (Plan of the Craigie Estate, F. E. White: the abutters' names around the sale lots) and 1879 (Plan of Fresh Pond and surroundings, W. S. Barbour, plate I: owners around Fresh Pond and in North Cambridge, part of it in Belmont until 1880). The 1841 map makes 1841 the first era.
 
 ### Sheet placement: `data/sheets/<era>/<sheet id>.json`
 
